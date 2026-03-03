@@ -1,0 +1,19 @@
+{
+  "reset_your_password": "Reset Your Password",
+  "enter_email_verification_code": "Enter your email address to receive a verification code",
+  "email_address": "Email Address",
+  "enter_email_placeholder": "Enter your email address",
+  "verification_code_help": "We'll send a 6-digit verification code to your email",
+  "send_verification_code": "Send Verification Code",
+  "back_to_login": "Back to Login",
+  "create_account": "Create Account",
+  "back_to_home": "Back to Home",
+  "reset_password": "Reset Password",
+  "enter_email_to_reset": "Enter your email to reset your password",
+  "enter_registered_email": "Enter your registered email",
+  "send_reset_link": "Send Reset Link",
+  "what_happens_next": "What happens next?",
+  "email_with_reset_link": "We'll send you an email with a password reset link",
+  "click_link_to_set_password": "Click the link in the email to set a new password",
+  "use_new_password_to_login": "Use your new password to log in"
+}

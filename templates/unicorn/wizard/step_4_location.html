@@ -1,0 +1,437 @@
+{% extends 'unicorn/wizard/base.html' %}
+{% load modular_json_translation %}
+{% load location_tags %}
+{% load static %}
+
+{% block step_content %}
+<div class="location-form-wrapper">
+    <!-- Info Card -->
+    <div class="location-info-card">
+        <h3>🌍 {% tm "location_setup" "components/unicorn" "Location Setup" %}</h3>
+        <p>{% tm "location_info" "components/unicorn" "Select your location to help clients find you easily. You can choose up to 2 districts for better targeting." %}</p>
+    </div>
+
+    <!-- Country Selection -->
+    <div class="form-group">
+        <label class="form-label">
+            🌍 {% tm "country" "components/unicorn" "Country" %} <span class="required">*</span>
+        </label>
+        <select name="country" id="id_country" class="form-input location-select" required>
+            <option value="">{% tm "select_country" "components/unicorn" "Select Country" %}</option>
+            {% for country in countries %}
+            <option value="{{ country.id }}" 
+                    data-code="{{ country.code }}"
+                    {% if location.country.id == country.id %}selected{% endif %}>
+                {% country_name country %}
+            </option>
+            {% endfor %}
+        </select>
+        <div class="form-hint">{% tm "country_hint" "components/unicorn" "Choose the country where you provide services" %}</div>
+    </div>
+
+    <!-- City Selection -->
+    <div class="form-group">
+        <label class="form-label">
+            🏙️ {% tm "city" "components/unicorn" "City" %} <span class="required">*</span>
+        </label>
+        <select name="city" id="id_city" class="form-input location-select" required disabled 
+                {% if location.city %}data-selected-city="{{ location.city.id }}"{% endif %}>
+            <option value="">{% tm "select_city" "components/unicorn" "Select City" %}</option>
+            {% if location.city %}
+            <option value="{{ location.city.id }}" selected>
+                {% city_name location.city %}
+            </option>
+            {% endif %}
+        </select>
+        <div class="form-hint">{% tm "city_hint" "components/unicorn" "Choose your main city" %}</div>
+    </div>
+
+    <!-- Districts Selection -->
+    <div class="form-group" id="districts-group" style="display: none;">
+        <label class="form-label">📍 {% tm "districts" "components/unicorn" "Districts" %}</label>
+        <div class="districts-container">
+            <select name="district_1" id="id_district_1" class="form-input district-select"
+                    {% if location.district_1 %}data-selected-district="{{ location.district_1.id }}"{% endif %}>
+                <option value="">{% tm "select_district_1" "components/unicorn" "Select First District" %}</option>
+                {% if location.district_1 %}
+                <option value="{{ location.district_1.id }}" selected>
+                    {% district_name location.district_1 %}
+                </option>
+                {% endif %}
+            </select>
+            
+            <select name="district_2" id="id_district_2" class="form-input district-select"
+                    {% if location.district_2 %}data-selected-district="{{ location.district_2.id }}"{% endif %}>
+                <option value="">{% tm "select_district_2" "components/unicorn" "Select Second District (Optional)" %}</option>
+                {% if location.district_2 %}
+                <option value="{{ location.district_2.id }}" selected>
+                    {% district_name location.district_2 %}
+                </option>
+                {% endif %}
+            </select>
+        </div>
+        <div class="form-hint">{% tm "districts_hint" "components/unicorn" "Choose up to 2 districts for better targeting (optional)" %}</div>
+    </div>
+
+    <!-- Location Summary -->
+    <div class="location-summary" id="location-summary" style="display: none;">
+        <h4>📍 {% tm "selected_location" "components/unicorn" "Selected Location" %}</h4>
+        <div class="location-display" id="location-display"></div>
+    </div>
+</div>
+
+<!-- JavaScript for Location Management -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const countrySelect = document.getElementById('id_country');
+    const citySelect = document.getElementById('id_city');
+    const district1Select = document.getElementById('id_district_1');
+    const district2Select = document.getElementById('id_district_2');
+    const districtsGroup = document.getElementById('districts-group');
+    const locationSummary = document.getElementById('location-summary');
+    const locationDisplay = document.getElementById('location-display');
+
+    // Load cities when country changes
+    countrySelect.addEventListener('change', function() {
+        const countryId = this.value;
+        const countryCode = this.options[this.selectedIndex].dataset.code;
+        
+        if (countryId) {
+            loadCities(countryId, countryCode);
+        } else {
+            resetCityAndDistricts();
+        }
+    });
+
+    // Load districts when city changes
+    citySelect.addEventListener('change', function() {
+        const cityId = this.value;
+        
+        if (cityId) {
+            loadDistricts(cityId);
+        } else {
+            resetDistricts();
+        }
+    });
+
+    // Update location summary when any selection changes
+    [countrySelect, citySelect, district1Select, district2Select].forEach(select => {
+        select.addEventListener('change', updateLocationSummary);
+    });
+    
+    // Prevent selecting the same district twice
+    district1Select.addEventListener('change', function() {
+        updateDistrictOptions();
+    });
+    
+    district2Select.addEventListener('change', function() {
+        updateDistrictOptions();
+    });
+
+    // Load cities via AJAX
+    function loadCities(countryId, countryCode, selectedCityId = null) {
+        // Sauvegarder la valeur actuelle de citySelect s'il y en a une
+        if (!selectedCityId) {
+            selectedCityId = citySelect.value;
+        }
+        
+        citySelect.disabled = true;
+        citySelect.innerHTML = '<option value="">{% tm "loading" "components/unicorn" "Loading..." %}</option>';
+        
+        fetch(`/api/unicorn/location/cities/?country_id=${countryId}`)
+            .then(response => response.json())
+            .then(data => {
+                console.log('Cities data:', data);
+                console.log('Selected city ID to restore:', selectedCityId);
+                citySelect.innerHTML = '<option value="">{% tm "select_city" "components/unicorn" "Select City" %}</option>';
+                
+                if (data.success && data.cities && data.cities.length > 0) {
+                    data.cities.forEach(city => {
+                        const option = document.createElement('option');
+                        option.value = city.id;
+                        option.textContent = city.name;
+                        option.dataset.hasDistricts = city.has_districts;
+                        
+                        // Restaurer la sélection si c'est la ville sauvegardée
+                        if (selectedCityId && city.id == selectedCityId) {
+                            option.selected = true;
+                        }
+                        
+                        citySelect.appendChild(option);
+                    });
+                    citySelect.disabled = false;
+                    
+                    // Si une ville a été sélectionnée, charger ses districts
+                    if (selectedCityId) {
+                        loadDistricts(selectedCityId);
+                    }
+                } else {
+                    citySelect.innerHTML = '<option value="">{% tm "no_cities_found" "components/unicorn" "No cities found" %}</option>';
+                }
+            })
+            .catch(error => {
+                console.error('Error loading cities:', error);
+                citySelect.innerHTML = '<option value="">{% tm "error_loading_cities" "components/unicorn" "Error loading cities" %}</option>';
+            });
+    }
+
+    // Load districts via AJAX
+    function loadDistricts(cityId, selectedDistrict1Id = null, selectedDistrict2Id = null) {
+        // Sauvegarder les valeurs actuelles si non fournies
+        if (!selectedDistrict1Id) {
+            selectedDistrict1Id = district1Select.value;
+        }
+        if (!selectedDistrict2Id) {
+            selectedDistrict2Id = district2Select.value;
+        }
+        
+        district1Select.innerHTML = '<option value="">{% tm "loading" "components/unicorn" "Loading..." %}</option>';
+        district2Select.innerHTML = '<option value="">{% tm "loading" "components/unicorn" "Loading..." %}</option>';
+        
+        fetch(`/api/unicorn/location/districts/?city_id=${cityId}`)
+            .then(response => response.json())
+            .then(data => {
+                console.log('Districts data:', data);
+                console.log('Selected district 1 ID to restore:', selectedDistrict1Id);
+                console.log('Selected district 2 ID to restore:', selectedDistrict2Id);
+                
+                district1Select.innerHTML = '<option value="">{% tm "select_district_1" "components/unicorn" "Select First District" %}</option>';
+                district2Select.innerHTML = '<option value="">{% tm "select_district_2" "components/unicorn" "Select Second District (Optional)" %}</option>';
+                
+                if (data.success && data.districts && data.districts.length > 0) {
+                    data.districts.forEach(district => {
+                        const option1 = document.createElement('option');
+                        option1.value = district.id;
+                        option1.textContent = district.name;
+                        
+                        // Restaurer la sélection pour district 1
+                        if (selectedDistrict1Id && district.id == selectedDistrict1Id) {
+                            option1.selected = true;
+                        }
+                        
+                        district1Select.appendChild(option1);
+                        
+                        const option2 = document.createElement('option');
+                        option2.value = district.id;
+                        option2.textContent = district.name;
+                        
+                        // Restaurer la sélection pour district 2
+                        if (selectedDistrict2Id && district.id == selectedDistrict2Id) {
+                            option2.selected = true;
+                        }
+                        
+                        district2Select.appendChild(option2);
+                    });
+                    
+                    districtsGroup.style.display = 'block';
+                    
+                    // Update district options to prevent duplicates
+                    updateDistrictOptions();
+                } else {
+                    districtsGroup.style.display = 'none';
+                }
+            })
+            .catch(error => {
+                console.error('Error loading districts:', error);
+                districtsGroup.style.display = 'none';
+            });
+    }
+
+    // Reset city and districts
+    function resetCityAndDistricts() {
+        citySelect.innerHTML = '<option value="">{% tm "select_city" "components/unicorn" "Select City" %}</option>';
+        citySelect.disabled = true;
+        resetDistricts();
+    }
+
+    // Reset districts
+    function resetDistricts() {
+        district1Select.innerHTML = '<option value="">{% tm "select_district_1" "components/unicorn" "Select First District" %}</option>';
+        district2Select.innerHTML = '<option value="">{% tm "select_district_2" "components/unicorn" "Select Second District (Optional)" %}</option>';
+        districtsGroup.style.display = 'none';
+    }
+    
+    // Update district options to prevent selecting the same district twice
+    function updateDistrictOptions() {
+        const district1Value = district1Select.value;
+        const district2Value = district2Select.value;
+        
+        // Disable selected district in the other select
+        Array.from(district1Select.options).forEach(option => {
+            if (option.value && option.value === district2Value) {
+                option.disabled = true;
+                option.style.color = '#999';
+            } else {
+                option.disabled = false;
+                option.style.color = '';
+            }
+        });
+        
+        Array.from(district2Select.options).forEach(option => {
+            if (option.value && option.value === district1Value) {
+                option.disabled = true;
+                option.style.color = '#999';
+            } else {
+                option.disabled = false;
+                option.style.color = '';
+            }
+        });
+    }
+
+    // Update location summary
+    function updateLocationSummary() {
+        const countryText = countrySelect.options[countrySelect.selectedIndex].textContent;
+        const cityText = citySelect.options[citySelect.selectedIndex].textContent;
+        const district1Text = district1Select.options[district1Select.selectedIndex].textContent;
+        const district2Text = district2Select.options[district2Select.selectedIndex].textContent;
+        
+        let locationText = '';
+        
+        if (countryText && cityText) {
+            locationText = `${cityText}, ${countryText}`;
+            
+            if (district1Text) {
+                locationText = `${district1Text}, ${locationText}`;
+            }
+            
+            if (district2Text) {
+                locationText += ` + ${district2Text}`;
+            }
+            
+            locationDisplay.textContent = locationText;
+            locationSummary.style.display = 'block';
+        } else {
+            locationSummary.style.display = 'none';
+        }
+    }
+
+    // Initialize on page load
+    if (countrySelect.value) {
+        const countryCode = countrySelect.options[countrySelect.selectedIndex].dataset.code;
+        const savedCityId = citySelect.dataset.selectedCity || citySelect.value;
+        const savedDistrict1Id = district1Select.dataset.selectedDistrict;
+        const savedDistrict2Id = district2Select.dataset.selectedDistrict;
+        
+        console.log('🔄 Page load - Restoring selections:', {
+            country: countrySelect.value,
+            city: savedCityId,
+            district1: savedDistrict1Id,
+            district2: savedDistrict2Id
+        });
+        
+        loadCities(countrySelect.value, countryCode, savedCityId);
+        
+        // Les districts seront chargés automatiquement par loadCities si une ville est sélectionnée
+    }
+    
+    updateLocationSummary();
+});
+</script>
+
+<style>
+.location-form-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.location-info-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 20, 147, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.location-info-card h3 {
+    color: #ff1493;
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.location-info-card p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-label {
+    display: block;
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.required {
+    color: #ff1493;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid rgba(255, 20, 147, 0.3);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #ff1493;
+    box-shadow: 0 0 15px rgba(255, 20, 147, 0.3);
+}
+
+.form-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-hint {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.districts-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.location-summary {
+    background: rgba(255, 20, 147, 0.1);
+    border: 2px solid rgba(255, 20, 147, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.location-summary h4 {
+    color: #ff1493;
+    margin-bottom: 10px;
+}
+
+.location-display {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .location-form-wrapper {
+        padding: 0 15px;
+    }
+    
+    .districts-container {
+        gap: 10px;
+    }
+}
+</style>
+{% endblock %}
+

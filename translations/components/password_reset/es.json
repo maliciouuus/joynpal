@@ -1,0 +1,19 @@
+{
+  "reset_your_password": "Restablecer Tu Contraseña",
+  "enter_email_verification_code": "Ingresa tu dirección de email para recibir un código de verificación",
+  "email_address": "Dirección de Email",
+  "enter_email_placeholder": "Ingresa tu dirección de email",
+  "verification_code_help": "Enviaremos un código de verificación de 6 dígitos a tu email",
+  "send_verification_code": "Enviar Código de Verificación",
+  "back_to_login": "Volver al Inicio de Sesión",
+  "create_account": "Crear Cuenta",
+  "back_to_home": "Volver al Inicio",
+  "reset_password": "Restablecer Contraseña",
+  "enter_email_to_reset": "Ingresa tu email para restablecer tu contraseña",
+  "enter_registered_email": "Ingresa tu email registrado",
+  "send_reset_link": "Enviar Enlace de Restablecimiento",
+  "what_happens_next": "¿Qué sucede después?",
+  "email_with_reset_link": "Te enviaremos un email con un enlace de restablecimiento de contraseña",
+  "click_link_to_set_password": "Haz clic en el enlace del email para establecer una nueva contraseña",
+  "use_new_password_to_login": "Usa tu nueva contraseña para iniciar sesión"
+}

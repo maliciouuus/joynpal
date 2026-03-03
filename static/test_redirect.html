@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Redirect Logic</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #FE94D3;
+            border: none;
+            border-radius: 8px;
+            color: #000;
+        }
+        .log {
+            background: #2a2a2a;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test de redirection - Insufficient Funds</h1>
+    
+    <div class="log" id="log"></div>
+    
+    <button onclick="testRedirect1()">Test 1: Avec "Insufficient"</button>
+    <button onclick="testRedirect2()">Test 2: Avec "balance"</button>
+    <button onclick="testRedirect3()">Test 3: Message complet</button>
+    <button onclick="testRedirect4()">Test 4: Autre erreur</button>
+    
+    <script>
+        function log(msg) {
+            const logDiv = document.getElementById('log');
+            logDiv.innerHTML += msg + '<br>';
+            console.log(msg);
+        }
+        
+        function testRedirect1() {
+            log('🧪 Test 1: Message avec "Insufficient"');
+            const message = "Insufficient balance";
+            log('Message: ' + message);
+            
+            if (message.toLowerCase().includes('insufficient') || message.toLowerCase().includes('balance')) {
+                log('✅ Condition matched!');
+                log('🔄 Redirecting to /private-area/my-wallet/...');
+                setTimeout(() => {
+                    window.location.replace('/private-area/my-wallet/');
+                }, 1000);
+            } else {
+                log('❌ No match');
+            }
+        }
+        
+        function testRedirect2() {
+            log('🧪 Test 2: Message avec "balance"');
+            const message = "Not enough balance";
+            log('Message: ' + message);
+            
+            if (message.toLowerCase().includes('insufficient') || message.toLowerCase().includes('balance')) {
+                log('✅ Condition matched!');
+                log('🔄 Redirecting to /private-area/my-wallet/...');
+                setTimeout(() => {
+                    window.location.replace('/private-area/my-wallet/');
+                }, 1000);
+            } else {
+                log('❌ No match');
+            }
+        }
+        
+        function testRedirect3() {
+            log('🧪 Test 3: Message complet du backend');
+            const message = "Insufficient balance. Need $399.00, have $0.00";
+            log('Message: ' + message);
+            
+            if (message.toLowerCase().includes('insufficient') || message.toLowerCase().includes('balance')) {
+                log('✅ Condition matched!');
+                log('🔄 Redirecting to /private-area/my-wallet/...');
+                setTimeout(() => {
+                    window.location.replace('/private-area/my-wallet/');
+                }, 1000);
+            } else {
+                log('❌ No match');
+            }
+        }
+        
+        function testRedirect4() {
+            log('🧪 Test 4: Autre erreur');
+            const message = "Profile not found";
+            log('Message: ' + message);
+            
+            if (message.toLowerCase().includes('insufficient') || message.toLowerCase().includes('balance')) {
+                log('✅ Condition matched!');
+                log('🔄 Redirecting to /private-area/my-wallet/...');
+                setTimeout(() => {
+                    window.location.replace('/private-area/my-wallet/');
+                }, 1000);
+            } else {
+                log('❌ No match - Showing alert');
+                alert(message);
+            }
+        }
+    </script>
+</body>
+</html>
+

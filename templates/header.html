@@ -1,0 +1,654 @@
+{% load static %}
+{% load i18n %}
+{% load modular_json_translation %}
+<!-- 🦄 ULTRA-MODERN STARTUP UNICORN HEADER -->
+<link rel="stylesheet" href="{% static 'css/header-fnr.css' %}">
+{% include "includes/age_verification_modal.html" %}
+
+<header class="unicorn-header">
+    <!-- Desktop Header -->
+    <div class="unicorn-header-desktop">
+        <div class="unicorn-container">
+            
+            <!-- Logo Section -->
+            <div class="unicorn-logo-section">
+                <a href="{% url 'main:index' %}" class="unicorn-logo">
+                    <div class="logo-glow-wrapper">
+                        <img src="{% static 'images/logo.png' %}" alt="FuckNRoses" class="logo-image" width="150" height="40">
+                        <div class="logo-glow"></div>
+                    </div>
+                    <div class="logo-text">
+                    </div>
+                </a>
+            </div>
+
+            <!-- Main Navigation -->
+            <nav class="unicorn-main-nav">
+                <div class="fnr-nav">
+
+                    <a href="{% url 'main:list_escorts' %}" class="fnr-nav-item">
+                        <i class="fas fa-heart nav-icon"></i>
+                        <span class="fnr-nav-text">{% tm "escorts" "components/header" "Escorts" %}</span>
+                    </a>
+                    <a href="{% url 'main:girls_list' %}" class="fnr-nav-item">
+                        <i class="fas fa-venus nav-icon"></i>
+                        <span class="fnr-nav-text">{% tm "girls" "components/header" "Girls" %}</span>
+                    </a>
+                    <a href="{% url 'main:boys_list' %}" class="fnr-nav-item">
+                        <i class="fas fa-mars nav-icon"></i>
+                        <span class="fnr-nav-text">{% tm "boys" "components/header" "Boys" %}</span>
+                    </a>
+                    <a href="{% url 'main:trans_list' %}" class="fnr-nav-item">
+                        <i class="fas fa-transgender nav-icon"></i>
+                        <span class="fnr-nav-text">{% tm "trans" "components/header" "Trans" %}</span>
+                    </a>
+      </div>
+    </nav>
+
+            <!-- User Actions -->
+            <div class="unicorn-user-actions">
+                <!-- Advanced Search -->
+                <div class="search-container">
+                    <button class="search-trigger" id="searchTrigger">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="search-dropdown" id="searchDropdown">
+                        <form class="search-form" action="{% url 'main:advanced_search' %}" method="get">
+                            <input type="search" 
+                                   name="q" 
+                                   id="searchInput"
+                                   placeholder="{% tm "search_placeholder" "components/header" "Search by name, city, services..." %}" 
+                                   class="search-input"
+                                   autocomplete="off">
+                            <button type="submit" class="search-submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </form>
+                        <div class="search-suggestions" id="searchSuggestions" style="display: none;"></div>
+                    </div>
+                </div>
+                
+                <!-- Language Selector - Israel + Arabic + France (EN, RU, HE, AR, FR) -->
+                <div class="language-selector">
+                    <div class="lang-trigger">
+                        {% get_current_language as CURRENT_LANGUAGE %}
+                        {% if CURRENT_LANGUAGE == 'ru' %}
+                            <img src="{% static 'images/flags/russia.png' %}" alt="RU" class="flag-icon" width="24" height="18">
+                            <span>RU</span>
+                        {% elif CURRENT_LANGUAGE == 'he' %}
+                            <img src="{% static 'images/flags/israel.png' %}" alt="HE" class="flag-icon" width="24" height="18">
+                            <span>HE</span>
+                        {% elif CURRENT_LANGUAGE == 'ar' %}
+                            <img src="{% static 'images/flags/united-arab-emirates.png' %}" alt="AR" class="flag-icon" width="24" height="18">
+                            <span>AR</span>
+                        {% elif CURRENT_LANGUAGE == 'fr' %}
+                            <img src="{% static 'images/flags/france.png' %}" alt="FR" class="flag-icon" width="24" height="18">
+                            <span>FR</span>
+                        {% else %}
+                            <img src="{% static 'images/flags/united-kingdom.png' %}" alt="EN" class="flag-icon" width="24" height="18">
+                            <span>EN</span>
+                        {% endif %}
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="lang-dropdown">
+                        <a href="javascript:void(0)" onclick="changeLanguage('en')" class="lang-option">
+                            <img src="{% static 'images/flags/united-kingdom.png' %}" alt="EN" width="24" height="18">
+                            <span>English</span>
+                        </a>
+                        <a href="javascript:void(0)" onclick="changeLanguage('ru')" class="lang-option">
+                            <img src="{% static 'images/flags/russia.png' %}" alt="RU" width="24" height="18">
+                            <span>Русский</span>
+                        </a>
+                        <a href="javascript:void(0)" onclick="changeLanguage('he')" class="lang-option">
+                            <img src="{% static 'images/flags/israel.png' %}" alt="HE" width="24" height="18">
+                            <span>עברית</span>
+                        </a>
+                        <a href="javascript:void(0)" onclick="changeLanguage('ar')" class="lang-option">
+                            <img src="{% static 'images/flags/united-arab-emirates.png' %}" alt="AR" width="24" height="18">
+                            <span>العربية</span>
+                        </a>
+                        <a href="javascript:void(0)" onclick="changeLanguage('fr')" class="lang-option">
+                            <img src="{% static 'images/flags/france.png' %}" alt="FR" width="24" height="18">
+                            <span>Français</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Auth Buttons -->
+                <div class="auth-buttons">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'main:private_area' %}" class="unicorn-btn primary">
+                            <i class="fas fa-user-circle"></i>
+                            <span>{% tm "my_account" "components/header" "My Account" %}</span>
+                        </a>
+                        <a href="{% url 'account_logout' %}" class="unicorn-btn secondary">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>{% tm "logout" "components/header" "Logout" %}</span>
+                        </a>
+                    {% else %}
+                        <a href="{% url 'account_login' %}" class="unicorn-btn secondary">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>{% tm "login" "components/header" "Login" %}</span>
+                        </a>
+                        <a href="{% url 'account_signup' %}" class="unicorn-btn primary">
+                            <i class="fas fa-rocket"></i>
+                            <span>{% tm "signup" "components/header" "Sign Up" %}</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+  </div>
+
+        <!-- Secondary Navigation -->
+        <div class="unicorn-secondary-nav">
+            <div class="unicorn-container">
+                <div class="secondary-nav-content">
+                    <div class="secondary-links">
+                        <a href="{% url 'main:agencies' %}" class="secondary-link">
+                            <i class="fas fa-building"></i>
+                            <span>{% tm "agencies" "components/header" "Agencies" %}</span>
+                        </a>
+                        <a href="{% url 'main:video_gallery' %}" class="secondary-link">
+                            <i class="fas fa-play-circle"></i>
+                            <span>{% tm "videos" "components/header" "Videos" %}</span>
+                        </a>
+                        <a href="{% url 'main:trending_escorts_list' %}" class="secondary-link trending-link">
+                            <i class="fas fa-fire"></i>
+                            <span>{% tm "trending" "components/header" "Trending" %}</span>
+                        </a>
+                        <a href="{% url 'main:all_reviews' %}" class="secondary-link">
+                            <i class="fas fa-comments"></i>
+                            <span>{% tm "reviews" "components/header" "Reviews" %}</span>
+                        </a>
+                        <a href="{% url 'main:faq' %}" class="secondary-link">
+                            <i class="fas fa-question-circle"></i>
+                            <span>{% tm "faq" "components/header" "FAQ" %}</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Section promotional-banner supprimée -->
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Header -->
+    <div class="unicorn-header-mobile">
+        <div class="mobile-header-top">
+            <div class="mobile-logo">
+                <a href="/">
+                    <img src="{% static 'images/logo.png' %}" alt="FuckNRoses" width="150" height="40">
+                </a>
+            </div>
+            
+            <div class="mobile-actions">
+
+                
+                <div class="mobile-lang-selector">
+                    <button class="mobile-lang-trigger" id="mobileLangTrigger">
+                        {% get_current_language as CURRENT_LANGUAGE %}
+                        {% if CURRENT_LANGUAGE == 'ru' %}
+                            <img src="{% static 'images/flags/russia.png' %}" alt="RU" width="24" height="18">
+                        {% elif CURRENT_LANGUAGE == 'he' %}
+                            <img src="{% static 'images/flags/israel.png' %}" alt="HE" width="24" height="18">
+                        {% elif CURRENT_LANGUAGE == 'ar' %}
+                            <img src="{% static 'images/flags/united-arab-emirates.png' %}" alt="AR" width="24" height="18">
+                        {% elif CURRENT_LANGUAGE == 'fr' %}
+                            <img src="{% static 'images/flags/france.png' %}" alt="FR" width="24" height="18">
+                        {% else %}
+                            <img src="{% static 'images/flags/united-kingdom.png' %}" alt="EN" width="24" height="18">
+                        {% endif %}
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="mobile-lang-dropdown" id="mobileLangDropdown">
+                        <a href="javascript:void(0)" onclick="changeLanguage('en')" class="mobile-lang-dropdown-option">
+                            <img src="{% static 'images/flags/united-kingdom.png' %}" alt="EN" width="24" height="18">
+                            <span>English</span>
+                        </a>
+                        <a href="javascript:void(0)" onclick="changeLanguage('ru')" class="mobile-lang-dropdown-option">
+                            <img src="{% static 'images/flags/russia.png' %}" alt="RU" width="24" height="18">
+                            <span>Русский</span>
+                        </a>
+                        <a href="javascript:void(0)" onclick="changeLanguage('he')" class="mobile-lang-dropdown-option">
+                            <img src="{% static 'images/flags/israel.png' %}" alt="HE" width="24" height="18">
+                            <span>עברית</span>
+                        </a>
+                        <a href="javascript:void(0)" onclick="changeLanguage('ar')" class="mobile-lang-dropdown-option">
+                            <img src="{% static 'images/flags/united-arab-emirates.png' %}" alt="AR" width="24" height="18">
+                            <span>العربية</span>
+                        </a>
+                        <a href="javascript:void(0)" onclick="changeLanguage('fr')" class="mobile-lang-dropdown-option">
+                            <img src="{% static 'images/flags/france.png' %}" alt="FR" width="24" height="18">
+                            <span>Français</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </div>
+
+
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-content">
+            <!-- Close Button & Logo -->
+            <div class="mobile-menu-header">
+                <button class="mobile-close-btn" id="mobileCloseBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="mobile-menu-logo">
+                    <a href="/">
+                        <img src="{% static 'images/logo.png' %}" alt="FuckNRoses" width="150" height="40">
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Auth Section -->
+            <div class="mobile-auth-section">
+    {% if user.is_authenticated %}
+                    <div class="mobile-user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name">{{ user.username }}</span>
+                        </div>
+                    </div>
+                    <div class="mobile-auth-buttons">
+                        <a href="{% url 'main:private_area' %}" class="mobile-btn primary">
+                            <i class="fas fa-user-circle"></i>
+                            {% tm "my_profile" "components/header" "My Profile" %}
+                        </a>
+                        <a href="{% url 'account_logout' %}" class="mobile-btn secondary">
+                            <i class="fas fa-sign-out-alt"></i>
+                            {% tm "logout" "components/header" "Logout" %}
+                        </a>
+                    </div>
+    {% else %}
+                    <div class="mobile-guest-section">
+                        <h3>{% tm "join_premium" "components/header" "Join the Premium Experience" %}</h3>
+                        <p>{% tm "access_exclusive" "components/header" "Access exclusive features and premium content" %}</p>
+                    </div>
+                    <div class="mobile-auth-buttons">
+                        <a href="{% url 'account_signup' %}" class="mobile-btn primary">
+                            <i class="fas fa-rocket"></i>
+                            {% tm "signup" "components/header" "Sign Up Free" %}
+                        </a>
+                        <a href="{% url 'account_login' %}" class="mobile-btn secondary">
+                            <i class="fas fa-sign-in-alt"></i>
+                            {% tm "login" "components/header" "Login" %}
+                        </a>
+                    </div>
+    {% endif %}
+  </div>
+
+            <!-- Navigation Links -->
+            <div class="mobile-nav-section">
+                <h4>{% tm "browse_categories" "components/header" "Browse Categories" %}</h4>
+                <div class="mobile-nav-links">
+                    <a href="{% url 'main:girls_list' %}" class="mobile-nav-link">
+                        <i class="fas fa-venus"></i>
+                        <span>{% tm "girls" "components/header" "Girls" %}</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                    <a href="{% url 'main:boys_list' %}" class="mobile-nav-link">
+                        <i class="fas fa-mars"></i>
+                        <span>{% tm "boys" "components/header" "Boys" %}</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                    <a href="{% url 'main:trans_list' %}" class="mobile-nav-link">
+                        <i class="fas fa-transgender"></i>
+                        <span>{% tm "trans" "components/header" "Trans" %}</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Secondary Links -->
+            <div class="mobile-secondary-section">
+                <h4>{% tm "more_services" "components/header" "More Services" %}</h4>
+                <div class="mobile-secondary-links">
+                    <a href="{% url 'main:agencies' %}" class="mobile-secondary-link">
+                        <i class="fas fa-building"></i>
+                        <span>{% tm "agencies" "components/header" "Agencies" %}</span>
+                    </a>
+                    <a href="{% url 'main:video_gallery' %}" class="mobile-secondary-link">
+                        <i class="fas fa-play-circle"></i>
+                        <span>{% tm "videos" "components/header" "Videos" %}</span>
+                    </a>
+                    <a href="{% url 'main:trending_escorts_list' %}" class="mobile-secondary-link trending-link">
+                        <i class="fas fa-fire"></i>
+                        <span>{% tm "trending" "components/header" "Trending" %}</span>
+                    </a>
+                    <a href="{% url 'main:all_reviews' %}" class="mobile-secondary-link">
+                        <i class="fas fa-comments"></i>
+                        <span>{% tm "reviews" "components/header" "Reviews" %}</span>
+                    </a>
+                    <a href="{% url 'main:faq' %}" class="mobile-secondary-link">
+                        <i class="fas fa-question-circle"></i>
+                        <span>{% tm "faq" "components/header" "FAQ" %}</span>
+                    </a>
+                </div>
+            </div>
+
+
+        </div>
+  </div>
+</header>
+
+<script>
+// 🦄 Header JavaScript
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Search functionality
+    const searchTrigger = document.getElementById('searchTrigger');
+    const searchDropdown = document.getElementById('searchDropdown');
+    const searchInput = document.getElementById('searchInput');
+    const searchSuggestions = document.getElementById('searchSuggestions');
+    
+    if (searchTrigger && searchDropdown) {
+        searchTrigger.addEventListener('click', function() {
+            searchDropdown.classList.toggle('active');
+            if (searchDropdown.classList.contains('active')) {
+                searchInput.focus();
+            }
+        });
+    }
+    
+    // Autocomplete search
+    let searchTimeout;
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const query = this.value.trim();
+            
+            clearTimeout(searchTimeout);
+            
+            if (query.length >= 2) {
+                searchTimeout = setTimeout(function() {
+                    // Fetch suggestions via AJAX
+                    fetch(`/api/search/autocomplete/?q=${encodeURIComponent(query)}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.results && data.results.length > 0) {
+                                searchSuggestions.innerHTML = data.results.map(item => `
+                                    <a href="${item.url}" class="suggestion-item">
+                                        <img src="${item.photo || '/static/images/default-avatar.png'}" 
+                                             alt="${item.name}" 
+                                             class="suggestion-photo"
+                                             width="40" height="40"
+                                             onerror="this.src='/static/images/default-avatar.png'">
+                                        <div class="suggestion-info">
+                                            <div class="suggestion-name">${item.name}</div>
+                                            <div class="suggestion-meta">${item.meta}</div>
+                                        </div>
+                                    </a>
+                                `).join('');
+                                searchSuggestions.style.display = 'block';
+                            } else {
+                                searchSuggestions.style.display = 'none';
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Search error:', error);
+                            searchSuggestions.style.display = 'none';
+                        });
+                }, 300);
+            } else {
+                searchSuggestions.style.display = 'none';
+            }
+        });
+    }
+    
+    // Mobile menu functionality
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+    
+    function closeMobileMenu() {
+        mobileMenuOverlay.classList.remove('active');
+        document.body.classList.remove('menu-open');
+    }
+    
+    if (mobileMenuBtn && mobileMenuOverlay) {
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenuOverlay.classList.toggle('active');
+            document.body.classList.toggle('menu-open');
+        });
+        
+        // Close menu when clicking overlay
+        mobileMenuOverlay.addEventListener('click', function(e) {
+            if (e.target === mobileMenuOverlay) {
+                closeMobileMenu();
+            }
+        });
+    }
+    
+    // Close button functionality
+    if (mobileCloseBtn) {
+        mobileCloseBtn.addEventListener('click', function() {
+            closeMobileMenu();
+        });
+    }
+    
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(e) {
+        // Close search dropdown
+        if (searchDropdown && !searchDropdown.contains(e.target) && !searchTrigger.contains(e.target)) {
+            searchDropdown.classList.remove('active');
+        }
+        
+        if (mobileLangDropdown && !mobileLangDropdown.contains(e.target) && !mobileLangTrigger.contains(e.target)) {
+            mobileLangDropdown.classList.remove('active');
+            mobileLangTrigger.classList.remove('active');
+        }
+        
+        // Close desktop language dropdowns
+        document.querySelectorAll('.lang-dropdown').forEach(dropdown => {
+            if (!dropdown.contains(e.target) && !dropdown.previousElementSibling.contains(e.target)) {
+                dropdown.classList.remove('active');
+                dropdown.previousElementSibling.classList.remove('active');
+            }
+        });
+    });
+    
+    // Desktop Language selector
+    const langTriggers = document.querySelectorAll('.lang-trigger');
+    langTriggers.forEach(trigger => {
+        trigger.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const dropdown = this.nextElementSibling;
+            
+            // Close all other dropdowns
+            document.querySelectorAll('.lang-dropdown').forEach(dd => {
+                if (dd !== dropdown) {
+                    dd.classList.remove('active');
+                }
+            });
+            document.querySelectorAll('.lang-trigger').forEach(lt => {
+                if (lt !== this) {
+                    lt.classList.remove('active');
+                }
+            });
+            
+            // Toggle current dropdown
+            dropdown.classList.toggle('active');
+            this.classList.toggle('active');
+        });
+        
+        // Handle language option selection
+        const langOptions = trigger.nextElementSibling.querySelectorAll('.lang-option');
+        langOptions.forEach(option => {
+            option.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Update trigger with selected language
+                const selectedFlag = this.querySelector('img').src;
+                const selectedText = this.querySelector('img').alt;
+                
+                const triggerFlag = trigger.querySelector('img');
+                const triggerText = trigger.querySelector('span');
+                
+                triggerFlag.src = selectedFlag;
+                triggerFlag.alt = selectedText;
+                triggerText.textContent = selectedText;
+                
+                // Close dropdown
+                trigger.nextElementSibling.classList.remove('active');
+                trigger.classList.remove('active');
+            });
+        });
+    });
+    
+    // Mobile Language selector
+    const mobileLangTrigger = document.getElementById('mobileLangTrigger');
+    const mobileLangDropdown = document.getElementById('mobileLangDropdown');
+    
+    if (mobileLangTrigger && mobileLangDropdown) {
+        mobileLangTrigger.addEventListener('click', function(e) {
+            e.stopPropagation();
+            mobileLangDropdown.classList.toggle('active');
+            mobileLangTrigger.classList.toggle('active');
+        });
+        
+        // Handle language selection
+        const mobileLangOptions = mobileLangDropdown.querySelectorAll('.mobile-lang-dropdown-option');
+        mobileLangOptions.forEach(option => {
+            option.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Remove active class from all options
+                mobileLangOptions.forEach(opt => opt.classList.remove('active'));
+                
+                // Add active class to selected option
+                this.classList.add('active');
+                
+                // Update trigger flag
+                const selectedFlag = this.querySelector('img').src;
+                const triggerFlag = mobileLangTrigger.querySelector('img');
+                triggerFlag.src = selectedFlag;
+                triggerFlag.alt = this.querySelector('img').alt;
+                
+                // Close dropdown
+                mobileLangDropdown.classList.remove('active');
+                mobileLangTrigger.classList.remove('active');
+            });
+        });
+    }
+    
+    // Smooth scrolling for internal links
+    const internalLinks = document.querySelectorAll('a[href^="#"]');
+    internalLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+});
+
+// Function to change language with persistent cookie
+function changeLanguage(langCode) {
+    // Save language preference in cookie (expires in 1 year)
+    setCookie('django_language', langCode, 365);
+    
+    // Also save in session storage for immediate use
+    sessionStorage.setItem('preferred_language', langCode);
+    
+    const currentPath = window.location.pathname;
+    const currentSearch = window.location.search;
+    
+    // Remove existing language prefix if present
+    let newPath = currentPath;
+    const langPrefixes = ['en', 'ru', 'he', 'ar']; // Israel + Arabic
+    
+    // Check if current path starts with a language prefix
+    for (let prefix of langPrefixes) {
+        if (currentPath.startsWith('/' + prefix + '/')) {
+            newPath = currentPath.substring(3); // Remove /xx/
+            break;
+        } else if (currentPath === '/' + prefix) {
+            newPath = '/';
+            break;
+        }
+    }
+    
+    // Add new language prefix (except for English which is default)
+    if (langCode === 'en') {
+        // For English, just use the path without prefix
+        window.location.href = newPath + currentSearch;
+    } else {
+        // For other languages, add the prefix
+        window.location.href = '/' + langCode + newPath + currentSearch;
+    }
+}
+
+// Utility function to set cookies
+function setCookie(name, value, days) {
+    let expires = "";
+    if (days) {
+        const date = new Date();
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        expires = "; expires=" + date.toUTCString();
+    }
+    document.cookie = name + "=" + (value || "") + expires + "; path=/; SameSite=Lax";
+}
+
+// Utility function to get cookies
+function getCookie(name) {
+    const nameEQ = name + "=";
+    const ca = document.cookie.split(';');
+    for (let i = 0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+        if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+    }
+    return null;
+}
+
+// Auto-detect and apply saved language preference on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const savedLanguage = getCookie('django_language') || sessionStorage.getItem('preferred_language');
+    const currentLanguage = document.documentElement.lang || 'en';
+    
+    // If user has a saved preference different from current, redirect
+    if (savedLanguage && savedLanguage !== currentLanguage && savedLanguage !== 'en') {
+        const currentPath = window.location.pathname;
+        const currentSearch = window.location.search;
+        
+        // Only redirect if we're not already on the correct language path
+        if (!currentPath.startsWith('/' + savedLanguage + '/')) {
+            // Remove any existing language prefix
+            let cleanPath = currentPath;
+            const langPrefixes = ['en', 'ru', 'he', 'ar']; // Israel + Arabic
+            
+            for (let prefix of langPrefixes) {
+                if (currentPath.startsWith('/' + prefix + '/')) {
+                    cleanPath = currentPath.substring(3);
+                    break;
+                } else if (currentPath === '/' + prefix) {
+                    cleanPath = '/';
+                    break;
+                }
+            }
+            
+            // Redirect to saved language
+            window.location.href = '/' + savedLanguage + cleanPath + currentSearch;
+        }
+    }
+});
+</script>

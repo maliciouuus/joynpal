@@ -1,0 +1,51 @@
+# Supabase Storage Buckets Configuration
+
+## Escort Photos Bucket
+BUCKET_NAME: escort-photos
+ACCESS: public
+MIME_TYPES: image/jpg, image/png, image/jpeg
+MAX_FILE_SIZE: 10485760  # 10MB
+THUMBNAIL_SIZES:
+  - small: 150x150
+  - medium: 300x300
+  - large: 600x600
+  - preview: 1200x1200
+
+## Escort Videos Bucket
+BUCKET_NAME: escort-videos
+ACCESS: public
+MIME_TYPES: video/mp4
+MAX_FILE_SIZE: 104857600  # 100MB
+VIDEO_SETTINGS:
+  - max_duration: 300  # 5 minutes
+  - max_resolution: 1920x1080
+  - format: mp4
+  - codec: h264
+
+## Escort Verification Bucket
+BUCKET_NAME: escort-verification
+ACCESS: private
+MIME_TYPES: image/jpg, image/png, image/jpeg
+MAX_FILE_SIZE: 5242880  # 5MB
+DOCUMENT_TYPES:
+  - id_card
+  - passport
+  - driving_license
+  - selfie_with_id
+
+## Agency Photos Bucket
+BUCKET_NAME: agency-photos
+ACCESS: public
+MIME_TYPES: image/jpg, image/png, image/jpeg
+MAX_FILE_SIZE: 10485760  # 10MB
+THUMBNAIL_SIZES:
+  - small: 150x150
+  - medium: 300x300
+  - large: 600x600
+
+## Wizard Temporary Storage
+BUCKET_NAME: wizard-temp
+ACCESS: private
+MIME_TYPES: image/*, video/mp4
+MAX_FILE_SIZE: 104857600  # 100MB
+RETENTION_PERIOD: 24h  # Files deleted after 24 hours

@@ -1,0 +1,151 @@
+Italy
+-----
+Acerra
+Acireale
+Afragola
+Alessandria
+Altamura
+Ancona
+Andria
+Anzio
+Aprilia
+Arezzo
+Asti
+Avellino
+Aversa
+Bagheria
+Bari
+Barletta
+Battipaglia
+Benevento
+Bergamo
+Biella
+Bisceglie
+Bitonto
+Bologna
+Bolzano
+Brescia
+Brindisi
+Cagliari
+Caltanissetta
+Carpi
+Carrara
+Caserta
+Casoria
+Castellammare di Stabia
+Catania
+Catanzaro
+Cerignola
+Cerveteri
+Cesano Maderno
+Cesena
+Chieti
+Chioggia
+Cinisello Balsamo
+Civitavecchia
+Como
+Corigliano-Rossano
+Cosenza
+Cremona
+Crotone
+Cuneo
+Empoli
+Ercolano
+Faenza
+Fano
+Ferrara
+Fiumicino
+Florence
+Foggia
+Foligno
+Forlì
+Gallarate
+Gela
+Genoa
+Giugliano in Campania
+Grosseto
+Guidonia Montecelio
+Imola
+Jesi
+L'Aquila
+La Spezia
+Lamezia Terme
+Latina
+Lecce
+Legnano
+Livorno
+Lucca
+Manfredona
+Marano di Napoli
+Marsala
+Massa
+Matera
+Mazara del Vallo
+Messina
+Milan
+Modena
+Modica
+Molfetta
+Moncalieri
+Montesilvano
+Monza
+Naples
+Novara
+Olbia
+Padua
+Palermo
+Parma
+Pavia
+Perugia
+Pesaro
+Pescara
+Piacenza
+Pisa
+Pistoia
+Pordenone
+Portici
+Potenza
+Pozzuoli
+Prato
+Quartu Sant'Elena
+Ragusa
+Ravenna
+Reggio Calabria
+Rho
+Rimini
+Rome
+Rovereto
+Rovigo
+Salerno
+San Severo
+Sanremo
+Sassari
+Savona
+Scafati
+Scandicci
+Sesto San Giovanni
+Siena
+Syracuse
+Taranto
+Teramo
+Terni
+Tivoli
+Torre Annunziata
+Torre del Greco
+Trani
+Trapani
+Trento
+Treviso
+Trieste
+Turin
+Udine
+Varese
+Velletri
+Venice
+Verona
+Viareggio
+Vicenza
+Vigevano
+Viterbo
+Vittoria
+Voghera

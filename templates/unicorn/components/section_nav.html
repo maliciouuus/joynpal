@@ -1,0 +1,29 @@
+<!-- 🧭 Section Navigation Component -->
+<ul class="section-nav">
+    <li class="section-item" v-for="(section, index) in sections" :key="section.id">
+        <div class="section-link" :class="{ active: currentSection === section.id }" @click="switchSection(section.id)">
+            <div class="section-icon" v-text="section.icon"></div>
+            <div class="section-info">
+                <span class="section-name" v-text="section.title"></span>
+                <!-- 📊 Progress Indicator -->
+                <div class="section-progress-text">
+                    <template v-if="getSectionProgress(section.id).total > 0">
+                        <span :style="{ color: getProgressColor(getSectionProgress(section.id).percentage) }">
+                            <span v-text="getSectionProgress(section.id).filled"></span>/<span v-text="getSectionProgress(section.id).total"></span>
+                        </span>
+                        <span class="progress-percentage" :style="{ color: getProgressColor(getSectionProgress(section.id).percentage) }">
+                            (<span v-text="getSectionProgress(section.id).percentage"></span>%)
+                        </span>
+                    </template>
+                    <template v-else>
+                        <span style="color: #94a3b8; font-size: 11px;">Optional</span>
+                    </template>
+                </div>
+            </div>
+            <div class="section-status" :class="{ completed: section.completed }">
+                <i v-if="section.completed" class="fas fa-check"></i>
+                <span v-else v-text="index + 1"></span>
+            </div>
+        </div>
+    </li>
+</ul>

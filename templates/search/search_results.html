@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% load static %}
+{% load modular_json_translation %}
+{% load escort_filters %}
+
+{% block title %}
+    {% if query %}
+        Search: "{{ query|truncatewords:3 }}" - Escorts | FuckNRoses
+    {% else %}
+        Search Escorts - Verified | FuckNRoses
+    {% endif %}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/escorts_grid.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="escorts-main-container">
+    
+    <!-- 🌍 SIDEBAR -->
+    {% include 'includes/escorts_sidebar.html' %}
+    
+    <!-- 📋 CONTENT AREA -->
+    <div class="escorts-content-area">
+        
+        <!-- 🔍 SEARCH HEADER -->
+        <div class="escorts-header" style="margin-bottom: 2rem;">
+            <h1 class="escorts-title">
+                <i class="fas fa-search" style="font-size: 0.8em; opacity: 0.8;"></i>
+                {% if query %}
+                    SEARCH RESULTS{% if total_results %} ({{ total_results }} {% tm "results" "components/search" "results" %}){% endif %}
+                {% else %}
+                    SEARCH ESCORTS
+                {% endif %}
+            </h1>
+            {% if query %}
+            <p class="escorts-subtitle">
+                Found {{ total_results }} result{{ total_results|pluralize }} for "<strong style="color: #FE94D3;">{{ query }}</strong>"
+            </p>
+            {% else %}
+            <p class="escorts-subtitle">
+                Use the search bar above to find escorts by name, city, or characteristics
+            </p>
+            {% endif %}
+        </div>
+        
+        <!-- 🎛️ FILTERS -->
+        {% if query %}
+        {% include 'includes/escorts_filters.html' %}
+        {% endif %}
+        
+        <!-- 🎨 SEARCH RESULTS GRID -->
+        {% if escorts %}
+            <div class="escorts-grid">
+                {% for escort in escorts %}
+                    {% include 'includes/escort_card.html' with escort=escort show_stats=True %}
+                {% endfor %}
+            </div>
+            
+            <!-- 📄 PAGINATION -->
+            {% if page_obj and page_obj.paginator.num_pages > 1 %}
+            <div class="escorts-pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?q={{ query }}&page=1" class="pagination-btn">
+                        <i class="fas fa-angle-double-left"></i>
+                    </a>
+                    <a href="?q={{ query }}&page={{ page_obj.previous_page_number }}" class="pagination-btn">
+                        <i class="fas fa-angle-left"></i>
+                    </a>
+                {% endif %}
+                
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                        <span class="pagination-btn active">{{ num }}</span>
+                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                        <a href="?q={{ query }}&page={{ num }}" class="pagination-btn">{{ num }}</a>
+                    {% endif %}
+                {% endfor %}
+                
+                {% if page_obj.has_next %}
+                    <a href="?q={{ query }}&page={{ page_obj.next_page_number }}" class="pagination-btn">
+                        <i class="fas fa-angle-right"></i>
+                    </a>
+                    <a href="?q={{ query }}&page={{ page_obj.paginator.num_pages }}" class="pagination-btn">
+                        <i class="fas fa-angle-double-right"></i>
+                    </a>
+                {% endif %}
+            </div>
+            {% endif %}
+            
+        {% elif query %}
+            <!-- 👻 NO RESULTS -->
+            <div class="escorts-empty">
+                <div class="escorts-empty-icon">🔍</div>
+                <h2 class="escorts-empty-title">No Results Found</h2>
+                <p class="escorts-empty-text">
+                    No escorts match your search for "<strong>{{ query }}</strong>".<br>
+                    Try different keywords or browse by category.
+                </p>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="{% url 'main:girls_list' %}" class="cta-button" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.5rem; background: linear-gradient(135deg, #FE94D3, #8C1ED6); border-radius: 10px; color: white; text-decoration: none; font-weight: 600;">
+                        <i class="fas fa-venus"></i> Browse Girls
+                    </a>
+                    <a href="{% url 'main:boys_list' %}" class="cta-button" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.5rem; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 10px; color: white; text-decoration: none; font-weight: 600;">
+                        <i class="fas fa-mars"></i> Browse Boys
+                    </a>
+                    <a href="{% url 'main:list_escorts' %}" class="cta-button" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.5rem; background: linear-gradient(135deg, #f093fb, #f5576c); border-radius: 10px; color: white; text-decoration: none; font-weight: 600;">
+                        <i class="fas fa-video"></i> Browse Creators
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

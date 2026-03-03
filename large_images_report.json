@@ -1,0 +1,37 @@
+{
+  "large_images": [],
+  "external_images": [
+    {
+      "file": "banner.html",
+      "url": "https://fucknroses.com/static/images/banner/728X90.jpg",
+      "line": 565
+    },
+    {
+      "file": "banner.html",
+      "url": "https://fucknroses.com/static/images/banner/468X60.jpg",
+      "line": 590
+    },
+    {
+      "file": "banner.html",
+      "url": "https://fucknroses.com/static/images/banner/300X100.jpg",
+      "line": 615
+    },
+    {
+      "file": "banner.html",
+      "url": "https://fucknroses.com/static/images/banner/240X60.jpg",
+      "line": 640
+    },
+    {
+      "file": "banner.html",
+      "url": "https://fucknroses.com/static/images/banner/120X200.jpg",
+      "line": 665
+    },
+    {
+      "file": "banner.html",
+      "url": "https://fucknroses.com/static/images/banner/120X60.jpg",
+      "line": 690
+    }
+  ],
+  "total_large_images": 0,
+  "total_external_images": 6
+}

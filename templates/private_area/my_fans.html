@@ -1,0 +1,574 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load i18n %}
+{% load modular_json_translation %}
+
+{% block title %}{% tm "page_title" "components/my_fans" "My Fans | FuckNRoses.com" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* 🦄 FANS UNICORN DESIGN */
+    .fans-unicorn {
+        overflow-x: hidden;
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* 💎 Hero Section */
+    .fans-hero {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .fans-hero h1 {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        hyphens: auto;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 3rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 25%, #8C1ED6 50%, #4eaaff 75%, #FE94D3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        position: relative;
+    }
+
+    .fans-hero h1::after {
+        content: '❤️';
+        position: absolute;
+        right: -3rem;
+        top: 50%;
+        transform: translateY(-50%);
+        animation: heartBeat 2s ease-in-out infinite;
+    }
+
+    .fans-hero p {
+        color: rgba(254, 148, 211, 0.8);
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    /* 🎯 Stats Card */
+    .fans-stats-card {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.15) 0%,
+            rgba(140, 30, 214, 0.25) 35%,
+            rgba(78, 170, 255, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(254, 148, 211, 0.15), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FE94D3, #8C1ED6, #4eaaff);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 24px;
+        padding: 2rem;
+        margin-bottom: 3rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        text-align: center;
+    }
+
+    .fans-stats-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 25px 50px rgba(254, 148, 211, 0.3);
+    }
+
+    .fans-stats-card h2 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .stat-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        animation: heartBeat 2s ease-in-out infinite;
+    }
+
+    .stat-value {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 3.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3, #4eaaff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 4px 20px rgba(254, 148, 211, 0.3);
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* 🌟 Fans Grid */
+    .fans-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .fan-card {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.15) 0%,
+            rgba(140, 30, 214, 0.25) 35%,
+            rgba(78, 170, 255, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(254, 148, 211, 0.15), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FE94D3, #8C1ED6, #4eaaff);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 20px;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .fan-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 25px 50px rgba(254, 148, 211, 0.3);
+    }
+
+    .fan-avatar {
+        flex-shrink: 0;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        overflow: hidden;
+        position: relative;
+        border: 3px solid rgba(254, 148, 211, 0.3);
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    }
+
+    .fan-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .default-avatar {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2rem;
+        font-weight: 900;
+        color: white;
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    }
+
+    .fan-info {
+        flex: 1;
+    }
+
+    .fan-username {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .fan-type {
+        color: rgba(254, 148, 211, 0.8);
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .fan-joined {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.85rem;
+        margin: 0;
+    }
+
+    /* 🎨 Empty State */
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.1) 0%,
+            rgba(140, 30, 214, 0.15) 35%,
+            rgba(78, 170, 255, 0.05) 65%,
+            rgba(10, 8, 11, 0.9) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid rgba(254, 148, 211, 0.2);
+        border-radius: 24px;
+        margin: 2rem 0;
+    }
+
+    .empty-state h3 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .empty-state p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1.1rem;
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* 📄 Pagination */
+    .pagination-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 3rem;
+        padding: 2rem 0;
+    }
+
+    .pagination {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        gap: 10px;
+        align-items: center;
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.15) 0%,
+            rgba(140, 30, 214, 0.25) 35%,
+            rgba(78, 170, 255, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid rgba(254, 148, 211, 0.2);
+        border-radius: 20px;
+        padding: 1rem 2rem;
+    }
+
+    .pagination li {
+        margin: 0;
+    }
+
+    .pagination a,
+    .pagination span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 45px;
+        height: 45px;
+        padding: 0 15px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(254, 148, 211, 0.2);
+        border-radius: 12px;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+    }
+
+    .pagination a:hover {
+        background: rgba(254, 148, 211, 0.2);
+        border-color: #FE94D3;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(254, 148, 211, 0.3);
+    }
+
+    .pagination .active {
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border-color: #FE94D3;
+        color: #fff;
+        box-shadow: 0 8px 25px rgba(254, 148, 211, 0.4);
+    }
+
+    .pagination .disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    .pagination .disabled:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 768px) {
+        .fans-unicorn {
+            padding: 1rem;
+        }
+        
+        .fans-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .fans-hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .fans-hero p {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .fan-card {
+            padding: 1.5rem;
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .fan-avatar {
+            width: 60px;
+            height: 60px;
+        }
+        
+        .stat-value {
+            font-size: 2.8rem;
+        }
+        
+        .empty-state {
+            padding: 2rem 1rem;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.5rem;
+        }
+        
+        .empty-state p {
+            font-size: 1rem;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .fans-unicorn {
+            padding: 0.5rem;
+        }
+        
+        .fans-hero h1 {
+            font-size: 1.8rem;
+            line-height: 1.1;
+        }
+        
+        .fans-hero p {
+            font-size: 0.9rem;
+        }
+        
+        .fan-card {
+            padding: 1rem;
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+        }
+        
+        .empty-state {
+            padding: 1.5rem 1rem;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.3rem;
+        }
+        
+        .empty-state p {
+            font-size: 0.9rem;
+        }
+    }
+
+    @keyframes heartBeat {
+        0%, 100% { transform: translateY(-50%) scale(1); }
+        50% { transform: translateY(-50%) scale(1.2); }
+    }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="fans-unicorn" id="fans-container">
+    <!-- 🦄 Hero Section -->
+    <div class="fans-hero">
+        <h1>{% tm "title" "components/my_fans" "My Fans" %}</h1>
+        <p>{% tm "subtitle" "components/my_fans" "People who have added you to their favorites" %}</p>
+    </div>
+
+    <!-- 💎 Stats Card -->
+    <div class="fans-stats-card">
+        <h2>💖 {% tm "stats_title" "components/my_fans" "Fan Statistics" %}</h2>
+        <div class="stat-item">
+            <div class="stat-icon">❤️</div>
+            <div class="stat-value">{{ total_fans }}</div>
+            <div class="stat-label">{% tm "total_fans" "components/my_fans" "Total Fans" %}</div>
+        </div>
+    </div>
+
+    <!-- 🎯 Profile Selector for Agencies -->
+    {% if account_type == 'agency' and agency_profiles %}
+    <div class="section-header" style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <h2 style="font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1px; margin: 0; display: flex; align-items: center; gap: 1rem;">
+            <span>💖</span> {% tm "fans_list" "components/my_fans" "Fans List" %}
+        </h2>
+        <div class="filters">
+            <select onchange="window.location.href = updateQueryStringParameter(window.location.href, 'profile', this.value)" style="padding: 0.75rem 1.5rem; border: 2px solid rgba(254, 148, 211, 0.3); border-radius: 16px; background: #000; color: #fff; font-size: 1rem; font-weight: 600; font-family: 'Sofia Sans Condensed', sans-serif; min-width: 200px; cursor: pointer; backdrop-filter: blur(10px); box-shadow: 0 4px 15px rgba(254, 148, 211, 0.2); transition: all 0.3s ease;">
+                <option value="" style="background: #000; color: #fff;">{% tm "all_profiles" "components/my_fans" "All Profiles" %}</option>
+                {% for profile in agency_profiles %}
+                <option value="{{ profile.id }}" {% if selected_profile_id == profile.id %}selected{% endif %} style="background: #000; color: #fff;">
+                    {{ profile.escort_name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    {% else %}
+    <div class="section-header" style="margin-bottom: 2rem;">
+        <h2 style="font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1px; margin: 0; display: flex; align-items: center; gap: 1rem;">
+            <span>💖</span> {% tm "fans_list" "components/my_fans" "Fans List" %}
+        </h2>
+    </div>
+    {% endif %}
+
+    <!-- 🌟 Fans Grid -->
+    <div class="fans-grid">
+        {% if fans %}
+            {% for fan in fans %}
+            <div class="fan-card">
+                <div class="fan-avatar">
+                    {% if fan.avatar %}
+                        <img src="{{ fan.avatar.url }}" alt="{{ fan.user.username }}" width="200" height="200">
+                    {% else %}
+                        <div class="default-avatar">{{ fan.user.username|first|upper }}</div>
+                    {% endif %}
+                </div>
+                <div class="fan-info">
+                    <h3 class="fan-username">{{ fan.user.username }}</h3>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <span class="fan-type-badge" style="display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.8rem; background: linear-gradient(135deg, rgba(254, 148, 211, 0.2), rgba(140, 30, 214, 0.2)); border: 1px solid rgba(254, 148, 211, 0.4); border-radius: 8px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #FE94D3;">
+                            <i class="fas fa-user"></i> {% tm "member" "components/my_fans" "Member" %}
+                        </span>
+                        <span class="fan-type" style="color: rgba(255, 255, 255, 0.7); font-size: 0.85rem; font-weight: 500;">{{ fan.get_account_type_display }}</span>
+                    </div>
+                    <p class="fan-joined">{% tm "member_since" "components/my_fans" "Member since" %} {{ fan.user.date_joined|date:"M Y" }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <h3>{% tm "no_fans_title" "components/my_fans" "No Fans Yet" %}</h3>
+                <p>{% tm "no_fans_message" "components/my_fans" "Keep building your profile and interacting with members to gain fans!" %}</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- 📄 Pagination -->
+    {% if fans.paginator.num_pages > 1 %}
+    <div class="pagination-wrapper">
+        <ul class="pagination">
+            {% if fans.has_previous %}
+                <li><a href="?page=1{% if account_type == 'agency' and selected_profile_id %}&profile={{ selected_profile_id }}{% endif %}">{% tm "first" "components/my_fans" "First" %}</a></li>
+                <li><a href="?page={{ fans.previous_page_number }}{% if account_type == 'agency' and selected_profile_id %}&profile={{ selected_profile_id }}{% endif %}">{% tm "previous" "components/my_fans" "Previous" %}</a></li>
+            {% endif %}
+
+            <li class="active"><span>{{ fans.number }} / {{ fans.paginator.num_pages }}</span></li>
+
+            {% if fans.has_next %}
+                <li><a href="?page={{ fans.next_page_number }}{% if account_type == 'agency' and selected_profile_id %}&profile={{ selected_profile_id }}{% endif %}">{% tm "next" "components/my_fans" "Next" %}</a></li>
+                <li><a href="?page={{ fans.paginator.num_pages }}{% if account_type == 'agency' and selected_profile_id %}&profile={{ selected_profile_id }}{% endif %}">{% tm "last" "components/my_fans" "Last" %}</a></li>
+            {% endif %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Fonction pour mettre à jour les paramètres d'URL
+function updateQueryStringParameter(uri, key, value) {
+    var re = new RegExp("([?&])" + key + "=.*?(&|$)", "i");
+    var separator = uri.indexOf('?') !== -1 ? "&" : "?";
+    
+    if (uri.match(re)) {
+        return uri.replace(re, '$1' + key + "=" + value + '$2');
+    } else {
+        return uri + separator + key + "=" + value;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Observer les changements de classe sur body
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.attributeName === 'class') {
+                const body = document.body;
+                const fansContainer = document.getElementById('fans-container');
+                
+                if (body.classList.contains('fnr-menu-open')) {
+                    // Menu ouvert - ajuster l'affichage
+                    if (fansContainer) {
+                        fansContainer.style.transform = 'translateX(0)';
+                        fansContainer.style.width = '100%';
+                    }
+                } else {
+                    // Menu fermé - réinitialiser
+                    if (fansContainer) {
+                        fansContainer.style.transform = '';
+                        fansContainer.style.width = '';
+                    }
+                }
+            }
+        });
+    });
+    
+    // Observer les changements sur body
+    observer.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class']
+    });
+    
+    // Forcer la fermeture du menu quand on interagit avec les fans
+    const fansContainer = document.getElementById('fans-container');
+    if (fansContainer) {
+        fansContainer.addEventListener('click', function() {
+            // Fermer le menu mobile si ouvert
+            document.body.classList.remove('fnr-menu-open');
+        });
+    }
+});
+</script>
+{% endblock %}

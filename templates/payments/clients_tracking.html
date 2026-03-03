@@ -1,0 +1,1202 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}Clients & Earnings Tracking | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<style>
+    .tracking-page {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .page-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .page-header h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 900;
+        font-size: 2.5rem;
+        background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 50%, #4eaaff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1rem;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.25rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+        background: linear-gradient(135deg, rgba(254, 148, 211, 0.1), rgba(140, 30, 214, 0.1));
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        border-radius: 16px;
+        padding: 1.5rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #FE94D3, #8C1ED6);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(254, 148, 211, 0.2);
+        border-color: rgba(254, 148, 211, 0.4);
+    }
+
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #FE94D3;
+        margin-bottom: 0.5rem;
+        line-height: 1;
+    }
+
+    .stat-label {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
+
+    /* Gift Links Section */
+    .gift-links-section {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .gift-links-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .gift-links-header h2 {
+        margin: 0;
+        color: #FE94D3;
+        font-size: 1.5rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .gift-links-header p {
+        margin: 0.5rem 0 0 0;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.9rem;
+    }
+
+    .gift-type-label {
+        display: block;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .gift-type-label:hover {
+        border-color: rgba(254, 148, 211, 0.5);
+        background: rgba(254, 148, 211, 0.05);
+    }
+
+    .gift-type-label input[type="radio"] {
+        display: none;
+    }
+
+    /* Clients Section */
+    .clients-section {
+        margin-top: 2.5rem;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .section-header h2 {
+        margin: 0;
+        color: #FE94D3;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .search-and-filters {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .search-box {
+        flex: 1;
+        min-width: 250px;
+        position: relative;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 0.75rem 1rem 0.75rem 2.5rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(254, 148, 211, 0.3);
+        border-radius: 10px;
+        color: #fff;
+        font-size: 0.9rem;
+    }
+
+    .search-box input:focus {
+        outline: none;
+        border-color: #FE94D3;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .search-box i {
+        position: absolute;
+        left: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .filters {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        padding: 0.75rem 1.25rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(254, 148, 211, 0.3);
+        border-radius: 10px;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+    }
+
+    .filter-btn.active {
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border-color: #FE94D3;
+        color: white;
+        box-shadow: 0 4px 12px rgba(254, 148, 211, 0.3);
+    }
+
+    .filter-btn:hover:not(.active) {
+        border-color: #FE94D3;
+        background: rgba(254, 148, 211, 0.1);
+    }
+
+    .sort-select {
+        padding: 0.75rem 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(254, 148, 211, 0.3);
+        border-radius: 10px;
+        color: #fff;
+        font-size: 0.9rem;
+        cursor: pointer;
+    }
+
+    .sort-select:focus {
+        outline: none;
+        border-color: #FE94D3;
+    }
+
+    .clients-table {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .table-header {
+        background: rgba(254, 148, 211, 0.1);
+        padding: 1.25rem 1.5rem;
+        display: grid;
+        grid-template-columns: 2fr 1.2fr 1fr 1fr 1fr;
+        gap: 1rem;
+        font-weight: 700;
+        color: #FE94D3;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+        align-items: center;
+    }
+
+    .table-row {
+        padding: 1.25rem 1.5rem;
+        display: grid;
+        grid-template-columns: 2fr 1.2fr 1fr 1fr 1fr;
+        gap: 1rem;
+        align-items: center;
+        border-top: 1px solid rgba(254, 148, 211, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .table-row:hover {
+        background: rgba(254, 148, 211, 0.05);
+    }
+
+    .client-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .client-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        color: white;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+
+    .client-details h3 {
+        margin: 0;
+        color: #FE94D3;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .client-details p {
+        margin: 0.25rem 0 0 0;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.85rem;
+    }
+
+    .amount {
+        font-weight: 700;
+        color: #10B981;
+        font-size: 1.1rem;
+    }
+
+    .gifts-count {
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .last-activity {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+    }
+
+    .btn-view {
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border: none;
+        color: white;
+        padding: 0.6rem 1.2rem;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+    }
+
+    .btn-view:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(254, 148, 211, 0.4);
+    }
+
+    .empty-state {
+        padding: 4rem 2rem;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .empty-state-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+    }
+
+    /* Modal */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(8px);
+        z-index: 10000;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        animation: fadeIn 0.3s ease;
+    }
+
+    .modal-overlay.active {
+        display: flex;
+    }
+
+    .modal-content {
+        background: rgba(15, 15, 25, 0.98);
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        border-radius: 20px;
+        max-width: 900px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        animation: slideUp 0.3s ease;
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.25rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: #fff;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        z-index: 1;
+    }
+
+    .modal-close:hover {
+        background: rgba(254, 148, 211, 0.2);
+        transform: rotate(90deg);
+    }
+
+    .modal-body {
+        padding: 2.5rem;
+    }
+
+    .modal-header h2 {
+        color: #FE94D3;
+        font-size: 1.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .modal-header p {
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 2rem;
+    }
+
+    .modal-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .modal-stat-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1.25rem;
+        border-radius: 12px;
+        text-align: center;
+        border: 1px solid rgba(254, 148, 211, 0.1);
+    }
+
+    .modal-stat-label {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .modal-stat-value {
+        color: #FE94D3;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .transactions-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .transaction-item {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        border-radius: 12px;
+        padding: 1.25rem;
+        transition: all 0.3s ease;
+    }
+
+    .transaction-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(254, 148, 211, 0.3);
+    }
+
+    /* Payment Link Item */
+    .payment-link-item {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .payment-link-item:hover {
+        border-color: rgba(254, 148, 211, 0.4);
+        background: rgba(255, 255, 255, 0.04);
+    }
+
+    .link-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .link-amount {
+        color: #FE94D3;
+        font-size: 1.25rem;
+        font-weight: 700;
+    }
+
+    .link-status-badge {
+        padding: 0.35rem 0.75rem;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+    .link-status-active {
+        background: rgba(16, 185, 129, 0.2);
+        color: #10B981;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .link-status-used {
+        background: rgba(108, 117, 125, 0.2);
+        color: #6C757D;
+        border: 1px solid rgba(108, 117, 125, 0.3);
+    }
+
+    .link-status-expired {
+        background: rgba(220, 53, 69, 0.2);
+        color: #DC3545;
+        border: 1px solid rgba(220, 53, 69, 0.3);
+    }
+
+    .link-url-container {
+        position: relative;
+        flex: 1;
+        min-width: 250px;
+        max-width: 500px;
+    }
+
+    .link-url-input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        padding-right: 3rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(254, 148, 211, 0.3);
+        border-radius: 10px;
+        color: #fff;
+        font-size: 0.85rem;
+        font-family: monospace;
+    }
+
+    .link-copy-btn-inline {
+        position: absolute;
+        right: 0.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: #FE94D3;
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+    }
+
+    .link-copy-btn-inline:hover {
+        background: rgba(254, 148, 211, 0.2);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+        from {
+            transform: translateY(30px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .tracking-page {
+            padding: 1rem;
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .table-header,
+        .table-row {
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        .table-header {
+            display: none;
+        }
+
+        .table-row {
+            padding: 1rem;
+            border: 1px solid rgba(254, 148, 211, 0.2);
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-stats {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="tracking-page">
+    <div class="page-header">
+        <h1>📊 Suivi des Clients</h1>
+        <p>Gérez vos clients, leurs dépenses et créez des liens de paiement</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">{{ total_clients }}</div>
+            <div class="stat-label">Clients Totaux</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">${{ total_earnings|floatformat:2 }}</div>
+            <div class="stat-label">Gains Totaux</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ total_roses_received }}</div>
+            <div class="stat-label">Cadeaux Reçus</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ active_clients }}</div>
+            <div class="stat-label">Clients Actifs</div>
+        </div>
+    </div>
+
+    <!-- Gift Links Section -->
+    <div class="gift-links-section">
+        <div class="gift-links-header">
+            <div>
+                <h2>🎁 Demandes de Cadeaux</h2>
+                <p>Créez un lien pour recevoir des cadeaux, du soutien ou des contributions</p>
+            </div>
+            <button class="btn-view" onclick="toggleCreateForm()">
+                <i class="fas fa-plus"></i> Créer une Demande
+            </button>
+        </div>
+        
+        <!-- Create Link Form -->
+        <div id="create-link-form" style="display: none; background: rgba(255, 255, 255, 0.02); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+            <form id="payment-link-form" onsubmit="createPaymentLink(event); return false;">
+                {% csrf_token %}
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; color: rgba(255, 255, 255, 0.9); font-weight: 600; margin-bottom: 0.75rem;">Type de demande *</label>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem;">
+                        <label class="gift-type-label" data-type="support">
+                            <input type="radio" name="gift_type" value="support" checked>
+                            <div>
+                                <div style="font-weight: 600; color: #FE94D3;">💝 Soutien</div>
+                                <div style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.6);">Soutien général</div>
+                            </div>
+                        </label>
+                        <label class="gift-type-label" data-type="attention">
+                            <input type="radio" name="gift_type" value="attention">
+                            <div>
+                                <div style="font-weight: 600; color: #FE94D3;">⭐ Attention</div>
+                                <div style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.6);">Appréciation</div>
+                            </div>
+                        </label>
+                        <label class="gift-type-label" data-type="gift">
+                            <input type="radio" name="gift_type" value="gift">
+                            <div>
+                                <div style="font-weight: 600; color: #FE94D3;">🎁 Cadeau</div>
+                                <div style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.6);">Cadeau simple</div>
+                            </div>
+                        </label>
+                        <label class="gift-type-label" data-type="personal_goal">
+                            <input type="radio" name="gift_type" value="personal_goal">
+                            <div>
+                                <div style="font-weight: 600; color: #FE94D3;">🎯 Objectif Personnel</div>
+                                <div style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.6);">Projet, voyage, etc.</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                    <div>
+                        <label style="display: block; color: rgba(255, 255, 255, 0.9); font-weight: 600; margin-bottom: 0.5rem;">Montant (USD) *</label>
+                        <input type="number" name="amount" step="0.01" min="1" max="10000" required 
+                               style="width: 100%; padding: 0.75rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(254, 148, 211, 0.3); border-radius: 8px; color: #fff;"
+                               placeholder="100.00">
+                    </div>
+                    <div>
+                        <label style="display: block; color: rgba(255, 255, 255, 0.9); font-weight: 600; margin-bottom: 0.5rem;">Expiration (jours)</label>
+                        <input type="number" name="expires_days" min="1" max="365"
+                               style="width: 100%; padding: 0.75rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(254, 148, 211, 0.3); border-radius: 8px; color: #fff;"
+                               placeholder="Optionnel">
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 1rem; display: none;" id="personal-goal-field">
+                    <label style="display: block; color: rgba(255, 255, 255, 0.9); font-weight: 600; margin-bottom: 0.5rem;">Objectif Personnel *</label>
+                    <input type="text" name="personal_goal_description" 
+                           style="width: 100%; padding: 0.75rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(254, 148, 211, 0.3); border-radius: 8px; color: #fff;"
+                           placeholder="Ex: Nouveau sac à main, Voyage à Paris, Projet créatif...">
+                </div>
+                
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; color: rgba(255, 255, 255, 0.9); font-weight: 600; margin-bottom: 0.5rem;">Message (optionnel)</label>
+                    <textarea name="description" id="description-field" rows="3"
+                              style="width: 100%; padding: 0.75rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(254, 148, 211, 0.3); border-radius: 8px; color: #fff; resize: vertical;"
+                              placeholder="Message personnalisé pour votre demande"></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn-view" style="flex: 1;">
+                        <i class="fas fa-gift"></i> Créer le Lien
+                    </button>
+                    <button type="button" class="btn-view" onclick="toggleCreateForm()" 
+                            style="background: rgba(255, 255, 255, 0.1);">
+                        Annuler
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Payment Links List -->
+        <div id="payment-links-list">
+            {% for link in payment_links %}
+            <div class="payment-link-item">
+                <div style="display: flex; justify-content: space-between; align-items: start; gap: 1rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <div class="link-header">
+                            <span class="link-amount">${{ link.amount|floatformat:2 }}</span>
+                            <span class="link-status-badge link-status-{{ link.status }}">
+                                {{ link.get_status_display }}
+                            </span>
+                            <span style="padding: 0.25rem 0.75rem; border-radius: 8px; font-size: 0.75rem; font-weight: 600; background: rgba(254, 148, 211, 0.15); color: #FE94D3;">
+                                {% if link.gift_type == 'support' %}💝 Soutien
+                                {% elif link.gift_type == 'attention' %}⭐ Attention
+                                {% elif link.gift_type == 'gift' %}🎁 Cadeau
+                                {% elif link.gift_type == 'personal_goal' %}🎯 Objectif Personnel
+                                {% endif %}
+                            </span>
+                        </div>
+                        {% if link.title %}<div style="color: rgba(255, 255, 255, 0.8); margin-bottom: 0.25rem; font-weight: 600;">{{ link.title }}</div>{% endif %}
+                        {% if link.personal_goal_description %}<div style="color: rgba(255, 255, 255, 0.7); margin-bottom: 0.25rem; font-size: 0.9rem;">{{ link.personal_goal_description }}</div>{% endif %}
+                        <div style="color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; margin-top: 0.5rem;">Créé {{ link.created_at|timesince }} ago</div>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                        <div class="link-url-container">
+                            <input type="text" class="link-url-input" id="link-{{ link.link_id }}" value="{{ link.get_payment_url }}" readonly>
+                            <button class="link-copy-btn-inline" onclick="copyLink('{{ link.link_id }}')" title="Copier">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <button class="btn-view" onclick="copyLink('{{ link.link_id }}')">
+                            <i class="fas fa-copy"></i> Copier
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <div class="empty-state-icon">🎁</div>
+                <p>Aucune demande de cadeau créée. Créez-en une pour commencer !</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Clients Section -->
+    <div class="clients-section">
+        <div class="section-header">
+            <h2>👥 Mes Clients</h2>
+        </div>
+
+        <div class="search-and-filters">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Rechercher un client..." onkeyup="filterClients()">
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all" onclick="applyFilter('all')">Tous</button>
+                <button class="filter-btn" data-filter="vip" onclick="applyFilter('vip')">VIP</button>
+                <button class="filter-btn" data-filter="recent" onclick="applyFilter('recent')">Récent (7j)</button>
+                <button class="filter-btn" data-filter="top" onclick="applyFilter('top')">Top Dépensiers</button>
+            </div>
+            <select class="sort-select" id="sortSelect" onchange="sortClients()">
+                <option value="spent-desc">Montant ↓</option>
+                <option value="spent-asc">Montant ↑</option>
+                <option value="activity-desc">Activité ↓</option>
+                <option value="activity-asc">Activité ↑</option>
+                <option value="name-asc">Nom A-Z</option>
+                <option value="name-desc">Nom Z-A</option>
+            </select>
+        </div>
+
+        <div class="clients-table">
+            <div class="table-header">
+                <div>Client</div>
+                <div>Total Dépensé</div>
+                <div>Cadeaux</div>
+                <div>Dernière Activité</div>
+                <div>Actions</div>
+            </div>
+            <div id="clientsContainer">
+                {% for client_data in clients_data %}
+                <div class="table-row" 
+                     data-client-id="{{ client_data.client.id }}"
+                     data-client-name="{{ client_data.client.username|lower }}"
+                     data-client-email="{{ client_data.client.email|lower }}"
+                     data-total-spent="{{ client_data.total_spent|floatformat:2 }}"
+                     data-total-roses="{{ client_data.total_roses }}"
+                     data-last-activity="{{ client_data.last_activity|date:'Y-m-d' }}"
+                     data-transactions="{{ client_data.transactions_json|escape }}"
+                     onclick="showClientModal(this)">
+                    <div class="client-info">
+                        <div class="client-avatar">
+                            {{ client_data.client.username|first|upper }}
+                        </div>
+                        <div class="client-details">
+                            <h3>{{ client_data.client.username }}</h3>
+                            <p>{{ client_data.client.email }}</p>
+                        </div>
+                    </div>
+                    <div class="amount">${{ client_data.total_spent|floatformat:2 }}</div>
+                    <div class="gifts-count">{{ client_data.total_roses }} 🎁</div>
+                    <div class="last-activity">{{ client_data.last_activity|timesince }} ago</div>
+                    <div>
+                        <button class="btn-view" onclick="event.stopPropagation(); showClientModal(this.closest('.table-row'))">
+                            Détails
+                        </button>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">👥</div>
+                    <p>Pas encore de clients. Commencez à promouvoir votre profil !</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="clientModal" onclick="if(event.target === this) closeClientModal()">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeClientModal()">×</button>
+        <div class="modal-body">
+            <div class="modal-header">
+                <h2 id="modalClientName"></h2>
+                <p id="modalClientEmail"></p>
+            </div>
+            
+            <div class="modal-stats">
+                <div class="modal-stat-card">
+                    <div class="modal-stat-label">Total Dépensé</div>
+                    <div class="modal-stat-value" id="modalTotalSpent"></div>
+                </div>
+                <div class="modal-stat-card">
+                    <div class="modal-stat-label">Cadeaux Envoyés</div>
+                    <div class="modal-stat-value" id="modalTotalRoses"></div>
+                </div>
+                <div class="modal-stat-card">
+                    <div class="modal-stat-label">Transactions</div>
+                    <div class="modal-stat-value" id="modalTotalTransactions"></div>
+                </div>
+            </div>
+            
+            <h3 style="color: #fff; font-size: 1.25rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid rgba(254, 148, 211, 0.3);">Historique des Paiements</h3>
+            <div class="transactions-list" id="modalTransactions"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+let allClients = Array.from(document.querySelectorAll('.table-row[data-client-id]'));
+
+function toggleCreateForm() {
+    const form = document.getElementById('create-link-form');
+    const btn = document.querySelector('.gift-links-header .btn-view');
+    form.style.display = form.style.display === 'none' ? 'block' : 'none';
+}
+
+function filterClients() {
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    allClients.forEach(row => {
+        const name = row.dataset.clientName || '';
+        const email = row.dataset.clientEmail || '';
+        const matches = name.includes(search) || email.includes(search);
+        row.style.display = matches ? '' : 'none';
+    });
+}
+
+function applyFilter(filter) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    const now = new Date();
+    const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+    
+    allClients.forEach(row => {
+        let show = true;
+        
+        if (filter === 'vip') {
+            const spent = parseFloat(row.dataset.totalSpent) || 0;
+            show = spent >= 500; // VIP = dépensé plus de $500
+        } else if (filter === 'recent') {
+            const lastActivity = new Date(row.dataset.lastActivity);
+            show = lastActivity >= sevenDaysAgo;
+        } else if (filter === 'top') {
+            const spent = parseFloat(row.dataset.totalSpent) || 0;
+            show = spent >= 200; // Top = dépensé plus de $200
+        }
+        
+        row.style.display = show ? '' : 'none';
+    });
+}
+
+function sortClients() {
+    const sortBy = document.getElementById('sortSelect').value;
+    const container = document.getElementById('clientsContainer');
+    const rows = Array.from(allClients);
+    
+    rows.sort((a, b) => {
+        if (sortBy === 'spent-desc') return parseFloat(b.dataset.totalSpent) - parseFloat(a.dataset.totalSpent);
+        if (sortBy === 'spent-asc') return parseFloat(a.dataset.totalSpent) - parseFloat(b.dataset.totalSpent);
+        if (sortBy === 'activity-desc') return new Date(b.dataset.lastActivity) - new Date(a.dataset.lastActivity);
+        if (sortBy === 'activity-asc') return new Date(a.dataset.lastActivity) - new Date(b.dataset.lastActivity);
+        if (sortBy === 'name-asc') return a.dataset.clientName.localeCompare(b.dataset.clientName);
+        if (sortBy === 'name-desc') return b.dataset.clientName.localeCompare(a.dataset.clientName);
+        return 0;
+    });
+    
+    rows.forEach(row => container.appendChild(row));
+}
+
+function showClientModal(row) {
+    const clientName = row.dataset.clientName;
+    const clientEmail = row.dataset.clientEmail;
+    const totalSpent = parseFloat(row.dataset.totalSpent);
+    const totalRoses = parseInt(row.dataset.totalRoses);
+    
+    let transactions = [];
+    try {
+        transactions = JSON.parse(row.dataset.transactions || '[]');
+    } catch (e) {
+        console.error('Error parsing transactions:', e);
+    }
+    
+    document.getElementById('modalClientName').textContent = clientName.charAt(0).toUpperCase() + clientName.slice(1);
+    document.getElementById('modalClientEmail').textContent = clientEmail;
+    document.getElementById('modalTotalSpent').textContent = '$' + totalSpent.toFixed(2);
+    document.getElementById('modalTotalRoses').textContent = totalRoses + ' 🎁';
+    document.getElementById('modalTotalTransactions').textContent = transactions.length;
+    
+    const transactionsContainer = document.getElementById('modalTransactions');
+    transactionsContainer.innerHTML = '';
+    
+    if (transactions.length === 0) {
+        transactionsContainer.innerHTML = '<div class="empty-state"><p style="color: rgba(255, 255, 255, 0.5);">Aucune transaction</p></div>';
+    } else {
+        transactions.forEach(trans => {
+            const transDiv = document.createElement('div');
+            transDiv.className = 'transaction-item';
+            
+            transDiv.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                    <div>
+                        <div style="color: #FE94D3; font-weight: 700; font-size: 1.1rem; margin-bottom: 0.25rem;">
+                            ${trans.type === 'roses' ? '🎁 Cadeaux' : '🎁 Lien de Paiement'}
+                        </div>
+                        <div style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;">${trans.description || 'Transaction'}</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="color: #10B981; font-weight: 700; font-size: 1.25rem;">+$${parseFloat(trans.amount_usd || trans.amountUsd || 0).toFixed(2)}</div>
+                        ${trans.type === 'payment_link' ? `<div style="color: rgba(255, 255, 255, 0.5); font-size: 0.8rem;">Brut: $${parseFloat(trans.gross_amount || trans.grossAmount || 0).toFixed(2)} (commission: $${parseFloat(trans.commission || 0).toFixed(2)})</div>` : ''}
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; color: rgba(255, 255, 255, 0.5); font-size: 0.85rem;">
+                    <div>${trans.type === 'roses' ? (trans.roses || 0) + ' cadeaux' : 'Paiement direct'}</div>
+                    <div>${trans.date || 'Date inconnue'}</div>
+                </div>
+            `;
+            
+            transactionsContainer.appendChild(transDiv);
+        });
+    }
+    
+    document.getElementById('clientModal').classList.add('active');
+}
+
+function closeClientModal() {
+    document.getElementById('clientModal').classList.remove('active');
+}
+
+// Gift type selection
+document.addEventListener('DOMContentLoaded', function() {
+    const giftTypeRadios = document.querySelectorAll('input[name="gift_type"]');
+    const personalGoalField = document.getElementById('personal-goal-field');
+    const descriptionField = document.getElementById('description-field');
+    
+    const giftTemplates = {
+        'support': 'Merci pour votre soutien ! Votre contribution m\'aide énormément 💝',
+        'attention': 'Merci pour votre attention et votre appréciation ! ⭐',
+        'gift': 'Merci pour ce cadeau ! C\'est vraiment généreux de votre part 🎁',
+        'personal_goal': ''
+    };
+    
+    giftTypeRadios.forEach(radio => {
+        radio.addEventListener('change', function() {
+            if (this.value === 'personal_goal') {
+                personalGoalField.style.display = 'block';
+                personalGoalField.querySelector('input').required = true;
+                descriptionField.placeholder = 'Décrivez votre objectif personnel...';
+            } else {
+                personalGoalField.style.display = 'none';
+                personalGoalField.querySelector('input').required = false;
+                descriptionField.value = giftTemplates[this.value] || '';
+                descriptionField.placeholder = 'Message personnalisé pour votre demande';
+            }
+            
+            // Update label styles
+            document.querySelectorAll('.gift-type-label').forEach(label => {
+                label.style.borderColor = 'rgba(254, 148, 211, 0.3)';
+                label.style.background = 'rgba(255, 255, 255, 0.03)';
+            });
+            if (this.checked) {
+                this.closest('.gift-type-label').style.borderColor = '#FE94D3';
+                this.closest('.gift-type-label').style.background = 'rgba(254, 148, 211, 0.1)';
+            }
+        });
+    });
+});
+
+async function createPaymentLink(event) {
+    event.preventDefault();
+    const form = event.target;
+    const formData = new FormData(form);
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Création...';
+    
+    try {
+        const response = await fetch('{% url "payments:create_payment_link" %}', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+            }
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            const linksList = document.getElementById('payment-links-list');
+            const newLink = document.createElement('div');
+            newLink.className = 'payment-link-item';
+            
+            const giftTypeLabels = {
+                'support': '💝 Soutien',
+                'attention': '⭐ Attention',
+                'gift': '🎁 Cadeau',
+                'personal_goal': '🎯 Objectif Personnel'
+            };
+            
+            newLink.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: start; gap: 1rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <div class="link-header">
+                            <span class="link-amount">$${parseFloat(data.amount).toFixed(2)}</span>
+                            <span class="link-status-badge link-status-active">Active</span>
+                            <span style="padding: 0.25rem 0.75rem; border-radius: 8px; font-size: 0.75rem; font-weight: 600; background: rgba(254, 148, 211, 0.15); color: #FE94D3;">
+                                ${giftTypeLabels[data.gift_type] || '🎁 Cadeau'}
+                            </span>
+                        </div>
+                        ${data.title ? `<div style="color: rgba(255, 255, 255, 0.8); margin-bottom: 0.25rem; font-weight: 600;">${data.title}</div>` : ''}
+                        <div style="color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; margin-top: 0.5rem;">Créé à l'instant</div>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                        <div class="link-url-container">
+                            <input type="text" class="link-url-input" id="link-${data.link_id}" value="${data.payment_url}" readonly>
+                            <button class="link-copy-btn-inline" onclick="copyLink('${data.link_id}')" title="Copier">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <button class="btn-view" onclick="copyLink('${data.link_id}')">
+                            <i class="fas fa-copy"></i> Copier
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            if (linksList.querySelector('.empty-state')) {
+                linksList.innerHTML = '';
+            }
+            linksList.insertBefore(newLink, linksList.firstChild);
+            
+            form.reset();
+            toggleCreateForm();
+            showNotification('Lien créé avec succès !', 'success');
+        } else {
+            showNotification('Erreur: ' + (data.error || 'Erreur inconnue'), 'error');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        showNotification('Une erreur est survenue', 'error');
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+    }
+}
+
+async function copyLink(linkId) {
+    const input = document.getElementById(`link-${linkId}`);
+    const url = input.value;
+    
+    try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url);
+        } else {
+            input.select();
+            document.execCommand('copy');
+        }
+        
+        const buttons = document.querySelectorAll(`button[onclick*="copyLink('${linkId}')"]`);
+        buttons.forEach(btn => {
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Copié !';
+            btn.style.background = 'rgba(16, 185, 129, 0.2)';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = '';
+            }, 2000);
+        });
+        
+        showNotification('Lien copié !', 'success');
+    } catch (err) {
+        console.error('Erreur:', err);
+        showNotification('Erreur lors de la copie', 'error');
+    }
+}
+
+function showNotification(message, type) {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 1rem 1.5rem;
+        background: ${type === 'success' ? 'rgba(16, 185, 129, 0.9)' : 'rgba(220, 53, 69, 0.9)'};
+        color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        z-index: 10001;
+        animation: slideIn 0.3s ease;
+        font-weight: 600;
+    `;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+// Add animations
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+`;
+document.head.appendChild(style);
+</script>
+{% endblock %}

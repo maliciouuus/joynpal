@@ -1,0 +1,45 @@
+version: '3.9'
+
+services:
+  web:
+    image: purityoff/fucknroses:latest
+    container_name: fucknroses_web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - GUNICORN_WORKER_CLASS=gevent
+      - REDIS_HOST=redis
+      - GUNICORN_BIND=0.0.0.0:8000
+    volumes:
+      - caddy_data:/var/lib/caddy
+    networks:
+      - fucknroses_network
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    container_name: fucknroses_redis
+    restart: unless-stopped
+    expose:
+      - "6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 2gb --maxmemory-policy allkeys-lru --save 60 1000 --requirepass fucknroses_redis_2025
+    networks:
+      - fucknroses_network
+
+volumes:
+  redis_data:
+    driver: local
+  caddy_data:
+    driver: local
+
+networks:
+  fucknroses_network:
+    driver: bridge 

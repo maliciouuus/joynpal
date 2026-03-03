@@ -1,0 +1,710 @@
+/* 🦄 UNICORN WIZARD - Beautiful Step-by-Step System */
+
+.wizard-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 30px;
+}
+
+/* Form Inputs */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 10px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    background: rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #FE94D3;
+    box-shadow: 0 0 0 4px rgba(254, 148, 211, 0.1);
+    background: rgba(0, 0, 0, 0.6);
+    transform: translateY(-2px);
+}
+
+.form-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Select options (dropdown) */
+.form-input option {
+    background: #1a1a1a;
+    color: #ffffff;
+    padding: 10px;
+}
+
+.form-input option:hover {
+    background: #2a2a2a;
+}
+
+.form-input-small {
+    width: 150px;
+    padding: 14px 18px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    font-size: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+}
+
+.form-input-small option {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
+.form-textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 14px 18px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    font-size: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.6;
+}
+
+.form-textarea:focus {
+    border-color: #FE94D3;
+    box-shadow: 0 0 0 4px rgba(254, 148, 211, 0.1);
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.form-hint {
+    display: block;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 8px;
+}
+
+.form-note {
+    padding: 12px 18px;
+    background: rgba(255, 215, 0, 0.1);
+    border-left: 4px solid #FFD700;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 20px;
+}
+
+.info-box {
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.1), rgba(140, 30, 214, 0.1));
+    border: 1px solid rgba(254, 148, 211, 0.3);
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.info-box p {
+    margin: 8px 0;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Form Rows */
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+/* Radio Groups */
+.radio-group {
+    display: flex;
+    gap: 15px;
+}
+
+.radio-group-horizontal {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.radio-option,
+.radio-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.radio-card {
+    flex: 1;
+    justify-content: center;
+    min-width: 120px;
+}
+
+.radio-option:hover,
+.radio-card:hover {
+    background: rgba(254, 148, 211, 0.1);
+    border-color: rgba(254, 148, 211, 0.3);
+}
+
+.radio-option input:checked + span,
+.radio-card:has(input:checked) {
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.2), rgba(140, 30, 214, 0.2));
+    border-color: #FE94D3;
+    color: #FE94D3;
+    box-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+}
+
+/* Checkboxes */
+.checkbox-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.checkbox-list {
+    display: grid;
+    gap: 12px;
+}
+
+.checkbox-option,
+.checkbox-card,
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.03);
+    font-weight: 500;
+}
+
+.checkbox-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+.checkbox-card i {
+    font-size: 32px;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.3s ease;
+}
+
+.checkbox-option:hover,
+.checkbox-card:hover,
+.checkbox-item:hover {
+    background: rgba(254, 148, 211, 0.1);
+    border-color: rgba(254, 148, 211, 0.3);
+    transform: translateY(-2px);
+}
+
+.checkbox-option:has(input:checked),
+.checkbox-card:has(input:checked),
+.checkbox-item:has(input:checked) {
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.2), rgba(140, 30, 214, 0.2));
+    border-color: #FE94D3;
+    color: #FE94D3;
+    box-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+}
+
+.checkbox-card:has(input:checked) i {
+    color: #FE94D3;
+    transform: scale(1.1);
+}
+
+/* Pricing */
+.pricing-section {
+    margin: 25px 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    border-radius: 12px;
+}
+
+.pricing-section h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #FE94D3;
+    margin-bottom: 15px;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.pricing-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pricing-item label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Language Row */
+.language-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+}
+
+/* Phone Input */
+.phone-input-group {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 15px;
+}
+
+/* Progress Bar */
+.wizard-progress {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 40px;
+    backdrop-filter: blur(20px);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.progress-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+.progress-stats {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.step-counter {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.progress-percentage {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #FE94D3;
+}
+
+.progress-bar-track {
+    width: 100%;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FE94D3, #8C1ED6);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.steps-indicator {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.step-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.step-dot.active {
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    border-color: #FE94D3;
+    color: white;
+    box-shadow: 0 4px 15px rgba(254, 148, 211, 0.5);
+    transform: scale(1.1);
+}
+
+.step-dot.completed {
+    background: #10b981;
+    border-color: #10b981;
+    color: white;
+}
+
+/* Wizard Content */
+.wizard-content {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    border-radius: 20px;
+    padding: 40px;
+    backdrop-filter: blur(20px);
+}
+
+.step-header {
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(254, 148, 211, 0.2);
+}
+
+.step-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FE94D3;
+    margin-bottom: 10px;
+}
+
+.step-description {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+/* Messages */
+.messages {
+    margin-bottom: 25px;
+}
+
+.message {
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.message-success {
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #10b981;
+}
+
+.message-error {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #ef4444;
+}
+
+/* Form */
+.wizard-form {
+    /* Forms styles inherited from global */
+}
+
+/* Navigation */
+.wizard-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid rgba(254, 148, 211, 0.2);
+}
+
+.btn {
+    padding: 16px 35px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ff1493, #ff69b4);
+    color: white;
+    box-shadow: 0 4px 20px rgba(255, 20, 147, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px rgba(255, 20, 147, 0.6);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .wizard-container {
+        padding: 10px 0;
+        max-width: 100%;
+        margin: 0;
+    }
+    
+    .wizard-progress {
+        padding: 20px 15px;
+        margin-bottom: 25px;
+        border-radius: 0;
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .progress-title {
+        font-size: 1.3rem;
+    }
+    
+    .progress-stats {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+    }
+    
+    .step-counter {
+        font-size: 1rem;
+    }
+    
+    .progress-percentage {
+        font-size: 1.1rem;
+    }
+    
+    .steps-indicator {
+        gap: 3px;
+        overflow-x: auto;
+        padding: 5px 0;
+    }
+    
+    .step-dot {
+        width: 28px;
+        height: 28px;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+    }
+    
+    .wizard-content {
+        padding: 20px 15px;
+        border-radius: 0;
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .step-header {
+        margin-bottom: 25px;
+    }
+    
+    .step-title {
+        font-size: 1.5rem;
+    }
+    
+    .step-description {
+        font-size: 1rem;
+    }
+    
+    /* Form adaptations */
+    .form-row-2,
+    .form-row-3 {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .form-input,
+    .form-textarea {
+        font-size: 16px; /* Prevent zoom on iOS */
+        padding: 12px 15px;
+    }
+    
+    .form-label {
+        font-size: 0.95rem;
+    }
+    
+    /* Radio/Checkbox adaptations */
+    .radio-group-horizontal {
+        flex-direction: column;
+    }
+    
+    .radio-card {
+        min-width: 100%;
+    }
+    
+    .checkbox-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .checkbox-card {
+        padding: 16px;
+    }
+    
+    .checkbox-card i {
+        font-size: 28px;
+    }
+    
+    /* Pricing mobile */
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .pricing-section {
+        padding: 15px;
+    }
+    
+    /* Language row mobile */
+    .language-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .form-input-small {
+        width: 100%;
+    }
+    
+    /* Phone input mobile */
+    .phone-input-group {
+        grid-template-columns: 120px 1fr;
+        gap: 10px;
+    }
+    
+    /* Navigation mobile */
+    .wizard-navigation {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 30px;
+        padding-top: 25px;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 14px 30px;
+        font-size: 15px;
+    }
+    
+    /* Messages mobile */
+    .message {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+    }
+    
+    /* Info boxes mobile */
+    .info-box {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .info-box p {
+        font-size: 0.95rem;
+    }
+    
+    .form-note {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Extra small phones */
+@media (max-width: 375px) {
+    .wizard-container {
+        padding: 0;
+        max-width: 100%;
+    }
+    
+    .wizard-progress {
+        padding: 15px 12px;
+        border-radius: 0;
+    }
+    
+    .wizard-content {
+        padding: 15px 12px;
+        border-radius: 0;
+    }
+    
+    .progress-title {
+        font-size: 1.1rem;
+    }
+    
+    .step-title {
+        font-size: 1.3rem;
+    }
+    
+    .step-dot {
+        width: 24px;
+        height: 24px;
+        font-size: 0.7rem;
+    }
+    
+    .form-input,
+    .form-textarea {
+        padding: 10px 12px;
+    }
+    
+    .btn {
+        padding: 12px 25px;
+    }
+}
+

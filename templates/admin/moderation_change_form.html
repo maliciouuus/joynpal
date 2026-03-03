@@ -1,0 +1,122 @@
+{% extends "admin/change_form.html" %}
+{% load i18n %}
+
+{% block after_field_sets %}
+{{ block.super }}
+
+{% if original %}
+<div class="moderation-actions" style="background: #f8f9fa; padding: 25px; margin: 20px 0; border-radius: 8px; border: 2px solid #dee2e6;">
+    <h2 style="margin-top: 0; color: #495057;">🛡️ MODERATION ACTIONS</h2>
+    
+    {% if original.moderation_status == 'PENDING_MODERATION' %}
+    <div style="background: #fff3cd; padding: 15px; border-radius: 5px; margin-bottom: 20px; border-left: 4px solid #ffc107;">
+        <strong>⏳ Ce profil est en attente de modération</strong>
+        <p style="margin: 5px 0 0 0;">Review le profil ci-dessus, puis choisis une action:</p>
+    </div>
+    
+    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+        <!-- APPROVE BUTTON -->
+        <div style="flex: 1; min-width: 300px;">
+            <button type="button"
+                    onclick="handleApprove()"
+                    style="width: 100%; padding: 20px; background: #10b981; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: all 0.3s;">
+                <span style="font-size: 24px;">✅</span><br>
+                APPROVE PROFILE
+                <div style="font-size: 14px; font-weight: normal; margin-top: 5px;">Profil sera visible + email envoyé</div>
+            </button>
+        </div>
+        
+        <!-- REJECT BUTTON -->
+        <div style="flex: 1; min-width: 300px;">
+            <button type="button"
+                    onclick="handleReject()"
+                    id="rejectBtn"
+                    style="width: 100%; padding: 20px; background: #ef4444; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: all 0.3s;">
+                <span style="font-size: 24px;">❌</span><br>
+                REJECT PROFILE
+                <div style="font-size: 14px; font-weight: normal; margin-top: 5px;">Email "Annonce rejetée" envoyé</div>
+            </button>
+        </div>
+    </div>
+    
+    <script>
+    function handleApprove() {
+        if(confirm('✅ Approuver ce profil?\n\nLe profil deviendra visible sur le site et un email sera envoyé à l\'escort.')) {
+            // Désactiver le bouton pour éviter double-clic
+            event.target.disabled = true;
+            event.target.innerHTML = '<span style="font-size: 24px;">⏳</span><br>APPROVING...';
+            
+            // Redirect
+            window.location.href = '?action=approve';
+        }
+    }
+    
+    function handleReject() {
+        if(confirm('❌ Rejeter ce profil?\n\nUn email générique sera envoyé à l\'escort lui indiquant que son annonce est rejetée.\n\nL\'escort pourra modifier et re-soumettre son profil.')) {
+            // Désactiver le bouton pour éviter double-clic
+            const btn = document.getElementById('rejectBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span style="font-size: 24px;">⏳</span><br>REJECTING...';
+            
+            // Redirect
+            window.location.href = '?action=reject';
+        }
+    }
+    
+    // Hover effects
+    document.querySelectorAll('.moderation-actions button').forEach(btn => {
+        btn.addEventListener('mouseenter', function() {
+            if (!this.disabled) {
+                this.style.transform = 'translateY(-2px)';
+                this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            }
+        });
+        btn.addEventListener('mouseleave', function() {
+            if (!this.disabled) {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'none';
+            }
+        });
+    });
+    </script>
+    
+    {% elif original.moderation_status == 'ACTIVE' %}
+    <div style="background: #d1fae5; padding: 15px; border-radius: 5px; border-left: 4px solid #10b981;">
+        <strong style="color: #10b981;">✅ Profil ACTIF et visible sur le site</strong>
+        <p style="margin: 5px 0 0 0;">
+            Approuvé par: <strong>{{ original.last_approved_by.username }}</strong><br>
+            Le: {{ original.last_approved_at|date:"d/m/Y à H:i" }}
+        </p>
+    </div>
+    
+    {% elif original.moderation_status == 'REJECTED' %}
+    <div style="background: #fee2e2; padding: 15px; border-radius: 5px; margin-bottom: 20px; border-left: 4px solid #ef4444;">
+        <strong style="color: #ef4444;">❌ Profil REJETÉ</strong>
+        <p style="margin: 10px 0 0 0; font-size: 13px; color: #6b7280;">
+            Un email générique a été envoyé à l'escort.<br>
+            L'escort peut modifier son profil et il sera automatiquement remis en PENDING pour re-review.
+        </p>
+    </div>
+    
+    <!-- Option pour re-ouvrir le profil -->
+    <form method="post" action="?action=reopen">
+        {% csrf_token %}
+        <button type="submit"
+                onclick="return confirm('🔄 Re-ouvrir ce profil en PENDING?\n\nLe profil pourra être re-reviewed.')"
+                style="padding: 15px 30px; background: #3b82f6; color: white; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer;">
+            🔄 RE-OPEN FOR REVIEW
+        </button>
+    </form>
+    
+    {% endif %}
+</div>
+
+<style>
+.moderation-actions button:hover {
+    opacity: 0.9;
+}
+</style>
+{% endif %}
+
+{% endblock %}
+

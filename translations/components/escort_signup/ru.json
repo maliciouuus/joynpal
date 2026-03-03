@@ -1,0 +1,19 @@
+{
+    "register_as_escort": "Зарегистрироваться как независимая эскорт",
+    "join_escort_community": "Присоединяйтесь к нашему сообществу эскортов и начните свой путь",
+    "username": "Имя пользователя",
+    "email": "Электронная почта",
+    "password": "Пароль",
+    "confirm_password": "Подтвердите пароль",
+    "create_escort_account": "СОЗДАТЬ АККАУНТ ЭСКОРТА",
+    "already_have_account": "У вас уже есть аккаунт?",
+    "sign_in": "Войти",
+    "registration_successful": "Регистрация прошла успешно!",
+    "welcome_escort": "Добро пожаловать в FuckNRoses!",
+    "check_email_verification": "Пожалуйста, проверьте свою электронную почту для ссылки подтверждения.",
+    "click_link_activate": "Нажмите на ссылку, чтобы активировать свой аккаунт.",
+    "email_not_received": "Не получили письмо?",
+    "check_spam_folder": "Проверьте папку спам или",
+    "reset_password": "сбросьте пароль",
+    "to_resend_verification": "для повторной отправки подтверждения."
+}

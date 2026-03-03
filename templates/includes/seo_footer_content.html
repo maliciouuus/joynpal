@@ -1,0 +1,164 @@
+{% load i18n %}
+{% load modular_json_translation %}
+{% load location_tags %}
+{% get_current_language as current_lang %}
+
+<!-- 🎯 SEO FOOTER CONTENT - Contenu explicite pour Google -->
+<section class="seo-footer-content" style="max-width: 1200px; margin: 60px auto 40px; padding: 40px; background: rgba(26, 0, 54, 0.3); border-radius: 15px; color: #E0E0E0; line-height: 1.8;">
+    <article>
+        {% if selected_city_obj %}
+            {# Contenu pour une ville spécifique #}
+            {% city_name selected_city_obj as city_name_display %}
+            {% if selected_country_obj %}
+                {% country_name selected_country_obj as country_name_display %}
+            {% endif %}
+            
+            <h2 style="color: #FE94D3; margin-bottom: 20px; font-size: 1.8rem;">
+                {% tm "seo_footer_city_title" "components/seo_footer" "Escort" %} {{ city_name_display }}
+            </h2>
+            
+            <p style="margin-bottom: 20px;">
+                {% tm "seo_footer_city_intro_1" "components/seo_footer" "Prenez une large dose de plaisir à" %} {{ city_name_display }}.
+            </p>
+            
+            <p style="margin-bottom: 20px;">
+                {% tm "seo_footer_city_intro_2" "components/seo_footer" "De séjour dans la capitale pour quelques jours, vous avez envie de partager cette halte en compagnie de personnes raffinées ? Vous appréciez l'expérience en matière de jeux sexuels d'escort" %} {{ city_name_display }}, {% tm "seo_footer_city_intro_3" "components/seo_footer" "homme ou encore premium et VIP, n'hésitez pas à solliciter les services de nos membres. Vous êtes assuré de faire un choix pertinent." %}
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">
+                {% tm "seo_footer_escort_title" "components/seo_footer" "Escort" %} {{ city_name_display }}
+            </h3>
+            
+            <p style="margin-bottom: 20px;">
+                {% tm "seo_footer_escort_desc_1" "components/seo_footer" "Des escort expérimentés pour des rencontres sous le signe de la sensualité" %}
+            </p>
+            
+            <p style="margin-bottom: 20px;">
+                {% tm "seo_footer_escort_desc_2" "components/seo_footer" "Notre site est la plateforme idéale pour entrer en contact avec des professionnels du plaisir. Ceux-ci savent organiser des rendez-vous qui resteront des moments inoubliables durant votre séjour à" %} {{ city_name_display }}. {% tm "seo_footer_escort_desc_3" "components/seo_footer" "Comme la capitale recèle des ressources infinies en termes de lieux de rencontres en tous genres, votre escort girl, escort 69, wannonces, beurette ou homme vous convie à partager des spectacles insolites, des cocktails aux saveurs exotiques ou encore des ambiances de clubs très branchés où ils ont leurs entrées." %}
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">
+                {% tm "seo_footer_escorts_title" "components/seo_footer" "Escorts" %} {{ city_name_display }}
+            </h3>
+            
+            <p style="margin-bottom: 20px;">
+                {% tm "seo_footer_escorts_desc_1" "components/seo_footer" "Vous pénétrez dans des univers pleins de mystères et de délices de toutes sortes. Vous vous mêlez à la vie nocturne" %} {{ city_name_display|lower }} {% tm "seo_footer_escorts_desc_2" "components/seo_footer" "avec des accompagnateurs qui font tout leur possible pour vous offrir des sensations uniques que vous aurez beaucoup de plaisir à évoquer ultérieurement au cours de confidences coquines. Vous serez encore empli de cette onde de plaisir sauvage, pleine d'impulsivité qui vous a gagné durant tout le temps passé en cette charmante compagnie. Faites le choix de vous faire guider par des professionnels du bien-être au cours de virées échevelées à travers" %} {{ city_name_display }}.
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">
+                {% tm "seo_footer_premium_title" "components/seo_footer" "Des escort Premium" %} {{ city_name_display }} {% tm "seo_footer_premium_title_2" "components/seo_footer" "et escort VIP" %} {{ city_name_display }} {% tm "seo_footer_premium_title_3" "components/seo_footer" "pour maximiser votre séjour" %}
+            </h3>
+            
+            <p style="margin-bottom: 20px;">
+                {% tm "seo_footer_premium_desc_1" "components/seo_footer" "Nous mettons en ligne des profils divers d'escort parmi lesquels vous êtes assuré de trouver celui qui vous convient parfaitement. Nos profils certifiés avec des photos non retouchées vous garantissent de faire des rencontres authentiques. Lorsque vous surfez sur notre site, vous êtes déjà tenté par de nombreux profils de nos membres. Ils rivalisent de beauté et d'atouts. Nos escorts" %} {{ city_name_display }} {% tm "seo_footer_premium_desc_2" "components/seo_footer" "possèdent des peaux satinées et des plastiques incomparables. Elle connaissent toutes les stratégies afin de valoriser leurs attributs et ils sont particulièrement nombreux. Vous tombez rapidement sous leur charme. Nos escorts Premium et VIP" %} {{ city_name_display }} {% tm "seo_footer_premium_desc_3" "components/seo_footer" "font de leur raffinement leur principal avantage. Ils mettent en avant leurs talents d'accompagnateurs ainsi que leur maîtrise de la conversation. Ils savent se parer des plus beaux effets pour en produire de nombreux autres plus inattendus et savoureux. Escorté par de tels professionnels maniant l'art de la séduction avec autant d'expertise, vous êtes assuré de faire sensation où que vous alliez." %}
+            </p>
+            
+        {% elif selected_country_obj %}
+            {# Contenu pour un pays spécifique - ENRICHIT POUR GOOGLE #}
+            {% country_name selected_country_obj as country_name_display %}
+            
+            <h2 style="color: #FE94D3; margin-bottom: 20px; font-size: 1.8rem;">
+                {% tm "seo_footer_country_title" "components/seo_footer" "Escorts" %} {{ country_name_display }} - {% tm "seo_footer_country_subtitle" "components/seo_footer" "Annuaire Premium d'Escorts Vérifiées" %}
+            </h2>
+            
+            <p style="margin-bottom: 20px;">
+                {% tm "seo_footer_country_intro" "components/seo_footer" "Découvrez notre sélection d'escorts premium et vérifiés en" %} {{ country_name_display }}. {% tm "seo_footer_country_desc" "components/seo_footer" "FuckNRoses est la plateforme idéale pour entrer en contact avec des professionnels du plaisir expérimentés. Nos escorts" %} {{ country_name_display }} {% tm "seo_footer_country_desc_2" "components/seo_footer" "savent organiser des rendez-vous qui resteront des moments inoubliables. Tous nos profils sont certifiés avec des photos authentiques et des avis vérifiés." %}
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">
+                {% tm "seo_footer_country_escort_title" "components/seo_footer" "Escort" %} {{ country_name_display }} - {% tm "seo_footer_country_escort_subtitle" "components/seo_footer" "Professionnels du Plaisir Expérimentés" %}
+            </h3>
+            
+            <p style="margin-bottom: 20px;">
+                {% tm "seo_footer_country_escort_desc_1" "components/seo_footer" "Notre site d'escort directory vous permet de trouver des escorts premium et VIP dans toutes les grandes villes de" %} {{ country_name_display }}. {% tm "seo_footer_country_escort_desc_2" "components/seo_footer" "Que vous recherchiez une escort girl, un escort homme ou une escort trans, vous trouverez des profils vérifiés et authentiques. Chaque profil d'escort est vérifié pour garantir authenticité et professionnalisme. Nos escorts" %} {{ country_name_display }} {% tm "seo_footer_country_escort_desc_3" "components/seo_footer" "vous offrent des rencontres sous le signe de la sensualité et du raffinement." %}
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">
+                {% tm "seo_footer_country_escorts_title" "components/seo_footer" "Escorts Premium et VIP" %} {{ country_name_display }}
+            </h3>
+            
+            <p style="margin-bottom: 20px;">
+                {% tm "seo_footer_country_escorts_desc" "components/seo_footer" "Notre plateforme d'escort directory couvre toutes les grandes villes de" %} {{ country_name_display }}. {% tm "seo_footer_country_escorts_desc_2" "components/seo_footer" "Des escorts expérimentés pour des rencontres sous le signe de la sensualité. Nos escorts premium et VIP" %} {{ country_name_display }} {% tm "seo_footer_country_escorts_desc_3" "components/seo_footer" "possèdent des peaux satinées et des plastiques incomparables. Elles connaissent toutes les stratégies afin de valoriser leurs attributs. Nos escorts" %} {{ country_name_display }} {% tm "seo_footer_country_escorts_desc_4" "components/seo_footer" "font de leur raffinement leur principal avantage. Elles mettent en avant leurs talents d'accompagnatrices ainsi que leur maîtrise de la conversation." %}
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">
+                {% tm "seo_footer_country_directory_title" "components/seo_footer" "Annuaire Escort" %} {{ country_name_display }} - {% tm "seo_footer_country_directory_subtitle" "components/seo_footer" "Trouvez votre Escort Idéale" %}
+            </h3>
+            
+            <p style="margin-bottom: 20px;">
+                {% tm "seo_footer_country_directory_desc" "components/seo_footer" "Utilisez notre annuaire d'escorts pour trouver des professionnels du plaisir dans toutes les grandes villes de" %} {{ country_name_display }}. {% tm "seo_footer_country_directory_desc_2" "components/seo_footer" "Chaque profil d'escort inclut des informations détaillées sur les services, les tarifs et la disponibilité. Faites confiance à FuckNRoses pour des rencontres de qualité supérieure avec des escorts vérifiées en" %} {{ country_name_display }}. {% tm "seo_footer_country_directory_desc_3" "components/seo_footer" "Tous nos membres sont vérifiés et certifiés pour garantir authenticité et professionnalisme." %}
+            </p>
+            
+        {% else %}
+            {# Contenu générique pour la page d'accueil ou liste générale #}
+            
+            <h2 style="color: #FE94D3; margin-bottom: 20px; font-size: 1.8rem;">
+                {% tm "seo_footer_generic_title" "components/seo_footer" "Escort Directory - Plateforme Premium de Rencontres" %}
+            </h2>
+            
+            <p style="margin-bottom: 20px;">
+                {% tm "seo_footer_generic_intro" "components/seo_footer" "FuckNRoses est la plateforme de référence pour trouver des escorts premium et vérifiés dans le monde entier. Que vous soyez de passage à Tel Aviv, Paris, Moscou ou dans toute autre grande ville, notre site d'escort directory vous permet de découvrir des professionnels du plaisir expérimentés et authentiques." %}
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">
+                {% tm "seo_footer_generic_escorts_title" "components/seo_footer" "Escorts Premium et VIP Vérifiés" %}
+            </h3>
+            
+            <p style="margin-bottom: 20px;">
+                {% tm "seo_footer_generic_escorts_desc" "components/seo_footer" "Nous mettons en ligne des profils divers d'escort parmi lesquels vous êtes assuré de trouver celui qui vous convient parfaitement. Nos profils certifiés avec des photos non retouchées vous garantissent de faire des rencontres authentiques. Tous les membres qui s'exposent via notre site ont été vérifiés. C'est ce souci de perfection qui fait de notre site la référence en matière de site de rencontres d'escort girl ou d'escort homme." %}
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">
+                {% tm "seo_footer_generic_services_title" "components/seo_footer" "Des Rencontres Inoubliables Partout dans le Monde" %}
+            </h3>
+            
+            <p style="margin-bottom: 20px;">
+                {% tm "seo_footer_generic_services_desc" "components/seo_footer" "Nos escorts premium et VIP font de leur raffinement leur principal avantage. Ils mettent en avant leurs talents d'accompagnateurs ainsi que leur maîtrise de la conversation. Escorté par de tels professionnels maniant l'art de la séduction avec autant d'expertise, vous êtes assuré de faire sensation où que vous alliez. Grâce à cette garantie de sécurité et de transparence, vous faites des rencontres qui correspondent parfaitement à vos attentes." %}
+            </p>
+            
+        {% endif %}
+        
+        <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(254, 148, 211, 0.2);">
+            <p style="font-size: 0.95rem; color: rgba(255, 255, 255, 0.7);">
+                {% tm "seo_footer_final" "components/seo_footer" "Tous les profils sont à votre portée sur notre site d'exception. Nous sommes une plateforme de qualité qui recrute toujours des experts dans le domaine de l'accompagnement et du plaisir. Nous anticipons vos désirs et pour ce faire, nous sélectionnons avec beaucoup de soin les membres qui sont véritablement fiables et dignes de figurer sur notre portail. Les membres que vous contactez virtuellement sont semblables à leurs annonces. Lors de votre premier rendez-vous, vous êtes convaincu par l'extrême pertinence de nos choix. N'hésitez pas à vous ouvrir de toutes vos préférences à notre membre. En tant que professionnel du plaisir, il fera tout pour vous procurer ce dont vous avez envie !" %}
+            </p>
+        </div>
+    </article>
+</section>
+
+<style>
+.seo-footer-content {
+    font-family: 'Inter', 'Sofia Sans', sans-serif;
+}
+
+.seo-footer-content h2,
+.seo-footer-content h3 {
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.seo-footer-content p {
+    text-align: justify;
+    font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+    .seo-footer-content {
+        padding: 30px 20px !important;
+        margin: 40px auto 30px !important;
+    }
+    
+    .seo-footer-content h2 {
+        font-size: 1.5rem !important;
+    }
+    
+    .seo-footer-content h3 {
+        font-size: 1.2rem !important;
+    }
+    
+    .seo-footer-content p {
+        font-size: 0.95rem;
+    }
+}
+</style>
+

@@ -1,0 +1,336 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}Rose Wallet | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<style>
+    .rose-wallet-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .rose-wallet-hero {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .rose-wallet-hero h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 900;
+        font-size: 3rem;
+        background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 25%, #8C1ED6 50%, #4eaaff 75%, #FE94D3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .balance-card {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.15) 0%,
+            rgba(140, 30, 214, 0.25) 35%,
+            rgba(78, 170, 255, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(254, 148, 211, 0.15), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FE94D3, #8C1ED6, #4eaaff);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 24px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 
+            0 12px 40px rgba(254, 148, 211, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        text-align: center;
+    }
+
+    .balance-amount {
+        font-size: 4rem;
+        font-weight: 900;
+        color: #FE94D3;
+        margin: 1rem 0;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    .balance-label {
+        color: rgba(254, 148, 211, 0.8);
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        border-radius: 16px;
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 900;
+        color: #FE94D3;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .actions-card {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.15) 0%,
+            rgba(140, 30, 214, 0.25) 35%,
+            rgba(78, 170, 255, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(254, 148, 211, 0.15), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FE94D3, #8C1ED6, #4eaaff);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 24px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 
+            0 12px 40px rgba(254, 148, 211, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-action {
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border: none;
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 16px;
+        font-weight: 700;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+        margin: 0.5rem;
+        display: inline-block;
+        text-decoration: none;
+    }
+
+    .btn-action:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(254, 148, 211, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-action:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .transactions-table {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .transactions-table table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .transactions-table th {
+        background: rgba(254, 148, 211, 0.1);
+        color: #FE94D3;
+        padding: 1rem;
+        text-align: left;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.85rem;
+    }
+
+    .transactions-table td {
+        padding: 1rem;
+        border-top: 1px solid rgba(254, 148, 211, 0.1);
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .transaction-type {
+        display: inline-block;
+        padding: 0.3rem 0.8rem;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .type-purchase { background: rgba(78, 170, 255, 0.2); color: #4eaaff; }
+    .type-send { background: rgba(255, 193, 7, 0.2); color: #FFC107; }
+    .type-receive { background: rgba(40, 167, 69, 0.2); color: #28A745; }
+    .type-withdrawal { background: rgba(220, 53, 69, 0.2); color: #DC3545; }
+
+    .withdrawal-form {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-top: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .form-label {
+        color: rgba(254, 148, 211, 0.9);
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .form-control {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(254, 148, 211, 0.3);
+        color: #fff;
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+        width: 100%;
+    }
+
+    .info-box {
+        background: rgba(78, 170, 255, 0.1);
+        border-left: 4px solid #4eaaff;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+    }
+
+    .info-box p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.9);
+    }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="rose-wallet-container">
+    <div class="rose-wallet-hero">
+        <h1>Rose Wallet</h1>
+        <p style="color: rgba(254, 148, 211, 0.8); font-size: 1.1rem;">Manage your Roses credits and withdrawals</p>
+    </div>
+
+    <div class="balance-card">
+        <div class="balance-label">Current Balance</div>
+        <div class="balance-amount">{{ rose_credit.balance|default:0 }} 🌹</div>
+        <div style="color: rgba(255, 255, 255, 0.7);">
+            ≈ ${{ usd_balance|default:"0.00" }} USD
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">{{ rose_credit.total_earned|default:0 }}</div>
+            <div class="stat-label">Total Earned</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ rose_credit.total_spent|default:0 }}</div>
+            <div class="stat-label">Total Spent</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ pending_withdrawals|default:0 }}</div>
+            <div class="stat-label">Pending Withdrawals</div>
+        </div>
+    </div>
+
+    <div class="actions-card">
+        <h2 style="color: #FE94D3; margin-bottom: 1.5rem; font-family: 'Orbitron', sans-serif;">Actions</h2>
+        
+        {% if can_withdraw %}
+            <a href="{% url 'payments:request_withdrawal' %}" class="btn-action">
+                Request Withdrawal
+            </a>
+        {% else %}
+            {% if not account_verified %}
+                <div class="info-box" style="background: rgba(255, 193, 7, 0.1); border-left-color: #FFC107;">
+                    <p><strong>Verification Required</strong> - Please complete your account verification to enable withdrawals.</p>
+                </div>
+                <a href="{% url 'payments:account_verification' %}" class="btn-action">
+                    Start Verification
+                </a>
+            {% elif not payout_configured %}
+                <div class="info-box" style="background: rgba(255, 193, 7, 0.1); border-left-color: #FFC107;">
+                    <p><strong>Payout Account Required</strong> - Please configure your payout account to enable withdrawals.</p>
+                </div>
+                <a href="{% url 'payments:payout_account' %}" class="btn-action">
+                    Configure Payout Account
+                </a>
+            {% endif %}
+        {% endif %}
+
+        <a href="{% url 'payments:account_verification' %}" class="btn-action">
+            Account Verification
+        </a>
+        <a href="{% url 'payments:payout_account' %}" class="btn-action">
+            Payout Settings
+        </a>
+    </div>
+
+    {% if recent_transactions %}
+        <div class="actions-card">
+            <h2 style="color: #FE94D3; margin-bottom: 1.5rem; font-family: 'Orbitron', sans-serif;">Recent Transactions</h2>
+            <div class="transactions-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for transaction in recent_transactions %}
+                        <tr>
+                            <td>{{ transaction.created_at|date:"Y-m-d H:i" }}</td>
+                            <td>
+                                <span class="transaction-type type-{{ transaction.transaction_type }}">
+                                    {{ transaction.get_transaction_type_display }}
+                                </span>
+                            </td>
+                            <td>{{ transaction.amount }} 🌹</td>
+                            <td>
+                                <span style="color: {% if transaction.status == 'completed' %}#28A745{% elif transaction.status == 'pending' %}#FFC107{% else %}#DC3545{% endif %};">
+                                    {{ transaction.get_status_display }}
+                                </span>
+                            </td>
+                            <td>{{ transaction.description|truncatewords:10 }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+

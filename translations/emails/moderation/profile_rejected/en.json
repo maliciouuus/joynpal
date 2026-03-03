@@ -1,0 +1,10 @@
+{
+  "subject": "⚠️ Profile changes rejected",
+  "greeting": "Hello {{name}},",
+  "body": "Unfortunately, we could not approve the following changes: {{reason}}",
+  "action_required": "Please review the reason below and make the necessary corrections:",
+  "help_text": "If you need help, please contact our support team.",
+  "cta": "Edit My Profile",
+  "footer": "The FuckNRoses Team"
+}
+

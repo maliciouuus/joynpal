@@ -1,0 +1,9 @@
+{
+  "subject": "🎉 Votre profil a été approuvé !",
+  "greeting": "Bonjour {{name}},",
+  "body": "Excellente nouvelle ! Votre profil a été vérifié et approuvé. Vos modifications sont maintenant visibles par tous les clients sur FuckNRoses !",
+  "success_message": "✅ Votre profil est maintenant en ligne et attire de nouveaux clients !",
+  "cta": "Voir mon profil",
+  "footer": "L'équipe FuckNRoses"
+}
+

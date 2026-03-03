@@ -1,0 +1,419 @@
+/* 🦄 ESCORTS GRID - ULTRA CLEAN & MOBILE OPTIMIZED CSS */
+
+/* === LAYOUT === */
+.escorts-main-container {
+            display: flex;
+        min-height: calc(100vh - 80px);
+    background: linear-gradient(120deg, #0A080B 0%, #1a0036 100%);
+        color: #fff;
+    font-family: 'Sofia Sans Condensed', sans-serif;
+}
+
+/* === CONTENT AREA === */
+.escorts-content-area {
+            flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+    max-width: 100%;
+}
+
+/* === HEADER === */
+.escorts-header {
+        text-align: center;
+    margin-bottom: 2rem;
+}
+
+.escorts-title {
+        font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 25%, #8C1ED6 50%, #4eaaff 75%, #FE94D3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+.escorts-subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+}
+
+/* === ESCORTS GRID === */
+    .escorts-grid {
+        display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+        }
+
+/* === ESCORT CARD === */
+        .escort-card {
+    background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(254, 148, 211, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+        text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.escort-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(254, 148, 211, 0.25);
+    border-color: rgba(254, 148, 211, 0.6);
+}
+
+.escort-photo-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 133%; /* 3:4 ratio */
+    overflow: hidden;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+}
+
+.escort-photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+        width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.escort-card:hover .escort-photo {
+    transform: scale(1.1);
+}
+
+/* === BADGES === */
+/* Badges are now in /static/css/badges.css */
+
+/* === ESCORT CONTENT === */
+.escort-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.6) 50%, transparent 100%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+        }
+
+        .escort-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+        color: #FE94D3;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.3px;
+}
+
+.escort-age {
+    color: rgba(255, 255, 255, 0.8);
+        font-size: 1rem;
+        font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.escort-location {
+    color: rgba(255, 255, 255, 0.85);
+        font-size: 0.95rem;
+    margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+    gap: 0.5rem;
+        font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+
+/* === EMPTY STATE === */
+.escorts-empty {
+        text-align: center;
+    padding: 4rem 2rem;
+}
+
+.escorts-empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.escorts-empty-title {
+    font-size: 2rem;
+        color: #FE94D3;
+    margin-bottom: 1rem;
+}
+
+.escorts-empty-text {
+    color: rgba(255, 255, 255, 0.7);
+        font-size: 1.1rem;
+}
+
+/* === PAGINATION === */
+.escorts-pagination {
+        display: flex;
+        justify-content: center;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+}
+
+.pagination-btn {
+    padding: 0.8rem 1.2rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    border-radius: 10px;
+    color: white;
+        text-decoration: none;
+            transition: all 0.3s ease;
+}
+
+.pagination-btn:hover,
+.pagination-btn.active {
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border-color: #FE94D3;
+            transform: translateY(-2px);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   🎯 RESPONSIVE DESIGN - MOBILE FIRST
+   ======================================== */
+
+/* === TABLET (1024px and below) === */
+@media (max-width: 1024px) {
+    .escorts-content-area {
+        padding: 1.5rem;
+    }
+
+    .escorts-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .escort-content {
+        padding: 1.2rem;
+    }
+}
+
+/* === MOBILE LANDSCAPE (768px and below) === */
+@media (max-width: 768px) {
+    .escorts-main-container {
+            flex-direction: column;
+    }
+
+    .escorts-content-area {
+        padding: 1rem;
+    }
+    
+    .escorts-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .escorts-title {
+        font-size: clamp(1.5rem, 6vw, 2.5rem);
+        letter-spacing: 1px;
+    }
+
+    .escorts-subtitle {
+        font-size: 1rem;
+    }
+
+    .escorts-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+        margin-top: 1.5rem;
+    }
+
+    .escort-card {
+        border-radius: 12px;
+    }
+
+    /* Reduce hover effects on touch devices */
+    .escort-card:hover {
+        transform: none;
+        box-shadow: 0 10px 25px rgba(254, 148, 211, 0.15);
+    }
+    
+    .escort-card:active {
+        transform: scale(0.98);
+    }
+
+    .escort-content {
+        padding: 0.8rem;
+    }
+
+    .escort-name {
+            font-size: 1rem;
+        }
+
+    .escort-location {
+            font-size: 0.8rem;
+    }
+
+    /* Empty state */
+    .escorts-empty {
+        padding: 3rem 1rem;
+    }
+
+    .escorts-empty-icon {
+        font-size: 3rem;
+    }
+
+    .escorts-empty-title {
+        font-size: 1.5rem;
+    }
+
+    .escorts-empty-text {
+                font-size: 1rem;
+        }
+
+    /* Pagination */
+    .escorts-pagination {
+        margin-top: 2rem;
+        gap: 0.4rem;
+    }
+
+    .pagination-btn {
+        padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+    }
+}
+
+/* === MOBILE PORTRAIT (480px and below) === */
+    @media (max-width: 480px) {
+    .escorts-content-area {
+        padding: 0.6rem;
+    }
+
+    .escorts-header {
+        margin-bottom: 1rem;
+        padding: 0 0.3rem;
+    }
+
+    .escorts-title {
+        font-size: clamp(1.3rem, 8vw, 2rem);
+            letter-spacing: 0.5px;
+    }
+
+    .escorts-subtitle {
+        font-size: 0.9rem;
+    }
+
+    /* Keep 2 columns on mobile portrait - more compact */
+    .escorts-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+        margin-top: 1rem;
+    }
+
+    .escort-card {
+        border-radius: 10px;
+        max-width: 100%;
+    }
+
+    .escort-content {
+        padding: 1rem 0.7rem;
+    }
+
+    .escort-name {
+        font-size: 0.9rem;
+        margin-bottom: 0.3rem;
+            line-height: 1.2;
+        }
+
+    .escort-age {
+        font-size: 0.85rem;
+    }
+
+    .escort-location {
+        font-size: 0.75rem;
+        margin-bottom: 0.7rem;
+        gap: 0.25rem;
+    }
+
+    .escort-location i {
+        font-size: 0.7rem;
+    }
+
+    /* Empty state */
+    .escorts-empty {
+        padding: 2rem 0.75rem;
+    }
+
+    .escorts-empty-icon {
+        font-size: 2.5rem;
+    }
+
+    .escorts-empty-title {
+            font-size: 1.3rem;
+    }
+
+    .escorts-empty-text {
+                font-size: 0.9rem;
+    }
+
+    /* Pagination */
+    .escorts-pagination {
+        margin-top: 1.5rem;
+        gap: 0.3rem;
+    }
+
+    .pagination-btn {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.85rem;
+        border-radius: 8px;
+    }
+}
+
+/* === EXTRA SMALL (360px and below) === */
+@media (max-width: 360px) {
+    .escorts-content-area {
+            padding: 0.5rem;
+    }
+
+    .escorts-title {
+        font-size: 1.2rem;
+    }
+
+    .escorts-subtitle {
+        font-size: 0.85rem;
+    }
+
+    /* Keep 2 columns even on extra small */
+    .escorts-grid {
+        gap: 0.5rem;
+    }
+
+    .escort-content {
+        padding: 0.6rem;
+    }
+
+    .escort-name {
+        font-size: 0.85rem;
+    }
+
+    .escort-age {
+        font-size: 0.8rem;
+    }
+
+    .escort-location {
+        font-size: 0.7rem;
+    }
+
+    .pagination-btn {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.8rem;
+            }
+        }

@@ -1,0 +1,423 @@
+{% load static %}
+{% load modular_json_translation %}
+
+<!-- 🎯 FILTRES SIMPLES - Générés depuis les modèles Unicorn -->
+<div class="simple-filters-wrapper">
+    <form method="get" action="" id="simpleFiltersForm" class="simple-filters-form">
+        
+        <!-- ✨ FILTRES RAPIDES (Checkboxes) -->
+        <div class="quick-filters-section">
+            <label class="quick-filter">
+                <input type="checkbox" name="verified" value="1" {% if request.GET.verified %}checked{% endif %}>
+                <span>{% tm "verified_only" "components/filters" "Verified" %}</span>
+            </label>
+            <label class="quick-filter">
+                <input type="checkbox" name="creator_certified" value="1" {% if request.GET.creator_certified %}checked{% endif %}>
+                <span>{% tm "creator_certified" "components/filters" "Creator" %}</span>
+            </label>
+            <label class="quick-filter">
+                <input type="checkbox" name="with_videos" value="1" {% if request.GET.with_videos %}checked{% endif %}>
+                <span>{% tm "with_videos" "components/filters" "With Videos" %}</span>
+            </label>
+            <label class="quick-filter">
+                <input type="checkbox" name="with_reviews" value="1" {% if request.GET.with_reviews %}checked{% endif %}>
+                <span>{% tm "with_reviews" "components/filters" "With Reviews" %}</span>
+            </label>
+        </div>
+        
+        <!-- 🎯 FILTRES PRINCIPAUX (Selects) -->
+        <div class="main-filters-grid">
+            
+            <!-- Gender -->
+            <div class="filter-item">
+                <label class="filter-label">
+                    <i class="fas fa-venus-mars"></i>
+                    {% tm "all_genders" "components/filters" "Gender" %}
+                </label>
+                <select name="gender" class="filter-select">
+                    <option value="">{% tm "all_genders" "components/filters" "All" %}</option>
+                    <option value="female" {% if request.GET.gender == "female" %}selected{% endif %}>
+                        {% tm "female" "components/filters" "Female" %}
+                    </option>
+                    <option value="male" {% if request.GET.gender == "male" %}selected{% endif %}>
+                        {% tm "male" "components/filters" "Male" %}
+                    </option>
+                    <option value="transsexual" {% if request.GET.gender == "transsexual" %}selected{% endif %}>
+                        {% tm "transsexual" "components/filters" "Transsexual" %}
+                    </option>
+                </select>
+            </div>
+            
+            <!-- Age Range -->
+            <div class="filter-item">
+                <label class="filter-label">
+                    <i class="fas fa-birthday-cake"></i>
+                    {% tm "age" "components/filters" "Age" %}
+                </label>
+                <select name="age_range" class="filter-select">
+                    <option value="">{% tm "all_ages" "components/filters" "All ages" %}</option>
+                    <option value="18-25" {% if request.GET.age_range == "18-25" %}selected{% endif %}>18-25</option>
+                    <option value="26-30" {% if request.GET.age_range == "26-30" %}selected{% endif %}>26-30</option>
+                    <option value="31-35" {% if request.GET.age_range == "31-35" %}selected{% endif %}>31-35</option>
+                    <option value="36-40" {% if request.GET.age_range == "36-40" %}selected{% endif %}>36-40</option>
+                    <option value="41-50" {% if request.GET.age_range == "41-50" %}selected{% endif %}>41-50</option>
+                    <option value="50+" {% if request.GET.age_range == "50+" %}selected{% endif %}>50+</option>
+                </select>
+            </div>
+            
+            <!-- Ethnicity -->
+            <div class="filter-item">
+                <label class="filter-label">
+                    <i class="fas fa-globe-americas"></i>
+                    {% tm "ethnicity" "components/filters" "Ethnicity" %}
+                </label>
+                <select name="ethnicity" class="filter-select">
+                    <option value="">{% tm "all" "components/filters" "All" %}</option>
+                    <option value="caucasian" {% if request.GET.ethnicity == "caucasian" %}selected{% endif %}>
+                        {% tm "caucasian" "components/filters" "Caucasian" %}
+                    </option>
+                    <option value="black" {% if request.GET.ethnicity == "black" %}selected{% endif %}>
+                        {% tm "black" "components/filters" "Black" %}
+                    </option>
+                    <option value="asian" {% if request.GET.ethnicity == "asian" %}selected{% endif %}>
+                        {% tm "asian" "components/filters" "Asian" %}
+                    </option>
+                    <option value="latin" {% if request.GET.ethnicity == "latin" %}selected{% endif %}>
+                        {% tm "latina" "components/filters" "Latin" %}
+                    </option>
+                    <option value="indian" {% if request.GET.ethnicity == "indian" %}selected{% endif %}>
+                        {% tm "indian" "components/filters" "Indian" %}
+                    </option>
+                    <option value="arabic" {% if request.GET.ethnicity == "arabic" %}selected{% endif %}>
+                        {% tm "middle_eastern" "components/filters" "Arabic" %}
+                    </option>
+                    <option value="mixed" {% if request.GET.ethnicity == "mixed" %}selected{% endif %}>
+                        {% tm "mixed" "components/filters" "Mixed" %}
+                    </option>
+                </select>
+            </div>
+            
+            <!-- Hair Color -->
+            <div class="filter-item">
+                <label class="filter-label">
+                    <i class="fas fa-palette"></i>
+                    {% tm "hair_color" "components/filters" "Hair Color" %}
+                </label>
+                <select name="hair_color" class="filter-select">
+                    <option value="">{% tm "all" "components/filters" "All" %}</option>
+                    <option value="blonde" {% if request.GET.hair_color == "blonde" %}selected{% endif %}>
+                        {% tm "blonde" "components/filters" "Blonde" %}
+                    </option>
+                    <option value="brunette" {% if request.GET.hair_color == "brunette" %}selected{% endif %}>
+                        {% tm "brunette" "components/filters" "Brunette" %}
+                    </option>
+                    <option value="black" {% if request.GET.hair_color == "black" %}selected{% endif %}>
+                        {% tm "black" "components/filters" "Black" %}
+                    </option>
+                    <option value="red" {% if request.GET.hair_color == "red" %}selected{% endif %}>
+                        {% tm "red" "components/filters" "Red" %}
+                    </option>
+                </select>
+            </div>
+            
+            <!-- Eye Color -->
+            <div class="filter-item">
+                <label class="filter-label">
+                    <i class="fas fa-eye"></i>
+                    {% tm "eye_color" "components/filters" "Eye Color" %}
+                </label>
+                <select name="eye_color" class="filter-select">
+                    <option value="">{% tm "all" "components/filters" "All" %}</option>
+                    <option value="blue" {% if request.GET.eye_color == "blue" %}selected{% endif %}>
+                        {% tm "blue" "components/filters" "Blue" %}
+                    </option>
+                    <option value="brown" {% if request.GET.eye_color == "brown" %}selected{% endif %}>
+                        {% tm "brown" "components/filters" "Brown" %}
+                    </option>
+                    <option value="green" {% if request.GET.eye_color == "green" %}selected{% endif %}>
+                        {% tm "green" "components/filters" "Green" %}
+                    </option>
+                </select>
+            </div>
+            
+            <!-- Availability -->
+            <div class="filter-item">
+                <label class="filter-label">
+                    <i class="fas fa-map-marker-alt"></i>
+                    {% tm "availability" "components/filters" "Availability" %}
+                </label>
+                <select name="availability" class="filter-select">
+                    <option value="">{% tm "all" "components/filters" "All" %}</option>
+                    <option value="incall" {% if request.GET.incall %}selected{% endif %}>
+                        {% tm "incall" "components/filters" "Incall" %}
+                    </option>
+                    <option value="outcall" {% if request.GET.outcall %}selected{% endif %}>
+                        {% tm "outcall" "components/filters" "Outcall" %}
+                    </option>
+                </select>
+            </div>
+            
+            <!-- Languages -->
+            <div class="filter-item">
+                <label class="filter-label">
+                    <i class="fas fa-language"></i>
+                    {% tm "languages" "components/filters" "Languages" %}
+                </label>
+                <select name="languages" class="filter-select">
+                    <option value="">{% tm "all" "components/filters" "All" %}</option>
+                    <option value="english" {% if "english" in request.GET.getlist "languages" %}selected{% endif %}>
+                        {% tm "english" "components/filters" "English" %}
+                    </option>
+                    <option value="french" {% if "french" in request.GET.getlist "languages" %}selected{% endif %}>
+                        {% tm "french" "components/filters" "French" %}
+                    </option>
+                    <option value="spanish" {% if "spanish" in request.GET.getlist "languages" %}selected{% endif %}>
+                        {% tm "spanish" "components/filters" "Spanish" %}
+                    </option>
+                    <option value="russian" {% if "russian" in request.GET.getlist "languages" %}selected{% endif %}>
+                        {% tm "russian" "components/filters" "Russian" %}
+                    </option>
+                    <option value="hebrew" {% if "hebrew" in request.GET.getlist "languages" %}selected{% endif %}>
+                        {% tm "hebrew" "components/filters" "Hebrew" %}
+                    </option>
+                    <option value="arabic" {% if "arabic" in request.GET.getlist "languages" %}selected{% endif %}>
+                        {% tm "arabic" "components/filters" "Arabic" %}
+                    </option>
+                    <option value="german" {% if "german" in request.GET.getlist "languages" %}selected{% endif %}>
+                        {% tm "german" "components/filters" "German" %}
+                    </option>
+                    <option value="italian" {% if "italian" in request.GET.getlist "languages" %}selected{% endif %}>
+                        {% tm "italian" "components/filters" "Italian" %}
+                    </option>
+                </select>
+            </div>
+            
+            <!-- Services -->
+            <div class="filter-item">
+                <label class="filter-label">
+                    <i class="fas fa-heart"></i>
+                    {% tm "services" "components/filters" "Services" %}
+                </label>
+                <select name="services" class="filter-select">
+                    <option value="">{% tm "all" "components/filters" "All" %}</option>
+                    <option value="gfe" {% if "gfe" in request.GET.getlist "services" %}selected{% endif %}>
+                        {% tm "gfe" "components/filters" "GFE" %}
+                    </option>
+                    <option value="pse" {% if "pse" in request.GET.getlist "services" %}selected{% endif %}>
+                        {% tm "pse" "components/filters" "PSE" %}
+                    </option>
+                    <option value="roleplay" {% if "roleplay" in request.GET.getlist "services" %}selected{% endif %}>
+                        {% tm "roleplay" "components/filters" "Roleplay" %}
+                    </option>
+                    <option value="oral_without_condom" {% if "oral_without_condom" in request.GET.getlist "services" %}selected{% endif %}>
+                        {% tm "blowjob_without_condom" "components/filters" "Oral without Condom" %}
+                    </option>
+                    <option value="anal_without_condom" {% if "anal_without_condom" in request.GET.getlist "services" %}selected{% endif %}>
+                        {% tm "anal_sex" "components/filters" "Anal" %}
+                    </option>
+                </select>
+            </div>
+            
+            <!-- Price Range -->
+            <div class="filter-item">
+                <label class="filter-label">
+                    <i class="fas fa-dollar-sign"></i>
+                    {% tm "price" "components/filters" "Price" %}
+                </label>
+                <select name="price_range" class="filter-select">
+                    <option value="">{% tm "all_prices" "components/filters" "All prices" %}</option>
+                    <option value="0-200" {% if request.GET.price_range == "0-200" %}selected{% endif %}>0-200</option>
+                    <option value="201-400" {% if request.GET.price_range == "201-400" %}selected{% endif %}>201-400</option>
+                    <option value="401-600" {% if request.GET.price_range == "401-600" %}selected{% endif %}>401-600</option>
+                    <option value="601+" {% if request.GET.price_range == "601+" %}selected{% endif %}>601+</option>
+                </select>
+            </div>
+            
+        </div>
+        
+        <!-- 🎬 ACTIONS -->
+        <div class="filters-actions">
+            <button type="submit" class="btn-apply">
+                <i class="fas fa-search"></i>
+                {% tm "apply_filters" "components/filters" "Apply" %}
+            </button>
+            <a href="?" class="btn-reset">
+                <i class="fas fa-redo"></i>
+                {% tm "clear_all" "components/filters" "Reset" %}
+            </a>
+        </div>
+        
+    </form>
+</div>
+
+<style>
+/* 🎯 FILTRES SIMPLES - DESIGN PROPRE */
+.simple-filters-wrapper {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.quick-filters-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(254, 148, 211, 0.15);
+}
+
+.quick-filter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.quick-filter:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(254, 148, 211, 0.4);
+}
+
+.quick-filter input[type="checkbox"] {
+    margin: 0;
+    cursor: pointer;
+}
+
+.quick-filter input:checked + span {
+    color: #FE94D3;
+    font-weight: 600;
+}
+
+.main-filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.filter-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.filter-label i {
+    color: #FE94D3;
+    font-size: 0.875rem;
+}
+
+.filter-select {
+    width: 100%;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(254, 148, 211, 0.2);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-select:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(254, 148, 211, 0.4);
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #FE94D3;
+    box-shadow: 0 0 0 3px rgba(254, 148, 211, 0.15);
+}
+
+.filters-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(254, 148, 211, 0.15);
+}
+
+.btn-apply, .btn-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    border: none;
+}
+
+.btn-apply {
+    background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 100%);
+    color: white;
+}
+
+.btn-apply:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(254, 148, 211, 0.4);
+}
+
+.btn-reset {
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.8);
+    border: 1.5px solid rgba(254, 148, 211, 0.2);
+}
+
+.btn-reset:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(254, 148, 211, 0.4);
+}
+
+@media (max-width: 768px) {
+    .main-filters-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .filters-actions {
+        flex-direction: column;
+    }
+    
+    .btn-apply, .btn-reset {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+
+<script>
+// Auto-submit on change
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('simpleFiltersForm');
+    const selects = form.querySelectorAll('.filter-select');
+    
+    selects.forEach(select => {
+        select.addEventListener('change', function() {
+            form.submit();
+        });
+    });
+});
+</script>
+

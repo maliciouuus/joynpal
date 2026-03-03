@@ -1,0 +1,19 @@
+{
+  "reset_your_password": "إعادة تعيين كلمة المرور",
+  "enter_email_verification_code": "أدخل عنوان بريدك الإلكتروني لتلقي رمز التحقق",
+  "email_address": "عنوان البريد الإلكتروني",
+  "enter_email_placeholder": "أدخل عنوان بريدك الإلكتروني",
+  "verification_code_help": "سنرسل رمز تحقق مكون من 6 أرقام إلى بريدك الإلكتروني",
+  "send_verification_code": "إرسال رمز التحقق",
+  "back_to_login": "العودة إلى تسجيل الدخول",
+  "create_account": "إنشاء حساب",
+  "back_to_home": "العودة إلى الرئيسية",
+  "reset_password": "إعادة تعيين كلمة المرور",
+  "enter_email_to_reset": "أدخل عنوان بريدك الإلكتروني لإعادة تعيين كلمة المرور",
+  "enter_registered_email": "أدخل البريد الإلكتروني المسجل",
+  "send_reset_link": "إرسال رابط إعادة التعيين",
+  "what_happens_next": "ماذا يحدث بعد ذلك؟",
+  "email_with_reset_link": "سنرسل لك بريداً إلكترونياً يحتوي على رابط إعادة تعيين كلمة المرور",
+  "click_link_to_set_password": "انقر على الرابط في البريد الإلكتروني لتعيين كلمة مرور جديدة",
+  "use_new_password_to_login": "استخدم كلمة المرور الجديدة لتسجيل الدخول"
+}

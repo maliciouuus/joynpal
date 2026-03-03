@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% load modular_json_translation %}
+{% block title %}{% tm "register_as_agency" "components/agency_signup" "Sign Up as Agency" %} - Create Agency Profile | FuckNRoses{% endblock %}
+{% translation_script "components/agency_signup" %}
+
+                                {% tm "register_as_agency" "components/agency_signup" %}
+
+{% block extra_css %}
+<style>
+    body {
+        background-color: #0a080b !important;
+    }
+    main {
+        background-color: #0a080b !important;
+    }
+    /* Styles pour les champs de formulaire */
+    input[type="text"],
+    .form-control {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #ff00ff;
+        border-radius: 10px;
+        font-size: 16px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        font-family: "Roboto Mono", sans-serif;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+    }
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #ff00ff;
+        border-radius: 10px;
+        font-size: 16px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        font-family: "Roboto Mono", sans-serif;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+    }
+    input[type="text"]:focus,
+    .form-control {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #ff00ff;
+        border-radius: 10px;
+        font-size: 16px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        font-family: "Roboto Mono", sans-serif;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+    }
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+        border-color: #f14ee7;
+        box-shadow: 0 0 10px rgba(241, 78, 231, 0.3);
+        outline: none;
+    }
+
+    .signup-button {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #f14ee7 0%, #ff00ff 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 700;
+        font-family: 'Audiowide', sans-serif;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        white-space: normal;
+        word-wrap: break-word;
+        line-height: 1.2;
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+    .signup-button:hover {
+        background: linear-gradient(135deg, #ff00ff 0%, #f14ee7 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(241, 78, 231, 0.4);
+    }
+
+    /* Style pour les labels */
+    label {
+        color: #ffffff;
+        font-family: "Roboto Mono", sans-serif;
+        font-weight: 500;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    /* Style pour les messages d'erreur */
+    .errorlist {
+        color: #ff4444;
+        font-family: "Roboto Mono", sans-serif;
+        font-size: 14px;
+        margin-top: 5px;
+        list-style: none;
+        padding: 0;
+    }
+
+    /* Style pour les messages de succès */
+    .success-message {
+        background: linear-gradient(135deg, #00ff88 0%, #00cc66 100%);
+        color: #ffffff;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-family: "Roboto Mono", sans-serif;
+        font-weight: 500;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+    }
+
+    @media (max-width: 480px) {
+        .signup-button {
+            font-size: 14px;
+            padding: 12px;
+        }
+        input[type="text"],
+    .form-control {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #ff00ff;
+        border-radius: 10px;
+        font-size: 16px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        font-family: "Roboto Mono", sans-serif;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+    }
+        input[type="email"],
+        input[type="password"] {
+            padding: 12px;
+            font-size: 14px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main id="content" class="site-main" style="background-color: #0a080b !important; min-height: 100vh;">
+    <div class="page-content" style="background-color: #0a080b !important;">
+        <div class="elementor elementor-9277">
+            <div class="elementor-element elementor-element-hero e-con-full e-flex e-con e-parent" style="padding: 80px 0;">
+                <div class="e-con-inner">
+                    <div class="elementor-element elementor-widget elementor-widget-heading" style="text-align: center; margin-bottom: 30px;">
+                        <div class="elementor-widget-container">
+                            <h1 class="elementor-heading-title" style="color: #f14ee7; font-size: 48px; font-family: 'Audiowide', sans-serif; margin-bottom: 20px;">
+                                {% tm "register_as_agency" "components/agency_signup" %}
+                            </h1>
+                            <p style="color: #FE94D3; font-size: 18px; font-family: 'Sofia Sans', sans-serif;">
+                                {% tm "create_agency_profile" "components/agency_signup" %}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="max-width: 600px; margin: 0 auto;">
+                        <div style="background: rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 40px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                            <!-- AFFICHAGE DES ERREURS -->
+                            {% if form.errors %}
+                            <div style="background: rgba(255,0,0,0.3); border: 2px solid #ff4444; border-radius: 10px; padding: 15px; margin-bottom: 20px;">
+                                <h3 style="color: #ff4444; margin: 0 0 10px 0; font-family: 'Audiowide', sans-serif;">🚨 ERREURS:</h3>
+                                <ul style="margin: 0; padding-left: 20px; color: #ffcccc;">
+                                {% for field, errors in form.errors.items %}
+                                    {% for error in errors %}
+                                    <li><strong>{{ field }}:</strong> {{ error }}</li>
+                                    {% endfor %}
+                                {% endfor %}
+                                </ul>
+                            </div>
+                            {% endif %}
+
+                            <!-- MESSAGE DE SUCCÈS -->
+                            {% if registration_success %}
+                            <div style="background: rgba(0,255,0,0.3); border: 2px solid #00ff00; border-radius: 10px; padding: 20px; margin-bottom: 20px; text-align: center;">
+                                <h3 style="color: #00ff00; margin: 0 0 10px 0; font-family: 'Audiowide', sans-serif;">✅ {% tm "registration_successful" "components/agency_signup" %}</h3>
+                                <p style="color: #ccffcc; margin: 0; font-size: 16px; font-family: 'Sofia Sans', sans-serif;">
+                                    🎉 {% tm "welcome_agency" "components/agency_signup" %}<br>
+                                    📧 {% tm "check_email_verification" "components/agency_signup" %}<br>
+                                    🔗 {% tm "click_link_activate" "components/agency_signup" %}<br>
+                                    📧 <strong>{% tm "email_not_received" "components/agency_signup" %}</strong> {% tm "check_spam_folder" "components/agency_signup" %} <a href="{% url 'account_reset_password' %}" style="color: #00ff00; text-decoration: underline;">{% tm "reset_password" "components/agency_signup" %}</a> {% tm "to_resend_verification" "components/agency_signup" %}
+                                </p>
+                            </div>
+                            {% endif %}
+
+                            <form method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="account_type" value="agency">
+
+                                <div style="margin-bottom: 20px;">
+                                    <label for="id_username" style="display: block; margin-bottom: 8px; color: #FE94D3; font-weight: 600; font-family: 'Sofia Sans Condensed', sans-serif; font-size: 16px; text-transform: uppercase;">{% tm "username" "components/agency_signup" %}</label>
+                                    {{ form.username }}
+                                </div>
+
+                                <div style="margin-bottom: 20px;">
+                                    <label for="id_email" style="display: block; margin-bottom: 8px; color: #FE94D3; font-weight: 600; font-family: 'Sofia Sans Condensed', sans-serif; font-size: 16px; text-transform: uppercase;">{% tm "email" "components/agency_signup" %}</label>
+                                    {{ form.email }}
+                                </div>
+
+                                <div style="margin-bottom: 20px;">
+                                    <label for="id_password1" style="display: block; margin-bottom: 8px; color: #FE94D3; font-weight: 600; font-family: 'Sofia Sans Condensed', sans-serif; font-size: 16px; text-transform: uppercase;">{% tm "password" "components/agency_signup" %}</label>
+                                    {{ form.password1 }}
+                                </div>
+
+                                <div style="margin-bottom: 30px;">
+                                    <label for="id_password2" style="display: block; margin-bottom: 8px; color: #FE94D3; font-weight: 600; font-family: 'Sofia Sans Condensed', sans-serif; font-size: 16px; text-transform: uppercase;">{% tm "confirm_password" "components/agency_signup" %}</label>
+                                    {{ form.password2 }}
+                                </div>
+
+                                <button type="submit" class="signup-button">
+                                    {% tm "create_agency_account" "components/agency_signup" %}
+                                </button>
+
+                                <div style="text-align: center; margin-top: 20px;">
+                                    <a href="{% url 'account_login' %}" style="color: #FE94D3; text-decoration: none; font-family: 'Sofia Sans Condensed', sans-serif;">
+                                        {% tm "already_have_account" "components/agency_signup" %} Sign In
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %} 

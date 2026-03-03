@@ -1,0 +1,399 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load escort_filters %}
+{% load modular_json_translation %}
+{% load location_tags %}
+{% load media_filters %}
+
+{% block title %}{% tm "page_title" "components/member_reviews" "My Reviews - FuckNRoses.com" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* 🦄 REVIEWS STARTUP UNICORN DESIGN */
+    .reviews-unicorn {
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    /* 🎯 Hero Section */
+    .reviews-hero {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+
+    .reviews-hero h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 3.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 20%, #8C1ED6 40%, #4eaaff 60%, #FF00FF 80%, #FE94D3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        position: relative;
+        text-shadow: 0 8px 32px rgba(254, 148, 211, 0.4);
+    }
+
+    .reviews-hero h1::before {
+        content: '⭐';
+        position: absolute;
+        left: -5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 3rem;
+        animation: star-shine 2s ease-in-out infinite;
+    }
+
+    .reviews-hero h1::after {
+        content: '📝';
+        position: absolute;
+        right: -5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 3rem;
+        animation: pen-write 1.8s ease-in-out infinite;
+    }
+
+    @keyframes star-shine {
+        0%, 100% { 
+            transform: translateY(-50%) scale(1) rotate(0deg);
+            filter: brightness(1) hue-rotate(0deg);
+        }
+        50% { 
+            transform: translateY(-50%) scale(1.4) rotate(180deg);
+            filter: brightness(2) hue-rotate(30deg) drop-shadow(0 0 20px #FFD700);
+        }
+    }
+
+    @keyframes pen-write {
+        0%, 100% { 
+            transform: translateY(-50%) scale(1) rotate(0deg);
+            filter: brightness(1);
+        }
+        50% { 
+            transform: translateY(-50%) scale(1.2) rotate(-10deg);
+            filter: brightness(1.5) drop-shadow(0 0 25px #4eaaff);
+        }
+    }
+
+    .reviews-slogan {
+        font-family: 'Sofia Sans Condensed', sans-serif;
+        font-size: 1.5rem;
+        color: rgba(254, 148, 211, 0.9);
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+        font-style: italic;
+        margin: 0;
+    }
+
+    /* 📊 Stats Section */
+    .reviews-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .stat-card {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.12) 0%,
+            rgba(140, 30, 214, 0.15) 50%,
+            rgba(10, 8, 11, 0.9) 100%);
+        backdrop-filter: blur(20px);
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(254, 148, 211, 0.6);
+        box-shadow: 0 15px 35px rgba(254, 148, 211, 0.2);
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #FE94D3;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+    /* 🌟 Reviews Grid */
+    .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .review-card {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.12) 0%,
+            rgba(255, 105, 180, 0.15) 20%,
+            rgba(140, 30, 214, 0.20) 40%,
+            rgba(78, 170, 255, 0.10) 70%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(20px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(254, 148, 211, 0.12), rgba(10, 8, 11, 0.95)),
+            linear-gradient(45deg, #FE94D3, #FF69B4, #8C1ED6, #4eaaff, #FE94D3);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 25px;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        box-shadow: 
+            0 15px 30px rgba(254, 148, 211, 0.1),
+            0 8px 20px rgba(140, 30, 214, 0.08);
+    }
+
+    .review-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 
+            0 25px 50px rgba(254, 148, 211, 0.2),
+            0 15px 35px rgba(140, 30, 214, 0.15);
+    }
+
+    .review-card-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(254, 148, 211, 0.2);
+    }
+
+    .review-card-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #FE94D3;
+    }
+
+    .review-card-info h3 {
+        color: #FE94D3;
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 0 0 0.25rem 0;
+    }
+
+    .review-card-location {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    .review-card-rating {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .review-stars {
+        color: #FFD700;
+        font-size: 2rem;
+        letter-spacing: 2px;
+        text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+    }
+
+    .review-card-content {
+        padding: 1.5rem;
+    }
+
+    .review-comment {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+
+    .review-date {
+        color: rgba(254, 148, 211, 0.8);
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    /* 💎 Empty State */
+    .reviews-empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.08) 0%,
+            rgba(140, 30, 214, 0.12) 50%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(15px);
+        border-radius: 25px;
+        border: 2px solid rgba(254, 148, 211, 0.2);
+        margin-top: 2rem;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        color: #FE94D3;
+        margin-bottom: 1rem;
+    }
+
+    .empty-message {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+    }
+
+    .explore-cta {
+        background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 100%);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+    .explore-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(254, 148, 211, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 768px) {
+        .reviews-hero h1 {
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+        
+        .reviews-hero h1::before,
+        .reviews-hero h1::after {
+            display: none;
+        }
+        
+        .reviews-slogan {
+            font-size: 1.2rem;
+        }
+        
+        .reviews-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .review-card-header {
+            flex-direction: column;
+            text-align: center;
+            gap: 1rem;
+        }
+        
+        .review-card-rating {
+            margin-left: 0;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="reviews-unicorn">
+    <!-- ⭐ Hero Section -->
+    <div class="reviews-hero">
+        <h1>{% tm "page_title_short" "components/member_reviews" "My Reviews" %}</h1>
+        <div class="reviews-slogan">{% tm "slogan" "components/member_reviews" "Your experiences shared with the community" %}</div>
+    </div>
+
+    {% if reviews %}
+        <!-- 📊 Statistics -->
+        <div class="reviews-stats">
+            <div class="stat-card">
+                <div class="stat-number">{{ total_reviews }}</div>
+                <div class="stat-label">📝 {% tm "stat_total_reviews" "components/member_reviews" "Total Reviews" %}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ avg_rating }}</div>
+                <div class="stat-label">⭐ {% tm "stat_avg_rating" "components/member_reviews" "Average Rating" %}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ reviews|length }}</div>
+                <div class="stat-label">👥 {% tm "stat_escorts_reviewed" "components/member_reviews" "Escorts Reviewed" %}</div>
+            </div>
+        </div>
+
+        <!-- 🌟 Reviews Grid -->
+        <div class="reviews-grid">
+            {% for review in reviews %}
+            <a href="{% url 'main:unicorn_escort_detail' review.profile.slug %}" style="text-decoration: none; color: inherit;">
+                <div class="review-card">
+                    <div class="review-card-header">
+                        {% with first_photo=review.profile.media_files.all|first_photo %}
+                        {% if first_photo and first_photo.supabase_url %}
+                            <img src="{{ first_photo.supabase_url }}" alt="{{ review.profile.escort_name }}" class="review-card-avatar" width="400" height="600">
+                        {% else %}
+                            <img src="{% static 'images/default-profile.jpg' %}" alt="Default" class="review-card-avatar" width="400" height="600">
+                        {% endif %}
+                        {% endwith %}
+                        
+                        <div class="review-card-info">
+                            <h3>{{ review.profile.escort_name }}</h3>
+                            <p class="review-card-location">
+                                📍 
+                                {% if review.profile.location and review.profile.location.city %}
+                                    {% city_name review.profile.location.city %}{% if review.profile.location.country %}, {% country_name review.profile.location.country %}{% endif %}
+                                {% else %}
+                                    {% tm "location_not_set" "components/member_reviews" "Location not set" %}
+                                {% endif %}
+                            </p>
+                        </div>
+                        
+                        <div class="review-card-rating">
+                            <div class="review-stars">
+                                {{ review.rating|stars }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card-content">
+                        <div class="review-comment">
+                            {{ review.comment }}
+                        </div>
+                        <div class="review-date">
+                            📅 {{ review.created_at|date:"d M Y à H:i" }}
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <!-- 💎 Empty State -->
+        <div class="reviews-empty-state">
+            <div class="empty-icon">
+                <i class="fas fa-comment-dots"></i>
+            </div>
+            
+            <div class="empty-message">
+                {% tm "empty_message_line1" "components/member_reviews" "You haven't posted any reviews yet." %}<br>
+                {% tm "empty_message_line2" "components/member_reviews" "Start sharing your experiences and help build our community!" %}
+            </div>
+            
+            <a href="{% url 'main:list_escorts' %}" class="explore-cta">
+                <i class="fas fa-search"></i>
+                {% tm "find_escorts_button" "components/member_reviews" "Find Escorts to Review" %}
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %} 

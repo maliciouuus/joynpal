@@ -1,0 +1,146 @@
+United Kingdom
+--------------
+Ashford
+Ayr
+Barnsley
+Basingstoke
+Bath
+Bedford
+Belfast
+Birkenhead
+Birmingham
+Blackburn
+Blackpool
+Bolton
+Bournemouth
+Bracknell
+Brighton and Hove
+Bristol
+Bromley
+Canterbury
+Cardiff
+Carlisle
+Chelmsford
+Cheltenham
+Chester
+Chichester
+Coatbridge
+Colchester
+Colwyn Bay
+Coventry
+Crawley
+Croydon
+Cumbernauld
+Darlington
+Derby
+Doncaster
+Dover
+Dudley
+Dumfries
+Dundee
+Dunfermline
+Durham
+East Kilbride
+Eastbourne
+Edinburgh
+Enfield
+Exeter
+Falkirk
+Folkestone
+Fort William
+Gateshead
+Glasgow
+Glenrothes
+Gloucester
+Greenock
+Grimsby
+Guildford
+Halifax
+Harrow
+Hartlepool
+Hastings
+Hemel Hempstead
+Hereford
+High Wycombe
+Hounslow
+Huddersfield
+Ilford
+Inverness
+Ipswich
+Kilmarnock
+Kingston upon Hull
+Kingston upon Thames
+Kirkcaldy
+Lancaster
+Leeds
+Leicester
+Lichfield
+Lincoln
+Liverpool
+Livingston
+Luton
+Maidstone
+Manchester
+Mansfield
+Margate
+Middlesbrough
+Milton Keynes
+Newcastle upon Tyne
+Newport
+Norwich
+Nottingham
+Nuneaton
+Oldham
+Oxford
+Paisley
+Perth
+Plymouth
+Portsmouth
+Preston
+Ramsgate
+Reading
+Redditch
+Richmond upon Thames
+Rochdale
+Romford
+Rotherham
+Rugby
+Salford
+Salisbury
+Sheffield
+Slough
+Solihull
+South Shields
+Southampton
+Southend-on-Sea
+Southport
+St Albans
+St Andrews
+St Helens
+Stevenage
+Stirling
+Stockport
+Stoke-on-Trent
+Sunderland
+Sutton
+Swansea
+Tamworth
+Taunton
+Telford
+Torquay
+Uxbridge
+Wakefield
+Walsall
+Warrington
+Watford
+Wembley
+West Bromwich
+Westminster
+Weston-super-Mare
+Wigan
+Winchester
+Woking
+Wolverhampton
+Worcester
+Worthing
+York

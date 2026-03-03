@@ -1,0 +1,49 @@
+# Configuration Caddy pour production avec SSL automatique Let's Encrypt
+# ✅ SSL automatique activé - Caddy gère tout automatiquement
+
+{
+    # Configuration globale
+    email admin@fucknroses.com
+    # auto_https activé par défaut (pas besoin de le spécifier)
+}
+
+# Configuration pour fucknroses.com avec SSL automatique
+fucknroses.com, www.fucknroses.com {
+    # Caddy va automatiquement obtenir et renouveler les certificats Let's Encrypt
+    # Les certificats sont stockés dans /var/lib/caddy (volume Docker persistant)
+    
+    # Fichiers statiques - servis directement par Caddy (plus rapide)
+    handle_path /static/* {
+        root * /app/staticfiles
+        file_server
+    }
+    
+    # Fichiers media - servis directement par Caddy
+    handle_path /media/* {
+        root * /app/media
+        file_server
+    }
+    
+    # Tout le reste vers Django/Gunicorn
+    handle {
+        reverse_proxy 127.0.0.1:8000 {
+            header_up Host {host}
+            header_up X-Real-IP {remote}
+            header_up X-Forwarded-For {remote}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+    
+    # Compression pour optimiser les performances
+    encode gzip
+    
+    # Headers de sécurité
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        X-XSS-Protection "1; mode=block"
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.hcaptcha.com https://cdnjs.cloudflare.com https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; connect-src 'self' https://api.supabase.co https://*.supabase.co https://hcaptcha.com; frame-src 'self' https://js.hcaptcha.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;"
+    }
+}

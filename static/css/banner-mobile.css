@@ -1,0 +1,218 @@
+/* Optimisations mobiles pour la page Banner Advertising */
+
+/* Amélioration des interactions tactiles */
+@media (max-width: 768px) {
+  /* Augmentation des zones de touch */
+  .copy-btn {
+    min-height: 48px;
+    min-width: 48px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(254, 148, 211, 0.3);
+  }
+  
+  .banner-card {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Amélioration du scroll horizontal */
+  .code-block {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  
+  .code-block::-webkit-scrollbar {
+    height: 4px;
+  }
+  
+  .code-block::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+  }
+  
+  .code-block::-webkit-scrollbar-thumb {
+    background: #FE94D3;
+    border-radius: 2px;
+  }
+  
+  /* Indicateurs visuels pour le scroll */
+  .code-block::after {
+    content: "← Swipe pour voir le code complet →";
+    display: block;
+    text-align: center;
+    color: #FE94D3;
+    font-size: 10px;
+    padding: 5px;
+    background: rgba(254, 148, 211, 0.1);
+    margin-top: 10px;
+    border-radius: 5px;
+  }
+}
+
+/* Optimisations pour très petits écrans */
+@media (max-width: 320px) {
+  .hero-badge {
+    font-size: 10px;
+    padding: 4px 12px;
+  }
+  
+  .banner-size {
+    font-size: 16px;
+  }
+  
+  .banner-type {
+    font-size: 9px;
+    padding: 2px 8px;
+  }
+  
+  .code-block code {
+    font-size: 7px;
+    line-height: 1.2;
+  }
+}
+
+/* Animations d'amélioration mobile */
+@media (max-width: 768px) {
+  .banner-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .banner-card:active {
+    transform: scale(0.98);
+  }
+  
+  .copy-btn:active {
+    transform: scale(0.95);
+  }
+  
+  /* Animation pour les tips cards */
+  .tip-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .tip-card:hover {
+    transform: translateY(-3px) scale(1.02);
+  }
+}
+
+/* Styles pour les badges "Recommandé Mobile" */
+.mobile-recommended {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* Amélioration de la lisibilité sur mobile */
+@media (max-width: 480px) {
+  /* Contraste amélioré */
+  .banner-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(254, 148, 211, 0.4);
+  }
+  
+  .code-block {
+    background: #2a2a2a;
+  }
+  
+  .code-block code {
+    color: #e0e0e0;
+    font-weight: 500;
+  }
+  
+  /* Espacement amélioré */
+  .banner-card + .banner-card {
+    margin-top: 20px;
+  }
+  
+  .section-header {
+    margin-bottom: 25px;
+  }
+  
+  /* Typo mobile-friendly */
+  .section-header h2 {
+    line-height: 1.2;
+    word-break: break-word;
+  }
+  
+  .tip-card h3 {
+    line-height: 1.3;
+  }
+}
+
+/* Optimisation des images banner pour mobile */
+@media (max-width: 768px) {
+  .banner-preview img {
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
+  }
+  
+  .banner-preview img:hover {
+    transform: scale(1.05);
+  }
+}
+
+/* Mode sombre optimisé pour mobile */
+@media (max-width: 768px) and (prefers-color-scheme: dark) {
+  .banner-card {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(254, 148, 211, 0.3);
+  }
+  
+  .code-block {
+    background: #1a1a1a;
+  }
+  
+  .tip-card {
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+/* Accessibilité mobile */
+@media (max-width: 768px) {
+  /* Focus amélioré pour navigation clavier/lecteur d'écran */
+  .copy-btn:focus {
+    outline: 2px solid #FE94D3;
+    outline-offset: 2px;
+  }
+  
+  .banner-card:focus-within {
+    border-color: #FE94D3;
+    box-shadow: 0 0 0 2px rgba(254, 148, 211, 0.2);
+  }
+  
+  /* Texte plus lisible */
+  .banner-card p,
+  .tip-card p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+
+/* Performance mobile */
+@media (max-width: 768px) {
+  /* Réduction des animations pour économiser la batterie */
+  @media (prefers-reduced-motion: reduce) {
+    .banner-card,
+    .tip-card,
+    .copy-btn {
+      transition: none;
+    }
+    
+    .mobile-recommended {
+      animation: none;
+    }
+  }
+  
+  /* Images optimisées */
+  .banner-preview img {
+    image-rendering: auto;
+    image-rendering: crisp-edges;
+    image-rendering: -webkit-optimize-contrast;
+  }
+} 

@@ -1,0 +1,584 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load modular_json_translation %}
+{% load static %}
+
+{% translation_script "components/support" %}
+{% block title %}Support Center - Help & Customer Service | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* 🎧 SUPPORT STARTUP UNICORN DESIGN */
+    .support-unicorn {
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    /* ⚠️ Warning Card */
+    .warning-card {
+        background: linear-gradient(160deg, 
+            rgba(255, 87, 51, 0.12) 0%,
+            rgba(255, 51, 51, 0.20) 35%,
+            rgba(255, 87, 51, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(255, 87, 51, 0.12), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FF5733, #FF3333, #FF5733);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 24px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            0 20px 40px rgba(255, 87, 51, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        text-align: center;
+    }
+
+    .warning-card i {
+        color: #FF5733;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        display: block;
+        text-shadow: 0 4px 15px rgba(255, 87, 51, 0.4);
+        animation: warning-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes warning-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    .warning-card strong {
+        color: #FF5733;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        display: block;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .warning-card p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    /* 🎯 Hero Section */
+    .support-hero {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+
+    .support-hero h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 3rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #4eaaff 0%, #FE94D3 25%, #8C1ED6 50%, #32CD32 75%, #4eaaff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .support-hero h1::before {
+        content: '🎧';
+        position: absolute;
+        left: -4rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2.5rem;
+        animation: headset-bob 2s ease-in-out infinite;
+    }
+
+    .support-hero h1::after {
+        content: '💬';
+        position: absolute;
+        right: -4rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2.5rem;
+        animation: chat-float 3s ease-in-out infinite;
+    }
+
+    @keyframes headset-bob {
+        0%, 100% { transform: translateY(-50%) rotate(-5deg); }
+        50% { transform: translateY(-50%) rotate(5deg) scale(1.1); }
+    }
+
+    @keyframes chat-float {
+        0%, 100% { transform: translateY(-50%) scale(1); }
+        50% { transform: translateY(-50%) scale(1.2) rotate(10deg); }
+    }
+
+    .support-hero p {
+        color: rgba(254, 148, 211, 0.8);
+        font-size: 1.2rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        margin: 0;
+    }
+
+    /* 💎 Support Info Card */
+    .support-card {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.12) 0%,
+            rgba(140, 30, 214, 0.20) 35%,
+            rgba(78, 170, 255, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(254, 148, 211, 0.12), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FE94D3, #8C1ED6, #4eaaff);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 24px;
+        padding: 3rem;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            0 20px 40px rgba(254, 148, 211, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        text-align: center;
+    }
+
+    .support-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 
+            0 30px 60px rgba(254, 148, 211, 0.25),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .support-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(254, 148, 211, 0.8), transparent);
+        animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+
+    .support-card .fa-info-circle {
+        color: #4eaaff;
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        display: block;
+        text-shadow: 0 4px 15px rgba(78, 170, 255, 0.4);
+        animation: info-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes info-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    .support-card strong {
+        color: #FE94D3;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        display: block;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .support-card p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .support-card span {
+        color: rgba(255, 255, 255, 0.7) !important;
+        font-size: 0.95rem !important;
+        font-style: italic;
+        display: block;
+        margin-top: 1rem;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        border-left: 4px solid rgba(78, 170, 255, 0.5);
+    }
+
+    /* 📱 Telegram Card Premium */
+    .telegram-card {
+        background: linear-gradient(160deg, 
+            rgba(34, 158, 217, 0.15) 0%,
+            rgba(30, 150, 200, 0.20) 35%,
+            rgba(26, 140, 190, 0.10) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(34, 158, 217, 0.15), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #229ED9, #1e96c8, #4eaaff);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 24px;
+        padding: 3rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            0 20px 40px rgba(34, 158, 217, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .telegram-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 
+            0 30px 60px rgba(34, 158, 217, 0.25),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .telegram-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(34, 158, 217, 0.8), transparent);
+        animation: telegram-shimmer 2.5s ease-in-out infinite;
+    }
+
+    @keyframes telegram-shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+
+    /* 🚀 Telegram Button Premium */
+    .telegram-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        background: linear-gradient(135deg, #229ED9 0%, #1e96c8 25%, #4eaaff 75%, #229ED9 100%);
+        color: #0A080B;
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 700;
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 1.5rem 3rem;
+        border-radius: 20px;
+        text-decoration: none;
+        box-shadow: 0 15px 35px rgba(34, 158, 217, 0.4);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        margin-top: 1rem;
+    }
+
+    .telegram-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s;
+    }
+
+    .telegram-btn:hover::before {
+        left: 100%;
+    }
+
+    .telegram-btn:hover {
+        background: linear-gradient(135deg, #4eaaff 0%, #229ED9 25%, #1e96c8 75%, #4eaaff 100%);
+        transform: translateY(-4px) scale(1.05);
+        box-shadow: 0 25px 50px rgba(34, 158, 217, 0.6);
+        color: #0A080B;
+    }
+
+    .telegram-btn i {
+        font-size: 1.8rem;
+        animation: telegram-bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes telegram-bounce {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-3px) rotate(5deg); }
+    }
+
+    /* 💫 Floating Particles */
+    .support-unicorn::before {
+        content: '';
+        position: absolute;
+        top: 10%;
+        right: 10%;
+        width: 4px;
+        height: 4px;
+        background: #FE94D3;
+        border-radius: 50%;
+        box-shadow: 
+            0 0 10px #FE94D3,
+            20px 30px 0 #4eaaff,
+            40px 10px 0 #8C1ED6,
+            60px 50px 0 #32CD32,
+            80px 20px 0 #FE94D3;
+        animation: float-particles 6s ease-in-out infinite;
+    }
+
+    @keyframes float-particles {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        33% { transform: translateY(-20px) rotate(120deg); }
+        66% { transform: translateY(-10px) rotate(240deg); }
+    }
+
+    /* 📱 RESPONSIVE MOBILE DESIGN */
+    @media (max-width: 768px) {
+        /* Forcer l'affichage correct sur mobile */
+        .main-content {
+            padding: 1rem !important;
+            margin: 0 !important;
+            width: 100% !important;
+            max-width: 100vw !important;
+            overflow-x: hidden !important;
+        }
+        
+        .support-unicorn {
+            padding: 0 !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            width: 100% !important;
+            position: relative !important;
+            z-index: 1 !important;
+        }
+        
+        /* Corrections pour quand le menu mobile est ouvert */
+        body.fnr-menu-open .main-content,
+        body.fnr-menu-open .support-unicorn {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+        
+        .support-hero {
+            margin-bottom: 2rem;
+            padding-top: 1rem;
+            width: 100% !important;
+        }
+        
+        .support-hero h1 {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+        
+        .support-hero h1::before,
+        .support-hero h1::after {
+            display: none;
+        }
+        
+        .support-card,
+        .telegram-card {
+            padding: 1.5rem;
+            border-radius: 20px;
+            max-width: 100%;
+        }
+        
+        .warning-card {
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+        }
+        
+        .warning-card i {
+            font-size: 2rem;
+        }
+        
+        .warning-card strong {
+            font-size: 1.1rem;
+        }
+        
+        .warning-card p {
+            font-size: 1rem;
+        }
+        
+        .support-card .fa-info-circle {
+            font-size: 2.5rem;
+        }
+        
+        .telegram-btn {
+            padding: 1.25rem 2rem;
+            font-size: 1rem;
+            width: 100%;
+        }
+        
+        .telegram-btn i {
+            font-size: 1.5rem;
+        }
+        
+        /* Force l'affichage du contenu principal */
+        .dashboard-container,
+        .main-content {
+            display: block !important;
+            position: relative !important;
+        }
+        
+        /* Assurer que tout reste dans l'écran */
+        * {
+            box-sizing: border-box;
+        }
+        
+        .support-card,
+        .telegram-card,
+        .telegram-btn {
+            max-width: 100%;
+            word-wrap: break-word;
+        }
+        
+        /* Pas de transformation sur mobile */
+        .support-card:hover,
+        .telegram-card:hover {
+            transform: none !important;
+        }
+    }
+    
+    /* 📱 TRÈS PETITS ÉCRANS */
+    @media (max-width: 480px) {
+        .support-hero h1 {
+            font-size: 1.8rem;
+        }
+        
+        .support-card,
+        .telegram-card {
+            padding: 1.2rem;
+        }
+        
+        .telegram-btn {
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+    }
+
+    /* 🌟 Additional Enhancements */
+    .support-card:hover .fa-info-circle {
+        animation: info-spin 0.8s ease-in-out;
+    }
+
+    @keyframes info-spin {
+        0% { transform: scale(1) rotate(0deg); }
+        50% { transform: scale(1.2) rotate(180deg); }
+        100% { transform: scale(1) rotate(360deg); }
+    }
+
+    .telegram-card:hover .telegram-btn {
+        animation: telegram-glow 0.6s ease-in-out;
+    }
+
+    @keyframes telegram-glow {
+        0%, 100% { box-shadow: 0 15px 35px rgba(34, 158, 217, 0.4); }
+        50% { box-shadow: 0 20px 45px rgba(34, 158, 217, 0.8); }
+    }
+</style>
+{% translation_script "components/support" %}
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="support-unicorn" id="support-container">
+    <!-- 🎧 Hero Section -->
+    <div class="support-hero">
+        <h1><i class="fas fa-headset"></i> {% tm "support" "components/support" %}</h1>
+        <p>{% tm "need_help" "components/support" %}</p>
+    </div>
+
+    <!-- ⚠️ Warning Card -->
+    <div class="warning-card">
+        <i class="fas fa-exclamation-triangle"></i>
+        <strong>{% tm "important_notice" "components/support" %}</strong>
+        <p>{% tm "support_notice" "components/support" %}</p>
+    </div>
+
+    <!-- 💎 Support Info Card -->
+    <div class="support-card">
+        <i class="fas fa-info-circle"></i>
+        <strong>{% tm "open_ticket" "components/support" %}</strong>
+        <p>{% tm "open_ticket_description" "components/support" %}</p>
+    </div>
+
+    <!-- 📱 Telegram Contact Card -->
+    <div class="telegram-card">
+        <a href="https://t.me/Fucknroses_bot" target="_blank" rel="noopener" class="telegram-btn">
+            <i class="fab fa-telegram-plane"></i> {% tm "contact_telegram_support" "components/support" %}
+        </a>
+    </div>
+</div>
+{% translation_script "components/support" %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Gestion de l'affichage mobile avec menu ouvert
+document.addEventListener('DOMContentLoaded', function() {
+    // Observer les changements de classe sur body
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.attributeName === 'class') {
+                const body = document.body;
+                const supportContainer = document.getElementById('support-container');
+                
+                if (body.classList.contains('fnr-menu-open')) {
+                    // Menu ouvert - ajuster l'affichage
+                    if (supportContainer) {
+                        supportContainer.style.transform = 'translateX(0)';
+                        supportContainer.style.width = '100%';
+                    }
+                } else {
+                    // Menu fermé - réinitialiser
+                    if (supportContainer) {
+                        supportContainer.style.transform = '';
+                        supportContainer.style.width = '';
+                    }
+                }
+            }
+        });
+    });
+    
+    // Observer les changements sur body
+    observer.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class']
+    });
+    
+    // Forcer la fermeture du menu quand on interagit avec le support
+    const supportContainer = document.getElementById('support-container');
+    if (supportContainer) {
+        supportContainer.addEventListener('click', function() {
+            // Fermer le menu mobile si ouvert
+            document.body.classList.remove('fnr-menu-open');
+        });
+    }
+});
+</script>
+{% translation_script "components/support" %}
+{% endblock %} 

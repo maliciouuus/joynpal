@@ -1,0 +1,1827 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+{% load location_tags %}
+
+{% block title %}Premium Escort Videos - HD Gallery | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 💎 Glassmorphism Filters - Style Reviews */
+.reviews-filters {
+    background: linear-gradient(160deg, 
+        rgba(254, 148, 211, 0.15) 0%,
+        rgba(255, 105, 180, 0.18) 20%,
+        rgba(140, 30, 214, 0.25) 40%,
+        rgba(78, 170, 255, 0.12) 70%,
+        rgba(10, 8, 11, 0.95) 100%);
+    backdrop-filter: blur(25px) saturate(1.3);
+    border: 3px solid transparent;
+    background-image: 
+        linear-gradient(160deg, rgba(254, 148, 211, 0.15), rgba(10, 8, 11, 0.95)),
+        linear-gradient(45deg, #FE94D3, #FF69B4, #8C1ED6, #4eaaff, #FE94D3);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border-radius: 30px;
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+    margin: 0 auto 3rem auto;
+    max-width: 1400px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 25px 50px rgba(254, 148, 211, 0.2),
+        0 15px 35px rgba(140, 30, 214, 0.15),
+        inset 0 2px 0 rgba(255, 255, 255, 0.1);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reviews-filters:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 35px 70px rgba(254, 148, 211, 0.3),
+        0 25px 50px rgba(140, 30, 214, 0.2),
+        inset 0 2px 0 rgba(255, 255, 255, 0.15);
+}
+
+.filters-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    align-items: end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.filter-label {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-left: 0.5rem;
+}
+
+.reviews-filters select {
+    padding: 1rem 1.2rem;
+    border-radius: 16px;
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    background: rgba(20, 5, 30, 0.9);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    font-family: 'Sofia Sans Condensed', sans-serif;
+}
+
+.reviews-filters select:hover {
+    border-color: rgba(254, 148, 211, 0.6);
+    background: rgba(30, 10, 40, 0.95);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.2);
+}
+
+.reviews-filters select:focus {
+    border-color: #FE94D3;
+    background: rgba(40, 15, 50, 1);
+    box-shadow: 0 10px 30px rgba(254, 148, 211, 0.3),
+                0 0 0 4px rgba(254, 148, 211, 0.1);
+}
+
+.reviews-filters select option {
+    background: #1a0a1a;
+    color: white;
+    font-weight: 600;
+}
+
+/* Reset pour éviter les conflits avec base.html */
+.video-gallery-wrapper {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: radial-gradient(ellipse at center top, #1a0a1a 0%, #0a050a 50%, #050205 100%);
+    color: white;
+    min-height: 100vh;
+    padding-bottom: 100px;
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.video-gallery-wrapper::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ========== TITLE (Garder le design actuel) ========== */
+.video-hero {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 20px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.video-hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 20%, #8C1ED6 40%, #4eaaff 60%, #FF00FF 80%, #FE94D3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+    text-shadow: 0 8px 32px rgba(254, 148, 211, 0.4);
+    display: inline-block;
+}
+
+
+/* ========== PAGE HEADER ========== */
+.page-header {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.header-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.page-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.page-title .count {
+    font-size: 20px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.8);
+    margin-left: 10px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-input {
+    background: #1a0a1a;
+    border: 1px solid rgba(255, 0, 255, 0.2);
+    color: white;
+    padding: 12px 40px 12px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    width: 250px;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #ff00ff;
+    background: #1f1f1f;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.3),
+                0 0 25px rgba(168, 85, 247, 0.2);
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.search-icon {
+    position: absolute;
+    right: 15px;
+    color: rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+}
+
+.filter-button {
+    background: #1a0a1a;
+    border: 1px solid rgba(255, 0, 255, 0.2);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+.filter-button:hover {
+    border-color: #ff00ff;
+    background-color: #1f1f1f;
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+}
+
+.filter-button:active {
+    transform: translateY(0);
+}
+
+.filter-button::after {
+    content: '▼';
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+.filter-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.filter-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    background: #1a0a1a;
+    border: 1px solid rgba(255, 0, 255, 0.3);
+    border-radius: 8px;
+    min-width: 200px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(255, 0, 255, 0.2);
+    z-index: 100;
+    overflow: hidden;
+}
+
+.filter-menu.active {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.filter-option {
+    padding: 12px 20px;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    font-size: 14px;
+}
+
+.filter-option:hover {
+    background: #2a2a2a;
+}
+
+.filter-option.active {
+    background: linear-gradient(135deg, rgba(255, 0, 255, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%);
+    color: #ff00ff;
+    font-weight: 600;
+    box-shadow: inset 0 0 10px rgba(255, 0, 255, 0.3);
+}
+
+.sort-select {
+    background: #1a0a1a;
+    border: 1px solid rgba(255, 0, 255, 0.2);
+    color: white;
+    padding: 12px 35px 12px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='white' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    transition: all 0.3s ease;
+}
+
+.sort-select:hover {
+    border-color: #ff00ff;
+    background-color: #1f1f1f;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.2);
+}
+
+.sort-select:focus {
+    outline: none;
+    border-color: #ff00ff;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.3),
+                0 0 25px rgba(168, 85, 247, 0.2);
+}
+
+/* ========== GRID CONTAINER ========== */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 20px 40px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+    align-items: start;
+    width: 100%;
+}
+
+@media (min-width: 480px) {
+    .grid-container {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 12px;
+    }
+}
+
+@media (min-width: 768px) {
+    .grid-container {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid-container {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .grid-container {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (min-width: 1600px) {
+    .grid-container {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 24px;
+    }
+}
+
+/* ========== SKELETON LOADER ========== */
+.skeleton-card {
+    background: #1a1a1a;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    animation: skeletonPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeletonPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.skeleton-header {
+    background: #2a2a2a;
+    padding: 15px;
+    height: 70px;
+}
+
+.skeleton-thumbnail {
+    padding-top: 177.78%;
+    background: linear-gradient(90deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.5s infinite;
+}
+
+@keyframes skeletonShimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* ========== VIDEO CARD ========== */
+.video-card {
+    background: #000;
+    border-radius: 0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 0, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: cardFadeIn 0.5s ease forwards;
+    aspect-ratio: 9/16; /* Format vertical carré/portrait */
+    position: relative;
+}
+
+@keyframes cardFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.video-card:nth-child(1) { animation-delay: 0.05s; }
+.video-card:nth-child(2) { animation-delay: 0.1s; }
+.video-card:nth-child(3) { animation-delay: 0.15s; }
+.video-card:nth-child(4) { animation-delay: 0.2s; }
+.video-card:nth-child(5) { animation-delay: 0.25s; }
+.video-card:nth-child(6) { animation-delay: 0.3s; }
+
+.video-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 0, 255, 0.6);
+    box-shadow: 0 8px 24px rgba(255, 0, 255, 0.3);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #ff00ff 0%, #ff0080 50%, #a855f7 100%);
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: none;
+    flex-shrink: 0;
+    min-height: 50px;
+}
+
+.card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-name {
+    font-weight: 700;
+    color: white;
+    font-size: 14px;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+}
+
+.card-location {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+}
+
+.card-badges {
+    display: none; /* Cacher les badges pour un design plus propre */
+}
+
+.badge {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.badge-new {
+    background: linear-gradient(135deg, #ff00ff 0%, #ff0080 100%);
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+}
+
+.badge-popular {
+    background: linear-gradient(135deg, #ff0080 0%, #a855f7 100%);
+    color: white;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+.card-buttons {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.btn-profil {
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(5px);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-profil:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(1.02);
+}
+
+.btn-profil:active {
+    transform: scale(0.98);
+}
+
+.btn-play {
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    backdrop-filter: blur(5px);
+}
+
+.btn-play:hover {
+    background: rgba(0, 0, 0, 0.8);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: scale(1.02);
+}
+
+.btn-play:active {
+    transform: scale(0.98);
+}
+
+.play-icon-btn {
+    width: 0;
+    height: 0;
+    border-left: 6px solid white;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+}
+
+.card-thumbnail {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    background: #000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+}
+
+.card-thumbnail::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.video-card:hover .card-thumbnail::before {
+    opacity: 0.7;
+}
+
+.card-thumbnail img,
+.card-thumbnail video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.video-card:hover .card-thumbnail img,
+.video-card:hover .card-thumbnail video {
+    transform: scale(1.05);
+}
+
+.thumbnail-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-top-color: #ff00ff;
+    border-right-color: #a855f7;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    z-index: 2;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+}
+
+@keyframes spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.watermark {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(168, 85, 247, 0.9);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    z-index: 2;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.play-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    pointer-events: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.video-card:hover .play-overlay {
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 255, 255, 1);
+}
+
+.play-icon {
+    width: 0;
+    height: 0;
+    border-left: 18px solid #000;
+    border-top: 11px solid transparent;
+    border-bottom: 11px solid transparent;
+    margin-left: 5px;
+}
+
+.card-icons {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    display: flex;
+    gap: 6px;
+    z-index: 2;
+}
+
+.card-icon {
+    width: 24px;
+    height: 24px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+}
+
+.video-card:hover .card-icon {
+    background: rgba(0, 0, 0, 0.8);
+    transform: scale(1.05);
+}
+
+/* ========== FULLSCREEN VIEW ========== */
+.fullscreen-view {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #000;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.fullscreen-view.active {
+    display: block;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+.video-item {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.video-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+}
+
+.top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    z-index: 20;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.5), transparent);
+}
+
+.back-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.autoplay-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: white;
+    font-size: 12px;
+}
+
+.autoplay-toggle input {
+    width: 50px;
+    height: 25px;
+}
+
+.right-sidebar {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    z-index: 20;
+}
+
+.sidebar-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.sidebar-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.sidebar-btn:active {
+    transform: scale(0.9);
+}
+
+.sidebar-btn.liked {
+    color: #ff00ff;
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.8);
+}
+
+.sidebar-btn .count {
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.bottom-profile {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    z-index: 20;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.profile-avatar-small {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.profile-avatar-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-details {
+    flex: 1;
+    color: white;
+}
+
+.profile-name-full {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 3px;
+}
+
+.profile-location-full {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.btn-profile-view {
+    width: 100%;
+    background: #000;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-profile-view:hover {
+    background: #1a1a1a;
+}
+
+.btn-profile-view:active {
+    background: #333;
+}
+
+.loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 18px;
+    z-index: 10;
+}
+
+.video-container::-webkit-scrollbar {
+    display: none;
+}
+
+.video-container {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* ========== MODAL & NOTIFICATIONS ========== */
+.notification {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 255, 0, 0.9);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 25px;
+    z-index: 3000;
+    display: none;
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+}
+
+.notification.show {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.profile-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-modal.active {
+    display: flex;
+}
+
+.profile-content {
+    background: #1a1a1a;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 400px;
+    width: 90%;
+    color: white;
+    text-align: center;
+    position: relative;
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 30px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.profile-avatar-large {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 20px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #ff00ff 0%, #ff0080 50%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 5px rgba(255, 0, 255, 0.5));
+}
+
+.stat-label {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 5px;
+}
+
+/* ========== EMPTY STATE ========== */
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: rgba(255, 255, 255, 0.7);
+    position: relative;
+    margin: 60px auto;
+    width: 100%;
+    max-width: 600px;
+    z-index: 1;
+}
+
+.empty-state-icon {
+    font-size: 80px;
+    margin-bottom: 30px;
+    opacity: 0.6;
+    color: rgba(255, 0, 255, 0.3);
+    filter: drop-shadow(0 0 20px rgba(255, 0, 255, 0.3));
+}
+
+.empty-state-text {
+    font-size: 20px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ========== FILTERS POUR PAYS/VILLE ========== */
+.video-filters {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.filter-select {
+    background: #1a0a1a;
+    border: 1px solid rgba(255, 0, 255, 0.2);
+    color: white;
+    padding: 12px 35px 12px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='white' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    transition: all 0.3s ease;
+}
+
+.filter-select:hover {
+    border-color: #ff00ff;
+    background-color: #1f1f1f;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.2);
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #ff00ff;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.3),
+                0 0 25px rgba(168, 85, 247, 0.2);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="video-gallery-wrapper">
+<!-- 🎯 TITLE (Garder le design actuel) -->
+    <div class="video-hero">
+        <h1>🎥 {% tm "videos" "components/videos" "Premium Escort Videos" %}</h1>
+    </div>
+
+<!-- Page Header avec compteur -->
+<div class="page-header">
+    <div class="header-top">
+        <div class="page-title">
+            <span class="count" id="videoCount">({{ total_videos|default:0 }} {% tm "videos" "components/videos" "Videos" %})</span>
+        </div>
+    </div>
+    
+    <!-- 💎 Glassmorphism Filters - Style Reviews -->
+    <div class="reviews-filters">
+        <form method="get" class="filters-content">
+            <div class="filter-group">
+                <label class="filter-label">{% tm "country" "components/videos" "🌍 Country" %}</label>
+                <select name="country" onchange="this.form.submit()">
+                    <option value="">{% tm "all_countries" "components/videos" "All Countries" %}</option>
+                    {% for country in countries %}
+                        <option value="{{ country.id }}" {% if selected_country == country.id|stringformat:"s" %}selected{% endif %}>
+                            {% country_name country %} ({{ country.video_count|default:0 }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">{% tm "city" "components/videos" "🏙️ City" %}</label>
+                <select name="city" onchange="this.form.submit()">
+                    <option value="">{% tm "all_cities" "components/videos" "All Cities" %}</option>
+                    {% for city in cities %}
+                        <option value="{{ city.id }}" {% if selected_city == city.id|stringformat:"s" %}selected{% endif %}>
+                            {% city_name city %} ({{ city.video_count|default:0 }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+    </div>
+</div>
+    
+<!-- Main Container -->
+<div class="container" style="position: relative; min-height: 400px;">
+    <div class="grid-container" id="gridContainer">
+        {% for video in videos %}
+        <div class="video-card" data-video-id="{{ video.id }}" data-escort-id="{{ video.profile.id }}" onclick="openFullscreen({{ forloop.counter0 }})">
+            
+            <div class="card-header">
+                <div class="card-info">
+                    <div class="card-name">{{ video.profile.escort_name|upper }}</div>
+                    <div class="card-location">
+                        {{ video.profile.age }} - 
+                        {% if video.profile.location and video.profile.location.city %}
+                            {% city_name video.profile.location.city %}
+                        {% elif video.profile.location and video.profile.location.country %}
+                            {% country_name video.profile.location.country %}
+                        {% else %}
+                            {% if video.profile.location.city_name %}{{ video.profile.location.city_name }}{% else %}Unknown{% endif %}
+                        {% endif %}
+                    </div>
+                    <div class="card-badges">
+                        {% if video.profile.creator_certified %}
+                        <span class="badge badge-new">CREATOR</span>
+                        {% endif %}
+                        {% if video.profile.verified_id %}
+                        <span class="badge badge-popular">VERIFIED</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="card-buttons">
+                    {% if video.profile.slug %}
+                    <a href="{% url 'main:unicorn_escort_detail' video.profile.slug %}" class="btn-profil" onclick="event.stopPropagation();">{% tm "profil_button" "components/videos" "PROFIL" %}</a>
+                    {% else %}
+                    <a href="{% url 'main:video_gallery' %}" class="btn-profil" onclick="event.stopPropagation();">{% tm "profil_button" "components/videos" "PROFIL" %}</a>
+                    {% endif %}
+                    <button class="btn-play" onclick="event.stopPropagation(); openFullscreen({{ forloop.counter0 }});">
+                        <span class="play-icon-btn"></span> {% tm "play" "components/videos" "PLAY" %}
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-thumbnail">
+                {% if video.supabase_url %}
+                <div class="thumbnail-loading" id="loading-{{ forloop.counter0 }}"></div>
+                    <video class="video-preview" muted loop preload="metadata" playsinline>
+                        <source src="{{ video.supabase_url }}" type="video/mp4">
+                    </video>
+                {% else %}
+                <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;">▶</div>
+                {% endif %}
+                
+                <div class="watermark">ESCORT</div>
+                
+                <div class="card-icons">
+                    <div class="card-icon">❤️</div>
+                    {% if video.profile.creator_certified %}
+                    <div class="card-icon">💎</div>
+                    {% endif %}
+                    </div>
+                
+                <div class="play-overlay">
+                    <div class="play-icon"></div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        {% endfor %}
+                </div>
+                
+    <!-- Empty State (affiché seulement si pas de vidéos) -->
+    {% if not videos %}
+    <div class="empty-state" id="emptyState">
+        <div class="empty-state-icon">🔍</div>
+        <div class="empty-state-text">{% tm "no_videos_found" "components/videos" "Aucune vidéo trouvée" %}</div>
+    </div>
+    {% endif %}
+                
+    <!-- 🎯 SEO CONTENT SECTION - Contenu riche pour Google (TOUJOURS AFFICHÉ) -->
+    <section class="seo-content-section" style="max-width: 1200px; margin: 60px auto; padding: 40px; background: rgba(26, 0, 54, 0.3); border-radius: 15px;">
+        <article>
+            <h2 style="color: #FE94D3; margin-bottom: 20px; font-size: 2rem;">Premium Escort Videos - HD Video Gallery</h2>
+            
+            <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                Browse our premium escort video gallery featuring verified escorts from around the world. FuckNRoses offers authentic escort videos, HD content, and verified escort profiles. Our video gallery showcases premium escorts from major cities including Tel Aviv, Paris, Moscow, and worldwide destinations.
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Verified Escort Videos</h3>
+            <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                All escort videos in our gallery are from verified escort profiles. Each escort profile undergoes comprehensive verification to ensure authenticity and quality. Our escort directory features only verified escorts who meet our high standards for professionalism and service quality.
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Premium Escort Content</h3>
+            <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                Discover premium escort videos featuring high-class escorts from our verified escort directory. Our video gallery includes HD content from escorts in Israel, France, Russia, and worldwide. Each escort video is associated with a verified escort profile, ensuring you're viewing authentic content from professional escorts.
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Escort Directory Services</h3>
+            <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 30px;">
+                FuckNRoses is the world's leading premium escort directory, connecting clients with verified escorts worldwide. Browse our escort video gallery to discover premium escorts, view HD videos, and connect with verified escort profiles. Our escort directory offers secure booking, verified reviews, and authentic escort content.
+            </p>
+            
+            <!-- Contenu français -->
+            <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(254, 148, 211, 0.2);">
+                <h2 style="color: #FE94D3; margin-bottom: 20px; font-size: 1.8rem;">Escort Directory - Plateforme Premium de Rencontres</h2>
+                
+                <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                    FuckNRoses est la plateforme de référence pour trouver des escorts premium et vérifiés dans le monde entier. Que vous soyez de passage à Tel Aviv, Paris, Moscou ou dans toute autre grande ville, notre site d'escort directory vous permet de découvrir des professionnels du plaisir expérimentés et authentiques.
+                </p>
+                
+                <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Escorts Premium et VIP Vérifiés</h3>
+                <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                    Nous mettons en ligne des profils divers d'escort parmi lesquels vous êtes assuré de trouver celui qui vous convient parfaitement. Nos profils certifiés avec des photos non retouchées vous garantissent de faire des rencontres authentiques. Tous les membres qui s'exposent via notre site ont été vérifiés. C'est ce souci de perfection qui fait de notre site la référence en matière de site de rencontres d'escort girl ou d'escort homme.
+                </p>
+                
+                <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Des Rencontres Inoubliables Partout dans le Monde</h3>
+                <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                    Nos escorts premium et VIP font de leur raffinement leur principal avantage. Ils mettent en avant leurs talents d'accompagnateurs ainsi que leur maîtrise de la conversation. Escorté par de tels professionnels maniant l'art de la séduction avec autant d'expertise, vous êtes assuré de faire sensation où que vous alliez. Grâce à cette garantie de sécurité et de transparence, vous faites des rencontres qui correspondent parfaitement à vos attentes.
+                </p>
+                
+                <p style="color: #E0E0E0; line-height: 1.8; font-size: 0.95rem; color: rgba(255, 255, 255, 0.7);">
+                    Tous les profils sont à votre portée sur notre site d'exception. Nous sommes une plateforme de qualité qui recrute toujours des experts dans le domaine de l'accompagnement et du plaisir. Nous anticipons vos désirs et pour ce faire, nous sélectionnons avec beaucoup de soin les membres qui sont véritablement fiables et dignes de figurer sur notre portail. Les membres que vous contactez virtuellement sont semblables à leurs annonces. Lors de votre premier rendez-vous, vous êtes convaincu par l'extrême pertinence de nos choix. N'hésitez pas à vous ouvrir de toutes vos préférences à notre membre. En tant que professionnel du plaisir, il fera tout pour vous procurer ce dont vous avez envie !
+                </p>
+            </div>
+        </article>
+    </section>
+                </div>
+                
+<!-- Fullscreen View -->
+<div class="fullscreen-view" id="fullscreenView">
+    <div class="top-bar">
+        <button class="back-btn" onclick="closeFullscreen()">←</button>
+                </div>
+                
+    <div class="video-container" id="videoContainer">
+        <!-- Les vidéos seront ajoutées dynamiquement -->
+            </div>
+            
+    <div class="right-sidebar" id="rightSidebar">
+        <!-- Les boutons seront ajoutés dynamiquement -->
+                </div>
+                
+    <div class="bottom-profile" id="bottomProfile">
+        <!-- Le profil sera ajouté dynamiquement -->
+                </div>
+            </div>
+
+<!-- Notification -->
+<div class="notification" id="notification" data-text-added="{% tm 'added_to_favorites' 'components/videos' 'Added to favorites!' %}">
+    ✓ <span id="notificationText">{% tm "added_to_favorites" "components/videos" "Added to favorites!" %}</span>
+        </div>
+        
+<!-- Modal profil -->
+<div class="profile-modal" id="profileModal">
+    <div class="profile-content">
+        <button class="close-btn" onclick="closeProfile()">&times;</button>
+        <div class="profile-avatar-large">👤</div>
+        <div class="profile-name-full" id="profileName">{% tm "profile" "components/videos" "Mon Profil" %}</div>
+        <div class="profile-stats">
+            <div class="stat-item">
+                <div class="stat-number" id="favoritesCount">0</div>
+                <div class="stat-label">{% tm "favorites" "components/videos" "Favoris" %}</div>
+        </div>
+            <div class="stat-item">
+                <div class="stat-number" id="videosCount">0</div>
+                <div class="stat-label">{% tm "videos" "components/videos" "Vidéos" %}</div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<!-- End video-gallery-wrapper -->
+
+<script>
+// Configuration des vidéos depuis Django
+const videos = [
+    {% for video in videos %}
+    {
+        id: {{ video.id }},
+        url: '{{ video.supabase_url|default:""|escapejs }}',
+        thumbnail: '{% if video.profile.media_files.all %}{% for photo in video.profile.media_files.all %}{% if photo.media_type == "photo" and photo.is_primary %}{{ photo.supabase_url|default:""|escapejs }}{% endif %}{% endfor %}{% else %}{{ video.supabase_url|default:""|escapejs }}{% endif %}',
+        name: '{{ video.profile.escort_name|escapejs }}',
+        age: {{ video.profile.age|default:0 }},
+        location: '{% if video.profile.location and video.profile.location.city %}{% city_name video.profile.location.city %}{% elif video.profile.location and video.profile.location.country %}{% country_name video.profile.location.country %}{% else %}{{ video.profile.location.city_name|default:"Unknown" }}{% endif %}',
+        city: '{{ video.profile.location.city.id|default:"" }}',
+        country: '{{ video.profile.location.country.id|default:"" }}',
+        slug: '{{ video.profile.slug|default:""|escapejs }}',
+        profile_url: '{% if video.profile.slug %}{% url "main:unicorn_escort_detail" video.profile.slug %}{% else %}#{% endif %}',
+        description: '{{ video.profile.escort_name|escapejs }}',
+        likes: 0,
+        isNew: false,
+        isPopular: {% if video.profile.verified_id %}true{% else %}false{% endif %},
+        creator_certified: {% if video.profile.creator_certified %}true{% else %}false{% endif %}
+    }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+];
+
+// État
+let currentVideoIndex = 0;
+let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+let likes = JSON.parse(localStorage.getItem('likes')) || {};
+let filteredVideos = [...videos];
+
+// Traduction de la notification (récupérée depuis le template)
+const notificationText = document.getElementById('notification')?.dataset?.textAdded || 'Added to favorites!';
+
+// Initialiser
+updateVideoCount();
+
+// Mettre à jour le compteur de vidéos
+function updateVideoCount() {
+    document.getElementById('videoCount').textContent = `(${filteredVideos.length})`;
+}
+
+// Appliquer tous les filtres
+function applyFilters() {
+    let result = [...videos];
+    filteredVideos = result;
+    updateGrid();
+    updateVideoCount();
+}
+
+// Mettre à jour la grille
+function updateGrid() {
+    const container = document.getElementById('gridContainer');
+    const emptyState = document.getElementById('emptyState');
+    
+    if (filteredVideos.length === 0) {
+        // Cacher toutes les cartes
+        const cards = container.querySelectorAll('.video-card');
+        cards.forEach(card => {
+            card.style.display = 'none';
+        });
+        // Afficher le message vide (position relative pour laisser place au contenu SEO)
+        if (emptyState) {
+            emptyState.style.display = 'block';
+            emptyState.style.position = 'relative';
+            emptyState.style.top = 'auto';
+            emptyState.style.left = 'auto';
+            emptyState.style.transform = 'none';
+        }
+        return;
+    }
+    
+    // Cacher le message vide
+    if (emptyState) emptyState.style.display = 'none';
+    
+    // Filtrer les cartes visibles
+    const cards = container.querySelectorAll('.video-card');
+    let visibleCount = 0;
+    cards.forEach(card => {
+        const videoId = parseInt(card.dataset.videoId);
+        const isVisible = filteredVideos.some(v => v.id === videoId);
+        if (isVisible) {
+            card.style.display = 'flex';
+            visibleCount++;
+        } else {
+            card.style.display = 'none';
+        }
+    });
+    
+    // Si aucune carte visible, afficher le message vide (position relative pour laisser place au contenu SEO)
+    if (visibleCount === 0 && emptyState) {
+        emptyState.style.display = 'block';
+        emptyState.style.position = 'relative';
+        emptyState.style.top = 'auto';
+        emptyState.style.left = 'auto';
+        emptyState.style.transform = 'none';
+    }
+}
+
+// Filtrer par localisation (Pays/Ville)
+function filterByLocation() {
+    const countryId = document.getElementById('country-filter').value;
+    const cityId = document.getElementById('city-filter').value;
+    
+    let url = window.location.pathname + '?';
+    if (countryId) url += 'country=' + countryId + '&';
+    if (cityId) url += 'city=' + cityId;
+    
+    window.location.href = url;
+}
+
+// Ouvrir le mode plein écran
+function openFullscreen(index) {
+    currentVideoIndex = index;
+    const fullscreenView = document.getElementById('fullscreenView');
+    fullscreenView.classList.add('active');
+    
+    createFullscreenVideos();
+    loadVideo(index);
+    createSidebarControls(index);
+    createBottomProfile(index);
+    
+    document.body.style.overflow = 'hidden';
+}
+
+// Fermer le mode plein écran
+function closeFullscreen() {
+    const fullscreenView = document.getElementById('fullscreenView');
+    fullscreenView.classList.remove('active');
+    
+    document.querySelectorAll('.video-wrapper video').forEach(v => v.pause());
+    document.body.style.overflow = '';
+}
+
+// Créer les vidéos en plein écran
+function createFullscreenVideos() {
+    const container = document.getElementById('videoContainer');
+    container.innerHTML = '';
+
+    videos.forEach((videoData, index) => {
+        const videoItem = document.createElement('div');
+        videoItem.className = 'video-item';
+        videoItem.dataset.index = index;
+
+        const videoWrapper = document.createElement('div');
+        videoWrapper.className = 'video-wrapper';
+
+        const loading = document.createElement('div');
+        loading.className = 'loading';
+        loading.textContent = '{% tm "loading" "components/videos" "Chargement..." %}';
+        loading.id = `loading-fullscreen-${index}`;
+
+                const video = document.createElement('video');
+                video.src = videoData.url;
+                video.playsInline = true;
+                video.muted = false; // Son activé par défaut
+                video.loop = true;
+                video.dataset.index = index;
+
+                video.addEventListener('loadeddata', () => {
+                    loading.style.display = 'none';
+                });
+
+                video.addEventListener('click', () => {
+                    if (video.paused) {
+                        video.play();
+                    } else {
+                        video.pause();
+                    }
+                });
+
+        videoWrapper.appendChild(loading);
+        videoWrapper.appendChild(video);
+        videoItem.appendChild(videoWrapper);
+        container.appendChild(videoItem);
+    });
+
+    setupSwipeHandlers();
+}
+
+// Créer les contrôles de la sidebar
+function createSidebarControls(index) {
+    const sidebar = document.getElementById('rightSidebar');
+    const videoData = videos[index];
+    const isLiked = likes[index] || false;
+    const likeCount = videoData.likes || 0;
+
+    // Vérifier si la vidéo est en mute
+    const video = document.querySelectorAll('.video-wrapper video')[index];
+    const isMuted = video ? video.muted : false;
+    
+        sidebar.innerHTML = `
+            <button class="sidebar-btn" onclick="toggleMute(${index})" title="Muet/Son">${isMuted ? '🔇' : '🔊'}</button>
+            <button class="sidebar-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike(${index})" title="Aimer">
+                ${isLiked ? '❤️' : '🤍'}
+                <span class="count">${likeCount}</span>
+            </button>
+            <button class="sidebar-btn" onclick="scrollToVideo(${currentVideoIndex - 1})" title="Vidéo précédente">↑</button>
+            <button class="sidebar-btn" onclick="scrollToVideo(${currentVideoIndex + 1})" title="Vidéo suivante">↓</button>
+        `;
+}
+
+// Créer le profil en bas
+function createBottomProfile(index) {
+    const bottomProfile = document.getElementById('bottomProfile');
+    const videoData = videos[index];
+
+    bottomProfile.innerHTML = `
+        <div class="profile-info">
+            <div class="profile-avatar-small">
+                <img src="${videoData.thumbnail || ''}" alt="${videoData.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='👤';" width="400" height="300">
+</div>
+            <div class="profile-details">
+                <div class="profile-name-full">${videoData.name}</div>
+                <div class="profile-location-full">${videoData.age} - ${videoData.location}</div>
+            </div>
+        </div>
+        <button class="btn-profile-view" onclick="window.location.href='${videoData.profile_url || '#'}'">{% tm "view_profile" "components/videos" "VOIR MON PROFIL" %}</button>
+    `;
+}
+
+// Charger une vidéo
+function loadVideo(index) {
+    if (index < 0 || index >= videos.length) return;
+
+    const allVideos = document.querySelectorAll('.video-wrapper video');
+    allVideos.forEach(v => {
+        v.pause();
+        v.muted = false; // Activer le son pour toutes les vidéos
+    });
+
+    const currentVideo = allVideos[index];
+    if (currentVideo) {
+        currentVideo.muted = false; // Son activé par défaut
+        currentVideo.play().catch(e => console.log('Autoplay prevented'));
+    }
+
+    currentVideoIndex = index;
+    createSidebarControls(index);
+    createBottomProfile(index);
+}
+
+// Gestion du swipe amélioré
+function setupSwipeHandlers() {
+    const container = document.getElementById('videoContainer');
+    let touchStartY = 0;
+    let touchEndY = 0;
+    let isScrolling = false;
+
+    container.addEventListener('touchstart', (e) => {
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    container.addEventListener('touchmove', (e) => {
+        touchEndY = e.touches[0].clientY;
+    }, { passive: true });
+
+    container.addEventListener('touchend', () => {
+        if (isScrolling) return;
+        
+        const diff = touchStartY - touchEndY;
+        const threshold = 50;
+
+        if (Math.abs(diff) > threshold) {
+            if (diff > 0 && currentVideoIndex < videos.length - 1) {
+                scrollToVideo(currentVideoIndex + 1);
+            } else if (diff < 0 && currentVideoIndex > 0) {
+                scrollToVideo(currentVideoIndex - 1);
+            }
+        }
+    });
+
+    container.addEventListener('scroll', () => {
+        if (isScrolling) return;
+        isScrolling = true;
+
+        const scrollPosition = container.scrollTop;
+        const videoHeight = window.innerHeight;
+        const newIndex = Math.round(scrollPosition / videoHeight);
+
+        if (newIndex !== currentVideoIndex && newIndex >= 0 && newIndex < videos.length) {
+            loadVideo(newIndex);
+        }
+
+        setTimeout(() => {
+            isScrolling = false;
+        }, 100);
+    });
+
+    // Swipe avec la souris (drag)
+    let isDragging = false;
+    let startY = 0;
+
+    container.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startY = e.clientY;
+    });
+
+    container.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const diff = startY - e.clientY;
+        if (Math.abs(diff) > 50) {
+            if (diff > 0 && currentVideoIndex < videos.length - 1) {
+                scrollToVideo(currentVideoIndex + 1);
+                isDragging = false;
+            } else if (diff < 0 && currentVideoIndex > 0) {
+                scrollToVideo(currentVideoIndex - 1);
+                isDragging = false;
+            }
+        }
+    });
+
+    container.addEventListener('mouseup', () => {
+        isDragging = false;
+    });
+
+    container.addEventListener('mouseleave', () => {
+        isDragging = false;
+    });
+
+    // Touches clavier
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp' && currentVideoIndex > 0) {
+            scrollToVideo(currentVideoIndex - 1);
+        } else if (e.key === 'ArrowDown' && currentVideoIndex < videos.length - 1) {
+            scrollToVideo(currentVideoIndex + 1);
+        } else if (e.key === 'Escape') {
+            closeFullscreen();
+        }
+    });
+}
+
+// Faire défiler vers une vidéo
+function scrollToVideo(index) {
+    if (index < 0 || index >= videos.length) return;
+
+    const container = document.getElementById('videoContainer');
+    const videoHeight = window.innerHeight;
+    container.scrollTo({
+        top: index * videoHeight,
+        behavior: 'smooth'
+    });
+    loadVideo(index);
+}
+
+// Toggle mute
+function toggleMute(index) {
+    const video = document.querySelectorAll('.video-wrapper video')[index];
+    if (video) {
+        video.muted = !video.muted;
+        const btn = event.target.closest('.sidebar-btn');
+        btn.innerHTML = video.muted ? '🔇' : '🔊';
+    }
+}
+
+// Toggle like
+function toggleLike(index) {
+    const btn = event.target.closest('.sidebar-btn');
+    const isLiked = likes[index] || false;
+
+    if (isLiked) {
+        delete likes[index];
+        videos[index].likes = Math.max(0, videos[index].likes - 1);
+        btn.classList.remove('liked');
+        btn.innerHTML = '🤍<span class="count">' + videos[index].likes + '</span>';
+    } else {
+        likes[index] = true;
+        videos[index].likes = (videos[index].likes || 0) + 1;
+        btn.classList.add('liked');
+        btn.innerHTML = '❤️<span class="count">' + videos[index].likes + '</span>';
+        showNotification();
+    }
+
+    localStorage.setItem('likes', JSON.stringify(likes));
+}
+
+
+// Afficher profil
+function showProfile(index) {
+    const videoData = videos[index];
+    document.getElementById('profileName').textContent = videoData.name;
+    document.getElementById('favoritesCount').textContent = favorites.length;
+    document.getElementById('videosCount').textContent = videos.length;
+    document.getElementById('profileModal').classList.add('active');
+}
+
+// Fermer profil
+function closeProfile() {
+    document.getElementById('profileModal').classList.remove('active');
+}
+
+// Notification
+function showNotification() {
+    const notification = document.getElementById('notification');
+    const notificationTextEl = document.getElementById('notificationText');
+    if (notificationTextEl) {
+        notificationTextEl.textContent = notificationText;
+    }
+    notification.classList.add('show');
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 2000);
+}
+
+// Fermer modal en cliquant en dehors
+document.getElementById('profileModal').addEventListener('click', (e) => {
+    if (e.target.id === 'profileModal') {
+        closeProfile();
+    }
+});
+</script>
+{% endblock %} 

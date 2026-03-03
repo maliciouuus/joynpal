@@ -1,0 +1,23 @@
+{
+    "register_as_agency": "S'inscrire comme Agence",
+    "create_agency_profile": "Créez votre profil d'agence et gérez vos escortes",
+    "username": "Nom d'utilisateur",
+    "email": "Email",
+    "password": "Mot de passe",
+    "confirm_password": "Confirmer le mot de passe",
+    "create_agency_account": "CRÉER UN COMPTE AGENCE",
+    "already_have_account": "Vous avez déjà un compte ?",
+    "sign_in": "Se connecter",
+    "registration_successful": "Inscription réussie !",
+    "welcome_agency": "Bienvenue sur FuckNRoses !",
+    "check_email_verification": "Veuillez vérifier votre email pour le lien de vérification.",
+    "click_link_activate": "Cliquez sur le lien pour activer votre compte.",
+    "email_not_received": "Email non reçu ?",
+    "check_spam_folder": "Vérifiez votre dossier spam ou",
+    "reset_password": "réinitialisez votre mot de passe",
+    "to_resend_verification": "pour renvoyer la vérification.",
+    "username_placeholder": "Nom d'utilisateur",
+    "email_placeholder": "Email",
+    "password_placeholder": "Mot de passe",
+    "confirm_password_placeholder": "Confirmer le mot de passe"
+}

@@ -1,0 +1,247 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}Request Withdrawal | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<style>
+    .withdrawal-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .withdrawal-card {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.15) 0%,
+            rgba(140, 30, 214, 0.25) 35%,
+            rgba(78, 170, 255, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(254, 148, 211, 0.15), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FE94D3, #8C1ED6, #4eaaff);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 24px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 
+            0 12px 40px rgba(254, 148, 211, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .balance-display {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 16px;
+        border: 1px solid rgba(254, 148, 211, 0.2);
+    }
+
+    .balance-amount {
+        font-size: 3rem;
+        font-weight: 900;
+        color: #FE94D3;
+        margin: 0.5rem 0;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        color: rgba(254, 148, 211, 0.9);
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .form-control {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(254, 148, 211, 0.3);
+        color: #fff;
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+        width: 100%;
+        font-size: 1.2rem;
+    }
+
+    .form-control:focus {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: #FE94D3;
+        color: #fff;
+        box-shadow: 0 0 0 3px rgba(254, 148, 211, 0.2);
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border: none;
+        color: white;
+        padding: 1rem 2.5rem;
+        border-radius: 16px;
+        font-weight: 700;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+        width: 100%;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(254, 148, 211, 0.4);
+    }
+
+    .info-box {
+        background: rgba(78, 170, 255, 0.1);
+        border-left: 4px solid #4eaaff;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+    }
+
+    .info-box p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .calculation-box {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-top: 1rem;
+    }
+
+    .calculation-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid rgba(254, 148, 211, 0.1);
+    }
+
+    .calculation-row:last-child {
+        border-bottom: none;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #FE94D3;
+        margin-top: 0.5rem;
+        padding-top: 1rem;
+    }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="withdrawal-container">
+    <div class="withdrawal-card">
+        <h1 style="font-family: 'Orbitron', sans-serif; font-weight: 900; color: #FE94D3; margin-bottom: 1rem;">
+            Request Withdrawal
+        </h1>
+
+        <div class="balance-display">
+            <div style="color: rgba(254, 148, 211, 0.8); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">
+                Available Balance
+            </div>
+            <div class="balance-amount">{{ rose_credit.balance }} 🌹</div>
+        </div>
+
+        <div class="info-box">
+            <p><strong>Minimum withdrawal:</strong> {{ min_withdrawal }} Roses</p>
+            <p><strong>Conversion rate:</strong> 1 Rose = ${{ conversion_rate }}</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label class="form-label">Amount (Roses)</label>
+                <input type="number" 
+                       name="roses_amount" 
+                       class="form-control" 
+                       min="{{ min_withdrawal }}" 
+                       max="{{ max_withdrawal }}" 
+                       value="{{ min_withdrawal }}"
+                       required
+                       id="roses_amount">
+                <small style="color: rgba(255, 255, 255, 0.6); font-size: 0.85rem; margin-top: 0.5rem; display: block;">
+                    Minimum: {{ min_withdrawal }} Roses | Maximum: {{ max_withdrawal }} Roses
+                </small>
+            </div>
+
+            <div class="calculation-box" id="calculation">
+                <div class="calculation-row">
+                    <span>Roses Amount:</span>
+                    <span id="calc_roses">0</span>
+                </div>
+                <div class="calculation-row">
+                    <span>Gross Amount (USD):</span>
+                    <span id="calc_gross">$0.00</span>
+                </div>
+                <div class="calculation-row">
+                    <span>Withdrawal Fee:</span>
+                    <span id="calc_fee">$0.00</span>
+                </div>
+                <div class="calculation-row">
+                    <span>Net Amount (USD):</span>
+                    <span id="calc_net">$0.00</span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit" style="margin-top: 2rem;">
+                Request Withdrawal
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const rosesInput = document.getElementById('roses_amount');
+        const calcRoses = document.getElementById('calc_roses');
+        const calcGross = document.getElementById('calc_gross');
+        const calcFee = document.getElementById('calc_fee');
+        const calcNet = document.getElementById('calc_net');
+        
+        const conversionRate = {{ conversion_rate }};
+        const withdrawalFeePercent = 5.0; // TODO: Get from settings
+        const withdrawalFeeFixed = 2.0; // TODO: Get from settings
+        
+        function updateCalculation() {
+            const roses = parseInt(rosesInput.value) || 0;
+            
+            if (roses <= 0) {
+                calcRoses.textContent = '0';
+                calcGross.textContent = '$0.00';
+                calcFee.textContent = '$0.00';
+                calcNet.textContent = '$0.00';
+                return;
+            }
+            
+            // Calculate gross amount
+            const gross = roses * conversionRate;
+            
+            // Calculate fees
+            const feePercent = (gross * withdrawalFeePercent) / 100;
+            const totalFee = feePercent + withdrawalFeeFixed;
+            
+            // Calculate net amount
+            const net = gross - totalFee;
+            
+            // Update display
+            calcRoses.textContent = roses + ' 🌹';
+            calcGross.textContent = '$' + gross.toFixed(2);
+            calcFee.textContent = '$' + totalFee.toFixed(2);
+            calcNet.textContent = '$' + Math.max(0, net).toFixed(2);
+        }
+        
+        rosesInput.addEventListener('input', updateCalculation);
+        updateCalculation(); // Initial calculation
+    });
+</script>
+{% endblock %}
+

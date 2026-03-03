@@ -1,0 +1,21 @@
+{
+  "confirm_deletion": "⚠️ Confirmer la suppression du profil",
+  "confirm_deletion_title": "⚠️ CONFIRMER LA SUPPRESSION DU PROFIL",
+  "warning": "ATTENTION !",
+  "about_to_delete": "Vous êtes sur le point de SUPPRIMER le profil suivant :",
+  "profile_name": "Nom du profil :",
+  "photos_videos": "Photos/Vidéos :",
+  "files": "fichier(s)",
+  "reviews": "Avis :",
+  "review_s": "avis",
+  "what_will_happen": "Ce qui va se passer :",
+  "hidden_immediately": "Votre profil sera masqué immédiatement",
+  "kept_30_days": "Vos données seront conservées pendant 30 jours",
+  "restore_within_30": "Vous pouvez le restaurer en contactant le support dans les 30 jours",
+  "permanent_after_30": "Après 30 jours, toutes les données seront supprimées définitivement",
+  "understand_action": "Je comprends que cette action supprimera mon profil et toutes les données associées.",
+  "yes_delete": "Oui, supprimer mon profil",
+  "cancel_go_back": "Annuler - Retour",
+  "data_safe": "Vos données sont en sécurité. Nous conservons des sauvegardes pendant 30 jours."
+}
+

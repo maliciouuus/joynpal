@@ -1,0 +1,6213 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-10-04 18:24+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+#: templates/account/email.html:300
+msgid ""
+"We have sent an email to you for verification. Follow the link provided to "
+"finalize the signup process. If you do not see the verification email in "
+"your main inbox, check your spam folder. Please contact us if you do not "
+"receive the verification email within a few minutes."
+msgstr ""
+
+#: templates/account/email.html:309
+msgid "Check Email Settings"
+msgstr ""
+
+#: templates/account/email.html:318 templates/account/email_confirm.html:382
+#: templates/account/email_confirm_message.html:382
+msgid "Back to Login"
+msgstr ""
+
+#: templates/account/email.html:324 templates/account/email_confirm.html:388
+#: templates/account/email_confirm_message.html:388
+msgid "Didn't receive the email?"
+msgstr ""
+
+#: templates/account/email.html:324 templates/account/email_confirm.html:388
+#: templates/account/email_confirm_message.html:388
+msgid "Check your email settings"
+msgstr ""
+
+#: templates/account/email.html:325 templates/account/email_confirm.html:389
+#: templates/account/email_confirm_message.html:389
+msgid "Need help?"
+msgstr ""
+
+#: templates/account/email.html:325 templates/account/email_confirm.html:389
+#: templates/account/email_confirm_message.html:389
+msgid "Contact our support team"
+msgstr ""
+
+#: templates/account/email_confirm.html:347
+#: templates/account/email_confirm_message.html:347
+#, python-format
+msgid "Please confirm that <strong>%(email)s</strong> is your email address."
+msgstr ""
+
+#: templates/account/email_confirm.html:357
+#: templates/account/email_confirm_message.html:357
+msgid "Confirm Email"
+msgstr ""
+
+#: templates/account/email_confirm.html:363
+#: templates/account/email_confirm_message.html:363
+msgid ""
+"This confirmation link has expired or is invalid. Please request a new "
+"confirmation email."
+msgstr ""
+
+#: templates/account/email_confirm.html:372
+#: templates/account/email_confirm_message.html:372
+msgid "Request New Confirmation"
+msgstr ""
+
+#: templates/escort_wizard/basic.html:6
+#: templates/moderation/moderate_profile.html:60 main/models/escort/base.py:241
+#: main/models/escort/basic_info.py:326 main/models/escort/basic_info.py:327
+#: main/models/escort/escort_profile.py:16
+#: main/templates/escort/basic_info.html:4
+#: main/views/dashboard/escort_wizard.py:24
+msgid "Informations de base"
+msgstr ""
+
+#: templates/escort_wizard/basic.html:7
+msgid "Commençons par les informations essentielles de votre profil."
+msgstr ""
+
+#: templates/escort_wizard/contact.html:8
+msgid "Vos coordonnées"
+msgstr ""
+
+#: templates/escort_wizard/contact.html:10
+msgid "Indiquez comment les clients peuvent vous contacter."
+msgstr ""
+
+#: templates/escort_wizard/contact.html:16
+#: main/models/escort/availability.py:89 main/models/escort/choices.py:165
+#: main/templates/escort/sections/contact_display.html:12
+#: main/templates/escort/sections/contact_display.html:42
+#: main/templates/escort/sections/contact_form.html:53
+msgid "Téléphone"
+msgstr ""
+
+#: templates/escort_wizard/contact.html:32
+#: main/templates/escort/sections/contact_display.html:86
+#: main/templates/escort/sections/contact_form.html:108
+msgid "Email"
+msgstr ""
+
+#: templates/escort_wizard/contact.html:40
+#: main/models/escort/escort_profile.py:58
+#: main/views/escort/availability_views.py:73
+msgid "Disponibilités"
+msgstr ""
+
+#: templates/escort_wizard/contact.html:48
+#: main/templates/escort/sections/contact_display.html:159
+#: main/templates/escort/sections/contact_form.html:213
+msgid "Réseaux sociaux"
+msgstr ""
+
+#: templates/escort_wizard/location.html:8
+msgid "Votre localisation"
+msgstr ""
+
+#: templates/escort_wizard/location.html:10
+msgid "Indiquez où vous recevez et les zones où vous vous déplacez."
+msgstr ""
+
+#: templates/escort_wizard/location.html:16
+#: main/templates/escort/sections/location_display.html:6
+#: main/templates/escort/sections/location_form.html:25
+msgid "Localisation principale"
+msgstr ""
+
+#: templates/escort_wizard/location.html:25
+msgid "Zones de déplacement"
+msgstr ""
+
+#: templates/escort_wizard/location.html:33
+#: main/templates/escort/basic_info.html:98
+msgid "Informations complémentaires"
+msgstr ""
+
+#: templates/escort_wizard/pricing.html:8
+msgid "Vos tarifs"
+msgstr ""
+
+#: templates/escort_wizard/pricing.html:10
+msgid ""
+"Définissez vos tarifs clairement. Vous pourrez les modifier à tout moment."
+msgstr ""
+
+#: templates/escort_wizard/pricing.html:16
+msgid "Tarifs horaires"
+msgstr ""
+
+#: templates/escort_wizard/pricing.html:39
+msgid "Tarifs spéciaux"
+msgstr ""
+
+#: templates/escort_wizard/pricing.html:53 main/forms/escort/pricing.py:155
+#: main/models/escort/pricing.py:162
+#: main/templates/escort/sections/location_display.html:124
+#: main/templates/escort/sections/location_form.html:198
+msgid "Frais de déplacement"
+msgstr ""
+
+#: templates/escort_wizard/pricing.html:61
+msgid "Moyens de paiement"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:5
+msgid "Modérer"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:15
+msgid "Modération du profil"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:20
+#: main/forms/escort/verification.py:89 main/models/escort/verification.py:56
+msgid "Photos vérifiées"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:25
+msgid "ID vérifié"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:30
+msgid "Pornstar"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:40 main/forms/escort/base.py:38
+msgid "Visible"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:44
+msgid "Non visible"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:55
+msgid "Informations du profil"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:63
+msgid "Nom"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:67
+#: main/forms/escort/basic_info.py:87 main/models/escort/basic_info.py:37
+#: main/models/escort/basic_info.py:315
+#: main/templates/escort/sections/basic_info_display.html:13
+msgid "Genre"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:71
+#: main/forms/escort/basic_info.py:90 main/models/escort/basic_info.py:243
+#: main/models/escort/basic_info.py:318
+#: main/templates/escort/sections/basic_info_display.html:37
+msgid "Âge"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:75
+#: main/forms/escort/basic_info.py:89 main/models/escort/basic_info.py:235
+#: main/models/escort/basic_info.py:317
+#: main/templates/escort/sections/basic_info_display.html:28
+#: main/templates/escort/sections/verification_display.html:55
+msgid "Nationalité"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:83
+#: main/models/escort/escort_profile.py:30 main/models/escort/media.py:168
+#: main/models/escort/photos.py:177 main/models/moderation.py:142
+msgid "Photos"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:97
+msgid "Aucune photo"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:104
+#: main/models/escort/escort_profile.py:44
+#: main/views/dashboard/escort_wizard.py:26
+msgid "Services"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:112
+msgid "Aucun service"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:119
+msgid "Disponibilité"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:122 main/forms/escort/base.py:37
+#: main/models/escort/base.py:36
+#: main/templates/escort/sections/verification_admin.html:120
+#: main/templates/escort/sections/verification_history.html:16
+msgid "Statut"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:126
+#: main/models/escort/availability.py:26 main/models/escort/choices.py:78
+#: main/models/escort/location.py:76
+#: main/templates/escort/sections/availability_display.html:11
+msgid "Disponible"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:131
+#: main/templates/escort/sections/availability_display.html:15
+msgid "Non disponible"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:137
+msgid "Horaires"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:152
+msgid "File d'attente"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:168
+msgid "Aucun élément en attente"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:176
+msgid "Actions"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:184
+#: templates/moderation/stats.html:88
+msgid "Action"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:187
+msgid "Choisir une action"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:188 main/models/moderation.py:10
+msgid "Approuver"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:189
+#: templates/moderation/moderate_profile.html:286 main/models/moderation.py:11
+msgid "Rejeter"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:190 main/models/moderation.py:12
+msgid "Suspendre"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:191 main/models/moderation.py:15
+msgid "Vérifier les photos"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:192
+msgid "Vérifier l'ID"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:193
+msgid "Vérifier statut pornstar"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:194 main/models/moderation.py:18
+msgid "Avertissement"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:200
+#: templates/moderation/stats.html:136
+msgid "Raison"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:208
+msgid "Appliquer l'action"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:217
+#: main/templates/escort/sections/verification_admin.html:113
+msgid "Historique"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:231
+msgid "par"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:236
+msgid "Aucune action"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:245
+#: templates/moderation/stats.html:129 main/models/moderation.py:281
+msgid "Signalements"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:261
+msgid "Preuves"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:281
+msgid "Résoudre"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:292
+msgid "Aucun signalement"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:304
+msgid "Êtes-vous sûr de vouloir supprimer cette photo ?"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:325
+#: templates/moderation/moderate_profile.html:354
+#: main/templates/private_area/edit_profile.html:325
+#: main/templates/private_area/manage_profiles.html:537
+#: main/templates/private_area/manage_profiles.html:555
+msgid "Une erreur est survenue"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:330
+msgid "Notes de résolution :"
+msgstr ""
+
+#: templates/moderation/moderate_profile.html:361
+msgid "Êtes-vous sûr de vouloir effectuer cette action ?"
+msgstr ""
+
+#: templates/moderation/stats.html:5 templates/moderation/stats.html:13
+msgid "Statistiques de modération"
+msgstr ""
+
+#: templates/moderation/stats.html:18
+msgid "Période"
+msgstr ""
+
+#: templates/moderation/stats.html:21
+msgid "7 derniers jours"
+msgstr ""
+
+#: templates/moderation/stats.html:24
+msgid "30 derniers jours"
+msgstr ""
+
+#: templates/moderation/stats.html:27
+msgid "12 derniers mois"
+msgstr ""
+
+#: templates/moderation/stats.html:38
+msgid "Par modérateur"
+msgstr ""
+
+#: templates/moderation/stats.html:45
+msgid "Modérateur"
+msgstr ""
+
+#: templates/moderation/stats.html:46 templates/moderation/stats.html:137
+#: main/templates/private_area/manage_profiles.html:28
+msgid "Total"
+msgstr ""
+
+#: templates/moderation/stats.html:47
+msgid "Approuvés"
+msgstr ""
+
+#: templates/moderation/stats.html:48 templates/moderation/stats.html:139
+msgid "Rejetés"
+msgstr ""
+
+#: templates/moderation/stats.html:49
+msgid "Suspendus"
+msgstr ""
+
+#: templates/moderation/stats.html:50
+msgid "Vérifiés"
+msgstr ""
+
+#: templates/moderation/stats.html:66 templates/moderation/stats.html:114
+#: templates/moderation/stats.html:166
+msgid "Aucune donnée"
+msgstr ""
+
+#: templates/moderation/stats.html:81
+msgid "Par type d'action"
+msgstr ""
+
+#: templates/moderation/stats.html:89
+msgid "Nombre"
+msgstr ""
+
+#: templates/moderation/stats.html:90 main/models/escort/pricing.py:175
+msgid "Pourcentage"
+msgstr ""
+
+#: templates/moderation/stats.html:138
+msgid "Résolus"
+msgstr ""
+
+#: templates/moderation/stats.html:140
+msgid "Taux de résolution"
+msgstr ""
+
+#: templates/private_area/manage_profiles.html:8
+msgid "Gérer les profils"
+msgstr ""
+
+#: templates/private_area/manage_profiles.html:11
+msgid "Créer mon profil"
+msgstr ""
+
+#: templates/private_area/manage_profiles.html:15
+msgid "Ajouter une escort"
+msgstr ""
+
+#: templates/private_area/manage_profiles.html:33
+#: main/templates/private_area/edit_profile.html:88
+msgid "Modifier"
+msgstr ""
+
+#: templates/private_area/manage_profiles.html:36
+#: main/templates/escort/sections/photos_grid.html:52
+#: main/templates/private_area/manage_profiles.html:184
+msgid "Supprimer"
+msgstr ""
+
+#: templates/private_area/manage_profiles.html:61
+#: templates/private_area/manage_profiles.html:71
+msgid "Bienvenue !"
+msgstr ""
+
+#: templates/private_area/manage_profiles.html:62
+msgid "Vous n'avez pas encore créé votre profil d'escort."
+msgstr ""
+
+#: templates/private_area/manage_profiles.html:65
+msgid "Pour commencer à recevoir des clients, "
+msgstr ""
+
+#: templates/private_area/manage_profiles.html:66
+msgid "Commencez ici !"
+msgstr ""
+
+#: templates/private_area/manage_profiles.html:72
+msgid "Vous n'avez pas encore ajouté d'escorts à votre agence."
+msgstr ""
+
+#: templates/private_area/manage_profiles.html:75
+msgid "Pour commencer à gérer vos escorts, "
+msgstr ""
+
+#: templates/private_area/manage_profiles.html:76
+msgid "Ajoutez votre première escort !"
+msgstr ""
+
+#: templates/private_area/my_fans.html:5 templates/private_area/my_fans.html:10
+msgid "My Fans"
+msgstr ""
+
+#: templates/private_area/my_fans.html:11
+msgid "People who have added you to their favorites"
+msgstr ""
+
+#: templates/private_area/my_fans.html:20
+msgid "Total Fans"
+msgstr ""
+
+#: templates/private_area/my_fans.html:39
+msgid "Member since"
+msgstr ""
+
+#: templates/private_area/my_fans.html:46
+msgid "No Fans Yet"
+msgstr ""
+
+#: templates/private_area/my_fans.html:47
+msgid "Keep building your profile and interacting with members to gain fans!"
+msgstr ""
+
+#: templates/private_area/my_fans.html:57
+msgid "First"
+msgstr ""
+
+#: templates/private_area/my_fans.html:58
+msgid "Previous"
+msgstr ""
+
+#: templates/private_area/my_fans.html:64
+msgid "Next"
+msgstr ""
+
+#: templates/private_area/my_fans.html:65
+msgid "Last"
+msgstr ""
+
+#: templates/widgets/multiple_image_input.html:6
+msgid "Déposez vos photos ici ou"
+msgstr ""
+
+#: templates/widgets/multiple_image_input.html:6
+#: templates/widgets/multiple_video_input.html:6
+msgid "parcourez"
+msgstr ""
+
+#: templates/widgets/multiple_image_input.html:7
+msgid "JPG, PNG ou WebP • Max 10MB par photo • 20 photos max"
+msgstr ""
+
+#: templates/widgets/multiple_image_input.html:15
+#: templates/widgets/multiple_video_input.html:15
+msgid "Requis"
+msgstr ""
+
+#: templates/widgets/multiple_video_input.html:6
+msgid "Déposez vos vidéos ici ou"
+msgstr ""
+
+#: templates/widgets/multiple_video_input.html:7
+msgid "MP4 ou WebM • Max 100MB par vidéo • 5 vidéos max"
+msgstr ""
+
+#: main/forms/agency.py:31 main/forms/agency.py:114
+msgid "Nom de l'agence"
+msgstr ""
+
+#: main/forms/agency.py:37 main/forms/agency.py:120
+msgid "Description de votre agence"
+msgstr ""
+
+#: main/forms/agency.py:41
+msgid "Site web (optionnel)"
+msgstr ""
+
+#: main/forms/agency.py:45 main/forms/agency.py:124 main/forms/blacklist.py:13
+#: main/forms/blacklist.py:17 main/forms/escort/contact.py:19
+#: main/models/blacklist.py:14 main/models/escort/contact.py:89
+#: main/models/escort/contact.py:277 main/models/user_profile.py:33
+msgid "Numéro de téléphone"
+msgstr ""
+
+#: main/forms/agency.py:50
+msgid "Numéro WhatsApp (optionnel)"
+msgstr ""
+
+#: main/forms/agency.py:54
+msgid "Nom d'utilisateur Telegram (optionnel)"
+msgstr ""
+
+#: main/forms/agency.py:66
+msgid "Adresse"
+msgstr ""
+
+#: main/forms/agency.py:80 main/forms/agency.py:138
+msgid "Horaires d'ouverture"
+msgstr ""
+
+#: main/forms/auth.py:16
+msgid "Email ou nom d'utilisateur"
+msgstr ""
+
+#: main/forms/auth.py:20
+msgid "Mot de passe"
+msgstr ""
+
+#: main/forms/auth.py:36 main/models/user_profile.py:17
+msgid "Membre"
+msgstr ""
+
+#: main/forms/auth.py:37 main/models/reviews.py:13
+#: main/models/user_profile.py:18
+msgid "Escort"
+msgstr ""
+
+#: main/forms/auth.py:38 main/models/user_profile.py:19
+msgid "Agence"
+msgstr ""
+
+#: main/forms/auth.py:44 main/models/user_profile.py:25
+msgid "Type de compte"
+msgstr ""
+
+#: main/forms/auth.py:45
+msgid "Choisissez le type de compte que vous souhaitez créer"
+msgstr ""
+
+#: main/forms/auth.py:50
+msgid "J'accepte les conditions d'utilisation"
+msgstr ""
+
+#: main/forms/auth.py:59
+msgid "Je confirme avoir plus de 18 ans"
+msgstr ""
+
+#: main/forms/auth.py:72
+msgid "Votre adresse email"
+msgstr ""
+
+#: main/forms/auth.py:78
+msgid "Choisissez un nom d'utilisateur"
+msgstr ""
+
+#: main/forms/auth.py:84
+msgid "Choisissez un mot de passe"
+msgstr ""
+
+#: main/forms/auth.py:90
+msgid "Confirmez le mot de passe"
+msgstr ""
+
+#: main/forms/blacklist.py:14 main/forms/escort/contact.py:110
+#: main/models/escort/contact.py:90
+msgid "Format international (ex: +33612345678)"
+msgstr ""
+
+#: main/forms/blacklist.py:27
+msgid "Maximum 3 photos"
+msgstr ""
+
+#: main/forms/blacklist.py:29 main/models/blacklist.py:41
+msgid "Photos de preuve"
+msgstr ""
+
+#: main/forms/blacklist.py:30
+msgid "Ajoutez des captures d'écran ou autres preuves (max 3)"
+msgstr ""
+
+#: main/forms/blacklist.py:45 main/models/blacklist.py:20
+msgid "Décrivez l'incident ou la raison du blacklist"
+msgstr ""
+
+#: main/forms/blacklist.py:68
+msgid ""
+"Décochez cette case si vous ne voulez pas que ce signalement soit visible "
+"par les autres utilisateurs"
+msgstr ""
+
+#: main/forms/blacklist.py:76
+msgid "Le message doit faire au moins 20 caractères"
+msgstr ""
+
+#: main/forms/blacklist.py:85
+msgid "Vous ne pouvez pas uploader plus de 3 photos"
+msgstr ""
+
+#: main/forms/escort/appearance.py:83
+msgid "Votre taille en centimètres"
+msgstr ""
+
+#: main/forms/escort/appearance.py:84
+msgid "Votre poids en kilogrammes"
+msgstr ""
+
+#: main/forms/escort/appearance.py:88 main/models/escort/appearance.py:26
+#: main/models/escort/appearance.py:179
+msgid "Couleur de cheveux"
+msgstr ""
+
+#: main/forms/escort/appearance.py:89
+msgid "Longueur de cheveux"
+msgstr ""
+
+#: main/forms/escort/appearance.py:90 main/models/escort/appearance.py:50
+#: main/models/escort/appearance.py:181
+msgid "Couleur des yeux"
+msgstr ""
+
+#: main/forms/escort/appearance.py:91 main/models/escort/appearance.py:182
+#: main/templates/escort/appearance.html:194
+#: main/templates/escort/sections/appearance_display.html:11
+msgid "Taille"
+msgstr ""
+
+#: main/forms/escort/appearance.py:92 main/models/escort/appearance.py:183
+#: main/templates/escort/appearance.html:200
+#: main/templates/escort/sections/appearance_display.html:17
+msgid "Poids"
+msgstr ""
+
+#: main/forms/escort/appearance.py:93 main/models/escort/appearance.py:82
+#: main/models/escort/appearance.py:184
+msgid "Taille de vêtements"
+msgstr ""
+
+#: main/forms/escort/appearance.py:94 main/models/escort/appearance.py:92
+#: main/models/escort/appearance.py:185
+#: main/templates/escort/appearance.html:111
+#: main/templates/escort/appearance.html:234
+#: main/templates/escort/sections/appearance_display.html:79
+msgid "Poitrine"
+msgstr ""
+
+#: main/forms/escort/appearance.py:95 main/models/escort/appearance.py:107
+#: main/models/escort/appearance.py:186
+msgid "Bonnet"
+msgstr ""
+
+#: main/forms/escort/appearance.py:96
+msgid "Pilosité intime"
+msgstr ""
+
+#: main/forms/escort/appearance.py:97 main/models/escort/appearance.py:130
+#: main/templates/escort/sections/appearance_display.html:117
+msgid "Tatouages"
+msgstr ""
+
+#: main/forms/escort/appearance.py:98 main/models/escort/appearance.py:140
+#: main/templates/escort/sections/appearance_display.html:130
+msgid "Piercings"
+msgstr ""
+
+#: main/forms/escort/appearance.py:99
+msgid "Type de corps"
+msgstr ""
+
+#: main/forms/escort/appearance.py:100
+msgid "Teint de peau"
+msgstr ""
+
+#: main/forms/escort/appearance.py:101
+msgid "Tour de poitrine"
+msgstr ""
+
+#: main/forms/escort/appearance.py:102
+msgid "Tour de taille"
+msgstr ""
+
+#: main/forms/escort/appearance.py:103
+msgid "Tour de hanches"
+msgstr ""
+
+#: main/forms/escort/appearance.py:104
+#: main/templates/escort/sections/appearance_display.html:39
+msgid "Pointure"
+msgstr ""
+
+#: main/forms/escort/base.py:32
+msgid "État actuel de votre profil"
+msgstr ""
+
+#: main/forms/escort/base.py:33
+msgid "Rendre votre profil visible aux visiteurs"
+msgstr ""
+
+#: main/forms/escort/basic_info.py:31
+msgid "Votre nom d'artiste"
+msgstr ""
+
+#: main/forms/escort/basic_info.py:37
+msgid "Parlez de vous, votre personnalité, vos passions..."
+msgstr ""
+
+#: main/forms/escort/basic_info.py:72
+msgid "https://votre-site.com"
+msgstr ""
+
+#: main/forms/escort/basic_info.py:78 main/models/escort/basic_info.py:20
+msgid "Le nom sous lequel vous souhaitez apparaître"
+msgstr ""
+
+#: main/forms/escort/basic_info.py:79
+msgid "Une description détaillée de votre personnalité, vos intérêts..."
+msgstr ""
+
+#: main/forms/escort/basic_info.py:80 main/forms/escort/verification_form.py:91
+msgid "Vous devez avoir au moins 18 ans"
+msgstr ""
+
+#: main/forms/escort/basic_info.py:81 main/models/escort/basic_info.py:283
+msgid "Votre site web personnel (doit inclure notre bannière)"
+msgstr ""
+
+#: main/forms/escort/basic_info.py:85 main/models/escort/basic_info.py:19
+#: main/models/escort/basic_info.py:314
+msgid "Nom d'artiste"
+msgstr ""
+
+#: main/forms/escort/basic_info.py:86 main/models/escort/basic_info.py:25
+#: main/templates/escort/sections/basic_info_display.html:44
+msgid "À propos de moi"
+msgstr ""
+
+#: main/forms/escort/basic_info.py:88 main/models/escort/basic_info.py:52
+#: main/models/escort/basic_info.py:316
+#: main/templates/escort/sections/basic_info_display.html:22
+msgid "Ethnicité"
+msgstr ""
+
+#: main/forms/escort/basic_info.py:91 main/models/escort/basic_info.py:255
+msgid "Fumeur/se"
+msgstr ""
+
+#: main/forms/escort/basic_info.py:92 main/models/escort/basic_info.py:266
+msgid "Consommation d'alcool"
+msgstr ""
+
+#: main/forms/escort/basic_info.py:93 main/models/escort/basic_info.py:277
+#: main/templates/escort/sections/basic_info_display.html:63
+msgid "Orientation sexuelle"
+msgstr ""
+
+#: main/forms/escort/basic_info.py:94 main/models/user_profile.py:39
+msgid "Site web"
+msgstr ""
+
+#: main/forms/escort/contact.py:16
+msgid "Votre numéro de téléphone"
+msgstr ""
+
+#: main/forms/escort/contact.py:40
+msgid "Votre nom d'utilisateur Telegram"
+msgstr ""
+
+#: main/forms/escort/contact.py:53
+msgid "Votre ID Line"
+msgstr ""
+
+#: main/forms/escort/contact.py:62
+msgid "Votre ID WeChat"
+msgstr ""
+
+#: main/forms/escort/contact.py:71 main/models/escort/contact.py:159
+msgid "Votre nom d'utilisateur Snapchat"
+msgstr ""
+
+#: main/forms/escort/contact.py:88
+msgid "Notes spéciales pour le contact"
+msgstr ""
+
+#: main/forms/escort/contact.py:93 main/models/escort/contact.py:83
+msgid "Indicatif téléphonique"
+msgstr ""
+
+#: main/forms/escort/contact.py:94 main/models/escort/contact.py:96
+msgid "WhatsApp"
+msgstr ""
+
+#: main/forms/escort/contact.py:95 main/models/escort/contact.py:102
+msgid "Telegram"
+msgstr ""
+
+#: main/forms/escort/contact.py:96
+msgid "ID Telegram"
+msgstr ""
+
+#: main/forms/escort/contact.py:97 main/models/escort/contact.py:116
+msgid "Viber"
+msgstr ""
+
+#: main/forms/escort/contact.py:98
+msgid "Line"
+msgstr ""
+
+#: main/forms/escort/contact.py:99
+msgid "ID Line"
+msgstr ""
+
+#: main/forms/escort/contact.py:100 main/models/escort/contact.py:136
+msgid "WeChat"
+msgstr ""
+
+#: main/forms/escort/contact.py:101
+msgid "ID WeChat"
+msgstr ""
+
+#: main/forms/escort/contact.py:102 main/models/escort/contact.py:150
+msgid "Snapchat"
+msgstr ""
+
+#: main/forms/escort/contact.py:103
+msgid "ID Snapchat"
+msgstr ""
+
+#: main/forms/escort/contact.py:104 main/models/escort/contact.py:172
+msgid "Préférence de contact"
+msgstr ""
+
+#: main/forms/escort/contact.py:105 main/models/escort/contact.py:178
+#: main/models/escort/contact.py:289
+msgid "Horaires de contact personnalisés"
+msgstr ""
+
+#: main/forms/escort/contact.py:106 main/models/escort/availability.py:95
+#: main/models/escort/contact.py:193
+#: main/templates/escort/sections/availability_display.html:110
+msgid "Méthode de contact préférée"
+msgstr ""
+
+#: main/forms/escort/contact.py:107
+msgid "Notes spéciales"
+msgstr ""
+
+#: main/forms/escort/contact.py:111 main/models/escort/contact.py:111
+msgid "Votre nom d'utilisateur Telegram (sans le @)"
+msgstr ""
+
+#: main/forms/escort/contact.py:112
+msgid "Quand préférez-vous être contacté(e) ?"
+msgstr ""
+
+#: main/forms/escort/contact.py:113
+msgid "Par quel moyen préférez-vous être contacté(e) ?"
+msgstr ""
+
+#: main/forms/escort/contact.py:114
+msgid "Instructions spéciales pour vous contacter"
+msgstr ""
+
+#: main/forms/escort/contact.py:123
+msgid "Veuillez renseigner votre ID Telegram"
+msgstr ""
+
+#: main/forms/escort/contact.py:126
+msgid "Veuillez renseigner votre ID Line"
+msgstr ""
+
+#: main/forms/escort/contact.py:129
+msgid "Veuillez renseigner votre ID WeChat"
+msgstr ""
+
+#: main/forms/escort/contact.py:132
+msgid "Veuillez renseigner votre ID Snapchat"
+msgstr ""
+
+#: main/forms/escort/contact.py:136
+msgid "Veuillez définir vos horaires de contact"
+msgstr ""
+
+#: main/forms/escort/creator.py:22
+msgid "Votre nom d'utilisateur OnlyFans"
+msgstr ""
+
+#: main/forms/escort/creator.py:27
+msgid "https://onlyfans.com/votre-nom"
+msgstr ""
+
+#: main/forms/escort/creator.py:53
+msgid "Votre nom d'utilisateur MYM"
+msgstr ""
+
+#: main/forms/escort/creator.py:58
+msgid "https://mym.fans/votre-nom"
+msgstr ""
+
+#: main/forms/escort/creator.py:84
+msgid "URL de la preuve de vérification"
+msgstr ""
+
+#: main/forms/escort/creator.py:92 main/models/escort/creator.py:39
+msgid "Statut de créateur"
+msgstr ""
+
+#: main/forms/escort/creator.py:93 main/models/escort/creator.py:52
+#: main/models/escort/creator.py:294
+msgid "Nom d'utilisateur OnlyFans"
+msgstr ""
+
+#: main/forms/escort/creator.py:94 main/models/escort/creator.py:64
+msgid "URL OnlyFans"
+msgstr ""
+
+#: main/forms/escort/creator.py:95 main/models/escort/creator.py:75
+msgid "Abonnés OnlyFans"
+msgstr ""
+
+#: main/forms/escort/creator.py:96 main/models/escort/creator.py:81
+msgid "Posts OnlyFans"
+msgstr ""
+
+#: main/forms/escort/creator.py:97 main/models/escort/creator.py:87
+msgid "Likes OnlyFans"
+msgstr ""
+
+#: main/forms/escort/creator.py:98 main/models/escort/creator.py:96
+#: main/models/escort/creator.py:296
+msgid "Prix OnlyFans"
+msgstr ""
+
+#: main/forms/escort/creator.py:99 main/models/escort/creator.py:104
+#: main/models/escort/creator.py:303
+msgid "Nom d'utilisateur MYM"
+msgstr ""
+
+#: main/forms/escort/creator.py:100 main/models/escort/creator.py:116
+msgid "URL MYM"
+msgstr ""
+
+#: main/forms/escort/creator.py:101 main/models/escort/creator.py:127
+msgid "Abonnés MYM"
+msgstr ""
+
+#: main/forms/escort/creator.py:102 main/models/escort/creator.py:133
+msgid "Posts MYM"
+msgstr ""
+
+#: main/forms/escort/creator.py:103 main/models/escort/creator.py:139
+msgid "Likes MYM"
+msgstr ""
+
+#: main/forms/escort/creator.py:104 main/models/escort/creator.py:148
+#: main/models/escort/creator.py:305
+msgid "Prix MYM"
+msgstr ""
+
+#: main/forms/escort/creator.py:105 main/models/escort/creator.py:179
+msgid "Preuve de vérification"
+msgstr ""
+
+#: main/forms/escort/creator.py:106
+msgid "Liens Pornstar"
+msgstr ""
+
+#: main/forms/escort/creator.py:109
+msgid "Votre nom d'utilisateur OnlyFans (sans le @)"
+msgstr ""
+
+#: main/forms/escort/creator.py:110
+msgid "L'URL complète de votre profil OnlyFans"
+msgstr ""
+
+#: main/forms/escort/creator.py:111
+msgid "Votre nom d'utilisateur MYM (sans le @)"
+msgstr ""
+
+#: main/forms/escort/creator.py:112
+msgid "L'URL complète de votre profil MYM"
+msgstr ""
+
+#: main/forms/escort/creator.py:113
+msgid ""
+"Une photo/vidéo prouvant que vous êtes bien le/la propriétaire des comptes"
+msgstr ""
+
+#: main/forms/escort/creator.py:114
+msgid "Liens vers vos profils sur les sites pour adultes"
+msgstr ""
+
+#: main/forms/escort/creator.py:124 main/models/escort/creator.py:237
+msgid "L'URL doit être une URL OnlyFans valide"
+msgstr ""
+
+#: main/forms/escort/creator.py:127 main/forms/escort/creator.py:135
+msgid "Le nom d'utilisateur est requis avec l'URL"
+msgstr ""
+
+#: main/forms/escort/creator.py:132 main/models/escort/creator.py:244
+msgid "L'URL doit être une URL MYM valide"
+msgstr ""
+
+#: main/forms/escort/creator.py:139 main/models/escort/creator.py:231
+msgid "Au moins une plateforme (OnlyFans ou MYM) doit être configurée"
+msgstr ""
+
+#: main/forms/escort/location.py:19 main/models/escort/location.py:24
+#: main/models/escort/location.py:181
+#: main/templates/escort/sections/location_display.html:11
+msgid "Pays"
+msgstr ""
+
+#: main/forms/escort/location.py:29 main/models/escort/location.py:33
+#: main/models/escort/location.py:183
+#: main/templates/escort/sections/location_display.html:17
+msgid "Ville"
+msgstr ""
+
+#: main/forms/escort/location.py:39 main/models/escort/location.py:40
+#: main/templates/escort/sections/location_display.html:23
+msgid "Quartiers"
+msgstr ""
+
+#: main/forms/escort/location.py:49 main/models/escort/location.py:62
+msgid "Villes de déplacement"
+msgstr ""
+
+#: main/forms/escort/location.py:59 main/models/escort/location.py:70
+msgid "Pays de déplacement"
+msgstr ""
+
+#: main/forms/escort/location.py:69
+msgid "Votre adresse complète (non publique)"
+msgstr ""
+
+#: main/forms/escort/location.py:75
+msgid "Détails d'accès (ex: code porte, étage)"
+msgstr ""
+
+#: main/forms/escort/location.py:105 main/models/escort/location.py:47
+#: main/models/escort/location.py:191
+msgid "Adresse de rendez-vous"
+msgstr ""
+
+#: main/forms/escort/location.py:106 main/models/escort/location.py:53
+msgid "Détails d'accès"
+msgstr ""
+
+#: main/forms/escort/location.py:107 main/models/escort/location.py:85
+#: main/templates/escort/sections/availability_display.html:6
+#: main/templates/escort/sections/availability_form.html:25
+msgid "Statut de disponibilité"
+msgstr ""
+
+#: main/forms/escort/location.py:108 main/forms/escort/services.py:122
+#: main/models/escort/location.py:90 main/models/escort/services.py:75
+msgid "Disponible maintenant"
+msgstr ""
+
+#: main/forms/escort/location.py:109 main/forms/escort/services.py:123
+#: main/models/escort/availability.py:39 main/models/escort/location.py:97
+#: main/models/escort/services.py:82
+msgid "Prochaine disponibilité"
+msgstr ""
+
+#: main/forms/escort/location.py:110 main/models/escort/location.py:104
+msgid "En vacances jusqu'au"
+msgstr ""
+
+#: main/forms/escort/location.py:111 main/forms/escort/services.py:120
+#: main/models/escort/availability.py:64 main/models/escort/location.py:121
+#: main/models/escort/location.py:185 main/models/escort/services.py:61
+msgid "Jours de travail"
+msgstr ""
+
+#: main/forms/escort/location.py:112 main/forms/escort/services.py:121
+#: main/models/escort/location.py:128 main/models/escort/location.py:187
+#: main/models/escort/services.py:68 main/models/escort/services.py:198
+#: main/templates/escort/sections/availability_display.html:52
+#: main/templates/escort/sections/availability_form.html:103
+msgid "Horaires de travail"
+msgstr ""
+
+#: main/forms/escort/location.py:115
+msgid ""
+"Cette adresse n'est pas publique, elle sera envoyée uniquement aux clients "
+"confirmés."
+msgstr ""
+
+#: main/forms/escort/location.py:116
+msgid "Instructions pour accéder à votre lieu de rendez-vous."
+msgstr ""
+
+#: main/forms/escort/location.py:117
+msgid "Sélectionnez les villes où vous acceptez de vous déplacer."
+msgstr ""
+
+#: main/forms/escort/location.py:118
+msgid "Sélectionnez les pays où vous acceptez de vous déplacer."
+msgstr ""
+
+#: main/forms/escort/location.py:150
+msgid "Veuillez indiquer la date de retour de vacances"
+msgstr ""
+
+#: main/forms/escort/location.py:154 main/forms/escort/services.py:146
+msgid "Ne peut pas être défini si vous êtes disponible maintenant"
+msgstr ""
+
+#: main/forms/escort/media.py:19
+msgid "Ajouter des photos"
+msgstr ""
+
+#: main/forms/escort/media.py:37 main/models/escort/media.py:116
+msgid "Photo principale"
+msgstr ""
+
+#: main/forms/escort/media.py:38 main/forms/escort/media.py:83
+#: main/models/escort/media.py:128 main/models/escort/media.py:244
+msgid "Ordre d'affichage"
+msgstr ""
+
+#: main/forms/escort/media.py:41
+msgid "Formats acceptés : JPG, PNG, WebP. Max 10MB par photo."
+msgstr ""
+
+#: main/forms/escort/media.py:42
+msgid "Cette photo sera affichée en premier et utilisée comme miniature."
+msgstr ""
+
+#: main/forms/escort/media.py:56
+msgid "Ajouter des vidéos"
+msgstr ""
+
+#: main/forms/escort/media.py:65 main/models/escort/media.py:221
+msgid "Titre de la vidéo"
+msgstr ""
+
+#: main/forms/escort/media.py:71 main/models/escort/media.py:228
+msgid "Description de la vidéo"
+msgstr ""
+
+#: main/forms/escort/media.py:81 main/models/escort/media.py:220
+msgid "Titre"
+msgstr ""
+
+#: main/forms/escort/media.py:82 main/models/blacklist.py:19
+#: main/models/escort/media.py:227
+msgid "Description"
+msgstr ""
+
+#: main/forms/escort/media.py:86
+msgid "Formats acceptés : MP4, WebM. Max 100MB par vidéo."
+msgstr ""
+
+#: main/forms/escort/media.py:87
+msgid "Un titre accrocheur pour votre vidéo."
+msgstr ""
+
+#: main/forms/escort/media.py:88
+msgid "Décrivez le contenu de votre vidéo."
+msgstr ""
+
+#: main/forms/escort/media.py:96
+msgid "La vidéo ne doit pas dépasser 100MB"
+msgstr ""
+
+#: main/forms/escort/media_form.py:20
+msgid "Laissez vide pour utiliser le nom d'escort"
+msgstr ""
+
+#: main/forms/escort/media_form.py:40
+msgid "Sélectionnez une ou plusieurs photos"
+msgstr ""
+
+#: main/forms/escort/media_form.py:47
+msgid "Sélectionnez une photo principale"
+msgstr ""
+
+#: main/forms/escort/media_form.py:59
+msgid "Sélectionnez une ou plusieurs vidéos"
+msgstr ""
+
+#: main/forms/escort/media_form.py:78
+msgid "Les photos ne doivent pas dépasser 10MB"
+msgstr ""
+
+#: main/forms/escort/media_form.py:82
+msgid "Le fichier doit être une image"
+msgstr ""
+
+#: main/forms/escort/media_form.py:92
+msgid "Les vidéos ne doivent pas dépasser 100MB"
+msgstr ""
+
+#: main/forms/escort/media_form.py:96
+msgid "Le fichier doit être une vidéo"
+msgstr ""
+
+#: main/forms/escort/pricing.py:138 main/models/escort/pricing.py:28
+msgid "Devise principale"
+msgstr ""
+
+#: main/forms/escort/pricing.py:139 main/models/escort/pricing.py:36
+msgid "Tarif Incall 30 min"
+msgstr ""
+
+#: main/forms/escort/pricing.py:140 main/models/escort/pricing.py:42
+msgid "Tarif Incall 1 heure"
+msgstr ""
+
+#: main/forms/escort/pricing.py:141 main/models/escort/pricing.py:50
+msgid "Tarif Incall 2 heures"
+msgstr ""
+
+#: main/forms/escort/pricing.py:142 main/models/escort/pricing.py:58
+msgid "Tarif Incall 3 heures"
+msgstr ""
+
+#: main/forms/escort/pricing.py:143 main/models/escort/pricing.py:66
+msgid "Tarif Incall heure supplémentaire"
+msgstr ""
+
+#: main/forms/escort/pricing.py:144 main/models/escort/pricing.py:74
+msgid "Tarif Incall nuit"
+msgstr ""
+
+#: main/forms/escort/pricing.py:145 main/models/escort/pricing.py:82
+msgid "Tarif Incall dîner"
+msgstr ""
+
+#: main/forms/escort/pricing.py:146 main/models/escort/pricing.py:90
+msgid "Tarif Incall weekend"
+msgstr ""
+
+#: main/forms/escort/pricing.py:147 main/models/escort/pricing.py:99
+msgid "Tarif Outcall 30 min"
+msgstr ""
+
+#: main/forms/escort/pricing.py:148 main/models/escort/pricing.py:105
+msgid "Tarif Outcall 1 heure"
+msgstr ""
+
+#: main/forms/escort/pricing.py:149 main/models/escort/pricing.py:113
+msgid "Tarif Outcall 2 heures"
+msgstr ""
+
+#: main/forms/escort/pricing.py:150 main/models/escort/pricing.py:121
+msgid "Tarif Outcall 3 heures"
+msgstr ""
+
+#: main/forms/escort/pricing.py:151 main/models/escort/pricing.py:129
+msgid "Tarif Outcall heure supplémentaire"
+msgstr ""
+
+#: main/forms/escort/pricing.py:152 main/models/escort/pricing.py:137
+msgid "Tarif Outcall nuit"
+msgstr ""
+
+#: main/forms/escort/pricing.py:153 main/models/escort/pricing.py:145
+msgid "Tarif Outcall dîner"
+msgstr ""
+
+#: main/forms/escort/pricing.py:154 main/models/escort/pricing.py:153
+msgid "Tarif Outcall weekend"
+msgstr ""
+
+#: main/forms/escort/pricing.py:156 main/models/escort/pricing.py:169
+msgid "Frais de déplacement par ville"
+msgstr ""
+
+#: main/forms/escort/pricing.py:157 main/models/escort/pricing.py:183
+msgid "Type de réduction pour longue durée"
+msgstr ""
+
+#: main/forms/escort/pricing.py:158 main/models/escort/pricing.py:192
+msgid "Valeur de la réduction"
+msgstr ""
+
+#: main/forms/escort/pricing.py:159 main/models/escort/pricing.py:199
+msgid "Heures minimum pour réduction longue durée"
+msgstr ""
+
+#: main/forms/escort/pricing.py:160 main/models/escort/pricing.py:205
+msgid "Acompte requis"
+msgstr ""
+
+#: main/forms/escort/pricing.py:161 main/models/escort/pricing.py:215
+#: main/models/escort/pricing.py:296
+msgid "Pourcentage d'acompte"
+msgstr ""
+
+#: main/forms/escort/pricing.py:162 main/models/escort/pricing.py:220
+#: main/templates/escort/sections/pricing_display.html:152
+#: main/templates/escort/sections/pricing_form.html:256
+msgid "Politique d'annulation"
+msgstr ""
+
+#: main/forms/escort/pricing.py:165
+msgid "Frais de déplacement de base, peut varier selon la destination"
+msgstr ""
+
+#: main/forms/escort/pricing.py:166
+msgid "Comment appliquer la réduction pour les longues réservations"
+msgstr ""
+
+#: main/forms/escort/pricing.py:167
+msgid "À partir de combien d'heures la réduction s'applique"
+msgstr ""
+
+#: main/forms/escort/pricing.py:168
+msgid "Quel pourcentage du montant total demander en acompte"
+msgstr ""
+
+#: main/forms/escort/pricing.py:169
+msgid ""
+"Décrivez votre politique d'annulation (délais, conditions, remboursement...)"
+msgstr ""
+
+#: main/forms/escort/pricing.py:178
+msgid "Veuillez indiquer le pourcentage d'acompte"
+msgstr ""
+
+#: main/forms/escort/pricing.py:187
+msgid "Le tarif outcall doit être supérieur ou égal au tarif incall"
+msgstr ""
+
+#: main/forms/escort/services.py:14 main/models/escort/choices.py:5
+msgid "GFE (Girlfriend Experience)"
+msgstr ""
+
+#: main/forms/escort/services.py:15 main/models/escort/choices.py:6
+msgid "PSE (Pornstar Experience)"
+msgstr ""
+
+#: main/forms/escort/services.py:16 main/models/escort/choices.py:7
+msgid "Massage"
+msgstr ""
+
+#: main/forms/escort/services.py:17 main/models/escort/choices.py:8
+msgid "Duo"
+msgstr ""
+
+#: main/forms/escort/services.py:18 main/models/escort/choices.py:9
+msgid "Anal"
+msgstr ""
+
+#: main/forms/escort/services.py:19 main/models/escort/choices.py:10
+msgid "Oral"
+msgstr ""
+
+#: main/forms/escort/services.py:20 main/models/escort/choices.py:11
+msgid "Baisers profonds"
+msgstr ""
+
+#: main/forms/escort/services.py:21 main/models/escort/choices.py:12
+msgid "Domination"
+msgstr ""
+
+#: main/forms/escort/services.py:22 main/models/escort/choices.py:13
+msgid "Soumission"
+msgstr ""
+
+#: main/forms/escort/services.py:23 main/models/escort/choices.py:14
+msgid "Fétichisme"
+msgstr ""
+
+#: main/forms/escort/services.py:24 main/models/escort/choices.py:15
+msgid "BDSM"
+msgstr ""
+
+#: main/forms/escort/services.py:25 main/models/escort/choices.py:16
+msgid "Strip-tease"
+msgstr ""
+
+#: main/forms/escort/services.py:26 main/models/escort/choices.py:17
+msgid "Danse"
+msgstr ""
+
+#: main/forms/escort/services.py:27 main/models/escort/choices.py:18
+#: main/models/escort/choices.py:93
+msgid "Voyage"
+msgstr ""
+
+#: main/forms/escort/services.py:28 main/models/escort/choices.py:19
+msgid "Dîner / Rendez-vous"
+msgstr ""
+
+#: main/forms/escort/services.py:29 main/models/escort/choices.py:20
+msgid "Soirée / Événement"
+msgstr ""
+
+#: main/forms/escort/services.py:30 main/models/user_profile.py:61
+msgid "Appel vidéo"
+msgstr ""
+
+#: main/forms/escort/services.py:31
+msgid "Sexting"
+msgstr ""
+
+#: main/forms/escort/services.py:32
+msgid "Câlins"
+msgstr ""
+
+#: main/forms/escort/services.py:33
+msgid "Jeu de rôle"
+msgstr ""
+
+#: main/forms/escort/services.py:34
+msgid "Couples"
+msgstr ""
+
+#: main/forms/escort/services.py:35
+msgid "Plan à trois"
+msgstr ""
+
+#: main/forms/escort/services.py:36
+msgid "Plan à quatre"
+msgstr ""
+
+#: main/forms/escort/services.py:37
+msgid "Sexe en groupe"
+msgstr ""
+
+#: main/forms/escort/services.py:38
+msgid "Escort pour hommes"
+msgstr ""
+
+#: main/forms/escort/services.py:39
+msgid "Escort pour femmes"
+msgstr ""
+
+#: main/forms/escort/services.py:40
+msgid "Escort pour couples"
+msgstr ""
+
+#: main/forms/escort/services.py:41
+msgid "Escort pour transgenres"
+msgstr ""
+
+#: main/forms/escort/services.py:42
+msgid "Escort pour gays"
+msgstr ""
+
+#: main/forms/escort/services.py:43
+msgid "Escort pour lesbiennes"
+msgstr ""
+
+#: main/forms/escort/services.py:50 main/models/escort/services.py:31
+#: main/models/escort/services.py:192
+#: main/templates/escort/sections/services_display.html:49
+#: main/templates/escort/sections/services_form.html:72
+#: main/templates/escort/services.html:4
+#: main/templates/escort/services.html:156
+#: main/views/escort/services_views.py:68
+msgid "Services proposés"
+msgstr ""
+
+#: main/forms/escort/services.py:55 main/models/escort/choices.py:25
+msgid "Français"
+msgstr ""
+
+#: main/forms/escort/services.py:56 main/models/escort/choices.py:26
+msgid "Anglais"
+msgstr ""
+
+#: main/forms/escort/services.py:57 main/models/escort/choices.py:27
+msgid "Espagnol"
+msgstr ""
+
+#: main/forms/escort/services.py:58 main/models/escort/choices.py:29
+msgid "Allemand"
+msgstr ""
+
+#: main/forms/escort/services.py:59 main/models/escort/choices.py:30
+msgid "Italien"
+msgstr ""
+
+#: main/forms/escort/services.py:60 main/models/escort/basic_info.py:190
+#: main/models/escort/choices.py:31
+msgid "Russe"
+msgstr ""
+
+#: main/forms/escort/services.py:61 main/models/escort/basic_info.py:49
+#: main/models/escort/choices.py:32
+msgid "Arabe"
+msgstr ""
+
+#: main/forms/escort/services.py:62 main/models/escort/choices.py:33
+msgid "Chinois"
+msgstr ""
+
+#: main/forms/escort/services.py:63 main/models/escort/choices.py:34
+msgid "Japonais"
+msgstr ""
+
+#: main/forms/escort/services.py:64 main/models/escort/choices.py:28
+msgid "Portugais"
+msgstr ""
+
+#: main/forms/escort/services.py:71 main/models/escort/services.py:39
+#: main/models/escort/services.py:195 main/templates/escort/services.html:109
+#: main/templates/escort/services.html:195
+msgid "Langues parlées"
+msgstr ""
+
+#: main/forms/escort/services.py:118 main/models/escort/services.py:24
+msgid "Déplacements possibles"
+msgstr ""
+
+#: main/forms/escort/services.py:119 main/models/escort/services.py:54
+#: main/models/escort/services.py:189
+msgid "Type de disponibilité"
+msgstr ""
+
+#: main/forms/escort/services.py:124 main/models/escort/services.py:97
+msgid "Type de lieu pour Incall"
+msgstr ""
+
+#: main/forms/escort/services.py:125 main/models/escort/services.py:104
+msgid "Étoiles de l'hôtel (Incall)"
+msgstr ""
+
+#: main/forms/escort/services.py:126 main/models/escort/services.py:117
+msgid "Type de lieu pour Outcall"
+msgstr ""
+
+#: main/forms/escort/services.py:129
+msgid "Indiquez si vous acceptez de vous déplacer et dans quelles conditions."
+msgstr ""
+
+#: main/forms/escort/services.py:130
+msgid "Comment gérez-vous vos disponibilités ?"
+msgstr ""
+
+#: main/forms/escort/services.py:131
+msgid "Quels jours travaillez-vous habituellement ?"
+msgstr ""
+
+#: main/forms/escort/services.py:132
+msgid "Vos horaires de travail habituels."
+msgstr ""
+
+#: main/forms/escort/services.py:133
+msgid "Si vous recevez en hôtel, nombre minimum d'étoiles."
+msgstr ""
+
+#: main/forms/escort/services.py:142
+msgid "Veuillez indiquer le nombre d'étoiles minimum"
+msgstr ""
+
+#: main/forms/escort/statistics.py:74
+msgid "Nombre total de vues du profil."
+msgstr ""
+
+#: main/forms/escort/statistics.py:75
+msgid "Nombre de visiteurs uniques."
+msgstr ""
+
+#: main/forms/escort/statistics.py:76
+msgid "Nombre d'utilisateurs ayant mis en favori."
+msgstr ""
+
+#: main/forms/escort/statistics.py:77
+msgid "Nombre de demandes de contact reçues."
+msgstr ""
+
+#: main/forms/escort/statistics.py:78
+msgid "Pourcentage de vues menant à un contact."
+msgstr ""
+
+#: main/forms/escort/statistics.py:79
+msgid "Pourcentage de messages répondus."
+msgstr ""
+
+#: main/forms/escort/statistics.py:80
+msgid "Temps moyen de réponse aux messages."
+msgstr ""
+
+#: main/forms/escort/statistics.py:81
+msgid "Score global de qualité du profil."
+msgstr ""
+
+#: main/forms/escort/statistics.py:82
+msgid "Note moyenne des avis."
+msgstr ""
+
+#: main/forms/escort/statistics.py:83
+msgid "Nombre total d'avis reçus."
+msgstr ""
+
+#: main/forms/escort/statistics.py:84
+msgid "Nombre d'avis vérifiés."
+msgstr ""
+
+#: main/forms/escort/statistics.py:85
+msgid "Dernière activité sur le profil."
+msgstr ""
+
+#: main/forms/escort/statistics.py:86
+msgid "Pourcentage de complétion du profil."
+msgstr ""
+
+#: main/forms/escort/statistics.py:87
+msgid "Score basé sur l'activité récente."
+msgstr ""
+
+#: main/forms/escort/statistics.py:90 main/models/blacklist.py:92
+#: main/models/escort/statistics.py:21
+msgid "Nombre de vues"
+msgstr ""
+
+#: main/forms/escort/statistics.py:91 main/models/escort/statistics.py:26
+msgid "Vues uniques"
+msgstr ""
+
+#: main/forms/escort/statistics.py:92 main/models/escort/statistics.py:31
+msgid "Nombre de favoris"
+msgstr ""
+
+#: main/forms/escort/statistics.py:93 main/models/escort/statistics.py:36
+msgid "Demandes de contact"
+msgstr ""
+
+#: main/forms/escort/statistics.py:94 main/models/escort/statistics.py:46
+msgid "Taux de conversion"
+msgstr ""
+
+#: main/forms/escort/statistics.py:95 main/models/escort/statistics.py:54
+msgid "Taux de réponse"
+msgstr ""
+
+#: main/forms/escort/statistics.py:96 main/models/escort/statistics.py:60
+msgid "Temps de réponse moyen"
+msgstr ""
+
+#: main/forms/escort/statistics.py:97 main/models/escort/statistics.py:70
+msgid "Score de qualité"
+msgstr ""
+
+#: main/forms/escort/statistics.py:98 main/models/escort/statistics.py:78
+msgid "Note moyenne"
+msgstr ""
+
+#: main/forms/escort/statistics.py:99 main/models/escort/statistics.py:83
+msgid "Nombre d'avis"
+msgstr ""
+
+#: main/forms/escort/statistics.py:100 main/models/escort/statistics.py:88
+msgid "Avis vérifiés"
+msgstr ""
+
+#: main/forms/escort/statistics.py:101 main/models/escort/statistics.py:95
+msgid "Dernière activité"
+msgstr ""
+
+#: main/forms/escort/statistics.py:102 main/models/escort/statistics.py:103
+msgid "Complétion du profil"
+msgstr ""
+
+#: main/forms/escort/statistics.py:103 main/models/escort/statistics.py:111
+msgid "Score d'activité"
+msgstr ""
+
+#: main/forms/escort/verification.py:69
+msgid "Statut actuel de la vérification."
+msgstr ""
+
+#: main/forms/escort/verification.py:70
+msgid "L'identité a été vérifiée avec des documents officiels."
+msgstr ""
+
+#: main/forms/escort/verification.py:71
+msgid "Le numéro de téléphone a été vérifié."
+msgstr ""
+
+#: main/forms/escort/verification.py:72
+msgid "L'adresse email a été vérifiée."
+msgstr ""
+
+#: main/forms/escort/verification.py:73
+msgid "Les réseaux sociaux ont été vérifiés."
+msgstr ""
+
+#: main/forms/escort/verification.py:74
+msgid "Les photos ont été vérifiées comme authentiques."
+msgstr ""
+
+#: main/forms/escort/verification.py:75
+msgid "L'âge a été vérifié avec des documents."
+msgstr ""
+
+#: main/forms/escort/verification.py:76
+msgid "URL sécurisée du document d'identité."
+msgstr ""
+
+#: main/forms/escort/verification.py:77
+msgid "URL sécurisée de la photo avec document."
+msgstr ""
+
+#: main/forms/escort/verification.py:78
+msgid "URL sécurisée de la vidéo de vérification."
+msgstr ""
+
+#: main/forms/escort/verification.py:79
+msgid "Notes internes sur la vérification."
+msgstr ""
+
+#: main/forms/escort/verification.py:80
+msgid "Méthode utilisée pour la vérification."
+msgstr ""
+
+#: main/forms/escort/verification.py:81
+msgid "Nom du vérificateur ou du service."
+msgstr ""
+
+#: main/forms/escort/verification.py:84 main/models/escort/verification.py:30
+#: main/templates/escort/sections/verification_display.html:6
+msgid "Statut de vérification"
+msgstr ""
+
+#: main/forms/escort/verification.py:85 main/models/escort/verification.py:36
+msgid "Identité vérifiée"
+msgstr ""
+
+#: main/forms/escort/verification.py:86 main/models/escort/verification.py:41
+msgid "Téléphone vérifié"
+msgstr ""
+
+#: main/forms/escort/verification.py:87 main/models/escort/verification.py:46
+msgid "Email vérifié"
+msgstr ""
+
+#: main/forms/escort/verification.py:88 main/models/escort/verification.py:51
+msgid "Réseaux sociaux vérifiés"
+msgstr ""
+
+#: main/forms/escort/verification.py:90 main/models/escort/verification.py:61
+msgid "Âge vérifié"
+msgstr ""
+
+#: main/forms/escort/verification.py:91 main/models/escort/verification.py:68
+#: main/templates/escort/sections/verification_form.html:142
+msgid "Document d'identité"
+msgstr ""
+
+#: main/forms/escort/verification.py:92 main/models/escort/verification.py:73
+msgid "Selfie avec ID"
+msgstr ""
+
+#: main/forms/escort/verification.py:93 main/models/escort/verification.py:78
+#: main/templates/escort/sections/verification_admin.html:64
+#: main/templates/escort/sections/verification_display.html:112
+#: main/templates/escort/sections/verification_form.html:216
+msgid "Vidéo de vérification"
+msgstr ""
+
+#: main/forms/escort/verification.py:94 main/models/escort/verification.py:105
+msgid "Notes de sécurité"
+msgstr ""
+
+#: main/forms/escort/verification.py:95 main/models/escort/verification.py:111
+#: main/models/user_profile.py:69
+msgid "Méthode de vérification"
+msgstr ""
+
+#: main/forms/escort/verification.py:96 main/models/escort/creator.py:195
+#: main/models/escort/verification.py:117
+msgid "Vérifié par"
+msgstr ""
+
+#: main/forms/escort/verification.py:106
+msgid "Document d'identité requis pour la vérification"
+msgstr ""
+
+#: main/forms/escort/verification.py:108
+msgid "Selfie avec document requis pour la vérification"
+msgstr ""
+
+#: main/forms/escort/verification.py:121
+msgid "Toutes les vérifications requises doivent être complétées"
+msgstr ""
+
+#: main/forms/escort/verification_form.py:33
+msgid "Nom complet tel qu'il apparaît sur votre document"
+msgstr ""
+
+#: main/forms/escort/verification_form.py:41
+msgid "Numéro du document"
+msgstr ""
+
+#: main/forms/escort/verification_form.py:56
+msgid "Notes ou informations supplémentaires"
+msgstr ""
+
+#: main/forms/escort/verification_form.py:97
+msgid "Date de naissance non valide"
+msgstr ""
+
+#: main/forms/escort/verification_form.py:108
+msgid "Le document est expiré"
+msgstr ""
+
+#: main/forms/escort/verification_form.py:123
+msgid "Les deux côtés du document d'identité sont requis"
+msgstr ""
+
+#: main/forms/escort/verification_form.py:161
+msgid "Une raison de rejet est requise"
+msgstr ""
+
+#: main/forms/review.py:30
+msgid "Partagez votre expérience..."
+msgstr ""
+
+#: main/forms/review.py:40
+msgid "Votre commentaire doit faire au moins 10 caractères."
+msgstr ""
+
+#: main/models/blacklist.py:24
+msgid "Faible - Client difficile"
+msgstr ""
+
+#: main/models/blacklist.py:25
+msgid "Moyen - Comportement inapproprié"
+msgstr ""
+
+#: main/models/blacklist.py:26
+msgid "Élevé - Comportement dangereux"
+msgstr ""
+
+#: main/models/blacklist.py:27
+msgid "Critique - Danger immédiat"
+msgstr ""
+
+#: main/models/blacklist.py:34
+msgid "Niveau de gravité"
+msgstr ""
+
+#: main/models/blacklist.py:42
+msgid "URLs des photos uploadées sur Supabase"
+msgstr ""
+
+#: main/models/blacklist.py:47 main/models/escort/choices.py:139
+#: main/models/escort/verification.py:21 main/models/reviews.py:39
+msgid "Vérifié"
+msgstr ""
+
+#: main/models/blacklist.py:48
+msgid "Le signalement a été vérifié par la modération"
+msgstr ""
+
+#: main/models/blacklist.py:53
+msgid "Notes de vérification"
+msgstr ""
+
+#: main/models/blacklist.py:54
+msgid "Notes internes de l'équipe de modération"
+msgstr ""
+
+#: main/models/blacklist.py:60
+msgid "Partage international"
+msgstr ""
+
+#: main/models/blacklist.py:61
+msgid "Partager ce signalement avec les autres pays"
+msgstr ""
+
+#: main/models/blacklist.py:66
+msgid "Public"
+msgstr ""
+
+#: main/models/blacklist.py:67
+msgid "Le signalement est visible par les autres utilisateurs"
+msgstr ""
+
+#: main/models/blacklist.py:76
+msgid "Ajouté par"
+msgstr ""
+
+#: main/models/blacklist.py:81
+msgid "Date d'ajout"
+msgstr ""
+
+#: main/models/blacklist.py:86 main/models/escort/escort_profile.py:110
+#: main/models/reviews.py:63 main/models/user_profile.py:80
+msgid "Dernière modification"
+msgstr ""
+
+#: main/models/blacklist.py:97
+msgid "Nombre de confirmations"
+msgstr ""
+
+#: main/models/blacklist.py:101
+msgid "Client blacklisté"
+msgstr ""
+
+#: main/models/blacklist.py:102
+msgid "Clients blacklistés"
+msgstr ""
+
+#: main/models/escort/appearance.py:20
+msgid "Blonde"
+msgstr ""
+
+#: main/models/escort/appearance.py:21
+msgid "Châtain clair"
+msgstr ""
+
+#: main/models/escort/appearance.py:22
+msgid "Brune"
+msgstr ""
+
+#: main/models/escort/appearance.py:23 main/models/escort/choices.py:127
+msgid "Noire"
+msgstr ""
+
+#: main/models/escort/appearance.py:24
+msgid "Rousse"
+msgstr ""
+
+#: main/models/escort/appearance.py:33
+msgid "Longs"
+msgstr ""
+
+#: main/models/escort/appearance.py:34
+msgid "Mi-longs"
+msgstr ""
+
+#: main/models/escort/appearance.py:35
+msgid "Courts"
+msgstr ""
+
+#: main/models/escort/appearance.py:37 main/models/escort/appearance.py:180
+msgid "Longueur des cheveux"
+msgstr ""
+
+#: main/models/escort/appearance.py:44
+msgid "Noirs"
+msgstr ""
+
+#: main/models/escort/appearance.py:45
+msgid "Marrons"
+msgstr ""
+
+#: main/models/escort/appearance.py:46
+msgid "Verts"
+msgstr ""
+
+#: main/models/escort/appearance.py:47
+msgid "Bleus"
+msgstr ""
+
+#: main/models/escort/appearance.py:48
+msgid "Gris"
+msgstr ""
+
+#: main/models/escort/appearance.py:56
+msgid "La taille doit être d'au moins 140cm"
+msgstr ""
+
+#: main/models/escort/appearance.py:57
+msgid "La taille ne peut pas dépasser 200cm"
+msgstr ""
+
+#: main/models/escort/appearance.py:59
+msgid "Taille (cm)"
+msgstr ""
+
+#: main/models/escort/appearance.py:65
+msgid "Le poids doit être d'au moins 35kg"
+msgstr ""
+
+#: main/models/escort/appearance.py:66
+msgid "Le poids ne peut pas dépasser 150kg"
+msgstr ""
+
+#: main/models/escort/appearance.py:68
+msgid "Poids (kg)"
+msgstr ""
+
+#: main/models/escort/appearance.py:89
+msgid "Naturelle"
+msgstr ""
+
+#: main/models/escort/appearance.py:90
+msgid "Silicone"
+msgstr ""
+
+#: main/models/escort/appearance.py:114
+msgid "Complètement rasé"
+msgstr ""
+
+#: main/models/escort/appearance.py:115
+msgid "Majoritairement rasé"
+msgstr ""
+
+#: main/models/escort/appearance.py:116
+msgid "Taillé"
+msgstr ""
+
+#: main/models/escort/appearance.py:117 main/models/escort/choices.py:62
+msgid "Naturel"
+msgstr ""
+
+#: main/models/escort/appearance.py:119
+msgid "Pilosité"
+msgstr ""
+
+#: main/models/escort/appearance.py:127 main/models/escort/appearance.py:137
+#: main/models/escort/basic_info.py:251 main/models/escort/basic_info.py:262
+#: main/templates/escort/sections/services_display.html:13
+#: main/templates/escort/sections/services_display.html:23
+msgid "Oui"
+msgstr ""
+
+#: main/models/escort/appearance.py:128 main/models/escort/appearance.py:138
+#: main/models/escort/basic_info.py:252 main/models/escort/basic_info.py:263
+#: main/templates/escort/sections/services_display.html:15
+#: main/templates/escort/sections/services_display.html:25
+msgid "Non"
+msgstr ""
+
+#: main/models/escort/appearance.py:194 main/models/escort/base.py:242
+#: main/templates/escort/appearance.html:4
+#: main/views/dashboard/escort_wizard.py:25
+#: main/views/escort/appearance_views.py:62
+msgid "Apparence physique"
+msgstr ""
+
+#: main/models/escort/appearance.py:195
+msgid "Apparences physiques"
+msgstr ""
+
+#: main/models/escort/availability.py:21
+msgid "Disponible pour des réservations"
+msgstr ""
+
+#: main/models/escort/availability.py:27 main/models/escort/choices.py:79
+msgid "Occupée"
+msgstr ""
+
+#: main/models/escort/availability.py:28 main/models/escort/choices.py:80
+msgid "Absente"
+msgstr ""
+
+#: main/models/escort/availability.py:29 main/models/escort/availability.py:223
+#: main/models/escort/choices.py:81 main/models/escort/location.py:79
+msgid "En vacances"
+msgstr ""
+
+#: main/models/escort/availability.py:30
+msgid "Incall uniquement"
+msgstr ""
+
+#: main/models/escort/availability.py:31
+msgid "Outcall uniquement"
+msgstr ""
+
+#: main/models/escort/availability.py:34
+msgid "Statut de disponibilité actuel"
+msgstr ""
+
+#: main/models/escort/availability.py:45
+#: main/views/escort/availability_views.py:96
+msgid "Mode vacances activé"
+msgstr ""
+
+#: main/models/escort/availability.py:50 main/models/escort/location.py:105
+msgid "Date de fin des vacances"
+msgstr ""
+
+#: main/models/escort/availability.py:54
+msgid "Message à afficher pendant les vacances"
+msgstr ""
+
+#: main/models/escort/availability.py:60
+msgid "Horaires de travail par jour"
+msgstr ""
+
+#: main/models/escort/availability.py:70
+msgid "Délai minimum de réservation en heures"
+msgstr ""
+
+#: main/models/escort/availability.py:74
+msgid "Nombre maximum de jours pour réserver à l'avance"
+msgstr ""
+
+#: main/models/escort/availability.py:78
+msgid "Durée minimum de réservation en heures"
+msgstr ""
+
+#: main/models/escort/availability.py:82
+msgid "Durée maximum de réservation en heures"
+msgstr ""
+
+#: main/models/escort/availability.py:99
+msgid "Heures de contact préférées"
+msgstr ""
+
+#: main/models/escort/availability.py:105
+#: main/templates/escort/sections/availability_form.html:280
+msgid "Recevoir des notifications pour les nouvelles réservations"
+msgstr ""
+
+#: main/models/escort/availability.py:109
+#: main/templates/escort/sections/availability_form.html:287
+msgid "Recevoir des notifications pour les annulations"
+msgstr ""
+
+#: main/models/escort/availability.py:113
+#: main/templates/escort/sections/availability_form.html:294
+msgid "Recevoir des rappels de rendez-vous"
+msgstr ""
+
+#: main/models/escort/availability.py:117
+msgid "Heures avant le rendez-vous pour le rappel"
+msgstr ""
+
+#: main/models/escort/availability.py:121
+msgid "Disponibilité d'escort"
+msgstr ""
+
+#: main/models/escort/availability.py:122
+msgid "Disponibilités d'escorts"
+msgstr ""
+
+#: main/models/escort/availability.py:131
+msgid "La date de fin des vacances est requise"
+msgstr ""
+
+#: main/models/escort/availability.py:136
+msgid "La durée minimum doit être inférieure à la durée maximum"
+msgstr ""
+
+#: main/models/escort/availability.py:163
+msgid "Les horaires doivent être une liste de créneaux"
+msgstr ""
+
+#: main/models/escort/availability.py:167
+msgid "Chaque créneau doit avoir un début et une fin"
+msgstr ""
+
+#: main/models/escort/availability.py:175
+msgid "Format d'heure invalide"
+msgstr ""
+
+#: main/models/escort/availability.py:216
+msgid "Non disponible actuellement"
+msgstr ""
+
+#: main/models/escort/availability.py:227
+msgid "Délai de réservation minimum non respecté"
+msgstr ""
+
+#: main/models/escort/availability.py:231
+msgid "Date trop éloignée"
+msgstr ""
+
+#: main/models/escort/availability.py:235
+msgid "Durée non valide"
+msgstr ""
+
+#: main/models/escort/availability.py:242
+msgid "En dehors des horaires de travail"
+msgstr ""
+
+#: main/models/escort/base.py:20 main/models/user_profile.py:84
+msgid "Profil utilisateur"
+msgstr ""
+
+#: main/models/escort/base.py:25 main/models/escort/escort_profile.py:119
+msgid "Brouillon"
+msgstr ""
+
+#: main/models/escort/base.py:26
+msgid "En attente de révision"
+msgstr ""
+
+#: main/models/escort/base.py:27 main/models/escort/escort_profile.py:121
+#: main/models/escort_profile.py:52
+msgid "Actif"
+msgstr ""
+
+#: main/models/escort/base.py:28
+msgid "En pause"
+msgstr ""
+
+#: main/models/escort/base.py:29 main/models/escort/choices.py:141
+#: main/models/escort/creator.py:31 main/models/escort/verification.py:23
+#: main/models/escort_profile.py:54 main/models/moderation.py:256
+msgid "Rejeté"
+msgstr ""
+
+#: main/models/escort/base.py:30 main/models/escort/creator.py:32
+#: main/models/escort/escort_profile.py:122
+#: main/models/escort/verification.py:24 main/models/escort_profile.py:53
+msgid "Suspendu"
+msgstr ""
+
+#: main/models/escort/base.py:42
+msgid "Visible publiquement"
+msgstr ""
+
+#: main/models/escort/base.py:43
+msgid "Le profil est-il visible sur le site ?"
+msgstr ""
+
+#: main/models/escort/base.py:47
+msgid "Mis en avant"
+msgstr ""
+
+#: main/models/escort/base.py:48
+msgid "Le profil est-il mis en avant sur le site ?"
+msgstr ""
+
+#: main/models/escort/base.py:53
+msgid "Fin de mise en avant"
+msgstr ""
+
+#: main/models/escort/base.py:54
+msgid "Date de fin de la mise en avant"
+msgstr ""
+
+#: main/models/escort/base.py:59 main/models/escort/choices.py:146
+msgid "Gratuit"
+msgstr ""
+
+#: main/models/escort/base.py:60 main/models/escort/choices.py:147
+#: main/models/escort/escort_profile.py:134
+msgid "Basic"
+msgstr ""
+
+#: main/models/escort/base.py:61 main/models/escort/choices.py:148
+#: main/models/escort/escort_profile.py:135
+msgid "Premium"
+msgstr ""
+
+#: main/models/escort/base.py:62 main/models/escort/choices.py:149
+#: main/models/escort/escort_profile.py:136
+msgid "VIP"
+msgstr ""
+
+#: main/models/escort/base.py:68
+msgid "Niveau d'abonnement"
+msgstr ""
+
+#: main/models/escort/base.py:72
+msgid "Crédits de boost"
+msgstr ""
+
+#: main/models/escort/base.py:73
+msgid "Crédits disponibles pour booster le profil"
+msgstr ""
+
+#: main/models/escort/base.py:79
+msgid "Rayon de service (km)"
+msgstr ""
+
+#: main/models/escort/base.py:80
+msgid "Distance maximale de déplacement"
+msgstr ""
+
+#: main/models/escort/base.py:84
+msgid "Destinations de voyage"
+msgstr ""
+
+#: main/models/escort/base.py:85
+msgid "Lieux où l'escort voyage régulièrement"
+msgstr ""
+
+#: main/models/escort/base.py:91
+msgid "Tags de spécialités"
+msgstr ""
+
+#: main/models/escort/base.py:92
+msgid "Tags pour le matching avancé"
+msgstr ""
+
+#: main/models/escort/base.py:96
+msgid "Préférences clients"
+msgstr ""
+
+#: main/models/escort/base.py:97
+msgid "Critères préférés pour les clients"
+msgstr ""
+
+#: main/models/escort/base.py:104
+msgid "Clé de cache"
+msgstr ""
+
+#: main/models/escort/base.py:105
+msgid "Clé unique pour le cache du profil"
+msgstr ""
+
+#: main/models/escort/base.py:109
+msgid "Dernière mise à jour du cache"
+msgstr ""
+
+#: main/models/escort/base.py:113 main/models/escort/creator.py:219
+#: main/models/escort/escort_profile.py:106 main/models/reviews.py:58
+#: main/models/user_profile.py:75
+msgid "Date de création"
+msgstr ""
+
+#: main/models/escort/base.py:114
+msgid "Date de dernière modification"
+msgstr ""
+
+#: main/models/escort/base.py:119 main/models/escort/escort_profile.py:164
+msgid "État de complétion de chaque section"
+msgstr ""
+
+#: main/models/escort/base.py:123
+msgid "Profil d'escort (Pivot)"
+msgstr ""
+
+#: main/models/escort/base.py:124
+msgid "Profils d'escorts (Pivots)"
+msgstr ""
+
+#: main/models/escort/base.py:150
+msgid "Profil #"
+msgstr ""
+
+#: main/models/escort/base.py:243
+msgid "Services et préférences"
+msgstr ""
+
+#: main/models/escort/base.py:244 main/models/escort/pricing.py:382
+#: main/models/escort/pricing.py:383
+msgid "Tarifs et paiements"
+msgstr ""
+
+#: main/models/escort/base.py:245
+msgid "Localisation et disponibilité"
+msgstr ""
+
+#: main/models/escort/base.py:246
+msgid "Photos et vidéos"
+msgstr ""
+
+#: main/models/escort/base.py:247 main/models/escort/escort_profile.py:72
+#: main/views/dashboard/escort_wizard.py:31
+msgid "Vérification"
+msgstr ""
+
+#: main/models/escort/base.py:248 main/models/escort/contact.py:327
+#: main/models/escort/escort_profile.py:65
+#: main/views/dashboard/escort_wizard.py:29
+msgid "Contact"
+msgstr ""
+
+#: main/models/escort/base.py:249 main/models/escort/creator.py:430
+msgid "Profil Créateur"
+msgstr ""
+
+#: main/models/escort/base.py:250
+msgid "Statistiques"
+msgstr ""
+
+#: main/models/escort/base.py:251
+msgid "SEO"
+msgstr ""
+
+#: main/models/escort/basic_info.py:26
+msgid "Décrivez votre personnalité, vos intérêts..."
+msgstr ""
+
+#: main/models/escort/basic_info.py:33 main/models/escort/choices.py:119
+msgid "Femme"
+msgstr ""
+
+#: main/models/escort/basic_info.py:34
+msgid "Homme"
+msgstr ""
+
+#: main/models/escort/basic_info.py:35 main/models/escort/choices.py:120
+msgid "Trans"
+msgstr ""
+
+#: main/models/escort/basic_info.py:44 main/models/escort/choices.py:126
+msgid "Asiatique"
+msgstr ""
+
+#: main/models/escort/basic_info.py:45
+msgid "Noir(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:46
+msgid "Caucasien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:47
+msgid "Latin(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:48 main/models/escort/basic_info.py:134
+msgid "Indien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:50
+msgid "Métis(se)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:60
+msgid "Afghan(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:61
+msgid "Albanais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:62
+msgid "Algérien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:63
+msgid "Américain(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:64
+msgid "Andorran(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:65
+msgid "Angolais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:66
+msgid "Argentin(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:67
+msgid "Arménien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:68
+msgid "Australien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:69
+msgid "Autrichien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:70
+msgid "Azerbaïdjanais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:71
+msgid "Bahaméen(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:72
+msgid "Bahreïnien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:73
+msgid "Bangladais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:74
+msgid "Barbadien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:75
+msgid "Biélorusse"
+msgstr ""
+
+#: main/models/escort/basic_info.py:76
+msgid "Belge"
+msgstr ""
+
+#: main/models/escort/basic_info.py:77
+msgid "Bélizien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:78
+msgid "Béninois(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:79
+msgid "Bhoutanais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:80
+msgid "Bolivien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:81
+msgid "Bosniaque"
+msgstr ""
+
+#: main/models/escort/basic_info.py:82
+msgid "Brésilien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:83
+msgid "Britannique"
+msgstr ""
+
+#: main/models/escort/basic_info.py:84
+msgid "Brunéien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:85
+msgid "Bulgare"
+msgstr ""
+
+#: main/models/escort/basic_info.py:86
+msgid "Burkinabé(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:87
+msgid "Birman(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:88
+msgid "Burundais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:89
+msgid "Cambodgien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:90
+msgid "Camerounais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:91
+msgid "Canadien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:92
+msgid "Cap-Verdien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:93
+msgid "Tchadien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:94
+msgid "Chilien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:95
+msgid "Chinois(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:96
+msgid "Colombien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:97
+msgid "Comorien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:98
+msgid "Congolais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:99
+msgid "Costaricain(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:100
+msgid "Croate"
+msgstr ""
+
+#: main/models/escort/basic_info.py:101
+msgid "Cubain(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:102
+msgid "Chypriote"
+msgstr ""
+
+#: main/models/escort/basic_info.py:103
+msgid "Tchèque"
+msgstr ""
+
+#: main/models/escort/basic_info.py:104
+msgid "Danois(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:105
+msgid "Djiboutien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:106
+msgid "Dominicain(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:107
+msgid "Néerlandais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:108
+msgid "Équatorien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:109
+msgid "Égyptien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:110
+msgid "Émirati(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:111
+msgid "Anglais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:112
+msgid "Équato-Guinéen(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:113
+msgid "Érythréen(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:114
+msgid "Estonien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:115
+msgid "Éthiopien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:116
+msgid "Fidjien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:117
+msgid "Philippin(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:118
+msgid "Finlandais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:119
+msgid "Français(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:120
+msgid "Gabonais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:121
+msgid "Gambien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:122
+msgid "Géorgien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:123
+msgid "Allemand(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:124
+msgid "Ghanéen(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:125
+msgid "Grec/Grecque"
+msgstr ""
+
+#: main/models/escort/basic_info.py:126
+msgid "Grenadien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:127
+msgid "Guatémaltèque"
+msgstr ""
+
+#: main/models/escort/basic_info.py:128
+msgid "Guinéen(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:129
+msgid "Guyanais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:130
+msgid "Haïtien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:131
+msgid "Hondurien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:132
+msgid "Hongrois(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:133
+msgid "Islandais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:135
+msgid "Indonésien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:136
+msgid "Iranien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:137
+msgid "Irakien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:138
+msgid "Irlandais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:139
+msgid "Israélien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:140
+msgid "Italien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:141
+msgid "Ivoirien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:142
+msgid "Jamaïcain(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:143
+msgid "Japonais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:144
+msgid "Jordanien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:145
+msgid "Kazakh(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:146
+msgid "Kényan(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:147
+msgid "Coréen(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:148
+msgid "Koweïtien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:149
+msgid "Kirghize"
+msgstr ""
+
+#: main/models/escort/basic_info.py:150
+msgid "Laotien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:151
+msgid "Letton(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:152
+msgid "Libanais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:153
+msgid "Libérien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:154
+msgid "Libyen(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:155
+msgid "Liechtensteinois(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:156
+msgid "Lituanien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:157
+msgid "Luxembourgeois(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:158
+msgid "Macédonien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:159
+msgid "Malgache"
+msgstr ""
+
+#: main/models/escort/basic_info.py:160
+msgid "Malawite"
+msgstr ""
+
+#: main/models/escort/basic_info.py:161
+msgid "Malaisien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:162
+msgid "Maldivien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:163
+msgid "Malien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:164
+msgid "Maltais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:165
+msgid "Mauritanien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:166
+msgid "Mauricien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:167
+msgid "Mexicain(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:168
+msgid "Moldave"
+msgstr ""
+
+#: main/models/escort/basic_info.py:169
+msgid "Monégasque"
+msgstr ""
+
+#: main/models/escort/basic_info.py:170
+msgid "Mongol(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:171
+msgid "Monténégrin(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:172
+msgid "Marocain(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:173
+msgid "Mozambicain(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:174
+msgid "Namibien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:175
+msgid "Népalais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:176
+msgid "Néo-Zélandais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:177
+msgid "Nicaraguayen(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:178
+msgid "Nigérian(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:179
+msgid "Norvégien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:180
+msgid "Omanais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:181
+msgid "Pakistanais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:182
+msgid "Panaméen(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:183
+msgid "Papouasien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:184
+msgid "Paraguayen(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:185
+msgid "Péruvien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:186
+msgid "Polonais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:187
+msgid "Portugais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:188
+msgid "Qatari(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:189
+msgid "Roumain(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:191
+msgid "Rwandais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:192
+msgid "Salvadorien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:193
+msgid "Samoan(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:194
+msgid "Saoudien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:195
+msgid "Écossais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:196
+msgid "Sénégalais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:197
+msgid "Serbe"
+msgstr ""
+
+#: main/models/escort/basic_info.py:198
+msgid "Seychellois(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:199
+msgid "Sierra-Léonais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:200
+msgid "Singapourien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:201
+msgid "Slovaque"
+msgstr ""
+
+#: main/models/escort/basic_info.py:202
+msgid "Slovène"
+msgstr ""
+
+#: main/models/escort/basic_info.py:203
+msgid "Somalien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:204
+msgid "Sud-Africain(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:205
+msgid "Espagnol(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:206
+msgid "Sri-Lankais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:207
+msgid "Soudanais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:208
+msgid "Surinamais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:209
+msgid "Swazi"
+msgstr ""
+
+#: main/models/escort/basic_info.py:210
+msgid "Suédois(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:211
+msgid "Suisse"
+msgstr ""
+
+#: main/models/escort/basic_info.py:212
+msgid "Syrien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:213
+msgid "Taïwanais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:214
+msgid "Tadjik"
+msgstr ""
+
+#: main/models/escort/basic_info.py:215
+msgid "Tanzanien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:216
+msgid "Thaïlandais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:217
+msgid "Togolais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:218
+msgid "Tongien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:219
+msgid "Trinidadien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:220
+msgid "Tunisien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:221
+msgid "Turc/Turque"
+msgstr ""
+
+#: main/models/escort/basic_info.py:222
+msgid "Turkmène"
+msgstr ""
+
+#: main/models/escort/basic_info.py:223
+msgid "Tuvaluan(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:224
+msgid "Ougandais(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:225
+msgid "Ukrainien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:226
+msgid "Uruguayen(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:227
+msgid "Ouzbek"
+msgstr ""
+
+#: main/models/escort/basic_info.py:228
+msgid "Vénézuélien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:229
+msgid "Vietnamien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:230
+msgid "Gallois(e)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:231
+msgid "Yéménite"
+msgstr ""
+
+#: main/models/escort/basic_info.py:232
+msgid "Zambien(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:233
+msgid "Zimbabwéen(ne)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:240
+msgid "Vous devez avoir au moins 18 ans."
+msgstr ""
+
+#: main/models/escort/basic_info.py:241
+msgid "Veuillez entrer un âge valide."
+msgstr ""
+
+#: main/models/escort/basic_info.py:253 main/models/escort/basic_info.py:264
+#: main/models/escort/choices.py:99
+msgid "Occasionnellement"
+msgstr ""
+
+#: main/models/escort/basic_info.py:273
+msgid "Hétérosexuel(le)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:274
+msgid "Bisexuel(le)"
+msgstr ""
+
+#: main/models/escort/basic_info.py:275
+msgid "Homosexuel(le)"
+msgstr ""
+
+#: main/models/escort/choices.py:39
+msgid "Noir"
+msgstr ""
+
+#: main/models/escort/choices.py:40
+msgid "Brun"
+msgstr ""
+
+#: main/models/escort/choices.py:41
+msgid "Blond"
+msgstr ""
+
+#: main/models/escort/choices.py:42
+msgid "Roux"
+msgstr ""
+
+#: main/models/escort/choices.py:43 main/models/escort/choices.py:51
+#: main/models/escort/choices.py:121 main/models/escort/services.py:93
+#: main/models/escort/services.py:113 main/models/moderation.py:216
+msgid "Autre"
+msgstr ""
+
+#: main/models/escort/choices.py:47
+msgid "Marron"
+msgstr ""
+
+#: main/models/escort/choices.py:48
+msgid "Bleu"
+msgstr ""
+
+#: main/models/escort/choices.py:49
+msgid "Vert"
+msgstr ""
+
+#: main/models/escort/choices.py:50
+msgid "Noisette"
+msgstr ""
+
+#: main/models/escort/choices.py:55
+msgid "Mince"
+msgstr ""
+
+#: main/models/escort/choices.py:56
+msgid "Athlétique"
+msgstr ""
+
+#: main/models/escort/choices.py:57
+msgid "Pulpeuse"
+msgstr ""
+
+#: main/models/escort/choices.py:58
+msgid "BBW"
+msgstr ""
+
+#: main/models/escort/choices.py:63
+msgid "Augmenté"
+msgstr ""
+
+#: main/models/escort/choices.py:85 main/models/escort/services.py:90
+msgid "Appartement privé"
+msgstr ""
+
+#: main/models/escort/choices.py:86 main/models/escort/choices.py:91
+msgid "Hôtel"
+msgstr ""
+
+#: main/models/escort/choices.py:87
+msgid "Studio"
+msgstr ""
+
+#: main/models/escort/choices.py:92
+msgid "Résidence privée"
+msgstr ""
+
+#: main/models/escort/choices.py:98
+msgid "Non-fumeuse"
+msgstr ""
+
+#: main/models/escort/choices.py:100
+msgid "Fumeuse"
+msgstr ""
+
+#: main/models/escort/choices.py:104
+msgid "Ne boit pas"
+msgstr ""
+
+#: main/models/escort/choices.py:105
+msgid "Socialement"
+msgstr ""
+
+#: main/models/escort/choices.py:106
+msgid "Boit"
+msgstr ""
+
+#: main/models/escort/choices.py:111
+msgid "Hétérosexuelle"
+msgstr ""
+
+#: main/models/escort/choices.py:112
+msgid "Bisexuelle"
+msgstr ""
+
+#: main/models/escort/choices.py:113
+msgid "Lesbienne"
+msgstr ""
+
+#: main/models/escort/choices.py:114
+msgid "Pansexuelle"
+msgstr ""
+
+#: main/models/escort/choices.py:128
+msgid "Caucasienne"
+msgstr ""
+
+#: main/models/escort/choices.py:129
+msgid "Indienne"
+msgstr ""
+
+#: main/models/escort/choices.py:130
+msgid "Latina"
+msgstr ""
+
+#: main/models/escort/choices.py:131
+msgid "Moyen-Orient"
+msgstr ""
+
+#: main/models/escort/choices.py:132
+msgid "Métisse"
+msgstr ""
+
+#: main/models/escort/choices.py:137 main/models/escort/creator.py:28
+#: main/models/escort/escort_profile.py:120
+#: main/models/escort/verification.py:19 main/models/moderation.py:253
+#: main/templates/private_area/manage_profiles.html:48
+msgid "En attente"
+msgstr ""
+
+#: main/models/escort/choices.py:138 main/models/escort/verification.py:20
+#: main/templates/private_area/edit_profile.html:105
+msgid "En cours"
+msgstr ""
+
+#: main/models/escort/choices.py:140 main/models/escort/verification.py:22
+msgid "Vérifié Premium"
+msgstr ""
+
+#: main/models/escort/choices.py:154 main/models/escort/location.py:110
+msgid "Lundi"
+msgstr ""
+
+#: main/models/escort/choices.py:155 main/models/escort/location.py:111
+msgid "Mardi"
+msgstr ""
+
+#: main/models/escort/choices.py:156 main/models/escort/location.py:112
+msgid "Mercredi"
+msgstr ""
+
+#: main/models/escort/choices.py:157 main/models/escort/location.py:113
+msgid "Jeudi"
+msgstr ""
+
+#: main/models/escort/choices.py:158 main/models/escort/location.py:114
+msgid "Vendredi"
+msgstr ""
+
+#: main/models/escort/choices.py:159 main/models/escort/location.py:115
+msgid "Samedi"
+msgstr ""
+
+#: main/models/escort/choices.py:160 main/models/escort/location.py:116
+msgid "Dimanche"
+msgstr ""
+
+#: main/models/escort/contact.py:97
+msgid "Disponible sur WhatsApp"
+msgstr ""
+
+#: main/models/escort/contact.py:103
+msgid "Disponible sur Telegram"
+msgstr ""
+
+#: main/models/escort/contact.py:110 main/models/escort/contact.py:280
+msgid "Identifiant Telegram"
+msgstr ""
+
+#: main/models/escort/contact.py:117
+msgid "Disponible sur Viber"
+msgstr ""
+
+#: main/models/escort/contact.py:122
+msgid "LINE"
+msgstr ""
+
+#: main/models/escort/contact.py:123
+msgid "Disponible sur LINE"
+msgstr ""
+
+#: main/models/escort/contact.py:130 main/models/escort/contact.py:282
+msgid "Identifiant LINE"
+msgstr ""
+
+#: main/models/escort/contact.py:131
+msgid "Votre identifiant LINE"
+msgstr ""
+
+#: main/models/escort/contact.py:137
+msgid "Disponible sur WeChat"
+msgstr ""
+
+#: main/models/escort/contact.py:144 main/models/escort/contact.py:284
+msgid "Identifiant WeChat"
+msgstr ""
+
+#: main/models/escort/contact.py:145
+msgid "Votre identifiant WeChat"
+msgstr ""
+
+#: main/models/escort/contact.py:151
+msgid "Disponible sur Snapchat"
+msgstr ""
+
+#: main/models/escort/contact.py:158 main/models/escort/contact.py:286
+msgid "Identifiant Snapchat"
+msgstr ""
+
+#: main/models/escort/contact.py:164
+msgid "À tout moment"
+msgstr ""
+
+#: main/models/escort/contact.py:165
+msgid "Heures de bureau (9h-18h)"
+msgstr ""
+
+#: main/models/escort/contact.py:166
+msgid "Horaires personnalisés"
+msgstr ""
+
+#: main/models/escort/contact.py:179
+msgid "Format: {'start': 'HH:MM', 'end': 'HH:MM'}"
+msgstr ""
+
+#: main/models/escort/contact.py:183
+msgid "Appel"
+msgstr ""
+
+#: main/models/escort/contact.py:184
+#: main/templates/escort/sections/contact_display.html:14
+msgid "SMS"
+msgstr ""
+
+#: main/models/escort/contact.py:198
+msgid "Notes de contact"
+msgstr ""
+
+#: main/models/escort/contact.py:199
+msgid "Instructions spéciales pour le contact"
+msgstr ""
+
+#: main/models/escort/contact.py:313
+msgid "24/7"
+msgstr ""
+
+#: main/models/escort/contact.py:315
+msgid "9h-18h"
+msgstr ""
+
+#: main/models/escort/contact.py:318
+msgid "Non défini"
+msgstr ""
+
+#: main/models/escort/contact.py:328
+msgid "Contacts"
+msgstr ""
+
+#: main/models/escort/creator.py:29
+msgid "En cours de vérification"
+msgstr ""
+
+#: main/models/escort/creator.py:30
+msgid "Approuvé"
+msgstr ""
+
+#: main/models/escort/creator.py:44
+msgid "Créateur vérifié"
+msgstr ""
+
+#: main/models/escort/creator.py:45
+msgid "Le statut de créateur a été vérifié"
+msgstr ""
+
+#: main/models/escort/creator.py:56 main/models/escort/creator.py:108
+msgid ""
+"Le nom d'utilisateur ne peut contenir que des lettres, chiffres et "
+"underscores"
+msgstr ""
+
+#: main/models/escort/creator.py:65
+msgid "URL de votre profil OnlyFans"
+msgstr ""
+
+#: main/models/escort/creator.py:70
+msgid "OnlyFans vérifié"
+msgstr ""
+
+#: main/models/escort/creator.py:76
+msgid "Nombre d'abonnés OnlyFans"
+msgstr ""
+
+#: main/models/escort/creator.py:82
+msgid "Nombre de posts OnlyFans"
+msgstr ""
+
+#: main/models/escort/creator.py:88
+msgid "Nombre de likes OnlyFans"
+msgstr ""
+
+#: main/models/escort/creator.py:97
+msgid "Prix mensuel de l'abonnement OnlyFans"
+msgstr ""
+
+#: main/models/escort/creator.py:117
+msgid "URL de votre profil MYM"
+msgstr ""
+
+#: main/models/escort/creator.py:122
+msgid "MYM vérifié"
+msgstr ""
+
+#: main/models/escort/creator.py:128
+msgid "Nombre d'abonnés MYM"
+msgstr ""
+
+#: main/models/escort/creator.py:134
+msgid "Nombre de posts MYM"
+msgstr ""
+
+#: main/models/escort/creator.py:140
+msgid "Nombre de likes MYM"
+msgstr ""
+
+#: main/models/escort/creator.py:149
+msgid "Prix mensuel de l'abonnement MYM"
+msgstr ""
+
+#: main/models/escort/creator.py:155
+msgid "Total abonnés"
+msgstr ""
+
+#: main/models/escort/creator.py:156
+msgid "Nombre total d'abonnés toutes plateformes confondues"
+msgstr ""
+
+#: main/models/escort/creator.py:163
+msgid "Revenus totaux"
+msgstr ""
+
+#: main/models/escort/creator.py:164
+msgid "Revenus totaux estimés"
+msgstr ""
+
+#: main/models/escort/creator.py:171
+msgid "Taux d'engagement"
+msgstr ""
+
+#: main/models/escort/creator.py:172
+msgid "Taux d'engagement moyen en pourcentage"
+msgstr ""
+
+#: main/models/escort/creator.py:180
+msgid "URL de la preuve de vérification (photo/vidéo)"
+msgstr ""
+
+#: main/models/escort/creator.py:186 main/models/escort/verification.py:86
+#: main/models/user_profile.py:56
+msgid "Date de vérification"
+msgstr ""
+
+#: main/models/escort/creator.py:200
+msgid "Motif de rejet"
+msgstr ""
+
+#: main/models/escort/creator.py:201
+msgid "Raison du rejet de la vérification"
+msgstr ""
+
+#: main/models/escort/creator.py:208
+msgid "Dernière mise à jour des stats"
+msgstr ""
+
+#: main/models/escort/creator.py:213
+msgid "Notes administratives"
+msgstr ""
+
+#: main/models/escort/creator.py:214
+msgid "Notes internes sur le créateur"
+msgstr ""
+
+#: main/models/escort/creator.py:224
+msgid "Dernière mise à jour"
+msgstr ""
+
+#: main/models/escort/creator.py:292
+msgid "Vérification OnlyFans"
+msgstr ""
+
+#: main/models/escort/creator.py:301
+msgid "Vérification MYM"
+msgstr ""
+
+#: main/models/escort/creator.py:309
+msgid "Configuration d'au moins une plateforme (OnlyFans ou MYM)"
+msgstr ""
+
+#: main/models/escort/creator.py:411
+msgid "Créateur Vérifié"
+msgstr ""
+
+#: main/models/escort/creator.py:425
+msgid "Aucune plateforme"
+msgstr ""
+
+#: main/models/escort/creator.py:431
+msgid "Profils Créateurs"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:20
+msgid "Nom, âge, nationalité et autres informations essentielles"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:23
+msgid "Apparence"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:27
+msgid "Caractéristiques physiques et style"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:34
+msgid "Photos de profil et galerie"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:37 main/models/escort/location.py:295
+#: main/views/dashboard/escort_wizard.py:28
+#: main/views/escort/location_views.py:65
+msgid "Localisation"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:41
+msgid "Ville, quartiers et zones de déplacement"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:48
+msgid "Services proposés et spécialités"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:51
+#: main/views/dashboard/escort_wizard.py:27
+#: main/views/escort/pricing_views.py:64
+msgid "Tarifs"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:55
+msgid "Tarifs et options de paiement"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:62
+msgid "Horaires et planning"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:69
+msgid "Moyens de contact et préférences"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:76
+msgid "Vérification d'identité et certification"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:79
+#: main/views/escort/creator_views.py:85
+msgid "Profil créateur"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:83
+msgid "Liens vers vos contenus premium (OnlyFans, MYM, etc.)"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:114
+msgid "Profil visible publiquement"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:123
+msgid "Archivé"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:126
+msgid "Statut du profil"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:133
+msgid "Aucun"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:139
+msgid "Type d'abonnement"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:144
+msgid "Date de début de l'abonnement"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:149
+msgid "Date de fin de l'abonnement"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:154
+msgid "Mensuel"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:155
+msgid "Annuel"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:158
+msgid "Période de l'abonnement"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:168
+msgid "Profil d'escort"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:169
+msgid "Profils d'escorts"
+msgstr ""
+
+#: main/models/escort/escort_profile.py:419
+msgid "Un profil actif doit être visible"
+msgstr ""
+
+#: main/models/escort/location.py:41
+msgid "Quartiers où vous proposez vos services"
+msgstr ""
+
+#: main/models/escort/location.py:48
+msgid "Adresse complète pour les rendez-vous à domicile (non publique)"
+msgstr ""
+
+#: main/models/escort/location.py:54
+msgid "Instructions supplémentaires pour trouver l'adresse"
+msgstr ""
+
+#: main/models/escort/location.py:63
+msgid "Villes où vous acceptez de vous déplacer"
+msgstr ""
+
+#: main/models/escort/location.py:71
+msgid "Pays où vous acceptez de vous déplacer"
+msgstr ""
+
+#: main/models/escort/location.py:77
+msgid "Occupé(e)"
+msgstr ""
+
+#: main/models/escort/location.py:78
+msgid "Absent(e)"
+msgstr ""
+
+#: main/models/escort/location.py:91
+msgid "Indique si vous êtes disponible immédiatement"
+msgstr ""
+
+#: main/models/escort/location.py:98
+msgid ""
+"Date et heure de votre prochaine disponibilité si non disponible maintenant"
+msgstr ""
+
+#: main/models/escort/location.py:122
+msgid "Jours où vous êtes disponible"
+msgstr ""
+
+#: main/models/escort/location.py:129 main/models/escort/services.py:69
+msgid ""
+"Horaires pour chaque jour (ex: {'monday': {'start': '09:00', 'end': "
+"'17:00'}})"
+msgstr ""
+
+#: main/models/escort/location.py:291
+msgid "Aucune localisation"
+msgstr ""
+
+#: main/models/escort/location.py:296
+msgid "Localisations"
+msgstr ""
+
+#: main/models/escort/media.py:28
+msgid "Dernière mise à jour des médias"
+msgstr ""
+
+#: main/models/escort/media.py:33
+msgid "État de complétion des médias"
+msgstr ""
+
+#: main/models/escort/media.py:34
+msgid "Suivi de l'état des médias requis"
+msgstr ""
+
+#: main/models/escort/media.py:39
+msgid "Bas droite"
+msgstr ""
+
+#: main/models/escort/media.py:40
+msgid "Bas gauche"
+msgstr ""
+
+#: main/models/escort/media.py:41
+msgid "Haut droite"
+msgstr ""
+
+#: main/models/escort/media.py:42
+msgid "Haut gauche"
+msgstr ""
+
+#: main/models/escort/media.py:43
+msgid "Centre"
+msgstr ""
+
+#: main/models/escort/media.py:50
+msgid "Position du watermark"
+msgstr ""
+
+#: main/models/escort/media.py:55
+msgid "Opacité du watermark"
+msgstr ""
+
+#: main/models/escort/media.py:56
+msgid "Opacité en pourcentage (0-100)"
+msgstr ""
+
+#: main/models/escort/media.py:63 main/models/escort/media.py:64
+#: main/views/dashboard/escort_wizard.py:30
+msgid "Médias"
+msgstr ""
+
+#: main/models/escort/media.py:82 main/models/escort/media.py:191
+msgid "URL originale"
+msgstr ""
+
+#: main/models/escort/media.py:83
+msgid "URL de l'image originale (privée)"
+msgstr ""
+
+#: main/models/escort/media.py:89 main/models/escort/media.py:198
+msgid "URL publique"
+msgstr ""
+
+#: main/models/escort/media.py:90
+msgid "URL de l'image avec watermark"
+msgstr ""
+
+#: main/models/escort/media.py:97 main/models/escort/media.py:206
+msgid "URL miniature"
+msgstr ""
+
+#: main/models/escort/media.py:98 main/models/escort/media.py:207
+msgid "URL de la miniature"
+msgstr ""
+
+#: main/models/escort/media.py:103 main/models/escort/media.py:212
+msgid "URL prévisualisation"
+msgstr ""
+
+#: main/models/escort/media.py:104
+msgid "URL de la version floutée/preview"
+msgstr ""
+
+#: main/models/escort/media.py:111 main/models/escort/media.py:233
+msgid "Date d'upload"
+msgstr ""
+
+#: main/models/escort/media.py:117 main/models/escort/photos.py:159
+msgid "Photo principale du profil"
+msgstr ""
+
+#: main/models/escort/media.py:122
+msgid "Photo vérifiée"
+msgstr ""
+
+#: main/models/escort/media.py:123
+msgid "Photo vérifiée par la modération"
+msgstr ""
+
+#: main/models/escort/media.py:134 main/models/escort/media.py:250
+msgid "Taille du fichier"
+msgstr ""
+
+#: main/models/escort/media.py:135 main/models/escort/media.py:251
+msgid "Taille en octets"
+msgstr ""
+
+#: main/models/escort/media.py:140 main/models/escort/media.py:262
+msgid "Largeur"
+msgstr ""
+
+#: main/models/escort/media.py:141 main/models/escort/media.py:263
+msgid "Largeur en pixels"
+msgstr ""
+
+#: main/models/escort/media.py:146 main/models/escort/media.py:268
+msgid "Hauteur"
+msgstr ""
+
+#: main/models/escort/media.py:147 main/models/escort/media.py:269
+msgid "Hauteur en pixels"
+msgstr ""
+
+#: main/models/escort/media.py:153 main/models/escort/media.py:275
+msgid "Type MIME"
+msgstr ""
+
+#: main/models/escort/media.py:159 main/models/escort/media.py:281
+msgid "Chemin de stockage"
+msgstr ""
+
+#: main/models/escort/media.py:160 main/models/escort/media.py:282
+msgid "Chemin dans Supabase Storage"
+msgstr ""
+
+#: main/models/escort/media.py:167 main/models/escort/photos.py:176
+msgid "Photo"
+msgstr ""
+
+#: main/models/escort/media.py:192
+msgid "URL de la vidéo originale (privée)"
+msgstr ""
+
+#: main/models/escort/media.py:199
+msgid "URL de la vidéo avec watermark"
+msgstr ""
+
+#: main/models/escort/media.py:213
+msgid "URL de la version courte/preview"
+msgstr ""
+
+#: main/models/escort/media.py:238
+msgid "Vidéo vérifiée"
+msgstr ""
+
+#: main/models/escort/media.py:239
+msgid "Vidéo vérifiée par la modération"
+msgstr ""
+
+#: main/models/escort/media.py:255
+msgid "Durée"
+msgstr ""
+
+#: main/models/escort/media.py:256
+msgid "Durée en secondes"
+msgstr ""
+
+#: main/models/escort/media.py:289
+msgid "Vidéo"
+msgstr ""
+
+#: main/models/escort/media.py:290
+msgid "Vidéos"
+msgstr ""
+
+#: main/models/escort/media.py:384
+msgid "Erreur lors du traitement de la photo"
+msgstr ""
+
+#: main/models/escort/media.py:438
+msgid "Erreur lors du traitement de la vidéo"
+msgstr ""
+
+#: main/models/escort/media.py:663
+msgid "Erreur lors de l'upload sur Supabase Storage"
+msgstr ""
+
+#: main/models/escort/photos.py:21
+msgid "Si cette catégorie nécessite un accès VIP"
+msgstr ""
+
+#: main/models/escort/photos.py:25
+msgid "Si les photos de cette catégorie nécessitent une vérification"
+msgstr ""
+
+#: main/models/escort/photos.py:29
+msgid "Catégorie de photos"
+msgstr ""
+
+#: main/models/escort/photos.py:30
+msgid "Catégories de photos"
+msgstr ""
+
+#: main/models/escort/photos.py:49
+msgid "Nombre maximum de photos autorisées"
+msgstr ""
+
+#: main/models/escort/photos.py:53
+msgid "Appliquer automatiquement le watermark aux nouvelles photos"
+msgstr ""
+
+#: main/models/escort/photos.py:58
+msgid "Texte personnalisé pour le watermark"
+msgstr ""
+
+#: main/models/escort/photos.py:64
+msgid "Photos vérifiées par l'équipe"
+msgstr ""
+
+#: main/models/escort/photos.py:69
+msgid "Date de vérification des photos"
+msgstr ""
+
+#: main/models/escort/photos.py:77
+msgid "Admin qui a vérifié les photos"
+msgstr ""
+
+#: main/models/escort/photos.py:81
+msgid "Photos d'escort"
+msgstr ""
+
+#: main/models/escort/photos.py:82
+msgid "Photos d'escorts"
+msgstr ""
+
+#: main/models/escort/photos.py:139
+msgid "Photo originale"
+msgstr ""
+
+#: main/models/escort/photos.py:145
+msgid "Photo traitée (redimensionnée, watermark)"
+msgstr ""
+
+#: main/models/escort/photos.py:151
+msgid "Miniature de la photo"
+msgstr ""
+
+#: main/models/escort/photos.py:163
+msgid "Photo visible uniquement pour les VIP"
+msgstr ""
+
+#: main/models/escort/photos.py:172
+msgid "Si la photo a été traitée"
+msgstr ""
+
+#: main/models/escort/photos.py:189
+msgid "La photo principale ne peut pas être privée"
+msgstr ""
+
+#: main/models/escort/pricing.py:19
+msgid "ROSES"
+msgstr ""
+
+#: main/models/escort/pricing.py:20
+msgid "EUR (€)"
+msgstr ""
+
+#: main/models/escort/pricing.py:21
+msgid "USD ($)"
+msgstr ""
+
+#: main/models/escort/pricing.py:22
+msgid "GBP (£)"
+msgstr ""
+
+#: main/models/escort/pricing.py:37 main/models/escort/pricing.py:43
+#: main/models/escort/pricing.py:51 main/models/escort/pricing.py:59
+#: main/models/escort/pricing.py:67 main/models/escort/pricing.py:75
+#: main/models/escort/pricing.py:83 main/models/escort/pricing.py:91
+#: main/models/escort/pricing.py:100 main/models/escort/pricing.py:106
+#: main/models/escort/pricing.py:114 main/models/escort/pricing.py:122
+#: main/models/escort/pricing.py:130 main/models/escort/pricing.py:138
+#: main/models/escort/pricing.py:146 main/models/escort/pricing.py:154
+msgid "0 = non disponible"
+msgstr ""
+
+#: main/models/escort/pricing.py:163
+msgid "Frais fixes de déplacement (0 = pas de frais)"
+msgstr ""
+
+#: main/models/escort/pricing.py:170
+msgid ""
+"Frais de déplacement spécifiques par ville (ex: {'paris': 50, 'lyon': 100})"
+msgstr ""
+
+#: main/models/escort/pricing.py:176
+msgid "Montant fixe"
+msgstr ""
+
+#: main/models/escort/pricing.py:227
+msgid "Au moins un tarif horaire (incall ou outcall) doit être défini."
+msgstr ""
+
+#: main/models/escort/pricing.py:232
+msgid "La valeur de la réduction doit être définie."
+msgstr ""
+
+#: main/models/escort/pricing.py:234
+msgid "Le nombre minimum d'heures doit être défini."
+msgstr ""
+
+#: main/models/escort/pricing.py:238
+msgid "Le pourcentage d'acompte doit être défini si l'acompte est requis."
+msgstr ""
+
+#: main/models/escort/pricing.py:290
+msgid "Au moins un tarif horaire (incall ou outcall)"
+msgstr ""
+
+#: main/models/escort/pricing.py:293
+msgid "Devise"
+msgstr ""
+
+#: main/models/escort/pricing.py:329
+msgid "La durée minimum est de 30 minutes"
+msgstr ""
+
+#: main/models/escort/pricing.py:346
+msgid "Ce type de service n'est pas disponible"
+msgstr ""
+
+#: main/models/escort/seo.py:15 main/models/escort/statistics.py:15
+#: main/models/escort/verification.py:14
+msgid "Profil escort"
+msgstr ""
+
+#: main/models/escort/seo.py:22
+msgid "Slug URL"
+msgstr ""
+
+#: main/models/escort/seo.py:23
+msgid "URL simplifiée pour le profil"
+msgstr ""
+
+#: main/models/escort/seo.py:27
+msgid "Titre META"
+msgstr ""
+
+#: main/models/escort/seo.py:28
+msgid "Titre optimisé pour les moteurs de recherche"
+msgstr ""
+
+#: main/models/escort/seo.py:32
+msgid "Description META"
+msgstr ""
+
+#: main/models/escort/seo.py:33
+msgid "Description optimisée pour les moteurs de recherche"
+msgstr ""
+
+#: main/models/escort/seo.py:39
+msgid "Mots-clés"
+msgstr ""
+
+#: main/models/escort/seo.py:40
+msgid "Liste des mots-clés pertinents"
+msgstr ""
+
+#: main/models/escort/seo.py:46
+msgid "Indexé"
+msgstr ""
+
+#: main/models/escort/seo.py:47
+msgid "Le profil doit-il être indexé ?"
+msgstr ""
+
+#: main/models/escort/seo.py:55
+msgid "SEO d'escort"
+msgstr ""
+
+#: main/models/escort/seo.py:56
+msgid "SEO d'escorts"
+msgstr ""
+
+#: main/models/escort/services.py:19
+msgid "Monde entier"
+msgstr ""
+
+#: main/models/escort/services.py:20
+msgid "National"
+msgstr ""
+
+#: main/models/escort/services.py:21
+msgid "Europe"
+msgstr ""
+
+#: main/models/escort/services.py:32
+msgid "Liste des services proposés"
+msgstr ""
+
+#: main/models/escort/services.py:40
+msgid "Liste des langues parlées et leur niveau"
+msgstr ""
+
+#: main/models/escort/services.py:45
+msgid "À domicile (Incall)"
+msgstr ""
+
+#: main/models/escort/services.py:46
+msgid "En déplacement (Outcall)"
+msgstr ""
+
+#: main/models/escort/services.py:47
+msgid "Les deux"
+msgstr ""
+
+#: main/models/escort/services.py:48
+msgid "Voyage uniquement"
+msgstr ""
+
+#: main/models/escort/services.py:62
+msgid "Jours où l'escort est disponible"
+msgstr ""
+
+#: main/models/escort/services.py:76
+msgid "Indique si l'escort est disponible immédiatement"
+msgstr ""
+
+#: main/models/escort/services.py:83
+msgid ""
+"Date et heure de la prochaine disponibilité si non disponible maintenant"
+msgstr ""
+
+#: main/models/escort/services.py:91
+msgid "Chambre d'hôtel"
+msgstr ""
+
+#: main/models/escort/services.py:92
+msgid "Club / Studio"
+msgstr ""
+
+#: main/models/escort/services.py:110
+msgid "Hôtels uniquement"
+msgstr ""
+
+#: main/models/escort/services.py:111
+msgid "Domicile uniquement"
+msgstr ""
+
+#: main/models/escort/services.py:112
+msgid "Hôtels et domicile"
+msgstr ""
+
+#: main/models/escort/services.py:201
+msgid "Détails pour Incall"
+msgstr ""
+
+#: main/models/escort/services.py:204
+msgid "Détails pour Outcall"
+msgstr ""
+
+#: main/models/escort/services.py:212
+msgid "Services d'escort"
+msgstr ""
+
+#: main/models/escort/services.py:213
+msgid "Services d'escorts"
+msgstr ""
+
+#: main/models/escort/statistics.py:22
+msgid "Nombre total de vues du profil"
+msgstr ""
+
+#: main/models/escort/statistics.py:27
+msgid "Nombre de visiteurs uniques"
+msgstr ""
+
+#: main/models/escort/statistics.py:32
+msgid "Nombre d'utilisateurs ayant mis en favori"
+msgstr ""
+
+#: main/models/escort/statistics.py:37
+msgid "Nombre de demandes de contact reçues"
+msgstr ""
+
+#: main/models/escort/statistics.py:47
+msgid "Pourcentage de vues menant à un contact"
+msgstr ""
+
+#: main/models/escort/statistics.py:55
+msgid "Pourcentage de messages répondus"
+msgstr ""
+
+#: main/models/escort/statistics.py:61
+msgid "Temps moyen de réponse aux messages"
+msgstr ""
+
+#: main/models/escort/statistics.py:71
+msgid "Score global de qualité du profil"
+msgstr ""
+
+#: main/models/escort/statistics.py:79
+msgid "Note moyenne des avis"
+msgstr ""
+
+#: main/models/escort/statistics.py:84
+msgid "Nombre total d'avis reçus"
+msgstr ""
+
+#: main/models/escort/statistics.py:89
+msgid "Nombre d'avis vérifiés"
+msgstr ""
+
+#: main/models/escort/statistics.py:96
+msgid "Dernière activité sur le profil"
+msgstr ""
+
+#: main/models/escort/statistics.py:104
+msgid "Pourcentage de complétion du profil"
+msgstr ""
+
+#: main/models/escort/statistics.py:112
+msgid "Score basé sur l'activité récente"
+msgstr ""
+
+#: main/models/escort/statistics.py:120
+msgid "Statistiques d'escort"
+msgstr ""
+
+#: main/models/escort/statistics.py:121
+msgid "Statistiques d'escorts"
+msgstr ""
+
+#: main/models/escort/verification.py:37
+msgid "L'identité a été vérifiée avec des documents officiels"
+msgstr ""
+
+#: main/models/escort/verification.py:42
+msgid "Le numéro de téléphone a été vérifié"
+msgstr ""
+
+#: main/models/escort/verification.py:47
+msgid "L'adresse email a été vérifiée"
+msgstr ""
+
+#: main/models/escort/verification.py:52
+msgid "Les réseaux sociaux ont été vérifiés"
+msgstr ""
+
+#: main/models/escort/verification.py:57
+msgid "Les photos ont été vérifiées comme authentiques"
+msgstr ""
+
+#: main/models/escort/verification.py:62
+msgid "L'âge a été vérifié avec des documents"
+msgstr ""
+
+#: main/models/escort/verification.py:69
+msgid "URL sécurisée du document d'identité"
+msgstr ""
+
+#: main/models/escort/verification.py:74
+msgid "URL sécurisée de la photo avec document"
+msgstr ""
+
+#: main/models/escort/verification.py:79
+msgid "URL sécurisée de la vidéo de vérification"
+msgstr ""
+
+#: main/models/escort/verification.py:87
+msgid "Date de la dernière vérification complète"
+msgstr ""
+
+#: main/models/escort/verification.py:92
+msgid "Expiration de la vérification"
+msgstr ""
+
+#: main/models/escort/verification.py:93
+msgid "Date d'expiration de la vérification"
+msgstr ""
+
+#: main/models/escort/verification.py:98
+msgid "Dernière tentative"
+msgstr ""
+
+#: main/models/escort/verification.py:99
+msgid "Date de la dernière tentative de vérification"
+msgstr ""
+
+#: main/models/escort/verification.py:106
+msgid "Notes internes sur la vérification"
+msgstr ""
+
+#: main/models/escort/verification.py:112
+msgid "Méthode utilisée pour la vérification"
+msgstr ""
+
+#: main/models/escort/verification.py:118
+msgid "Nom du vérificateur ou du service"
+msgstr ""
+
+#: main/models/escort/verification.py:124
+msgid "Badges"
+msgstr ""
+
+#: main/models/escort/verification.py:125
+msgid "Badges de vérification obtenus"
+msgstr ""
+
+#: main/models/escort/verification.py:129
+msgid "Certifications"
+msgstr ""
+
+#: main/models/escort/verification.py:130
+msgid "Certifications professionnelles"
+msgstr ""
+
+#: main/models/escort/verification.py:138
+msgid "Statut de vérification d'escort"
+msgstr ""
+
+#: main/models/escort/verification.py:139
+msgid "Statuts de vérification d'escorts"
+msgstr ""
+
+#: main/models/escort_profile.py:47
+msgid "Profile is visible in search results"
+msgstr ""
+
+#: main/models/escort_profile.py:51
+msgid "En attente de validation"
+msgstr ""
+
+#: main/models/escort_profile.py:57
+msgid "Statut global du profil"
+msgstr ""
+
+#: main/models/escort_profile.py:61
+msgid "Dernière modification du profil"
+msgstr ""
+
+#: main/models/moderation.py:13
+msgid "Réactiver"
+msgstr ""
+
+#: main/models/moderation.py:14
+msgid "Demander des modifications"
+msgstr ""
+
+#: main/models/moderation.py:16
+msgid "Vérifier l'identité"
+msgstr ""
+
+#: main/models/moderation.py:17
+msgid "Vérifier le statut pornstar"
+msgstr ""
+
+#: main/models/moderation.py:19 main/models/reviews.py:27
+msgid "Note"
+msgstr ""
+
+#: main/models/moderation.py:26
+msgid "Profil concerné"
+msgstr ""
+
+#: main/models/moderation.py:33
+msgid "Modérateur ayant effectué l'action"
+msgstr ""
+
+#: main/models/moderation.py:38
+msgid "Type d'action"
+msgstr ""
+
+#: main/models/moderation.py:41
+msgid "Raison de l'action"
+msgstr ""
+
+#: main/models/moderation.py:46
+msgid "Détails supplémentaires"
+msgstr ""
+
+#: main/models/moderation.py:50
+msgid "Date de l'action"
+msgstr ""
+
+#: main/models/moderation.py:55
+msgid "Date d'expiration (pour les suspensions)"
+msgstr ""
+
+#: main/models/moderation.py:59
+msgid "Action résolue"
+msgstr ""
+
+#: main/models/moderation.py:64 main/models/moderation.py:264
+msgid "Date de résolution"
+msgstr ""
+
+#: main/models/moderation.py:71
+msgid "Modérateur ayant résolu l'action"
+msgstr ""
+
+#: main/models/moderation.py:75
+msgid "Action de modération"
+msgstr ""
+
+#: main/models/moderation.py:76
+msgid "Actions de modération"
+msgstr ""
+
+#: main/models/moderation.py:126
+msgid "Basse"
+msgstr ""
+
+#: main/models/moderation.py:127
+msgid "Normale"
+msgstr ""
+
+#: main/models/moderation.py:128
+msgid "Haute"
+msgstr ""
+
+#: main/models/moderation.py:129
+msgid "Urgente"
+msgstr ""
+
+#: main/models/moderation.py:136
+msgid "Profil à modérer"
+msgstr ""
+
+#: main/models/moderation.py:141
+#: main/templates/private_area/edit_profile.html:18
+msgid "Nouveau profil"
+msgstr ""
+
+#: main/models/moderation.py:143
+msgid "Identité"
+msgstr ""
+
+#: main/models/moderation.py:144
+msgid "Statut pornstar"
+msgstr ""
+
+#: main/models/moderation.py:145
+msgid "Modifications"
+msgstr ""
+
+#: main/models/moderation.py:146 main/models/moderation.py:280
+msgid "Signalement"
+msgstr ""
+
+#: main/models/moderation.py:148
+msgid "Type de modération"
+msgstr ""
+
+#: main/models/moderation.py:153
+msgid "Priorité de modération"
+msgstr ""
+
+#: main/models/moderation.py:157
+msgid "Date d'ajout à la file"
+msgstr ""
+
+#: main/models/moderation.py:165
+msgid "Modérateur assigné"
+msgstr ""
+
+#: main/models/moderation.py:170
+msgid "Date d'assignation"
+msgstr ""
+
+#: main/models/moderation.py:174
+msgid "Modération terminée"
+msgstr ""
+
+#: main/models/moderation.py:179
+msgid "Date de complétion"
+msgstr ""
+
+#: main/models/moderation.py:183
+msgid "Notes pour les modérateurs"
+msgstr ""
+
+#: main/models/moderation.py:187
+msgid "File de modération"
+msgstr ""
+
+#: main/models/moderation.py:188
+msgid "Files de modération"
+msgstr ""
+
+#: main/models/moderation.py:210
+msgid "Faux profil"
+msgstr ""
+
+#: main/models/moderation.py:211
+msgid "Mineur"
+msgstr ""
+
+#: main/models/moderation.py:212
+msgid "Photos volées"
+msgstr ""
+
+#: main/models/moderation.py:213
+msgid "Contenu inapproprié"
+msgstr ""
+
+#: main/models/moderation.py:214
+msgid "Spam"
+msgstr ""
+
+#: main/models/moderation.py:215
+msgid "Arnaque"
+msgstr ""
+
+#: main/models/moderation.py:223
+msgid "Profil signalé"
+msgstr ""
+
+#: main/models/moderation.py:231
+msgid "Utilisateur ayant fait le signalement"
+msgstr ""
+
+#: main/models/moderation.py:236
+msgid "Raison du signalement"
+msgstr ""
+
+#: main/models/moderation.py:239
+msgid "Détails du signalement"
+msgstr ""
+
+#: main/models/moderation.py:244
+msgid "Preuves (URLs, captures d'écran, etc.)"
+msgstr ""
+
+#: main/models/moderation.py:248
+msgid "Date du signalement"
+msgstr ""
+
+#: main/models/moderation.py:254
+msgid "En cours d'investigation"
+msgstr ""
+
+#: main/models/moderation.py:255
+msgid "Résolu"
+msgstr ""
+
+#: main/models/moderation.py:259
+msgid "Statut du signalement"
+msgstr ""
+
+#: main/models/moderation.py:272
+msgid "Modérateur ayant résolu le signalement"
+msgstr ""
+
+#: main/models/moderation.py:276
+msgid "Notes de résolution"
+msgstr ""
+
+#: main/models/reviews.py:19
+msgid "Auteur"
+msgstr ""
+
+#: main/models/reviews.py:28
+msgid "Note de 1 à 5 étoiles"
+msgstr ""
+
+#: main/models/reviews.py:32
+msgid "Commentaire"
+msgstr ""
+
+#: main/models/reviews.py:33
+msgid "Votre expérience avec cette escort"
+msgstr ""
+
+#: main/models/reviews.py:40
+msgid "L'avis a été vérifié par la modération"
+msgstr ""
+
+#: main/models/reviews.py:45
+msgid "Masqué"
+msgstr ""
+
+#: main/models/reviews.py:46
+msgid "L'avis est masqué du public"
+msgstr ""
+
+#: main/models/reviews.py:51
+msgid "Notes de modération"
+msgstr ""
+
+#: main/models/reviews.py:52
+msgid "Notes internes pour la modération"
+msgstr ""
+
+#: main/models/reviews.py:68
+msgid "Avis Escort"
+msgstr ""
+
+#: main/models/reviews.py:69
+msgid "Avis Escorts"
+msgstr ""
+
+#: main/models/user_profile.py:12
+msgid "Utilisateur"
+msgstr ""
+
+#: main/models/user_profile.py:45
+msgid "Compte vérifié"
+msgstr ""
+
+#: main/models/user_profile.py:50
+msgid "Compte actif"
+msgstr ""
+
+#: main/models/user_profile.py:60
+msgid "Pièce d'identité"
+msgstr ""
+
+#: main/models/user_profile.py:62
+msgid "Selfie avec note"
+msgstr ""
+
+#: main/models/user_profile.py:85
+msgid "Profils utilisateurs"
+msgstr ""
+
+#: main/templates/escort/appearance.html:8
+msgid ""
+"Ces informations permettent aux visiteurs de mieux vous visualiser. Soyez "
+"précis(e) et honnête dans vos descriptions."
+msgstr ""
+
+#: main/templates/escort/appearance.html:16
+msgid "Mensurations principales"
+msgstr ""
+
+#: main/templates/escort/appearance.html:68
+msgid "Cheveux et yeux"
+msgstr ""
+
+#: main/templates/escort/appearance.html:142
+msgid "Style et autres caractéristiques"
+msgstr ""
+
+#: main/templates/escort/appearance.html:186
+#: main/templates/escort/basic_info.html:142
+#: main/templates/escort/services.html:153
+msgid "Aperçu"
+msgstr ""
+
+#: main/templates/escort/appearance.html:189
+#: main/templates/escort/sections/appearance_display.html:48
+#: main/templates/escort/sections/appearance_form.html:114
+msgid "Caractéristiques physiques"
+msgstr ""
+
+#: main/templates/escort/appearance.html:207
+#: main/templates/escort/sections/appearance_display.html:6
+#: main/templates/escort/sections/appearance_display.html:25
+#: main/templates/escort/sections/appearance_form.html:23
+msgid "Mensurations"
+msgstr ""
+
+#: main/templates/escort/appearance.html:217
+#: main/templates/escort/sections/appearance_display.html:53
+msgid "Cheveux"
+msgstr ""
+
+#: main/templates/escort/appearance.html:228
+#: main/templates/escort/sections/appearance_display.html:64
+msgid "Yeux"
+msgstr ""
+
+#: main/templates/escort/appearance.html:266
+msgid "Format invalide. Utilisez le format: 90-60-90"
+msgstr ""
+
+#: main/templates/escort/basic_info.html:8
+msgid ""
+"Ces informations sont essentielles pour votre profil. Elles permettent aux "
+"visiteurs de vous identifier rapidement."
+msgstr ""
+
+#: main/templates/escort/sections/appearance_display.html:33
+msgid "Taille vêtements"
+msgstr ""
+
+#: main/templates/escort/sections/appearance_display.html:73
+msgid "Teint"
+msgstr ""
+
+#: main/templates/escort/sections/appearance_display.html:97
+msgid "Silhouette"
+msgstr ""
+
+#: main/templates/escort/sections/appearance_display.html:103
+msgid "Style"
+msgstr ""
+
+#: main/templates/escort/sections/appearance_display.html:113
+#: main/templates/escort/sections/appearance_form.html:219
+msgid "Modifications corporelles"
+msgstr ""
+
+#: main/templates/escort/sections/appearance_display.html:146
+#: main/templates/escort/sections/appearance_form.html:298
+msgid "Style pubien"
+msgstr ""
+
+#: main/templates/escort/sections/appearance_form.html:10
+#: main/templates/escort/sections/availability_form.html:11
+#: main/templates/escort/sections/contact_form.html:11
+#: main/templates/escort/sections/creator_form.html:11
+#: main/templates/escort/sections/location_form.html:11
+#: main/templates/escort/sections/photos_manager.html:11
+#: main/templates/escort/sections/pricing_form.html:10
+#: main/templates/escort/sections/services_form.html:10
+#: main/templates/escort/sections/verification_form.html:11
+msgid "complété"
+msgstr ""
+
+#: main/templates/escort/sections/appearance_form.html:226
+msgid "J'ai des tatouages"
+msgstr ""
+
+#: main/templates/escort/sections/appearance_form.html:263
+msgid "J'ai des piercings"
+msgstr ""
+
+#: main/templates/escort/sections/appearance_form.html:313
+#: main/templates/escort/sections/availability_form.html:311
+#: main/templates/escort/sections/contact_form.html:284
+#: main/templates/escort/sections/creator_form.html:301
+#: main/templates/escort/sections/location_form.html:283
+#: main/templates/escort/sections/photo_edit.html:85
+#: main/templates/escort/sections/photos_manager.html:98
+#: main/templates/escort/sections/pricing_form.html:300
+#: main/templates/escort/sections/services_form.html:151
+#: main/templates/escort/sections/verification_form.html:283
+msgid "Enregistrer"
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:26
+#, python-format
+msgid ""
+"\n"
+"            Prochaine disponibilité : %(date)s\n"
+"            "
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:36
+#: main/templates/escort/sections/availability_form.html:47
+msgid "Mode vacances"
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:39
+#, python-format
+msgid ""
+"\n"
+"            En vacances jusqu'au %(date)s\n"
+"            "
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:66
+msgid "Aucun horaire défini"
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:72
+#: main/templates/escort/sections/availability_form.html:159
+msgid "Préférences de réservation"
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:77
+msgid "Délai minimum de réservation"
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:78
+#: main/templates/escort/sections/availability_display.html:93
+#: main/templates/escort/sections/availability_display.html:99
+msgid "heures"
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:83
+msgid "Réservation maximum à l'avance"
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:84
+msgid "jours"
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:92
+msgid "Durée minimum"
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:98
+msgid "Durée maximum"
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:107
+#: main/templates/escort/sections/availability_form.html:214
+#: main/templates/escort/sections/contact_display.html:190
+#: main/templates/escort/sections/contact_form.html:248
+msgid "Préférences de contact"
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:128
+#: main/templates/escort/sections/availability_form.html:275
+msgid "Notifications"
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:133
+msgid "Nouvelles réservations"
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:138
+msgid "Annulations"
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:143
+msgid "Rappels"
+msgstr ""
+
+#: main/templates/escort/sections/availability_display.html:146
+msgid "heures avant"
+msgstr ""
+
+#: main/templates/escort/sections/availability_form.html:30
+msgid "Je suis disponible pour des réservations"
+msgstr ""
+
+#: main/templates/escort/sections/availability_form.html:51
+#, python-format
+msgid ""
+"\n"
+"                    Vous êtes en vacances jusqu'au %(date)s\n"
+"                    "
+msgstr ""
+
+#: main/templates/escort/sections/availability_form.html:61
+msgid "Terminer les vacances"
+msgstr ""
+
+#: main/templates/escort/sections/availability_form.html:95
+msgid "Activer le mode vacances"
+msgstr ""
+
+#: main/templates/escort/sections/availability_form.html:152
+msgid "Ajouter un créneau"
+msgstr ""
+
+#: main/templates/escort/sections/availability_form.html:268
+msgid "Ajouter des heures de contact"
+msgstr ""
+
+#: main/templates/escort/sections/availability_form.html:396
+msgid "Voulez-vous vraiment supprimer ces horaires ?"
+msgstr ""
+
+#: main/templates/escort/sections/basic_info_display.html:7
+msgid "Nom professionnel"
+msgstr ""
+
+#: main/templates/escort/sections/basic_info_display.html:51
+msgid "Fumeur"
+msgstr ""
+
+#: main/templates/escort/sections/basic_info_display.html:57
+msgid "Alcool"
+msgstr ""
+
+#: main/templates/escort/sections/contact_display.html:6
+#: main/templates/escort/sections/contact_form.html:25
+msgid "Méthodes de contact préférées"
+msgstr ""
+
+#: main/templates/escort/sections/contact_display.html:28
+msgid "Aucune méthode de contact préférée"
+msgstr ""
+
+#: main/templates/escort/sections/contact_display.html:35
+#: main/templates/escort/sections/contact_form.html:39
+msgid "Langue de communication"
+msgstr ""
+
+#: main/templates/escort/sections/contact_display.html:50
+msgid "Numéro masqué"
+msgstr ""
+
+#: main/templates/escort/sections/contact_display.html:63
+msgid "Appels acceptés"
+msgstr ""
+
+#: main/templates/escort/sections/contact_display.html:69
+msgid "SMS acceptés"
+msgstr ""
+
+#: main/templates/escort/sections/contact_display.html:75
+msgid "WhatsApp accepté"
+msgstr ""
+
+#: main/templates/escort/sections/contact_display.html:94
+msgid "Email masqué"
+msgstr ""
+
+#: main/templates/escort/sections/contact_display.html:110
+#: main/templates/escort/sections/contact_form.html:142
+msgid "Messagerie instantanée"
+msgstr ""
+
+#: main/templates/escort/sections/contact_display.html:196
+msgid "Vérification requise avant le contact"
+msgstr ""
+
+#: main/templates/escort/sections/contact_display.html:203
+msgid "Message d'introduction requis"
+msgstr ""
+
+#: main/templates/escort/sections/contact_display.html:210
+msgid "Numéros masqués bloqués"
+msgstr ""
+
+#: main/templates/escort/sections/contact_display.html:217
+msgid "Réponse automatique activée"
+msgstr ""
+
+#: main/templates/escort/sections/contact_form.html:80
+msgid "Afficher le numéro publiquement"
+msgstr ""
+
+#: main/templates/escort/sections/contact_form.html:87
+msgid "Accepter les appels"
+msgstr ""
+
+#: main/templates/escort/sections/contact_form.html:94
+msgid "Accepter les SMS"
+msgstr ""
+
+#: main/templates/escort/sections/contact_form.html:101
+msgid "Accepter WhatsApp"
+msgstr ""
+
+#: main/templates/escort/sections/contact_form.html:135
+msgid "Afficher l'email publiquement"
+msgstr ""
+
+#: main/templates/escort/sections/contact_form.html:253
+msgid "Exiger une vérification avant le contact"
+msgstr ""
+
+#: main/templates/escort/sections/contact_form.html:260
+msgid "Exiger un message d'introduction"
+msgstr ""
+
+#: main/templates/escort/sections/contact_form.html:267
+msgid "Bloquer les numéros masqués"
+msgstr ""
+
+#: main/templates/escort/sections/contact_form.html:296
+msgid "Vérification du téléphone"
+msgstr ""
+
+#: main/templates/escort/sections/contact_form.html:300
+msgid "Un code de vérification a été envoyé par SMS au numéro :"
+msgstr ""
+
+#: main/templates/escort/sections/contact_form.html:308
+msgid "Code de vérification"
+msgstr ""
+
+#: main/templates/escort/sections/contact_form.html:316
+msgid "Renvoyer le code"
+msgstr ""
+
+#: main/templates/escort/sections/contact_form.html:322
+#: main/templates/escort/sections/creator_form.html:339
+#: main/templates/escort/sections/location_form.html:309
+#: main/templates/escort/sections/photo_edit.html:82
+msgid "Annuler"
+msgstr ""
+
+#: main/templates/escort/sections/contact_form.html:325
+msgid "Vérifier"
+msgstr ""
+
+#: main/templates/escort/sections/contact_message.html:11
+#, python-format
+msgid ""
+"\n"
+"                        Contacter %(name)s\n"
+"                        "
+msgstr ""
+
+#: main/templates/escort/sections/contact_message.html:21
+msgid "Une vérification est requise avant le contact"
+msgstr ""
+
+#: main/templates/escort/sections/contact_message.html:28
+msgid "Veuillez écrire un message d'introduction détaillé"
+msgstr ""
+
+#: main/templates/escort/sections/contact_message.html:67
+msgid "Envoyer"
+msgstr ""
+
+#: main/templates/escort/sections/creator_display.html:6
+#: main/templates/escort/sections/creator_form.html:25
+msgid "Statut créateur"
+msgstr ""
+
+#: main/templates/escort/sections/creator_display.html:15
+msgid "Non créateur"
+msgstr ""
+
+#: main/templates/escort/sections/creator_display.html:24
+#: main/templates/escort/sections/creator_form.html:73
+msgid "Plateformes"
+msgstr ""
+
+#: main/templates/escort/sections/creator_display.html:48
+msgid "abonnés"
+msgstr ""
+
+#: main/templates/escort/sections/creator_display.html:56
+msgid "contenus"
+msgstr ""
+
+#: main/templates/escort/sections/creator_display.html:65
+#, python-format
+msgid ""
+"\n"
+"                            Dernier post le %(date)s\n"
+"                            "
+msgstr ""
+
+#: main/templates/escort/sections/creator_display.html:75
+#: main/templates/private_area/edit_profile.html:26
+#: main/templates/private_area/manage_profiles.html:171
+msgid "Voir le profil"
+msgstr ""
+
+#: main/templates/escort/sections/creator_display.html:80
+msgid "Aucune plateforme configurée"
+msgstr ""
+
+#: main/templates/escort/sections/creator_display.html:87
+msgid "Statistiques globales"
+msgstr ""
+
+#: main/templates/escort/sections/creator_display.html:97
+msgid "Abonnés totaux"
+msgstr ""
+
+#: main/templates/escort/sections/creator_display.html:109
+msgid "Contenus totaux"
+msgstr ""
+
+#: main/templates/escort/sections/creator_display.html:120
+msgid "Plateformes actives"
+msgstr ""
+
+#: main/templates/escort/sections/creator_display.html:126
+#, python-format
+msgid ""
+"\n"
+"            Dernière mise à jour : %(date)s\n"
+"            "
+msgstr ""
+
+#: main/templates/escort/sections/creator_display.html:134
+msgid "Derniers posts"
+msgstr ""
+
+#: main/templates/escort/sections/creator_display.html:186
+msgid "Aucun post récent"
+msgstr ""
+
+#: main/templates/escort/sections/creator_form.html:30
+msgid "Je suis créateur de contenu"
+msgstr ""
+
+#: main/templates/escort/sections/creator_form.html:37
+msgid "Options du profil"
+msgstr ""
+
+#: main/templates/escort/sections/creator_form.html:52
+msgid "Afficher le nombre d'abonnés"
+msgstr ""
+
+#: main/templates/escort/sections/creator_form.html:59
+msgid "Afficher le nombre de contenus"
+msgstr ""
+
+#: main/templates/escort/sections/creator_form.html:66
+msgid "Publier automatiquement les nouveaux contenus"
+msgstr ""
+
+#: main/templates/escort/sections/creator_form.html:147
+msgid "Ajouter une plateforme"
+msgstr ""
+
+#: main/templates/escort/sections/creator_form.html:154
+msgid "Posts"
+msgstr ""
+
+#: main/templates/escort/sections/creator_form.html:240
+msgid "Contenu premium"
+msgstr ""
+
+#: main/templates/escort/sections/creator_form.html:245
+msgid "Ajouter un post"
+msgstr ""
+
+#: main/templates/escort/sections/creator_form.html:251
+msgid "Import de posts"
+msgstr ""
+
+#: main/templates/escort/sections/creator_form.html:288
+msgid "Inclure les posts premium"
+msgstr ""
+
+#: main/templates/escort/sections/creator_form.html:293
+msgid "Importer des posts"
+msgstr ""
+
+#: main/templates/escort/sections/creator_form.html:313
+msgid "Mettre à jour les statistiques"
+msgstr ""
+
+#: main/templates/escort/sections/creator_form.html:342
+msgid "Mettre à jour"
+msgstr ""
+
+#: main/templates/escort/sections/creator_form.html:408
+msgid "Voulez-vous vraiment supprimer cette plateforme ?"
+msgstr ""
+
+#: main/templates/escort/sections/location_display.html:39
+msgid "Prestations Incall"
+msgstr ""
+
+#: main/templates/escort/sections/location_display.html:44
+msgid "Type de lieu"
+msgstr ""
+
+#: main/templates/escort/sections/location_display.html:51
+msgid "Catégorie d'hôtel"
+msgstr ""
+
+#: main/templates/escort/sections/location_display.html:52
+#: main/templates/escort/sections/location_display.html:76
+#: main/templates/escort/sections/location_display.html:185
+msgid "étoiles"
+msgstr ""
+
+#: main/templates/escort/sections/location_display.html:63
+msgid "Prestations Outcall"
+msgstr ""
+
+#: main/templates/escort/sections/location_display.html:68
+msgid "Types de lieux acceptés"
+msgstr ""
+
+#: main/templates/escort/sections/location_display.html:75
+msgid "Catégorie minimum d'hôtel"
+msgstr ""
+
+#: main/templates/escort/sections/location_display.html:86
+#: main/templates/escort/sections/location_form.html:157
+msgid "Zone de déplacement"
+msgstr ""
+
+#: main/templates/escort/sections/location_display.html:91
+#: main/templates/escort/sections/services_display.html:90
+msgid "Rayon de déplacement"
+msgstr ""
+
+#: main/templates/escort/sections/location_display.html:97
+msgid "Villes desservies"
+msgstr ""
+
+#: main/templates/escort/sections/location_display.html:109
+msgid "Pays desservis"
+msgstr ""
+
+#: main/templates/escort/sections/location_display.html:131
+msgid "Frais minimum"
+msgstr ""
+
+#: main/templates/escort/sections/location_display.html:140
+msgid "Frais par kilomètre"
+msgstr ""
+
+#: main/templates/escort/sections/location_display.html:163
+msgid "Tournée en cours"
+msgstr ""
+
+#: main/templates/escort/sections/location_display.html:166
+#, python-format
+msgid ""
+"\n"
+"            En tournée jusqu'au %(date)s\n"
+"            "
+msgstr ""
+
+#: main/templates/escort/sections/location_form.html:66
+msgid "Configuration Incall"
+msgstr ""
+
+#: main/templates/escort/sections/location_form.html:71
+msgid "Je propose des prestations incall"
+msgstr ""
+
+#: main/templates/escort/sections/location_form.html:110
+msgid "Cette adresse reste privée et n'est pas affichée publiquement"
+msgstr ""
+
+#: main/templates/escort/sections/location_form.html:118
+msgid "Configuration Outcall"
+msgstr ""
+
+#: main/templates/escort/sections/location_form.html:123
+msgid "Je propose des prestations outcall"
+msgstr ""
+
+#: main/templates/escort/sections/location_form.html:238
+msgid "Sélectionnez une ville"
+msgstr ""
+
+#: main/templates/escort/sections/location_form.html:248
+msgid "Frais"
+msgstr ""
+
+#: main/templates/escort/sections/location_form.html:259
+msgid "Tournée"
+msgstr ""
+
+#: main/templates/escort/sections/location_form.html:263
+#, python-format
+msgid ""
+"\n"
+"                    Vous êtes en tournée jusqu'au %(date)s\n"
+"                    "
+msgstr ""
+
+#: main/templates/escort/sections/location_form.html:277
+#: main/templates/escort/sections/location_form.html:295
+msgid "Ajouter une étape"
+msgstr ""
+
+#: main/templates/escort/sections/location_form.html:312
+msgid "Ajouter"
+msgstr ""
+
+#: main/templates/escort/sections/location_form.html:431
+msgid "Voulez-vous vraiment supprimer ces frais ?"
+msgstr ""
+
+#: main/templates/escort/sections/location_form.html:479
+msgid "Voulez-vous vraiment supprimer cette étape ?"
+msgstr ""
+
+#: main/templates/escort/sections/photo_edit.html:4
+msgid "Éditer la photo"
+msgstr ""
+
+#: main/templates/escort/sections/photo_edit.html:56
+msgid "Photo privée"
+msgstr ""
+
+#: main/templates/escort/sections/photo_edit.html:69
+msgid "Définir comme photo principale"
+msgstr ""
+
+#: main/templates/escort/sections/photos_grid.html:39
+msgid "Définir comme principale"
+msgstr ""
+
+#: main/templates/escort/sections/photos_grid.html:46
+#: main/templates/private_area/manage_profiles.html:151
+msgid "Éditer"
+msgstr ""
+
+#: main/templates/escort/sections/photos_grid.html:61
+msgid "Aucune photo pour le moment"
+msgstr ""
+
+#: main/templates/escort/sections/photos_manager.html:27
+msgid "Sélectionner des photos"
+msgstr ""
+
+#: main/templates/escort/sections/photos_manager.html:30
+msgid "Maximum 10MB par photo, minimum 400x400 pixels"
+msgstr ""
+
+#: main/templates/escort/sections/photos_manager.html:36
+msgid "Catégorie"
+msgstr ""
+
+#: main/templates/escort/sections/photos_manager.html:44
+msgid "Photos privées"
+msgstr ""
+
+#: main/templates/escort/sections/photos_manager.html:59
+msgid "Uploader"
+msgstr ""
+
+#: main/templates/escort/sections/photos_manager.html:67
+msgid "Paramètres"
+msgstr ""
+
+#: main/templates/escort/sections/photos_manager.html:79
+msgid "Watermark automatique"
+msgstr ""
+
+#: main/templates/escort/sections/photos_manager.html:106
+msgid "Mes photos"
+msgstr ""
+
+#: main/templates/escort/sections/photos_manager.html:231
+msgid "Voulez-vous vraiment supprimer cette photo ?"
+msgstr ""
+
+#: main/templates/escort/sections/pricing_display.html:7
+msgid "Plan tarifaire"
+msgstr ""
+
+#: main/templates/escort/sections/pricing_display.html:17
+#: main/templates/escort/sections/pricing_form.html:51
+msgid "Tarifs Incall"
+msgstr ""
+
+#: main/templates/escort/sections/pricing_display.html:50
+#: main/templates/escort/sections/pricing_display.html:99
+msgid "Nuit"
+msgstr ""
+
+#: main/templates/escort/sections/pricing_display.html:57
+#: main/templates/escort/sections/pricing_display.html:106
+msgid "Weekend"
+msgstr ""
+
+#: main/templates/escort/sections/pricing_display.html:66
+#: main/templates/escort/sections/pricing_form.html:128
+msgid "Tarifs Outcall"
+msgstr ""
+
+#: main/templates/escort/sections/pricing_display.html:116
+msgid "Dépôt"
+msgstr ""
+
+#: main/templates/escort/sections/pricing_display.html:119
+#: main/templates/escort/sections/pricing_display.html:123
+msgid "Dépôt requis:"
+msgstr ""
+
+#: main/templates/escort/sections/pricing_display.html:130
+#: main/templates/escort/sections/pricing_form.html:242
+msgid "Méthodes de paiement acceptées"
+msgstr ""
+
+#: main/templates/escort/sections/pricing_display.html:145
+msgid "Aucune méthode de paiement spécifiée"
+msgstr ""
+
+#: main/templates/escort/sections/pricing_display.html:159
+#, python-format
+msgid ""
+"\n"
+"            Annulation gratuite jusqu'à %(hours)s heures avant le rendez-"
+"vous.\n"
+"            "
+msgstr ""
+
+#: main/templates/escort/sections/pricing_display.html:163
+#, python-format
+msgid ""
+"\n"
+"            Des frais de %(percent)s%% s'appliquent en cas d'annulation "
+"tardive.\n"
+"            "
+msgstr ""
+
+#: main/templates/escort/sections/pricing_form.html:19
+msgid "Plans tarifaires"
+msgstr ""
+
+#: main/templates/escort/sections/pricing_form.html:33
+msgid "Appliquer ce plan"
+msgstr ""
+
+#: main/templates/escort/sections/pricing_form.html:205
+msgid "Configuration des dépôts"
+msgstr ""
+
+#: main/templates/escort/sections/pricing_form.html:210
+msgid "Dépôt requis pour la réservation"
+msgstr ""
+
+#: main/templates/escort/sections/services_display.html:6
+#: main/templates/escort/sections/services_form.html:23
+msgid "Préférences générales"
+msgstr ""
+
+#: main/templates/escort/sections/services_display.html:11
+#: main/templates/escort/sections/services_form.html:31
+msgid "Accepte les couples"
+msgstr ""
+
+#: main/templates/escort/sections/services_display.html:21
+#: main/templates/escort/sections/services_form.html:39
+msgid "Accepte les personnes handicapées"
+msgstr ""
+
+#: main/templates/escort/sections/services_display.html:34
+msgid "Âge minimum des clients"
+msgstr ""
+
+#: main/templates/escort/sections/services_display.html:35
+#: main/templates/escort/sections/services_display.html:41
+msgid "ans"
+msgstr ""
+
+#: main/templates/escort/sections/services_display.html:40
+msgid "Âge maximum des clients"
+msgstr ""
+
+#: main/templates/escort/sections/services_display.html:79
+#: main/templates/escort/sections/services_form.html:121
+msgid "Déplacements"
+msgstr ""
+
+#: main/templates/escort/sections/services_display.html:84
+msgid "Déplacements internationaux"
+msgstr ""
+
+#: main/templates/escort/sections/services_form.html:108
+msgid "Prix supplémentaire"
+msgstr ""
+
+#: main/templates/escort/sections/verification_admin.html:8
+#, python-format
+msgid ""
+"\n"
+"            Vérification de %(name)s\n"
+"            "
+msgstr ""
+
+#: main/templates/escort/sections/verification_admin.html:19
+#: main/templates/escort/sections/verification_display.html:40
+msgid "Nom légal"
+msgstr ""
+
+#: main/templates/escort/sections/verification_admin.html:25
+#: main/templates/escort/sections/verification_display.html:46
+msgid "Date de naissance"
+msgstr ""
+
+#: main/templates/escort/sections/verification_admin.html:33
+msgid "Documents"
+msgstr ""
+
+#: main/templates/escort/sections/verification_admin.html:39
+#: main/templates/escort/sections/verification_display.html:91
+msgid "Document d'identité (recto)"
+msgstr ""
+
+#: main/templates/escort/sections/verification_admin.html:48
+#: main/templates/escort/sections/verification_display.html:98
+msgid "Document d'identité (verso)"
+msgstr ""
+
+#: main/templates/escort/sections/verification_admin.html:57
+#: main/templates/escort/sections/verification_display.html:105
+#: main/templates/escort/sections/verification_form.html:190
+msgid "Photo de vérification"
+msgstr ""
+
+#: main/templates/escort/sections/verification_admin.html:106
+msgid "Enregistrer la décision"
+msgstr ""
+
+#: main/templates/escort/sections/verification_admin.html:119
+#: main/templates/escort/sections/verification_history.html:15
+msgid "Date"
+msgstr ""
+
+#: main/templates/escort/sections/verification_admin.html:121
+msgid "Par"
+msgstr ""
+
+#: main/templates/escort/sections/verification_admin.html:122
+#: main/templates/escort/sections/verification_display.html:121
+#: main/templates/escort/sections/verification_history.html:17
+#: main/templates/escort/services.html:209
+msgid "Notes"
+msgstr ""
+
+#: main/templates/escort/sections/verification_admin.html:140
+msgid "Aucun historique"
+msgstr ""
+
+#: main/templates/escort/sections/verification_display.html:11
+#: main/templates/escort/sections/verification_form.html:22
+msgid "Profil vérifié"
+msgstr ""
+
+#: main/templates/escort/sections/verification_display.html:14
+#, python-format
+msgid ""
+"\n"
+"                Valide jusqu'au %(date)s\n"
+"                "
+msgstr ""
+
+#: main/templates/escort/sections/verification_display.html:27
+#: main/templates/escort/sections/verification_form.html:38
+msgid "Raison du rejet"
+msgstr ""
+
+#: main/templates/escort/sections/verification_display.html:35
+#: main/templates/escort/sections/verification_form.html:53
+msgid "Informations d'identité"
+msgstr ""
+
+#: main/templates/escort/sections/verification_display.html:61
+msgid "Type de document"
+msgstr ""
+
+#: main/templates/escort/sections/verification_display.html:70
+msgid "Numéro de document"
+msgstr ""
+
+#: main/templates/escort/sections/verification_display.html:76
+msgid "Date d'expiration"
+msgstr ""
+
+#: main/templates/escort/sections/verification_display.html:85
+msgid "Documents fournis"
+msgstr ""
+
+#: main/templates/escort/sections/verification_display.html:128
+#: main/templates/escort/sections/verification_form.html:257
+msgid "Préférences de confidentialité"
+msgstr ""
+
+#: main/templates/escort/sections/verification_display.html:133
+msgid "Visage flouté sur les photos publiques"
+msgstr ""
+
+#: main/templates/escort/sections/verification_display.html:138
+msgid "Localisation précise masquée"
+msgstr ""
+
+#: main/templates/escort/sections/verification_display.html:143
+msgid "Utilisation du pseudo"
+msgstr ""
+
+#: main/templates/escort/sections/verification_form.html:25
+#, python-format
+msgid ""
+"\n"
+"                    Valide jusqu'au %(date)s\n"
+"                    "
+msgstr ""
+
+#: main/templates/escort/sections/verification_form.html:133
+msgid "Documents requis"
+msgstr ""
+
+#: main/templates/escort/sections/verification_form.html:137
+msgid ""
+"Vos documents sont stockés de manière sécurisée et ne seront jamais partagés."
+msgstr ""
+
+#: main/templates/escort/sections/verification_form.html:192
+msgid ""
+"Prenez une photo de vous tenant une note manuscrite avec votre pseudo et la "
+"date du jour"
+msgstr ""
+
+#: main/templates/escort/sections/verification_form.html:216
+msgid "optionnelle"
+msgstr ""
+
+#: main/templates/escort/sections/verification_form.html:218
+msgid "Une courte vidéo où vous vous présentez peut accélérer la vérification"
+msgstr ""
+
+#: main/templates/escort/sections/verification_form.html:243
+msgid "Notes supplémentaires"
+msgstr ""
+
+#: main/templates/escort/sections/verification_form.html:262
+msgid "Flouter mon visage sur les photos publiques"
+msgstr ""
+
+#: main/templates/escort/sections/verification_form.html:269
+msgid "Masquer ma localisation précise"
+msgstr ""
+
+#: main/templates/escort/sections/verification_form.html:276
+msgid "Utiliser mon pseudo plutôt que mon nom légal"
+msgstr ""
+
+#: main/templates/escort/sections/verification_form.html:310
+msgid "Voulez-vous vraiment supprimer ce document ?"
+msgstr ""
+
+#: main/templates/escort/sections/verification_history.html:7
+msgid "Historique des vérifications"
+msgstr ""
+
+#: main/templates/escort/sections/verification_history.html:40
+msgid "Aucun historique de vérification"
+msgstr ""
+
+#: main/templates/escort/services.html:8
+msgid ""
+"Sélectionnez les services que vous proposez. Soyez précis(e) dans vos choix "
+"pour éviter tout malentendu."
+msgstr ""
+
+#: main/templates/escort/services.html:16
+#: main/templates/escort/services.html:161
+msgid "Services de base"
+msgstr ""
+
+#: main/templates/escort/services.html:41
+#: main/templates/escort/services.html:172
+msgid "Services spéciaux"
+msgstr ""
+
+#: main/templates/escort/services.html:59
+#: main/templates/escort/services.html:184
+msgid "Restrictions"
+msgstr ""
+
+#: main/templates/escort/services.html:77
+msgid "Préférences"
+msgstr ""
+
+#: main/templates/escort/services.html:95
+msgid "Notes et précisions"
+msgstr ""
+
+#: main/templates/escort/services.html:135
+#: main/templates/escort/services.html:343
+msgid "Niveau en"
+msgstr ""
+
+#: main/templates/escort/services.html:402
+msgid "Sélectionnez au moins un service de base"
+msgstr ""
+
+#: main/templates/escort/wizard_base.html:40
+msgid "Précédent"
+msgstr ""
+
+#: main/templates/escort/wizard_base.html:46
+msgid "Terminer"
+msgstr ""
+
+#: main/templates/escort/wizard_base.html:49
+msgid "Suivant"
+msgstr ""
+
+#: main/templates/escort/wizard_base.html:63
+msgid "Aperçu du profil"
+msgstr ""
+
+#: main/templates/private_area/edit_profile.html:35
+msgid "Progression globale"
+msgstr ""
+
+#: main/templates/private_area/edit_profile.html:63
+msgid "Optionnel"
+msgstr ""
+
+#: main/templates/private_area/edit_profile.html:90
+msgid "Compléter"
+msgstr ""
+
+#: main/templates/private_area/edit_profile.html:100
+msgid "Complété"
+msgstr ""
+
+#: main/templates/private_area/edit_profile.html:110
+msgid "À compléter"
+msgstr ""
+
+#: main/templates/private_area/edit_profile.html:115
+msgid "Mis à jour"
+msgstr ""
+
+#: main/templates/private_area/edit_profile.html:127
+msgid "Continuer avec"
+msgstr ""
+
+#: main/templates/private_area/edit_profile.html:133
+msgid "Profil publié"
+msgstr ""
+
+#: main/templates/private_area/edit_profile.html:135
+msgid "Publier le profil"
+msgstr ""
+
+#: main/templates/private_area/manage_profiles.html:11
+msgid "Mes profils"
+msgstr ""
+
+#: main/templates/private_area/manage_profiles.html:15
+#: main/templates/private_area/manage_profiles.html:209
+msgid "Créer un profil"
+msgstr ""
+
+#: main/templates/private_area/manage_profiles.html:38
+msgid "Actifs"
+msgstr ""
+
+#: main/templates/private_area/manage_profiles.html:58
+msgid "Brouillons"
+msgstr ""
+
+#: main/templates/private_area/manage_profiles.html:141
+msgid "Profil complet"
+msgstr ""
+
+#: main/templates/private_area/manage_profiles.html:158
+msgid "Le profil doit être complet et validé"
+msgstr ""
+
+#: main/templates/private_area/manage_profiles.html:178
+msgid "Publier"
+msgstr ""
+
+#: main/templates/private_area/manage_profiles.html:205
+msgid "Aucun profil"
+msgstr ""
+
+#: main/templates/private_area/manage_profiles.html:206
+msgid "Commencez par créer votre premier profil"
+msgstr ""
+
+#: main/templates/private_area/manage_profiles.html:546
+msgid ""
+"Voulez-vous vraiment publier ce profil ? Il sera examiné par notre équipe."
+msgstr ""
+
+#: main/views/dashboard/escort_wizard.py:32
+msgid "Créateur"
+msgstr ""
+
+#: main/views/dashboard/escort_wizard.py:86
+msgid "Étape sauvegardée avec succès"
+msgstr ""
+
+#: main/views/dashboard/escort_wizard.py:93
+msgid "Une erreur est survenue lors de la sauvegarde"
+msgstr ""
+
+#: main/views/dashboard/escort_wizard.py:117
+#: main/views/dashboard/escort_wizard.py:164
+msgid "Aucun profil en cours de modification"
+msgstr ""
+
+#: main/views/dashboard/escort_wizard.py:126
+msgid "Étape invalide"
+msgstr ""
+
+#: main/views/dashboard/escort_wizard.py:147
+msgid "Sauvegarde automatique effectuée"
+msgstr ""
+
+#: main/views/dashboard/escort_wizard.py:154
+msgid "Erreur lors de la sauvegarde automatique"
+msgstr ""
+
+#: main/views/escort/appearance_views.py:44
+msgid "Apparence mise à jour avec succès"
+msgstr ""
+
+#: main/views/escort/appearance_views.py:51
+#: main/views/escort/availability_views.py:56
+#: main/views/escort/availability_views.py:102
+#: main/views/escort/availability_views.py:177
+#: main/views/escort/availability_views.py:247
+#: main/views/escort/contact_views.py:58 main/views/escort/contact_views.py:369
+#: main/views/escort/creator_views.py:66 main/views/escort/creator_views.py:123
+#: main/views/escort/creator_views.py:199
+#: main/views/escort/creator_views.py:247
+#: main/views/escort/creator_views.py:285
+#: main/views/escort/location_views.py:54
+#: main/views/escort/location_views.py:124
+#: main/views/escort/location_views.py:189 main/views/escort/photos_views.py:85
+#: main/views/escort/photos_views.py:215 main/views/escort/photos_views.py:250
+#: main/views/escort/pricing_views.py:53
+msgid "Erreur dans le formulaire"
+msgstr ""
+
+#: main/views/escort/availability_views.py:49
+msgid "Disponibilités mises à jour avec succès"
+msgstr ""
+
+#: main/views/escort/availability_views.py:120
+msgid "Mode vacances désactivé"
+msgstr ""
+
+#: main/views/escort/availability_views.py:170
+msgid "Horaires mis à jour"
+msgstr ""
+
+#: main/views/escort/availability_views.py:207
+msgid "Horaires supprimés"
+msgstr ""
+
+#: main/views/escort/availability_views.py:240
+msgid "Heures de contact mises à jour"
+msgstr ""
+
+#: main/views/escort/contact_views.py:51
+msgid "Informations de contact mises à jour avec succès"
+msgstr ""
+
+#: main/views/escort/contact_views.py:69
+msgid "Informations de contact"
+msgstr ""
+
+#: main/views/escort/contact_views.py:87
+msgid "Aucun numéro de téléphone fourni"
+msgstr ""
+
+#: main/views/escort/contact_views.py:98
+msgid "Code de vérification envoyé"
+msgstr ""
+
+#: main/views/escort/contact_views.py:116
+msgid "Numéro de téléphone vérifié"
+msgstr ""
+
+#: main/views/escort/contact_views.py:121
+msgid "Code invalide"
+msgstr ""
+
+#: main/views/escort/contact_views.py:139
+msgid "Aucune adresse email fournie"
+msgstr ""
+
+#: main/views/escort/contact_views.py:148
+msgid "Vérification de votre adresse email"
+msgstr ""
+
+#: main/views/escort/contact_views.py:150
+#, python-brace-format
+msgid ""
+"Cliquez sur le lien suivant pour vérifier votre adresse email :\n"
+"{url}\n"
+"\n"
+"Ce lien expire dans 24 heures."
+msgstr ""
+
+#: main/views/escort/contact_views.py:161
+msgid "Email de vérification envoyé"
+msgstr ""
+
+#: main/views/escort/contact_views.py:198
+#: main/views/escort/contact_views.py:226
+msgid "Contact non spécifié"
+msgstr ""
+
+#: main/views/escort/contact_views.py:208
+msgid "Contact bloqué"
+msgstr ""
+
+#: main/views/escort/contact_views.py:236
+msgid "Contact débloqué"
+msgstr ""
+
+#: main/views/escort/contact_views.py:307
+msgid "Action non valide"
+msgstr ""
+
+#: main/views/escort/contact_views.py:312
+msgid "Message mis à jour"
+msgstr ""
+
+#: main/views/escort/contact_views.py:331
+#, python-brace-format
+msgid "Nouveau message de {sender}"
+msgstr ""
+
+#: main/views/escort/contact_views.py:335
+#, python-brace-format
+msgid ""
+"Vous avez reçu un nouveau message de {sender} :\n"
+"\n"
+"{message}\n"
+"\n"
+"Contact : {contact}"
+msgstr ""
+
+#: main/views/escort/contact_views.py:351
+msgid "Réponse automatique"
+msgstr ""
+
+#: main/views/escort/contact_views.py:361
+msgid "Message envoyé"
+msgstr ""
+
+#: main/views/escort/creator_views.py:59
+msgid "Profil créateur mis à jour avec succès"
+msgstr ""
+
+#: main/views/escort/creator_views.py:112
+msgid "Plateforme ajoutée avec succès"
+msgstr ""
+
+#: main/views/escort/creator_views.py:146
+msgid "Plateforme supprimée"
+msgstr ""
+
+#: main/views/escort/creator_views.py:188
+msgid "Post ajouté avec succès"
+msgstr ""
+
+#: main/views/escort/creator_views.py:241
+#, python-brace-format
+msgid "{count} posts importés"
+msgstr ""
+
+#: main/views/escort/creator_views.py:275
+msgid "Statistiques mises à jour"
+msgstr ""
+
+#: main/views/escort/location_views.py:47
+msgid "Localisation mise à jour avec succès"
+msgstr ""
+
+#: main/views/escort/location_views.py:115
+msgid "Étape ajoutée à la tournée"
+msgstr ""
+
+#: main/views/escort/location_views.py:152
+msgid "Étape supprimée de la tournée"
+msgstr ""
+
+#: main/views/escort/location_views.py:182
+msgid "Frais de déplacement mis à jour"
+msgstr ""
+
+#: main/views/escort/location_views.py:210
+msgid "Frais de déplacement supprimés"
+msgstr ""
+
+#: main/views/escort/photos_views.py:44
+msgid "Limite de photos atteinte"
+msgstr ""
+
+#: main/views/escort/photos_views.py:78
+msgid "Photos uploadées avec succès"
+msgstr ""
+
+#: main/views/escort/photos_views.py:99
+msgid "Gestion des photos"
+msgstr ""
+
+#: main/views/escort/photos_views.py:129
+msgid "Photo supprimée"
+msgstr ""
+
+#: main/views/escort/photos_views.py:147
+msgid "Une photo privée ne peut pas être principale"
+msgstr ""
+
+#: main/views/escort/photos_views.py:154
+msgid "Photo principale mise à jour"
+msgstr ""
+
+#: main/views/escort/photos_views.py:178
+msgid "Photos invalides"
+msgstr ""
+
+#: main/views/escort/photos_views.py:188
+msgid "Ordre mis à jour"
+msgstr ""
+
+#: main/views/escort/photos_views.py:193
+msgid "Données invalides"
+msgstr ""
+
+#: main/views/escort/photos_views.py:210
+msgid "Paramètres mis à jour"
+msgstr ""
+
+#: main/views/escort/photos_views.py:241
+msgid "Photo mise à jour"
+msgstr ""
+
+#: main/views/escort/pricing_views.py:46
+msgid "Tarifs mis à jour avec succès"
+msgstr ""
+
+#: main/views/escort/pricing_views.py:90
+msgid "Plan tarifaire appliqué"
+msgstr ""
+
+#: main/views/escort/pricing_views.py:112
+msgid "Durée invalide"
+msgstr ""
+
+#: main/views/escort/pricing_views.py:119
+msgid "Impossible de calculer le prix pour cette durée"
+msgstr ""
+
+#: main/views/escort/pricing_views.py:148
+msgid "Méthode de paiement non spécifiée"
+msgstr ""
+
+#: main/views/escort/services_views.py:25
+msgid "Vous n'avez pas la permission d'éditer ce profil."
+msgstr ""
+
+#: main/views/escort/services_views.py:51
+msgid "Services mis à jour avec succès."
+msgstr ""
+
+#: main/views/escort/services_views.py:58
+msgid "Erreur dans le formulaire."
+msgstr ""
+
+#: main/views/escort/services_views.py:86
+#: main/views/escort/services_views.py:119
+msgid "Permission refusée"
+msgstr ""
+
+#: main/views/escort/services_views.py:129
+msgid "Prix invalide"
+msgstr ""
+
+#: main/views/media_views.py:256
+msgid "Last 24 hours"
+msgstr ""
+
+#: main/views/media_views.py:257
+msgid "Last 7 days"
+msgstr ""
+
+#: main/views/media_views.py:258
+msgid "Last 30 days"
+msgstr ""
+
+#: main/views/media_views.py:259
+msgid "Last 3 months"
+msgstr ""
+
+#: main/views/media_views.py:260
+msgid "Last 6 months"
+msgstr ""
+
+#: main/views/media_views.py:261
+msgid "Last year"
+msgstr ""
+
+#: main/views/media_views.py:262
+msgid "All time"
+msgstr ""
+
+#: main/views/moderation_views.py:104
+msgid "Une raison est requise"
+msgstr ""
+
+#: main/views/moderation_views.py:124
+msgid "Action de modération effectuée avec succès"
+msgstr ""
+
+#: main/views/moderation_views.py:151
+#, python-brace-format
+msgid "Déjà assigné à {moderator}"
+msgstr ""
+
+#: main/views/moderation_views.py:160
+msgid "Modération assignée"
+msgstr ""
+
+#: main/views/moderation_views.py:184
+msgid "Modération désassignée"
+msgstr ""
+
+#: main/views/moderation_views.py:201
+msgid "Une résolution est requise"
+msgstr ""
+
+#: main/views/moderation_views.py:208
+msgid "Signalement résolu"
+msgstr ""

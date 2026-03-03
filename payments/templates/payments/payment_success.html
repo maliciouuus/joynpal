@@ -1,0 +1,196 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/crypto-payment.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="fnr-crypto-payment">
+    <div class="header-container">
+        <h2>Payment Successful</h2>
+        <a href="{% url 'my_wallet' %}" class="back-btn">
+            <i class="fas fa-wallet"></i>
+            Back to Wallet
+        </a>
+    </div>
+
+    <div class="payment-card success-card">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+
+        <div class="amount-container">
+            <div>Amount paid:</div>
+            <div class="amount-value">{{ payment.pay_amount }} {{ payment.pay_currency|upper }}</div>
+            <div>({{ payment.price_amount }} USD)</div>
+        </div>
+
+        <div class="status-container">
+            <div class="status-label">Status:</div>
+            <div class="status-value success">
+                <i class="fas fa-check"></i>
+                Payment Completed
+            </div>
+        </div>
+
+        <div class="transaction-details">
+            <div class="detail-row">
+                <div class="detail-label">Transaction ID:</div>
+                <div class="detail-value">{{ payment.payment_id }}</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Payment Method:</div>
+                <div class="detail-value">{{ payment.pay_currency|upper }}</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Date:</div>
+                <div class="detail-value">{{ payment.created_at|date:"M d, Y H:i" }}</div>
+            </div>
+        </div>
+
+        <div class="success-message">
+            <p>Your payment has been successfully processed and the funds have been added to your wallet.</p>
+            <p>Thank you for your transaction!</p>
+        </div>
+    </div>
+</div>
+
+<style>
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(254, 148, 211, 0.4);
+    background: linear-gradient(135deg, #FE94D3, #4eaaff);
+    color: white;
+    text-decoration: none;
+}
+
+.success-card {
+    text-align: center;
+    padding: 3rem !important;
+}
+
+.success-icon {
+    font-size: 5rem;
+    color: var(--cp-success-color);
+    margin-bottom: 2rem;
+    animation: scaleIn 0.5s ease-out;
+}
+
+.status-container {
+    margin: 2rem 0;
+    padding: 1rem;
+    background: rgba(0, 242, 195, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.status-value.success {
+    color: var(--cp-success-color);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.transaction-details {
+    margin: 2rem 0;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.detail-value {
+    font-weight: 600;
+    color: var(--cp-text);
+}
+
+.success-message {
+    margin: 2rem 0;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+}
+
+.success-message p {
+    margin: 0.5rem 0;
+}
+
+@keyframes scaleIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .success-card {
+        padding: 1.5rem !important;
+    }
+    
+    .success-icon {
+        font-size: 4rem;
+    }
+    
+    .transaction-details {
+        padding: 1rem;
+    }
+    
+    .header-container {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .back-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+{% endblock %} 

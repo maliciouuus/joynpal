@@ -1,0 +1,1086 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="buy-subscription-container">
+    <div class="subscription-header">
+        <h1>Upgrade to {{ plan.name }}</h1>
+        <p class="subtitle">Select the profile you want to upgrade</p>
+    </div>
+
+    {% if not has_credits %}
+    <div class="no-credits-warning">
+        <div class="warning-icon">⚠️</div>
+        <h2>No Funds Available</h2>
+        <p>You need funds to purchase this subscription. Please add funds to your wallet first.</p>
+        <a href="{% url 'my_wallet_private' %}" class="wallet-button">
+            Go to My Wallet
+        </a>
+    </div>
+    {% elif wallet_credits < plan.monthly_price %}
+    <div class="insufficient-credits-container">
+        <div class="credits-warning-card">
+            <div class="warning-header">
+                <div class="warning-icon-container">
+                    <div class="warning-icon">⚠️</div>
+                    <div class="warning-pulse"></div>
+                </div>
+                <h2>Insufficient Funds</h2>
+                <p class="warning-subtitle">You need more funds to upgrade to {{ plan.name }}</p>
+            </div>
+            
+            <div class="credits-details">
+                <div class="credits-requirement">
+                    <div class="requirement-label">Required Amount</div>
+                    <div class="requirement-amount">${{ plan.monthly_price|floatformat:0 }}</div>
+                </div>
+                
+                <div class="credits-divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-icon">→</div>
+                    <div class="divider-line"></div>
+                </div>
+                
+                <div class="credits-current">
+                    <div class="current-label">Your Balance</div>
+                    <div class="current-amount">${{ wallet_credits|floatformat:2 }}</div>
+                </div>
+            </div>
+            
+            <div class="credits-difference">
+                <div class="difference-label">Missing Amount</div>
+                <div class="difference-amount">${{ plan.monthly_price|floatformat:0|add:"-"|add:wallet_credits|floatformat:2 }}</div>
+            </div>
+            
+            <div class="action-section">
+                <a href="{% url 'my_wallet_private' %}" class="add-credits-button">
+                    <span class="button-icon">💸</span>
+                    <span class="button-text">Add More Funds</span>
+                    <span class="button-arrow">→</span>
+                </a>
+                <p class="action-note">Quick and secure payment methods available</p>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    
+    <div class="plan-summary">
+        <div class="plan-card">
+            <div class="plan-header">
+                <h2>{{ plan.name }}</h2>
+                <span class="plan-emoji">
+                    {% if plan.plan_type == 'BASIC' %}💎
+                    {% elif plan.plan_type == 'PREMIUM' %}👑
+                    {% elif plan.plan_type == 'VIP' %}⭐
+                    {% endif %}
+                </span>
+            </div>
+            
+            <div class="pricing-options">
+                <div class="pricing-option active" data-period="monthly">
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount">{{ plan.monthly_price|floatformat:0 }}</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <div class="credits-cost">${{ plan.monthly_price|floatformat:0 }}</div>
+                </div>
+                
+                <div class="pricing-option" data-period="yearly">
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount">{{ plan.yearly_price|floatformat:0 }}</span>
+                        <span class="period">/year</span>
+                    </div>
+                    <div class="credits-cost">${{ plan.yearly_price|floatformat:0 }}</div>
+                    <div class="savings">Save ${{ yearly_savings }}</div>
+                </div>
+            </div>
+            
+            <div class="wallet-info">
+                <span class="wallet-label">Your Balance:</span>
+                <span class="wallet-credits">${{ wallet_credits|floatformat:2 }}</span>
+            </div>
+        </div>
+    </div>
+
+    {% if escort_profiles %}
+    <div class="profile-selection">
+        <h3>Select Profile to Upgrade</h3>
+        
+        <form method="POST" class="profile-form">
+            {% csrf_token %}
+            <input type="hidden" name="period" id="selected-period" value="monthly">
+            
+            <div class="profiles-grid">
+                {% for profile in escort_profiles %}
+                <div class="profile-card" data-profile-id="{{ profile.id }}">
+                    <div class="profile-photo">
+                        {% if profile.photos.first %}
+                            <img src="{{ profile.photos.first.image }}" alt="{{ profile.escort_name }}" width="400" height="600">
+                        {% else %}
+                            <img src="{% static 'images/default-profile.jpg' %}" alt="Default Profile" width="400" height="600">
+                        {% endif %}
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h4>{{ profile.escort_name|default:profile.user_profile.user.username }}</h4>
+                        <p class="profile-location">
+                            {% if profile.city %}{{ profile.city.name }}{% endif %}
+                            {% if profile.country and profile.city %}, {% endif %}
+                            {% if profile.country %}{{ profile.country.name }}{% endif %}
+                        </p>
+                        
+                        <div class="current-plan">
+                            <span class="plan-badge {{ profile.plan_type }}">
+                                {% if profile.plan_type == 'none' %}FREE
+                                {% else %}{{ profile.plan_type|upper }}{% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-radio">
+                        <input type="radio" name="escort_id" value="{{ profile.id }}" id="profile_{{ profile.id }}">
+                        <label for="profile_{{ profile.id }}">Select</label>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="upgrade-button" disabled>
+                    Upgrade Profile
+                </button>
+                <a href="{% url 'subscription_plans' %}" class="cancel-button">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+    {% else %}
+    <div class="no-profiles">
+        <div class="no-profiles-icon">👤</div>
+        <h3>No Profiles Found</h3>
+        <p>You need to create an escort profile first before you can upgrade.</p>
+        <a href="{% url 'add_escort_profile' %}" class="create-profile-button">
+            Create Profile
+        </a>
+    </div>
+    {% endif %}
+    {% endif %}
+</div>
+
+<style>
+.buy-subscription-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.subscription-header {
+    text-align: center;
+    margin-bottom: 60px;
+    padding: 40px 0;
+}
+
+.subscription-header h1 {
+    font-size: 56px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6, #4eaaff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+    text-shadow: 0 4px 20px rgba(254, 148, 211, 0.3);
+}
+
+.subtitle {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.insufficient-credits-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    padding: 40px 20px;
+}
+
+.credits-warning-card {
+    background: linear-gradient(135deg, rgba(15, 15, 15, 0.98), rgba(8, 8, 8, 0.99));
+    border: 2px solid rgba(255, 69, 0, 0.4);
+    border-radius: 28px;
+    padding: 50px 40px;
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    backdrop-filter: blur(15px);
+    box-shadow: 
+        0 25px 50px rgba(255, 69, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.credits-warning-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 69, 0, 0.08), rgba(255, 140, 0, 0.08));
+    z-index: -1;
+    opacity: 1;
+}
+
+.no-credits-warning {
+    background: linear-gradient(135deg, rgba(255, 69, 0, 0.15), rgba(255, 140, 0, 0.15));
+    border: 2px solid rgba(255, 69, 0, 0.4);
+    border-radius: 24px;
+    padding: 50px 40px;
+    text-align: center;
+    margin: 40px 0;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 40px rgba(255, 69, 0, 0.1);
+}
+
+.warning-header {
+    margin-bottom: 40px;
+}
+
+.warning-icon-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+.warning-icon {
+    font-size: 72px;
+    animation: pulse 2s infinite;
+    position: relative;
+    z-index: 2;
+}
+
+.warning-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(255, 69, 0, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes pulse-ring {
+    0% { 
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 1;
+    }
+    100% { 
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.credits-warning-card h2 {
+    color: #FF4500;
+    margin-bottom: 15px;
+    font-size: 32px;
+    font-weight: 800;
+    text-shadow: 0 4px 20px rgba(255, 69, 0, 0.3);
+}
+
+.warning-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+.warning-icon {
+    font-size: 64px;
+    margin-bottom: 25px;
+    animation: pulse 2s infinite;
+}
+
+.no-credits-warning h2 {
+    color: #FF4500;
+    margin-bottom: 20px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.no-credits-warning p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.credits-details {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(255, 69, 0, 0.05), rgba(255, 140, 0, 0.05));
+    border-radius: 20px;
+    border: 1px solid rgba(255, 69, 0, 0.15);
+}
+
+.credits-requirement, .credits-current {
+    text-align: center;
+    flex: 1;
+}
+
+.requirement-label, .current-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.requirement-amount {
+    color: #FF4500;
+    font-size: 36px;
+    font-weight: 900;
+    text-shadow: 0 4px 20px rgba(255, 69, 0, 0.3);
+}
+
+.current-amount {
+    color: #FE94D3;
+    font-size: 36px;
+    font-weight: 900;
+    text-shadow: 0 4px 20px rgba(254, 148, 211, 0.3);
+}
+
+.credits-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.divider-line {
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 69, 0, 0.5), rgba(254, 148, 211, 0.5));
+    border-radius: 1px;
+}
+
+.divider-icon {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.credits-difference {
+    background: linear-gradient(135deg, rgba(255, 69, 0, 0.08), rgba(255, 140, 0, 0.08));
+    border: 1px solid rgba(255, 69, 0, 0.2);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.difference-label {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.difference-amount {
+    color: #FF4500;
+    font-size: 28px;
+    font-weight: 900;
+    text-shadow: 0 4px 20px rgba(255, 69, 0, 0.3);
+}
+
+.action-section {
+    text-align: center;
+}
+
+.add-credits-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    color: white;
+    padding: 20px 40px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 12px 30px rgba(254, 148, 211, 0.3);
+    position: relative;
+    overflow: hidden;
+    min-width: 280px;
+    justify-content: center;
+}
+
+.add-credits-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s;
+}
+
+.add-credits-button:hover::before {
+    left: 100%;
+}
+
+.add-credits-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(254, 148, 211, 0.4);
+}
+
+.button-icon {
+    font-size: 24px;
+    filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.3));
+}
+
+.button-text {
+    font-weight: 700;
+}
+
+.button-arrow {
+    font-size: 20px;
+    font-weight: 900;
+    transition: transform 0.3s ease;
+}
+
+.add-credits-button:hover .button-arrow {
+    transform: translateX(5px);
+}
+
+.action-note {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.wallet-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    color: white;
+    padding: 18px 40px;
+    border-radius: 16px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    margin-top: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.wallet-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.wallet-button:hover::before {
+    left: 100%;
+}
+
+.wallet-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(254, 148, 211, 0.4);
+}
+
+.plan-summary {
+    margin-bottom: 50px;
+}
+
+.plan-card {
+    background: linear-gradient(135deg, rgba(15, 15, 15, 0.98), rgba(8, 8, 8, 0.99));
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 40px rgba(254, 148, 211, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.plan-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.05), rgba(140, 30, 214, 0.05));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.plan-card:hover::before {
+    opacity: 1;
+}
+
+.plan-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.plan-header h2 {
+    font-size: 42px;
+    color: white;
+    margin: 0;
+    font-weight: 800;
+    text-shadow: 0 4px 20px rgba(254, 148, 211, 0.3);
+}
+
+.plan-emoji {
+    font-size: 36px;
+    filter: drop-shadow(0 4px 8px rgba(254, 148, 211, 0.3));
+}
+
+.pricing-options {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.pricing-option {
+    background: linear-gradient(135deg, rgba(15, 15, 15, 0.95), rgba(8, 8, 8, 0.98));
+    border: 2px solid rgba(254, 148, 211, 0.2);
+    border-radius: 20px;
+    padding: 25px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 180px;
+    position: relative;
+    overflow: hidden;
+}
+
+.pricing-option::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.05), rgba(140, 30, 214, 0.05));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.pricing-option.active {
+    border-color: #FE94D3;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.08), rgba(140, 30, 214, 0.08));
+    box-shadow: 0 15px 30px rgba(254, 148, 211, 0.2);
+    transform: translateY(-5px);
+}
+
+.pricing-option.active::before {
+    opacity: 1;
+}
+
+.pricing-option:hover {
+    border-color: #FE94D3;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(254, 148, 211, 0.15);
+}
+
+.price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.currency {
+    font-size: 1.4rem;
+    color: #FE94D3;
+    font-weight: 700;
+}
+
+.amount {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 4px 20px rgba(254, 148, 211, 0.3);
+}
+
+.period {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+}
+
+.credits-cost {
+    font-size: 1rem;
+    color: #FE94D3;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.savings {
+    font-size: 0.9rem;
+    color: #32CD32;
+    margin-top: 8px;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(50, 205, 50, 0.3);
+}
+
+.wallet-info {
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.15), rgba(140, 30, 214, 0.15));
+    border: 1px solid rgba(254, 148, 211, 0.3);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.1);
+}
+
+.wallet-label {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.wallet-credits {
+    color: #FE94D3;
+    font-weight: 800;
+    font-size: 1.4rem;
+    text-shadow: 0 4px 20px rgba(254, 148, 211, 0.3);
+}
+
+.profile-selection h3 {
+    text-align: center;
+    font-size: 32px;
+    color: white;
+    margin-bottom: 40px;
+    font-weight: 700;
+    text-shadow: 0 4px 20px rgba(254, 148, 211, 0.3);
+}
+
+.profiles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.profile-card {
+    background: linear-gradient(135deg, rgba(15, 15, 15, 0.98), rgba(8, 8, 8, 0.99));
+    border: 2px solid rgba(254, 148, 211, 0.2);
+    border-radius: 20px;
+    padding: 30px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.profile-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.05), rgba(140, 30, 214, 0.05));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.profile-card:hover {
+    border-color: #FE94D3;
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(254, 148, 211, 0.15);
+}
+
+.profile-card:hover::before {
+    opacity: 1;
+}
+
+.profile-card.selected {
+    border-color: #FE94D3;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.08), rgba(140, 30, 214, 0.08));
+    box-shadow: 0 20px 40px rgba(254, 148, 211, 0.2);
+    transform: translateY(-5px);
+}
+
+.profile-card.selected::before {
+    opacity: 1;
+}
+
+.profile-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    border: 3px solid rgba(254, 148, 211, 0.3);
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.2);
+    transition: all 0.3s ease;
+}
+
+.profile-card:hover .profile-photo {
+    border-color: #FE94D3;
+    transform: scale(1.05);
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-info {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.profile-info h4 {
+    color: white;
+    margin-bottom: 8px;
+    font-size: 22px;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(254, 148, 211, 0.3);
+}
+
+.profile-location {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 16px;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.current-plan {
+    margin-bottom: 20px;
+}
+
+.plan-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.plan-badge.none {
+    background: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.plan-badge.basic {
+    background: rgba(254, 148, 211, 0.2);
+    color: #FE94D3;
+}
+
+.plan-badge.premium {
+    background: rgba(140, 30, 214, 0.2);
+    color: #8C1ED6;
+}
+
+.plan-badge.vip {
+    background: rgba(78, 170, 255, 0.2);
+    color: #4eaaff;
+}
+
+.profile-radio {
+    text-align: center;
+}
+
+.profile-radio input[type="radio"] {
+    display: none;
+}
+
+.profile-radio label {
+    display: inline-block;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-radio label::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.profile-radio label:hover::before {
+    left: 100%;
+}
+
+.profile-radio input[type="radio"]:checked + label {
+    background: linear-gradient(135deg, #32CD32, #228B22);
+    box-shadow: 0 8px 25px rgba(50, 205, 50, 0.3);
+    transform: translateY(-2px);
+}
+
+.form-actions {
+    text-align: center;
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.upgrade-button {
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    color: white;
+    border: none;
+    padding: 18px 40px;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.2);
+    position: relative;
+    overflow: hidden;
+    min-width: 200px;
+}
+
+.upgrade-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.upgrade-button:hover::before {
+    left: 100%;
+}
+
+.upgrade-button:disabled {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.4);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.upgrade-button:not(:disabled):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(254, 148, 211, 0.4);
+}
+
+.cancel-button {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    color: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    padding: 18px 40px;
+    border-radius: 16px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    min-width: 200px;
+}
+
+.cancel-button:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+    color: white;
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.no-profiles {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.no-profiles-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+}
+
+.no-profiles h3 {
+    color: white;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.no-profiles p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 30px;
+}
+
+.create-profile-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.create-profile-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.3);
+}
+
+@media (max-width: 768px) {
+    .pricing-options {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .profiles-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .credits-details {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .credits-divider {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .divider-line {
+        width: 2px;
+        height: 20px;
+    }
+    
+    .requirement-amount, .current-amount {
+        font-size: 28px;
+    }
+    
+    .difference-amount {
+        font-size: 24px;
+    }
+    
+    .add-credits-button {
+        min-width: 250px;
+        padding: 18px 30px;
+        font-size: 16px;
+    }
+    
+    .credits-warning-card {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    
+    .credits-warning-card h2 {
+        font-size: 28px;
+    }
+    
+    .warning-icon {
+        font-size: 56px;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Gestion des options de prix
+    const pricingOptions = document.querySelectorAll('.pricing-option');
+    const selectedPeriodInput = document.getElementById('selected-period');
+    
+    pricingOptions.forEach(option => {
+        option.addEventListener('click', function() {
+            pricingOptions.forEach(opt => opt.classList.remove('active'));
+            this.classList.add('active');
+            selectedPeriodInput.value = this.dataset.period;
+        });
+    });
+    
+    // Gestion de la sélection de profil
+    const profileCards = document.querySelectorAll('.profile-card');
+    const upgradeButton = document.querySelector('.upgrade-button');
+    
+    profileCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const radio = this.querySelector('input[type="radio"]');
+            radio.checked = true;
+            
+            // Mettre à jour l'apparence
+            profileCards.forEach(c => c.classList.remove('selected'));
+            this.classList.add('selected');
+            
+            // Activer le bouton
+            upgradeButton.disabled = false;
+        });
+    });
+    
+    // Gestion du formulaire
+    const form = document.querySelector('.profile-form');
+    form.addEventListener('submit', function(e) {
+        const selectedProfile = document.querySelector('input[name="escort_id"]:checked');
+        if (!selectedProfile) {
+            e.preventDefault();
+            alert('Please select a profile to upgrade.');
+            return;
+        }
+        
+        const period = selectedPeriodInput.value;
+        const planName = '{{ plan.name }}';
+        
+        if (!confirm(`Are you sure you want to upgrade the selected profile to ${planName} (${period})?`)) {
+            e.preventDefault();
+        }
+    });
+});
+</script>
+{% endblock %} 

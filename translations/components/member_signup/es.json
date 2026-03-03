@@ -1,0 +1,19 @@
+{
+    "register_as_member": "Registrarse como Miembro",
+    "join_community": "Únete a nuestra comunidad y accede a funciones premium",
+    "username": "Nombre de usuario",
+    "email": "Email",
+    "password": "Contraseña",
+    "confirm_password": "Confirmar contraseña",
+    "create_member_account": "CREAR CUENTA DE MIEMBRO",
+    "already_have_account": "¿Ya tienes una cuenta?",
+    "sign_in": "Iniciar sesión",
+    "registration_successful": "¡Registro exitoso!",
+    "welcome_member": "¡Bienvenido a FuckNRoses!",
+    "check_email_verification": "Por favor revisa tu email para el enlace de verificación.",
+    "click_link_activate": "Haz clic en el enlace para activar tu cuenta.",
+    "email_not_received": "¿No recibiste el email?",
+    "check_spam_folder": "Revisa tu carpeta de spam o",
+    "reset_password": "restablece tu contraseña",
+    "to_resend_verification": "para reenviar la verificación."
+}

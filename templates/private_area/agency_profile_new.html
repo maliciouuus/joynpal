@@ -1,0 +1,1271 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}{% tm "AGENCY_PROFILE" "components/agency_profile" "Agency Profile" %} - Manage Your Escort Agency | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* 🎯 MODERN RESPONSIVE CONTAINER */
+    .agency-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+        min-height: 100vh;
+    }
+
+    /* 📋 MODERN HEADER */
+    .page-header {
+        text-align: center;
+        margin-bottom: 4rem;
+        position: relative;
+        padding: 2rem 0;
+        background: linear-gradient(135deg, 
+            rgba(254, 148, 211, 0.05) 0%,
+            rgba(140, 30, 214, 0.03) 50%,
+            rgba(78, 170, 255, 0.05) 100%);
+        border-radius: 24px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(254, 148, 211, 0.1);
+    }
+
+    .page-header h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.8rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FF69B4 0%, #FE94D3 25%, #8C1ED6 50%, #4eaaff 75%, #32CD32 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        position: relative;
+    }
+
+    .page-header h1::before {
+        content: '🏢';
+        position: absolute;
+        left: -4rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2.5rem;
+        animation: building-bounce 2s ease-in-out infinite;
+    }
+
+    .page-header h1::after {
+        content: '✨';
+        position: absolute;
+        right: -4rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2.5rem;
+        animation: sparkle-twinkle 1.5s ease-in-out infinite;
+    }
+
+    @keyframes building-bounce {
+        0%, 100% { transform: translateY(-50%) scale(1); }
+        50% { transform: translateY(-50%) scale(1.2) rotate(10deg); }
+    }
+
+    @keyframes sparkle-twinkle {
+        0%, 100% { transform: translateY(-50%) scale(1) rotate(0deg); opacity: 1; }
+        50% { transform: translateY(-50%) scale(1.3) rotate(180deg); opacity: 0.7; }
+    }
+
+    .page-header p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.1rem;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.5;
+    }
+
+    /* 📝 MODERN FORM SECTIONS */
+    .form-section {
+        background: linear-gradient(135deg, 
+            rgba(255, 255, 255, 0.08) 0%,
+            rgba(254, 148, 211, 0.04) 30%,
+            rgba(140, 30, 214, 0.03) 70%,
+            rgba(255, 255, 255, 0.06) 100%);
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        border-radius: 24px;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        backdrop-filter: blur(20px) saturate(1.2);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 
+            0 10px 30px rgba(0, 0, 0, 0.15),
+            0 0 0 1px rgba(255, 255, 255, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .form-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(254, 148, 211, 0.05), transparent);
+        transition: left 0.6s ease;
+        z-index: 1;
+    }
+
+    .form-section:hover {
+        background: linear-gradient(135deg, 
+            rgba(255, 255, 255, 0.08) 0%,
+            rgba(254, 148, 211, 0.04) 50%,
+            rgba(255, 255, 255, 0.06) 100%);
+        border-color: rgba(254, 148, 211, 0.4);
+        transform: translateY(-2px);
+        box-shadow: 
+            0 15px 35px rgba(0, 0, 0, 0.15),
+            0 0 20px rgba(254, 148, 211, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .form-section:hover::before {
+        left: 100%;
+    }
+
+    /* 🎨 MODERN SECTION HEADERS */
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid rgba(254, 148, 211, 0.2);
+        position: relative;
+    }
+
+    .section-header::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(90deg, #FE94D3, #8C1ED6);
+        border-radius: 1px;
+    }
+
+    .section-header i {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .section-header h3 {
+        color: #fff;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        font-family: 'Orbitron', sans-serif;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 📝 MODERN FORM GROUPS */
+    .form-group {
+        margin-bottom: 1.8rem;
+    }
+
+    .form-label {
+        display: block;
+        color: rgba(255, 255, 255, 0.95);
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-bottom: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        font-family: 'Sofia Sans Condensed', sans-serif;
+        position: relative;
+        padding-left: 12px;
+    }
+
+    .form-label::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 4px;
+        height: 16px;
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border-radius: 2px;
+    }
+
+    .form-control, 
+    input[type="text"], 
+    input[type="url"], 
+    input[type="tel"], 
+    textarea, 
+    select {
+        width: 100%;
+        padding: 1rem 1.2rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(254, 148, 211, 0.2);
+        border-radius: 12px;
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 400;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-family: 'Sofia Sans Condensed', sans-serif;
+        box-shadow: 
+            0 4px 15px rgba(0, 0, 0, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .form-control:focus, 
+    input:focus, 
+    textarea:focus, 
+    select:focus {
+        outline: none;
+        border-color: #FE94D3;
+        background: rgba(254, 148, 211, 0.15);
+        box-shadow: 
+            0 0 0 4px rgba(254, 148, 211, 0.2),
+            0 8px 25px rgba(254, 148, 211, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        transform: translateY(-1px);
+    }
+
+    .form-control::placeholder,
+    input::placeholder,
+    textarea::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* 🎯 STYLES SPÉCIFIQUES POUR LES SELECTS AGENCY */
+    .agency-select,
+    select.agency-select {
+        width: 100%;
+        padding: 1rem 1.2rem;
+        background: rgba(255, 255, 255, 0.1) !important;
+        border: 2px solid rgba(254, 148, 211, 0.2);
+        border-radius: 12px;
+        color: #fff !important;
+        font-size: 1rem;
+        font-weight: 400;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-family: 'Sofia Sans Condensed', sans-serif;
+        box-shadow: 
+            0 4px 15px rgba(0, 0, 0, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .agency-select:focus,
+    select.agency-select:focus {
+        outline: none;
+        border-color: #FE94D3;
+        background: rgba(254, 148, 211, 0.15) !important;
+        box-shadow: 
+            0 0 0 4px rgba(254, 148, 211, 0.2),
+            0 8px 25px rgba(254, 148, 211, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        transform: translateY(-1px);
+    }
+
+    /* 🌍 OPTIONS DES SELECTS */
+    .agency-select option,
+    select.agency-select option {
+        background: #1a1a1a !important;
+        color: #fff !important;
+        padding: 0.5rem;
+    }
+
+    .agency-select option:checked,
+    select.agency-select option:checked {
+        background: #FE94D3 !important;
+        color: #000 !important;
+    }
+
+    .agency-select option:hover,
+    select.agency-select option:hover {
+        background: rgba(254, 148, 211, 0.3) !important;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    /* 📝 Form Notes */
+    .form-note {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.85rem;
+        margin-top: 0.5rem;
+        font-style: italic;
+    }
+
+    /* ❌ Error Messages */
+    .error-message {
+        color: #ff6b6b;
+        font-size: 0.85rem;
+        margin-top: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        background: rgba(255, 107, 107, 0.1);
+        border: 1px solid rgba(255, 107, 107, 0.2);
+        border-radius: 6px;
+    }
+
+    /* 📷 MODERN PHOTO UPLOAD */
+    .photo-upload-area {
+        border: 3px dashed rgba(254, 148, 211, 0.4);
+        border-radius: 20px;
+        padding: 3rem 2rem;
+        text-align: center;
+        background: linear-gradient(135deg, 
+            rgba(254, 148, 211, 0.05) 0%,
+            rgba(140, 30, 214, 0.03) 50%,
+            rgba(254, 148, 211, 0.05) 100%);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+    }
+
+    .photo-upload-area::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(254, 148, 211, 0.1), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .photo-upload-area:hover {
+        border-color: #FE94D3;
+        background: linear-gradient(135deg, 
+            rgba(254, 148, 211, 0.1) 0%,
+            rgba(140, 30, 214, 0.06) 50%,
+            rgba(254, 148, 211, 0.1) 100%);
+        transform: translateY(-2px);
+        box-shadow: 
+            0 15px 35px rgba(254, 148, 211, 0.2),
+            0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .photo-upload-area:hover::before {
+        left: 100%;
+    }
+
+    .upload-icon {
+        font-size: 3rem;
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1.5rem;
+        display: block;
+        filter: drop-shadow(0 2px 4px rgba(254, 148, 211, 0.3));
+    }
+
+    .current-photo {
+        max-width: 150px;
+        max-height: 150px;
+        border-radius: 8px;
+        border: 2px solid #FE94D3;
+        margin-bottom: 1rem;
+    }
+
+    /* 📱 Messenger Grid */
+    .messenger-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+    }
+
+    .messenger-item {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 1rem;
+        transition: all 0.2s ease;
+    }
+
+    .messenger-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(254, 148, 211, 0.3);
+    }
+
+    .messenger-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .messenger-header i {
+        font-size: 1.25rem;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .messenger-header label {
+        color: #fff;
+        font-weight: 500;
+        cursor: pointer;
+        flex: 1;
+    }
+
+    .messenger-header input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #FE94D3;
+        cursor: pointer;
+    }
+
+    .messenger-id {
+        margin-top: 0.75rem;
+        display: none;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.2s ease;
+    }
+
+    .messenger-id.show {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* 🎯 MODERN BANNER BUTTON */
+    .banner-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        background: linear-gradient(135deg, 
+            #FE94D3 0%, 
+            #8C1ED6 50%, 
+            #4eaaff 100%);
+        color: #ffffff;
+        text-decoration: none;
+        border-radius: 16px;
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        font-weight: 700;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        font-family: 'Orbitron', sans-serif;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            0 8px 25px rgba(254, 148, 211, 0.3),
+            0 4px 15px rgba(140, 30, 214, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .banner-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .banner-btn i {
+        font-size: 1.1rem;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+    }
+
+    .banner-btn:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 
+            0 15px 40px rgba(254, 148, 211, 0.4),
+            0 8px 25px rgba(140, 30, 214, 0.3),
+            0 0 20px rgba(78, 170, 255, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        color: #ffffff;
+        text-decoration: none;
+        background: linear-gradient(135deg, 
+            #ff69b4 0%, 
+            #9932cc 50%, 
+            #1e90ff 100%);
+    }
+
+    .banner-btn:hover::before {
+        left: 100%;
+    }
+
+    .banner-btn:active {
+        transform: translateY(-1px) scale(1.01);
+        transition: all 0.1s ease;
+    }
+
+    .submit-btn {
+        width: 100%;
+        background: linear-gradient(135deg, 
+            #FE94D3 0%, 
+            #8C1ED6 50%, 
+            #FE94D3 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 16px;
+        padding: 1.2rem 2.5rem;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 2rem;
+        font-family: 'Orbitron', sans-serif;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            0 10px 30px rgba(254, 148, 211, 0.3),
+            0 5px 15px rgba(140, 30, 214, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .submit-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .submit-btn:hover {
+        background: linear-gradient(135deg, 
+            #ff69b4 0%, 
+            #9932cc 50%, 
+            #ff69b4 100%);
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 
+            0 15px 40px rgba(254, 148, 211, 0.4),
+            0 8px 25px rgba(140, 30, 214, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .submit-btn:hover::before {
+        left: 100%;
+    }
+
+    .submit-btn:active {
+        transform: translateY(-1px) scale(1.01);
+        transition: all 0.1s ease;
+    }
+
+    .submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+        background: linear-gradient(135deg, 
+            rgba(254, 148, 211, 0.5) 0%, 
+            rgba(140, 30, 214, 0.5) 50%, 
+            rgba(254, 148, 211, 0.5) 100%);
+        box-shadow: 
+            0 5px 15px rgba(254, 148, 211, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* 📱 RESPONSIVE DESIGN MODERNE */
+    @media (max-width: 1024px) {
+        .agency-container {
+            max-width: 800px;
+            padding: 1.5rem 1rem;
+        }
+        
+        .form-section {
+            padding: 1.8rem;
+            margin-bottom: 1.2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .agency-container {
+            padding: 1rem 0.8rem;
+        }
+        
+        .page-header {
+            margin-bottom: 2rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+        
+        .page-header h1::before,
+        .page-header h1::after {
+            display: none;
+        }
+        
+        .page-header p {
+            font-size: 1rem;
+            padding: 0 1rem;
+        }
+        
+        .form-section {
+            padding: 1.5rem 1.2rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        
+        .section-header {
+            flex-direction: row;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+        
+        .section-header i {
+            width: 28px;
+            height: 28px;
+            font-size: 0.9rem;
+        }
+        
+        .section-header h3 {
+            font-size: 1.1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-control, 
+        input[type="text"], 
+        input[type="url"], 
+        input[type="tel"], 
+        textarea, 
+        select {
+            padding: 0.8rem 0.9rem;
+            font-size: 0.95rem;
+            border-radius: 10px;
+        }
+        
+        .messenger-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .photo-upload-area {
+            padding: 1.5rem 1rem;
+            border-radius: 10px;
+        }
+        
+        .upload-icon {
+            font-size: 2rem;
+        }
+        
+        .upload-text {
+            font-size: 0.9rem;
+        }
+        
+        .btn-primary {
+            padding: 0.9rem 2rem;
+            font-size: 0.95rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .agency-container {
+            padding: 0.8rem 0.5rem;
+        }
+        
+        .page-header {
+            margin-bottom: 1.5rem;
+        }
+        
+        .page-header h1 {
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .page-header p {
+            font-size: 0.9rem;
+            padding: 0 0.5rem;
+        }
+        
+        .form-section {
+            padding: 1.2rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.8rem;
+        }
+        
+        .section-header {
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .section-header i {
+            width: 24px;
+            height: 24px;
+            font-size: 0.8rem;
+        }
+        
+        .section-header h3 {
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-label {
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+        }
+        
+        .form-control, 
+        input[type="text"], 
+        input[type="url"], 
+        input[type="tel"], 
+        textarea, 
+        select {
+            padding: 0.7rem 0.8rem;
+            font-size: 0.9rem;
+            border-radius: 8px;
+        }
+        
+        textarea {
+            min-height: 80px;
+        }
+        
+        .photo-upload-area {
+            padding: 1.2rem 0.8rem;
+            border-radius: 8px;
+        }
+        
+        .upload-icon {
+            font-size: 1.8rem;
+        }
+        
+        .upload-text {
+            font-size: 0.85rem;
+            line-height: 1.3;
+        }
+        
+        .upload-note {
+            font-size: 0.75rem;
+        }
+        
+        .btn-primary {
+            padding: 0.8rem 1.5rem;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .form-note {
+            font-size: 0.8rem;
+        }
+        
+        .error-message {
+            font-size: 0.8rem;
+            padding: 0.4rem 0.6rem;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .agency-container {
+            padding: 0.6rem 0.3rem;
+        }
+        
+        .page-header h1 {
+            font-size: 1.6rem;
+        }
+        
+        .form-section {
+            padding: 1rem 0.8rem;
+        }
+        
+        .section-header h3 {
+            font-size: 0.9rem;
+        }
+        
+        .form-control, 
+        input[type="text"], 
+        input[type="url"], 
+        input[type="tel"], 
+        textarea, 
+        select {
+            padding: 0.6rem 0.7rem;
+            font-size: 0.85rem;
+        }
+    }
+
+    .status-message {
+        margin-top: 1.5rem;
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        backdrop-filter: blur(10px);
+        border: 1px solid;
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    .status-message i {
+        font-size: 1.2rem;
+    }
+
+    .status-message.pending {
+        background: rgba(255, 193, 7, 0.1);
+        border-color: rgba(255, 193, 7, 0.3);
+        color: #ffc107;
+    }
+
+    .status-message.rejected {
+        background: rgba(220, 53, 69, 0.1);
+        border-color: rgba(220, 53, 69, 0.3);
+        color: #dc3545;
+    }
+
+    .status-message.suspended {
+        background: rgba(108, 117, 125, 0.1);
+        border-color: rgba(108, 117, 125, 0.3);
+        color: #6c757d;
+    }
+
+    .status-message.approved {
+        background: rgba(40, 167, 69, 0.1);
+        border-color: rgba(40, 167, 69, 0.3);
+        color: #28a745;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+        .status-message {
+            margin: 1rem 0.5rem;
+            padding: 0.8rem 1rem;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<!-- 🚀 TEMPLATE AGENCY_PROFILE_NEW.HTML CHARGÉ - VERSION RESPONSIVE -->
+<div class="agency-container">
+    <!-- 📋 Header -->
+    <div class="page-header">
+        <h1>{% tm "AGENCY_PROFILE" "components/agency_profile" %}</h1>
+        <p>{% tm "COMPLETE_AGENCY_INFO" "components/agency_profile" %}</p>
+        
+        <div class="status-message {% if agency_profile.status == 'pending_approval' %}pending{% elif agency_profile.status == 'rejected' %}rejected{% elif agency_profile.status == 'suspended' %}suspended{% elif agency_profile.status == 'approved' %}approved{% endif %}">
+            {% if agency_profile.status == 'pending_approval' %}
+                <i class="fas fa-clock"></i> {% tm "PENDING_APPROVAL_MESSAGE" "components/agency_profile" "Votre agence est en attente d'approbation. Veuillez patienter avant de pouvoir publier des annonces." %}
+            {% elif agency_profile.status == 'rejected' %}
+                <i class="fas fa-times-circle"></i> {% tm "REJECTED_MESSAGE" "components/agency_profile" "Votre agence a été rejetée. Raison : {{ agency_profile.rejection_reason }}" %}
+            {% elif agency_profile.status == 'suspended' %}
+                <i class="fas fa-ban"></i> {% tm "SUSPENDED_MESSAGE" "components/agency_profile" "Votre agence est suspendue. Raison : {{ agency_profile.suspension_reason }}" %}
+            {% elif agency_profile.status == 'approved' %}
+                <i class="fas fa-check-circle"></i> {% tm "APPROVED_MESSAGE" "components/agency_profile" "Votre agence est approuvée ! Vous pouvez maintenant publier des annonces." %}
+            {% endif %}
+        </div>
+    </div>
+    
+    <form method="post" enctype="multipart/form-data" id="agency-form">
+        {% csrf_token %}
+        
+        <!-- 📋 {% tm "BASIC_INFORMATION" "components/agency_profile" %} -->
+        <div class="form-section">
+            <div class="section-header">
+                <i class="fas fa-info-circle"></i>
+                <h3>{% tm "BASIC_INFORMATION" "components/agency_profile" %}</h3>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="id_agency_name">{% tm "AGENCY_NAME" "components/agency_profile" %} *</label>
+                {{ form.agency_name }}
+                {% if form.agency_name.errors %}
+                    <div class="error-message">{{ form.agency_name.errors }}</div>
+                {% endif %}
+                <div class="form-note">{% tm "CHOOSE_PROFESSIONAL_NAME" "components/agency_profile" %}</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="id_description">{% tm "DESCRIPTION" "components/agency_profile" %} *</label>
+                {{ form.description }}
+                {% if form.description.errors %}
+                    <div class="error-message">{{ form.description.errors }}</div>
+                {% endif %}
+                <div class="form-note">{% tm "DESCRIBE_AGENCY_SERVICES" "components/agency_profile" %}</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="id_website">{% tm "WEBSITE" "components/agency_profile" %}</label>
+                {{ form.website }}
+                {% if form.website.errors %}
+                    <div class="error-message">{{ form.website.errors }}</div>
+                {% endif %}
+                <div class="form-note">{% tm "AGENCY_WEBSITE_URL" "components/agency_profile" %}</div>
+            </div>
+            
+            <div class="form-group">
+                <a href="/banner/" target="_blank" rel="noopener" class="banner-btn">
+                    <i class="fas fa-bullhorn"></i>
+                    {% tm "VIEW_BANNER_TO_ADD" "components/agency_profile" %}
+                </a>
+                <div class="form-note">{% tm "GET_PROMOTIONAL_BANNERS" "components/agency_profile" %}</div>
+            </div>
+        </div>
+
+        <!-- 📷 {% tm "AGENCY_PHOTO" "components/agency_profile" %} -->
+        <div class="form-section">
+            <div class="section-header">
+                <i class="fas fa-camera"></i>
+                <h3>{% tm "AGENCY_PHOTO" "components/agency_profile" %}</h3>
+            </div>
+            
+            <div class="photo-upload-area" id="upload-area">
+                <div id="upload-content">
+                    {% if form.instance.photo %}
+                        <img src="{{ form.instance.photo }}" alt="Current {% tm "AGENCY_PHOTO" "components/agency_profile" %}" class="current-photo" width="400" height="300">
+                        <p><strong>{% tm "CURRENT_PHOTO" "components/agency_profile" %}</strong></p>
+                        <p>{% tm "CLICK_TO_UPLOAD_NEW_PHOTO" "components/agency_profile" %}</p>
+                    {% else %}
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <p><strong>{% tm "UPLOAD_AGENCY_PHOTO" "components/agency_profile" %}</strong></p>
+                        <p>{% tm "CLICK_TO_SELECT_PHOTO" "components/agency_profile" %}</p>
+                    {% endif %}
+                </div>
+                <div class="form-note">{% tm "RECOMMENDED_HIGH_QUALITY" "components/agency_profile" %}</div>
+            </div>
+            <input type="file" id="id_photo" name="photo" accept="image/*" style="display: none;">
+        </div>
+
+        <!-- 📍 {% tm "LOCATION" "components/agency_profile" %} -->
+        <div class="form-section">
+            <div class="section-header">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>{% tm "LOCATION" "components/agency_profile" %}</h3>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="id_country">{% tm "COUNTRY" "components/agency_profile" %} *</label>
+                {{ form.country }}
+                {% if form.country.errors %}
+                    <div class="error-message">{{ form.country.errors }}</div>
+                {% endif %}
+                <div class="form-note">{% tm "SELECT_PRIMARY_COUNTRY" "components/agency_profile" %}</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="id_city">{% tm "CITY" "components/agency_profile" %} *</label>
+                {{ form.city }}
+                {% if form.city.errors %}
+                    <div class="error-message">{{ form.city.errors }}</div>
+                {% endif %}
+                <div class="form-note">{% tm "SELECT_PRIMARY_CITY" "components/agency_profile" %}</div>
+            </div>
+        </div>
+
+        <!-- 📞 Contact -->
+        <div class="form-section">
+            <div class="section-header">
+                <i class="fas fa-phone"></i>
+                <h3>{% tm "CONTACT_INFORMATION" "components/agency_profile" %}</h3>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="id_phone_number">{% tm "PHONE_NUMBER" "components/agency_profile" %}</label>
+                {{ form.phone_number }}
+                {% if form.phone_number.errors %}
+                    <div class="error-message">{{ form.phone_number.errors }}</div>
+                {% endif %}
+                <div class="form-note">{% tm "INCLUDE_COUNTRY_CODE" "components/agency_profile" %}</div>
+            </div>
+        </div>
+
+        <!-- 💬 Messaging -->
+        <div class="form-section">
+            <div class="section-header">
+                <i class="fas fa-comments"></i>
+                <h3>{% tm "MESSAGING_PLATFORMS" "components/agency_profile" %}</h3>
+            </div>
+            
+            <div class="messenger-grid">
+                <!-- {% tm "WHATSAPP" "components/agency_profile" %} -->
+                <div class="messenger-item">
+                    <div class="messenger-header">
+                        <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+                        <label for="id_whatsapp">{% tm "WHATSAPP" "components/agency_profile" %}</label>
+                        {{ form.whatsapp }}
+                    </div>
+                </div>
+                
+                <!-- {% tm "VIBER" "components/agency_profile" %} -->
+                <div class="messenger-item">
+                    <div class="messenger-header">
+                        <i class="fab fa-viber" style="color: #665CAC;"></i>
+                        <label for="id_viber">{% tm "VIBER" "components/agency_profile" %}</label>
+                        {{ form.viber }}
+                    </div>
+                </div>
+                
+                <!-- {% tm "TELEGRAM" "components/agency_profile" %} -->
+                <div class="messenger-item">
+                    <div class="messenger-header">
+                        <i class="fab fa-telegram-plane" style="color: #0088cc;"></i>
+                        <label for="id_telegram">{% tm "TELEGRAM" "components/agency_profile" %}</label>
+                        {{ form.telegram }}
+                    </div>
+                    <div class="messenger-id" id="telegram-id-field">
+                        <label class="form-label" for="id_telegram_id">{% tm "TELEGRAM_USERNAME" "components/agency_profile" %}</label>
+                        {{ form.telegram_id }}
+                    </div>
+                </div>
+                
+                <!-- {% tm "LINE" "components/agency_profile" %} -->
+                <div class="messenger-item">
+                    <div class="messenger-header">
+                        <i class="fab fa-line" style="color: #00C300;"></i>
+                        <label for="id_line">{% tm "LINE" "components/agency_profile" %}</label>
+                        {{ form.line }}
+                    </div>
+                    <div class="messenger-id" id="line-id-field">
+                        <label class="form-label" for="id_line_id">{% tm "LINE_ID" "components/agency_profile" %}</label>
+                        {{ form.line_id }}
+                    </div>
+                </div>
+                
+                <!-- {% tm "WECHAT" "components/agency_profile" %} -->
+                <div class="messenger-item">
+                    <div class="messenger-header">
+                        <i class="fab fa-weixin" style="color: #7BB32E;"></i>
+                        <label for="id_wechat">{% tm "WECHAT" "components/agency_profile" %}</label>
+                        {{ form.wechat }}
+                    </div>
+                    <div class="messenger-id" id="wechat-id-field">
+                        <label class="form-label" for="id_wechat_id">{% tm "WECHAT_ID" "components/agency_profile" %}</label>
+                        {{ form.wechat_id }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🚀 Submit -->
+        <button type="submit" class="submit-btn">
+            <i class="fas fa-save"></i> {% tm "SAVE_AGENCY_PROFILE" "components/agency_profile" %}
+        </button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // 🌍 Dynamic {% tm "CITY" "components/agency_profile" %} Loading
+    const countrySelect = document.getElementById('id_country');
+    const citySelect = document.getElementById('id_city');
+    
+    if (countrySelect && citySelect) {
+        countrySelect.addEventListener('change', function() {
+            const countryId = this.value;
+            
+            if (countryId) {
+                citySelect.style.opacity = '0.5';
+                citySelect.innerHTML = '<option value="">{% tm "LOADING_CITIES" "components/agency_profile" %}</option>';
+                
+                // Passer la langue actuelle dans l'URL
+                const currentLang = '{{ current_language|default:"en" }}';
+                fetch(`/api/agency/cities/?country_id=${countryId}&lang=${currentLang}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        citySelect.innerHTML = '<option value="">{% tm "SELECT_CITY" "components/agency_profile" %}</option>';
+                        
+                        if (data.cities && data.cities.length > 0) {
+                            data.cities.forEach(city => {
+                                const option = document.createElement('option');
+                                option.value = city.id;
+                                option.textContent = city.name;
+                                citySelect.appendChild(option);
+                            });
+                        } else {
+                            citySelect.innerHTML = '<option value="">{% tm "NO_CITIES_AVAILABLE" "components/agency_profile" %}</option>';
+                        }
+                        
+                        citySelect.style.opacity = '1';
+                    })
+                    .catch(error => {
+                        console.error('Error loading cities:', error);
+                        citySelect.innerHTML = '<option value="">{% tm "ERROR_LOADING_CITIES" "components/agency_profile" %}</option>';
+                        citySelect.style.opacity = '1';
+                    });
+            } else {
+                citySelect.innerHTML = '<option value="">{% tm "SELECT_CITY" "components/agency_profile" %}</option>';
+            }
+        });
+    }
+    
+    // 💬 Messenger ID {% tm "TO" "components/agency_profile" %}ggle
+    function toggleMessengerId(checkboxId, fieldId) {
+        const checkbox = document.getElementById(checkboxId);
+        const field = document.getElementById(fieldId);
+        
+        if (checkbox && field) {
+            function updateVisibility() {
+                if (checkbox.checked) {
+                    field.classList.add('show');
+                } else {
+                    field.classList.remove('show');
+                }
+            }
+            
+            updateVisibility();
+            checkbox.addEventListener('change', updateVisibility);
+        }
+    }
+    
+    toggleMessengerId('id_telegram', 'telegram-id-field');
+    toggleMessengerId('id_line', 'line-id-field');
+    toggleMessengerId('id_wechat', 'wechat-id-field');
+    
+    // 📷 Photo Upload Preview
+    const photoInput = document.getElementById('id_photo');
+    const uploadArea = document.querySelector('.photo-upload-area');
+    
+    if (photoInput && uploadArea) {
+        console.log('Photo upload system initialized');
+        
+        // Gérer le clic sur la zone d'upload
+        uploadArea.addEventListener('click', function(e) {
+            console.log('Upload area clicked');
+            photoInput.click();
+        });
+        
+        // Gérer la sélection de fichier
+        photoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            console.log('File selected:', file);
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    console.log('File read successfully');
+                    uploadArea.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview" class="current-photo" width="400" height="300">
+                        <p><strong>{% tm "NEW_PHOTO_SELECTED" "components/agency_profile" %}: ${file.name}</strong></p>
+                        <p>{% tm "CLICK_TO_CHANGE_PHOTO" "components/agency_profile" %}</p>
+                        <div class="form-note">{% tm "PHOTO_UPLOAD_NOTE" "components/agency_profile" %}</div>
+                        <input type="file" id="id_photo" name="photo" accept="image/*" style="display: none;">
+                    `;
+                    
+                    // Réattacher l'événement click après avoir modifié le HTML
+                    const newUploadArea = document.querySelector('.photo-upload-area');
+                    const newPhotoInput = document.getElementById('id_photo');
+                    
+                    newUploadArea.addEventListener('click', function() {
+                        newPhotoInput.click();
+                    });
+                    
+                    newPhotoInput.addEventListener('change', arguments.callee);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    } else {
+        console.log('Photo upload elements not found');
+        console.log('Photo input:', photoInput);
+        console.log('Upload area:', uploadArea);
+    }
+    
+    // 🚀 Submit Animation
+    const submitBtn = document.querySelector('.submit-btn');
+    const form = document.getElementById('agency-form');
+    
+    if (submitBtn && form) {
+        console.log('Submit button and form found');
+        
+        form.addEventListener('submit', function(e) {
+            console.log('Form submit event triggered');
+            console.log('Form validity:', form.checkValidity());
+            
+            // Ne pas empêcher la soumission, juste changer l'apparence du bouton
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> {% tm "SAVING" "components/agency_profile" %}...';
+            submitBtn.disabled = true;
+            
+            // Réactiver le bouton après 15 secondes au cas où il y aurait une erreur
+            setTimeout(function() {
+                submitBtn.innerHTML = '<i class="fas fa-save"></i> {% tm "SAVE_AGENCY_PROFILE" "components/agency_profile" %}';
+                submitBtn.disabled = false;
+            }, 15000);
+        });
+    } else {
+        console.log('Submit button or form not found');
+        console.log('Submit button:', submitBtn);
+        console.log('Form:', form);
+    }
+    
+    // ✅ VALIDATION DU FORMULAIRE
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const requiredFields = ['agency_name', 'description', 'country', 'city'];
+            let isValid = true;
+            let errorMessage = '';
+            
+            // Vérifier les champs requis
+            requiredFields.forEach(fieldName => {
+                const field = document.getElementById(`id_${fieldName}`);
+                if (field && !field.value.trim()) {
+                    isValid = false;
+                    errorMessage += `• ${fieldName.replace('_', ' ').toUpperCase()} is required\n`;
+                }
+            });
+            
+            // Vérifier le numéro de téléphone
+            const phoneField = document.getElementById('id_phone_number');
+            if (phoneField && phoneField.value && !phoneField.value.startsWith('+')) {
+                isValid = false;
+                errorMessage += '• Phone number must include country code (e.g., +33123456789)\n';
+            }
+            
+            if (!isValid) {
+                e.preventDefault();
+                alert('❌ Please fix the following errors:\n\n' + errorMessage);
+                return false;
+            }
+        });
+    }
+});
+</script>
+
+<!-- 🌍 Traductions JavaScript -->
+{% translation_script "components/agency_profile" %}
+{% endblock %}

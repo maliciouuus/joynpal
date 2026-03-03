@@ -1,0 +1,29 @@
+======================================================================
+RAPPORT DES PROBLÈMES DE TITLES SEO
+======================================================================
+
+TITLES TROP COURTS (< 30 caractères):
+  agency_detail.html: - Premium Escorts (17 caractères)
+  404.html: 404 - Page Not Found (20 caractères)
+  500.html: 500 - Server Error (18 caractères)
+  private_area/agency_profile_new.html: - Manage Your Escort Agency (27 caractères)
+  private_area/settings.html: - Account Settings (18 caractères)
+  account/signup_member.html: - Create Free Account (21 caractères)
+  account/signup_agency.html: - Create Agency Profile (23 caractères)
+  account/signup_escort.html: - Create Escort Profile (23 caractères)
+  unicorn/escort_detail.html: - Verified Escort in (20 caractères)
+  main/reports/my_reports.html: 📋  - View Your Submissions (26 caractères)
+  main/reports/report_profile.html: 🚨  - (4 caractères)
+
+TITLES TROP LONGS (> 60 caractères):
+  escorts_grid.html: - Verified 
+    
+          
+    
+          
+    
+        Premium Verified Escorts Directory (91 caractères)
+
+TITLES TROP LARGES (> 561 pixels):
+
+TITLES DUPLIQUÉS:

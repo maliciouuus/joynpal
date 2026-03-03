@@ -1,0 +1,361 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - Access Your Premium Escort Account | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+    <style>
+        body {
+        background-color: #0a080b !important;
+            min-height: 100vh;
+            display: flex;
+        flex-direction: column;
+    }
+    main {
+        background-color: #0a080b !important;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    .page-content {
+        background-color: #0a080b !important;
+        flex: 1;
+    }
+    .elementor {
+        background-color: #0a080b !important;
+    }
+    .content-wrapper {
+        background-color: #0a080b !important;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        }
+    
+        .login-container {
+        max-width: 700px;
+        margin: 50px auto;
+        padding: 50px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        flex: 1;
+        }
+    
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+    
+        .login-header h1 {
+        color: #f14ee7;
+        font-size: 32px;
+        font-family: 'Audiowide', sans-serif;
+        margin-bottom: 10px;
+    }
+    
+    .login-header p {
+        color: #FE94D3;
+        font-size: 16px;
+        font-family: 'Sofia Sans', sans-serif;
+            margin: 0;
+        }
+    
+        .form-group {
+        margin-bottom: 25px;
+        }
+    
+        .form-group label {
+            display: block;
+        margin-bottom: 8px;
+        color: #FE94D3;
+        font-weight: 600;
+        font-family: 'Sofia Sans Condensed', sans-serif;
+        font-size: 16px;
+        text-transform: uppercase;
+        }
+    
+        .form-group input {
+            width: 100%;
+        padding: 15px;
+        border: 2px solid #ff00ff;
+        border-radius: 10px;
+            font-size: 16px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        font-family: 'Roboto Mono', sans-serif;
+            box-sizing: border-box;
+        transition: all 0.3s ease;
+        }
+    
+        .form-group input:focus {
+            outline: none;
+        border-color: #f14ee7;
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 0 15px rgba(241, 78, 231, 0.3);
+        }
+    
+    .form-group input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+    }
+    
+    .form-checkbox {
+            display: flex;
+            align-items: center;
+        gap: 10px;
+        margin-bottom: 25px;
+        }
+    
+    .form-checkbox input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #f14ee7;
+    }
+    
+    .form-checkbox label {
+        color: #FE94D3;
+        font-family: 'Sofia Sans Condensed', sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        margin: 0;
+        text-transform: none;
+        }
+    
+        .submit-btn {
+            width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #f14ee7 0%, #ff00ff 100%);
+        color: #0a080b;
+            border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 700;
+        font-family: 'Audiowide', sans-serif;
+            cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 25px;
+        }
+    
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(241, 78, 231, 0.4);
+        background: linear-gradient(135deg, #ff00ff 0%, #f14ee7 100%);
+        }
+    
+        .links {
+            text-align: center;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    
+        .links a {
+        color: #FE94D3;
+            text-decoration: none;
+        margin: 0 15px;
+        font-family: 'Sofia Sans Condensed', sans-serif;
+        font-weight: 600;
+        transition: color 0.3s ease;
+        }
+    
+        .links a:hover {
+        color: #f14ee7;
+            text-decoration: underline;
+        }
+    
+    .divider {
+            text-align: center;
+        margin: 30px 0;
+        position: relative;
+    }
+    
+    .divider::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .divider span {
+        background: rgba(10, 8, 11, 0.9);
+        padding: 0 15px;
+        color: #FE94D3;
+        font-size: 14px;
+        font-family: 'Sofia Sans Condensed', sans-serif;
+        font-weight: 600;
+    }
+    
+    .signup-section {
+            text-align: center;
+            margin-top: 20px;
+        }
+    
+    .signup-text {
+        color: #FE94D3;
+        margin-bottom: 15px;
+        font-family: 'Sofia Sans Condensed', sans-serif;
+        font-weight: 600;
+    }
+    
+    .btn-signup {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        background: linear-gradient(135deg, #ff00ff 0%, #f14ee7 100%);
+        color: #0a080b;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 700;
+        font-family: 'Audiowide', sans-serif;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 14px;
+    }
+    
+    .btn-signup:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(255, 0, 255, 0.4);
+        color: #0a080b;
+            text-decoration: none;
+        background: linear-gradient(135deg, #f14ee7 0%, #ff00ff 100%);
+    }
+    
+    .success-message {
+        background: rgba(76, 175, 80, 0.2);
+        color: #4CAF50;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        text-align: center;
+        border: 1px solid rgba(76, 175, 80, 0.3);
+        font-family: 'Sofia Sans Condensed', sans-serif;
+        font-weight: 600;
+    }
+    
+    .error-message {
+        background: rgba(244, 67, 54, 0.2);
+        color: #F44336;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        text-align: center;
+        border: 1px solid rgba(244, 67, 54, 0.3);
+        font-family: 'Sofia Sans Condensed', sans-serif;
+        font-weight: 600;
+    }
+    
+    .info-message {
+        background: rgba(33, 150, 243, 0.2);
+        color: #2196F3;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        text-align: center;
+        border: 1px solid rgba(33, 150, 243, 0.3);
+        font-family: 'Sofia Sans Condensed', sans-serif;
+        font-weight: 600;
+    }
+    
+    /* Ensure footer is visible */
+    footer {
+        margin-top: auto;
+        position: relative;
+        z-index: 10;
+    }
+    
+    @media (max-width: 768px) {
+        .login-container {
+            margin: 20px;
+            padding: 30px 20px;
+        }
+        
+        .login-header h1 {
+            font-size: 24px;
+        }
+        
+        .links a {
+            display: block;
+            margin: 10px 0;
+        }
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="login-container">
+        <div class="login-header">
+        <h1>Welcome Back - Sign In to Your Account</h1>
+        <h2 style="color: #FE94D3; font-size: 18px; font-family: 'Sofia Sans', sans-serif; text-align: center; margin-bottom: 20px; font-weight: 500;">Sign in to your FuckNRoses account</h2>
+        </div>
+        
+        {% if messages %}
+            {% for message in messages %}
+            {% if message.tags == 'success' %}
+                <div class="success-message">
+                    {{ message }}
+                </div>
+            {% elif message.tags == 'error' %}
+                <div class="error-message">
+                    {{ message }}
+                </div>
+            {% else %}
+                <div class="info-message">
+                    {{ message }}
+                </div>
+            {% endif %}
+            {% endfor %}
+        {% endif %}
+        
+        <form method="post">
+            {% csrf_token %}
+        <input type="hidden" name="redirect_to" value="/private-area/">
+        
+            <div class="form-group">
+                <label for="username">Username or Email</label>
+            <input type="text" id="username" name="username" placeholder="Enter your username or email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            
+        <div class="form-checkbox">
+            <input type="checkbox" name="rememberme" id="rememberme" value="forever" checked>
+            <label for="rememberme">Remember Me</label>
+            </div>
+            
+        <button type="submit" class="submit-btn">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" style="margin-right: 0.5rem;">
+                <path fill-rule="evenodd" d="M3 3a1 1 0 011 1v12a1 1 0 11-2 0V4a1 1 0 011-1zm7.707 3.293a1 1 0 010 1.414L9.414 9H17a1 1 0 110 2H9.414l1.293 1.293a1 1 0 01-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0z" clip-rule="evenodd"/>
+            </svg>
+            Sign In
+        </button>
+        </form>
+        
+        <div class="links">
+        <a href="{% url 'password_reset' %}">Forgot Password?</a>
+        </div>
+        
+    <div class="divider">
+        <span>or</span>
+        </div>
+    
+    <div class="signup-section">
+        <p class="signup-text">Don't have an account?</p>
+        <a href="{% url 'account_signup' %}" class="btn-signup">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20" style="margin-right: 0.5rem;">
+                <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+            </svg>
+            Create Account
+        </a>
+    </div>
+</div>
+{% endblock %} 

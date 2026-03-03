@@ -1,0 +1,1405 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+{% load modular_json_translation %}
+
+{% block title %}{{ meta_title|default:"FuckNRoses - Premium Escort Directory | Verified Escorts Worldwide" }}{% endblock %}
+
+{% block extra_head %}
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Reset & Base */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    html {
+        font-size: 16px;
+    }
+    
+    body {
+        background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+        min-height: 100vh;
+        font-family: 'Inter', 'Inter var', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
+        color: #ffffff;
+        overflow-x: hidden;
+        position: relative;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        font-kerning: normal;
+        font-feature-settings: "kern","liga","calt";
+        font-optical-sizing: auto;
+    }
+
+    /* Simple Background */
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+            radial-gradient(circle at 20% 20%, rgba(254, 148, 211, 0.08) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(140, 30, 214, 0.08) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    /* Container */
+    .homepage-container {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* HERO SECTION - Design amélioré */
+    .hero-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 20px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    /* Effet de particules animées en background */
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-image: 
+            radial-gradient(circle at 10% 20%, rgba(254, 148, 211, 0.15) 0%, transparent 20%),
+            radial-gradient(circle at 90% 80%, rgba(140, 30, 214, 0.15) 0%, transparent 20%),
+            radial-gradient(circle at 50% 50%, rgba(254, 148, 211, 0.08) 0%, transparent 30%);
+        animation: heroGlow 8s ease-in-out infinite alternate;
+        pointer-events: none;
+        z-index: 1;
+    }
+    
+    @keyframes heroGlow {
+        0% { opacity: 0.5; transform: scale(1); }
+        100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    .hero-content {
+        max-width: 1000px;
+        z-index: 10;
+        position: relative;
+        animation: fadeInUp 1s ease-out;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(254, 148, 211, 0.12);
+        border: 1px solid rgba(254, 148, 211, 0.4);
+        border-radius: 50px;
+        padding: 12px 24px;
+        margin-bottom: 32px;
+        backdrop-filter: blur(12px);
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #FE94D3;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 15px rgba(254, 148, 211, 0.2);
+        animation: pulse 3s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { 
+            transform: scale(1);
+            box-shadow: 0 4px 15px rgba(254, 148, 211, 0.2);
+        }
+        50% { 
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(254, 148, 211, 0.4);
+        }
+    }
+    
+    .hero-badge i {
+        animation: spin 4s linear infinite;
+    }
+    
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .hero-title {
+        font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        font-size: clamp(3rem, 8vw, 6rem);
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3 0%, #ffffff 50%, #8C1ED6 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 24px;
+        line-height: 1.05;
+        letter-spacing: -1.5px;
+        animation: shimmer 3s linear infinite;
+        text-shadow: 0 0 80px rgba(254, 148, 211, 0.5);
+    }
+    
+    /* SEO CONTENT SECTIONS */
+    .seo-content-section {
+        padding: 80px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+        background: rgba(10, 10, 20, 0.5);
+        border-radius: 20px;
+        margin-top: 60px;
+        margin-bottom: 60px;
+    }
+    
+    .seo-content-section h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 30px;
+        line-height: 1.15;
+        letter-spacing: -0.8px;
+    }
+    
+    .seo-content-section h2 {
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+        font-weight: 800;
+        color: #FE94D3;
+        margin-top: 40px;
+        margin-bottom: 20px;
+        line-height: 1.25;
+        letter-spacing: -0.4px;
+    }
+    
+    .seo-content-section h3 {
+        font-size: clamp(1.2rem, 3vw, 1.8rem);
+        font-weight: 700;
+        color: #fff;
+        margin-top: 30px;
+        margin-bottom: 15px;
+        letter-spacing: -0.2px;
+    }
+    
+    .seo-content-section p {
+        font-size: clamp(1rem, 2vw, 1.15rem);
+        line-height: 1.9;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 20px;
+        letter-spacing: 0.1px;
+    }
+    
+    .seo-content-section ul, .seo-content-section ol {
+        margin-left: 30px;
+        margin-bottom: 20px;
+    }
+    
+    .seo-content-section li {
+        font-size: clamp(1rem, 2vw, 1.15rem);
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 10px;
+    }
+    
+    @keyframes shimmer {
+        0% { background-position: 0% center; }
+        100% { background-position: 200% center; }
+    }
+
+    /* Keyword domination section */
+    .keyword-domination-section {
+        padding: 80px 20px;
+        max-width: 1200px;
+        margin: -120px auto 60px;
+        background: rgba(10, 10, 20, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 28px;
+        backdrop-filter: blur(16px);
+        position: relative;
+        z-index: 5;
+        box-shadow: 0 40px 120px rgba(10, 5, 20, 0.6);
+    }
+
+    .keyword-domination-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .keyword-domination-header h2 {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 12px;
+    }
+
+    .keyword-domination-header p {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 1.1rem;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .keyword-grid {
+        margin-top: 50px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+    }
+
+    .keyword-card {
+        padding: 26px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, rgba(254, 148, 211, 0.08), rgba(140, 30, 214, 0.05));
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .keyword-card h3 {
+        font-size: 1.35rem;
+        color: #fff;
+        margin-bottom: 10px;
+    }
+
+    .keyword-card p {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.75);
+        margin-bottom: 14px;
+        line-height: 1.6;
+    }
+
+    .keyword-card a {
+        color: #FE94D3;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .destinations-section {
+        padding: 80px 20px;
+        background: rgba(15, 10, 25, 0.75);
+        margin: 60px auto;
+        border-radius: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        max-width: 1300px;
+    }
+
+    .destinations-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+.destinations-header h2{
+    font-family: 'Plus Jakarta Sans','Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.8px;
+}
+
+.destinations-header p{
+    font-family: 'Inter','Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    color: rgba(255,255,255,0.85);
+    line-height: 1.8;
+}
+
+    .destinations-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 28px;
+    }
+
+    .destination-card {
+        padding: 30px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.02);
+        transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .destination-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(254, 148, 211, 0.4);
+    }
+
+    .destination-card h3 {
+    font-family: 'Plus Jakarta Sans','Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    color: #ffffff;
+    margin-bottom: 12px;
+    }
+
+    .destination-card ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .destination-card li {
+    margin-bottom: 10px;
+    }
+
+    .destination-card a {
+    font-family: 'Inter','Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    letter-spacing: -0.1px;
+    position: relative;
+    }
+
+.destination-card a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-2px;
+    width:0%;
+    height:2px;
+    border-radius:2px;
+    background: linear-gradient(90deg, #FE94D3 0%, #8C1ED6 100%);
+    transition: width .25s ease;
+}
+
+.destination-card a:hover{
+    color:#FE94D3;
+}
+
+.destination-card a:hover::after{
+    width:100%;
+}
+
+    .faq-section {
+        padding: 80px 20px 120px;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .faq-section h2 {
+        text-align: center;
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: #fff;
+        margin-bottom: 40px;
+    }
+
+    .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .faq-item {
+        padding: 24px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .faq-item h3 {
+        font-size: 1.2rem;
+        color: #FE94D3;
+        margin-bottom: 10px;
+    }
+
+    .faq-item p {
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.7;
+    }
+
+    .hero-subtitle {
+        font-size: clamp(1.25rem, 3vw, 1.75rem);
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 400;
+        line-height: 1.6;
+        margin-bottom: 48px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-cta {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 80px;
+    }
+
+    .cta-primary {
+        background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 100%);
+        color: white;
+        padding: 18px 36px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(254, 148, 211, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .cta-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s;
+    }
+    
+    .cta-primary:hover::before {
+        left: 100%;
+    }
+
+    .cta-primary:hover {
+        transform: translateY(-4px) scale(1.05);
+        box-shadow: 0 15px 40px rgba(254, 148, 211, 0.6);
+        text-decoration: none;
+        color: white;
+    }
+    
+    .cta-primary:active {
+        transform: translateY(-2px) scale(1.02);
+    }
+
+    .cta-secondary {
+        background: rgba(255, 255, 255, 0.05);
+        color: #FE94D3;
+        padding: 18px 36px;
+        border: 2px solid rgba(254, 148, 211, 0.5);
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(12px);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .cta-secondary::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(254, 148, 211, 0.2);
+        transform: translate(-50%, -50%);
+        transition: width 0.5s, height 0.5s;
+    }
+    
+    .cta-secondary:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+
+    .cta-secondary:hover {
+        background: rgba(254, 148, 211, 0.15);
+        transform: translateY(-4px) scale(1.05);
+        text-decoration: none;
+        color: #FE94D3;
+        border-color: rgba(254, 148, 211, 0.8);
+        box-shadow: 0 10px 30px rgba(254, 148, 211, 0.3);
+    }
+    
+    .cta-secondary:active {
+        transform: translateY(-2px) scale(1.02);
+    }
+
+    /* COUNTRIES SECTION */
+    .countries-section {
+        padding: 120px 20px;
+        background: linear-gradient(135deg, rgba(20, 15, 35, 0.98) 0%, rgba(10, 5, 20, 0.98) 50%, rgba(15, 10, 25, 0.98) 100%);
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+    }
+    
+    /* Effet de grille subtile en background pour countries */
+    .countries-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+            linear-gradient(rgba(254, 148, 211, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(254, 148, 211, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        opacity: 0.4;
+        z-index: 0;
+    }
+
+    .countries-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .countries-section .section-header {
+        text-align: center;
+        margin-bottom: 80px;
+    }
+
+    .countries-section .section-title {
+        font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        font-weight: 900;
+        color: #ffffff;
+        margin-bottom: 20px;
+        letter-spacing: -1.2px;
+        position: relative;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .section-subtitle {
+        font-size: clamp(1.125rem, 2vw, 1.375rem);
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 400;
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .title-underline {
+        width: 120px;
+        height: 4px;
+        background: linear-gradient(90deg, #FE94D3 0%, #8C1ED6 100%);
+        margin: 20px auto 0;
+        border-radius: 2px;
+        box-shadow: 0 2px 10px rgba(254, 148, 211, 0.4);
+    }
+
+    /* 🌍 COUNTRIES GRID - Design épuré et moderne */
+    .countries-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-top: 60px;
+    }
+
+    .country-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 36px 24px;
+        border-radius: 18px;
+        transition: all 0.35s ease;
+        cursor: pointer;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.02) 100%);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        text-decoration: none;
+        backdrop-filter: blur(10px);
+    }
+
+    /* Effet de brillance subtile au survol */
+    .country-item::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(254, 148, 211, 0.12) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+    }
+
+    .country-item:hover::after {
+        opacity: 1;
+    }
+
+    .country-item:hover {
+        background: linear-gradient(135deg, rgba(254, 148, 211, 0.08) 0%, rgba(140, 30, 214, 0.05) 100%);
+        transform: translateY(-6px);
+        border-color: rgba(254, 148, 211, 0.3);
+        box-shadow: 0 12px 30px rgba(254, 148, 211, 0.2);
+        text-decoration: none;
+    }
+
+    .country-flag {
+        font-size: 3.5rem;
+        margin-bottom: 16px;
+        transition: all 0.35s ease;
+        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+        position: relative;
+        z-index: 2;
+    }
+
+    .country-item:hover .country-flag {
+        transform: scale(1.15);
+        filter: drop-shadow(0 8px 16px rgba(254, 148, 211, 0.4));
+    }
+
+    .country-name {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: -0.1px;
+        color: #ffffff;
+        text-align: center;
+        transition: color 0.3s ease;
+        text-decoration: none;
+        position: relative;
+        z-index: 2;
+    }
+
+    .country-item:hover .country-name {
+        color: #FE94D3;
+    }
+
+    /* FEATURES SECTION - DESIGN PROPRE & ÉPURÉ */
+    .features-section {
+        padding: 120px 20px;
+        background: linear-gradient(135deg, rgba(15, 15, 25, 0.95) 0%, rgba(8, 8, 12, 0.98) 100%);
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    /* Effet de grille subtile en background */
+    .features-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+            linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        background-size: 50px 50px;
+        opacity: 0.3;
+        z-index: 0;
+    }
+
+    .features-container {
+        max-width: 1300px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* ✨ TITRE SECTION - Épuré et moderne */
+    .features-section .section-title {
+        font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 3rem;
+        font-weight: 900;
+        letter-spacing: -1.1px;
+        text-align: center;
+        margin-bottom: 16px;
+        color: #ffffff;
+        position: relative;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .features-section .title-underline {
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, #FE94D3 0%, #8C1ED6 100%);
+        margin: 0 auto 60px;
+        border-radius: 2px;
+        box-shadow: 0 2px 10px rgba(254, 148, 211, 0.4);
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+        gap: 28px;
+        margin-top: 60px;
+    }
+
+    /* 🎯 CARDS - Design minimaliste et élégant */
+    .feature-card {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.02) 100%);
+        border-radius: 20px;
+        padding: 40px 32px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        transition: all 0.35s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Effet de brillance subtile au survol */
+    .feature-card::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(254, 148, 211, 0.1) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+    }
+
+    .feature-card:hover::after {
+        opacity: 1;
+    }
+
+    .feature-card:hover {
+        background: linear-gradient(135deg, rgba(254, 148, 211, 0.08) 0%, rgba(140, 30, 214, 0.05) 100%);
+        transform: translateY(-5px);
+        border-color: rgba(254, 148, 211, 0.3);
+        box-shadow: 0 12px 30px rgba(254, 148, 211, 0.15);
+    }
+
+    /* 💎 ICON - Simple et élégant */
+    .feature-icon {
+        font-size: 3.2rem;
+        margin-bottom: 20px;
+        display: block;
+        transition: all 0.35s ease;
+        position: relative;
+        z-index: 2;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    }
+
+    .feature-card:hover .feature-icon {
+        transform: scale(1.1);
+        filter: drop-shadow(0 8px 16px rgba(254, 148, 211, 0.4));
+    }
+
+    /* ✨ TITRE - Police Inter propre */
+    .feature-title {
+        font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: -0.2px;
+        color: #ffffff;
+        margin-bottom: 14px;
+        transition: color 0.3s ease;
+        position: relative;
+        z-index: 2;
+    }
+
+    .feature-card:hover .feature-title {
+        color: #FE94D3;
+    }
+
+    /* 📝 DESCRIPTION - Lisible et aéré */
+    .feature-description {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 0.98rem;
+        font-weight: 400;
+        line-height: 1.75;
+        color: rgba(255, 255, 255, 0.7);
+        position: relative;
+        z-index: 2;
+        transition: color 0.3s ease;
+    }
+
+    .feature-card:hover .feature-description {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 1024px) {
+        .countries-grid {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .features-grid {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: clamp(2.5rem, 7vw, 4rem);
+            letter-spacing: -1px;
+        }
+
+        .hero-cta {
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+
+        .cta-primary,
+        .cta-secondary {
+            width: 100%;
+            max-width: 300px;
+            justify-content: center;
+        }
+
+        .keyword-domination-section {
+            margin: -60px auto 40px;
+            padding: 50px 24px;
+        }
+
+        .keyword-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .destinations-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .faq-item {
+            padding: 20px;
+        }
+
+        .countries-section {
+            padding: 80px 16px;
+        }
+
+        .countries-grid {
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .country-item {
+            padding: 28px 20px;
+            border-radius: 16px;
+        }
+
+        .country-flag {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+        }
+
+        .country-name {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+        }
+
+        .features-section {
+            padding: 80px 20px;
+        }
+        
+        .features-section .section-title {
+            font-size: 2.2rem;
+            letter-spacing: -0.8px;
+        }
+        
+        .title-underline {
+            width: 60px;
+            height: 3px;
+            margin-bottom: 40px;
+        }
+
+        .features-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            padding: 32px 24px;
+            border-radius: 16px;
+        }
+        
+        .feature-icon {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+        }
+        
+        .feature-title {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+        
+        .feature-description {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .countries-grid {
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .country-item {
+            padding: 24px 16px;
+            border-radius: 14px;
+        }
+
+        .country-flag {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .country-name {
+            font-size: 0.9rem;
+        }
+
+        .hero-badge {
+            padding: 10px 20px;
+            font-size: 0.8rem;
+        }
+        
+        .hero-title {
+            font-size: clamp(2rem, 6vw, 3rem);
+        }
+    }
+    
+    @media (max-width: 320px) {
+        .countries-grid {
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            padding: 16px;
+        }
+        
+        .country-item {
+            padding: 16px 8px;
+        }
+        
+        .country-name {
+            font-size: 13px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="homepage-container">
+    <!-- 🚀 HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i> {% tm "premium_platform" "components/homepage" "Premium Platform" %}
+            </div>
+            <h1 class="hero-title">{% tm "hero_title" "components/homepage" "Escort Israel & Escort France – FuckNRoses" %}</h1>
+            <p class="hero-subtitle">{% tm "hero_subtitle" "components/homepage" "Profils vérifiés, médias HD et réservation discrète. Trouvez facilement une escort premium à Tel Aviv, Paris et dans les grandes villes." %}</p>
+            <div class="hero-cta">
+                <a href="#countries-section" class="cta-primary">
+                    <i class="fas fa-globe"></i> {% tm "explore_countries" "components/homepage" "Explore Countries" %}
+                </a>
+                <a href="{% url 'account_signup' %}" class="cta-secondary">
+                    <i class="fas fa-user-plus"></i> {% tm "get_started" "components/homepage" "Get Started" %}
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="keyword-domination-section">
+        <div class="keyword-domination-header">
+            <h2>{% tm "kw_domination_title" "components/homepage_seo" "Escort Israel & Escort France – expérience premium" %}</h2>
+            <p>
+                {% tm "kw_domination_desc" "components/homepage_seo" "Découvrez une sélection d’escorts vérifiées en Israël et en France. Profils authentifiés, photos/vidéos HD et réservation discrète pour une expérience haut de gamme à Tel Aviv, Paris et dans les grandes villes." %}
+            </p>
+        </div>
+        <div class="keyword-grid">
+            <div class="keyword-card">
+                <h3>{% tm "kw_israel_title" "components/homepage_seo" "Escort Israel" %}</h3>
+                <p>{% tm "kw_israel_text" "components/homepage_seo" "Parcourez des profils vérifiés en Israël. Réservation simple, médias HD et accompagnement discret." %}</p>
+                <a href="/escorts/israel/">{% tm "kw_israel_cta" "components/homepage_seo" "Voir les escorts en Israël →" %}</a>
+            </div>
+            <div class="keyword-card">
+                <h3>{% tm "kw_telaviv_title" "components/homepage_seo" "Escort Tel Aviv" %}</h3>
+                <p>{% tm "kw_telaviv_text" "components/homepage_seo" "Les meilleures escorts de Tel Aviv : profils premium, avis clients et disponibilité en temps réel." %}</p>
+                <a href="/escorts/israel/tel-aviv/">{% tm "kw_telaviv_cta" "components/homepage_seo" "Voir les escorts à Tel Aviv →" %}</a>
+            </div>
+            <div class="keyword-card">
+                <h3>{% tm "kw_jerusalem_title" "components/homepage_seo" "Escort Jerusalem" %}</h3>
+                <p>{% tm "kw_jerusalem_text" "components/homepage_seo" "Sélection d’accompagnatrices vérifiées à Jérusalem, discrétion et service haut de gamme." %}</p>
+                <a href="/escorts/israel/jerusalem/">{% tm "kw_jerusalem_cta" "components/homepage_seo" "Voir les escorts à Jérusalem →" %}</a>
+            </div>
+            <div class="keyword-card">
+                <h3>{% tm "kw_france_title" "components/homepage_seo" "Escort France" %}</h3>
+                <p>{% tm "kw_france_text" "components/homepage_seo" "Annuaire d’escorts premium en France : profils authentifiés, médias HD, prise de contact rapide." %}</p>
+                <a href="/escorts/france/">{% tm "kw_france_cta" "components/homepage_seo" "Voir les escorts en France →" %}</a>
+            </div>
+            <div class="keyword-card">
+                <h3>{% tm "kw_paris_title" "components/homepage_seo" "Escort Paris" %}</h3>
+                <p>{% tm "kw_paris_text" "components/homepage_seo" "Paris : accompagnatrices d’exception, pages par arrondissement et contenus vidéo pour un choix éclairé." %}</p>
+                <a href="/escorts/france/paris/">{% tm "kw_paris_cta" "components/homepage_seo" "Voir les escorts à Paris →" %}</a>
+            </div>
+            <div class="keyword-card">
+                <h3>{% tm "kw_marseille_nice_title" "components/homepage_seo" "Escort Marseille & Nice" %}</h3>
+                <p>{% tm "kw_marseille_nice_text" "components/homepage_seo" "Côte d’Azur : profils sélectionnés à Marseille et Nice, disponibilité et discrétion garanties." %}</p>
+                <a href="/escorts/france/marseille/">{% tm "kw_marseille_link" "components/homepage_seo" "Marseille" %}</a> · <a href="/escorts/france/nice/">{% tm "kw_nice_link" "components/homepage_seo" "Nice" %}</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="destinations-section">
+        <div class="destinations-header">
+            <h3>{% tm "destinations_title" "components/homepage_seo" "Destinations populaires" %}</h3>
+            <p>{% tm "destinations_desc" "components/homepage_seo" "Accédez rapidement aux destinations les plus demandées avec des profils vérifiés et un parcours simple et discret." %}</p>
+        </div>
+        <div class="destinations-grid">
+            <div class="destination-card">
+                <h3>{% tm "dest_il_title" "components/homepage_seo" "Israël" %}</h3>
+                <ul>
+                    <li><a href="/escorts/israel/">{% tm "dest_il_israel" "components/homepage_seo" "Escort Israel" %}</a></li>
+                    <li><a href="/escorts/israel/tel-aviv/">{% tm "dest_il_telaviv" "components/homepage_seo" "Escort Tel Aviv" %}</a></li>
+                    <li><a href="/escorts/israel/jerusalem/">{% tm "dest_il_jerusalem" "components/homepage_seo" "Escort Jerusalem" %}</a></li>
+                    <li><a href="/escorts/israel/haifa/">{% tm "dest_il_haifa" "components/homepage_seo" "Escort Haifa" %}</a></li>
+                </ul>
+            </div>
+            <div class="destination-card">
+                <h3>{% tm "dest_fr_title" "components/homepage_seo" "France" %}</h3>
+                <ul>
+                    <li><a href="/escorts/france/">{% tm "dest_fr_france" "components/homepage_seo" "Escort France" %}</a></li>
+                    <li><a href="/escorts/france/paris/">{% tm "dest_fr_paris" "components/homepage_seo" "Escort Paris" %}</a></li>
+                    <li><a href="/escorts/france/marseille/">{% tm "dest_fr_marseille" "components/homepage_seo" "Escort Marseille" %}</a></li>
+                    <li><a href="/escorts/france/lyon/">{% tm "dest_fr_lyon" "components/homepage_seo" "Escort Lyon" %}</a></li>
+                </ul>
+            </div>
+            <div class="destination-card">
+                <h3>{% tm "dest_trending_title" "components/homepage_seo" "Villes tendances" %}</h3>
+                <ul>
+                    <li><a href="/escorts/israel/netanya/">{% tm "dest_il_netanya" "components/homepage_seo" "Escort Netanya" %}</a></li>
+                    <li><a href="/escorts/israel/eilat/">{% tm "dest_il_eilat" "components/homepage_seo" "Escort Eilat" %}</a></li>
+                    <li><a href="/escorts/france/nice/">{% tm "dest_fr_nice" "components/homepage_seo" "Escort Nice" %}</a></li>
+                    <li><a href="/escorts/france/strasbourg/">{% tm "dest_fr_strasbourg" "components/homepage_seo" "Escort Strasbourg" %}</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🌍 COUNTRIES SECTION -->
+    {% if countries %}
+    <section class="countries-section" id="countries-section">
+        <div class="countries-container">
+            <div class="section-header">
+                <h3 class="section-title">{% tm "choose_your_destination" "components/homepage" "Choose your destination" %}</h3>
+                <div class="title-underline"></div>
+                <p class="section-subtitle">{% tm "access_premium_escorts" "components/homepage" "Access premium escorts in over" %} {{ countries|length }} {% tm "countries_worldwide" "components/homepage" "countries worldwide." %}</p>
+            </div>
+
+            <div class="countries-grid">
+                {% for country in countries %}
+                <div class="country-item" onclick="handleCountryClick('{{ country.code }}')">
+                    <div class="country-flag">
+                        {% if country.code == 'il' %}🇮🇱
+                        {% elif country.code == 'fr' %}🇫🇷
+                        {% elif country.code == 'de' %}🇩🇪
+                        {% elif country.code == 'es' %}🇪🇸
+                        {% elif country.code == 'it' %}🇮🇹
+                        {% elif country.code == 'uk' %}🇬🇧
+                        {% elif country.code == 'us' %}🇺🇸
+                        {% elif country.code == 'ca' %}🇨🇦
+                        {% elif country.code == 'au' %}🇦🇺
+                        {% elif country.code == 'jp' %}🇯🇵
+                        {% elif country.code == 'kr' %}🇰🇷
+                        {% elif country.code == 'cn' %}🇨🇳
+                        {% elif country.code == 'in' %}🇮🇳
+                        {% elif country.code == 'br' %}🇧🇷
+                        {% elif country.code == 'mx' %}🇲🇽
+                        {% elif country.code == 'ar' %}🇦🇷
+                        {% elif country.code == 'ru' %}🇷🇺
+                        {% elif country.code == 'pl' %}🇵🇱
+                        {% elif country.code == 'nl' %}🇳🇱
+                        {% elif country.code == 'be' %}🇧🇪
+                        {% elif country.code == 'ch' %}🇨🇭
+                        {% elif country.code == 'at' %}🇦🇹
+                        {% elif country.code == 'se' %}🇸🇪
+                        {% elif country.code == 'no' %}🇳🇴
+                        {% elif country.code == 'dk' %}🇩🇰
+                        {% elif country.code == 'fi' %}🇫🇮
+                        {% elif country.code == 'pt' %}🇵🇹
+                        {% elif country.code == 'gr' %}🇬🇷
+                        {% elif country.code == 'tr' %}🇹🇷
+                        {% elif country.code == 'sa' %}🇸🇦
+                        {% elif country.code == 'ae' %}🇦🇪
+                        {% elif country.code == 'eg' %}🇪🇬
+                        {% elif country.code == 'za' %}🇿🇦
+                        {% elif country.code == 'ng' %}🇳🇬
+                        {% elif country.code == 'ke' %}🇰🇪
+                        {% elif country.code == 'ma' %}🇲🇦
+                        {% elif country.code == 'tn' %}🇹🇳
+                        {% elif country.code == 'dz' %}🇩🇿
+                        {% elif country.code == 'lb' %}🇱🇧
+                        {% elif country.code == 'sy' %}🇸🇾
+                        {% elif country.code == 'jo' %}🇯🇴
+                        {% elif country.code == 'iq' %}🇮🇶
+                        {% elif country.code == 'ir' %}🇮🇷
+                        {% elif country.code == 'af' %}🇦🇫
+                        {% elif country.code == 'pk' %}🇵🇰
+                        {% elif country.code == 'bd' %}🇧🇩
+                        {% elif country.code == 'lk' %}🇱🇰
+                        {% elif country.code == 'np' %}🇳🇵
+                        {% elif country.code == 'bt' %}🇧🇹
+                        {% elif country.code == 'mv' %}🇲🇻
+                        {% elif country.code == 'my' %}🇲🇾
+                        {% elif country.code == 'sg' %}🇸🇬
+                        {% elif country.code == 'th' %}🇹🇭
+                        {% elif country.code == 'vn' %}🇻🇳
+                        {% elif country.code == 'la' %}🇱🇦
+                        {% elif country.code == 'kh' %}🇰🇭
+                        {% elif country.code == 'mm' %}🇲🇲
+                        {% elif country.code == 'ph' %}🇵🇭
+                        {% elif country.code == 'id' %}🇮🇩
+                        {% elif country.code == 'bn' %}🇧🇳
+                        {% elif country.code == 'tl' %}🇹🇱
+                        {% else %}🌍{% endif %}
+                    </div>
+                    <span class="country-name">{{ country.get_name }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- 🎯 SEO CONTENT SECTION - Contenu riche pour SEO -->
+    <section class="seo-content-section">
+        <article>
+            <h3>{% tm "seo_main_title" "components/homepage" "Premium Escort Directory - Verified Escorts Worldwide" %}</h3>
+            
+            <p>{% tm "seo_intro_1" "components/homepage" "FuckNRoses is the world's leading premium escort directory, connecting discerning clients with verified, high-class escorts in major cities across the globe. With over" %} {{ total_escorts }} {% tm "seo_intro_2" "components/homepage" "verified profiles and" %} {{ total_countries }}+ {% tm "seo_intro_3" "components/homepage" "countries, we offer an unparalleled selection of premium companionship services." %}</p>
+            
+            <h3>{% tm "seo_why_title" "components/homepage" "Why Choose FuckNRoses for Premium Escort Services?" %}</h3>
+            
+            <p>{% tm "seo_why_1" "components/homepage" "When searching for premium escort services, FuckNRoses stands out as the most trusted and comprehensive platform. Our rigorous verification process ensures that every profile is authentic, professional, and meets our high standards of excellence." %}</p>
+            
+            <h3>{% tm "seo_verified_title" "components/homepage" "Verified Profiles and Authentic Reviews" %}</h3>
+            <p>{% tm "seo_verified_desc" "components/homepage" "Every escort profile on FuckNRoses undergoes a comprehensive verification process. We verify identity, photos, and professional credentials to ensure authenticity. Our review system allows clients to share their experiences, helping you make informed decisions." %}</p>
+            
+            <h3>{% tm "seo_premium_title" "components/homepage" "Premium Quality and Professional Standards" %}</h3>
+            <p>{% tm "seo_premium_desc" "components/homepage" "We curate only the highest quality escorts, focusing on professionalism, discretion, and exceptional service. Our platform attracts elite companions who understand the importance of discretion and client satisfaction." %}</p>
+            
+            <h3>{% tm "seo_global_title" "components/homepage" "Global Network of Premium Escorts" %}</h3>
+            <p>{% tm "seo_global_desc" "components/homepage" "From Tel Aviv to Paris, Moscow to New York, FuckNRoses connects you with premium escorts in major cities worldwide. Whether you're traveling for business or pleasure, find the perfect companion in your destination city." %}</p>
+            
+            <h3>{% tm "seo_cities_title" "components/homepage" "Premium Escorts in Major Cities" %}</h3>
+            
+            <h4>{% tm "seo_telaviv_title" "components/homepage" "Escorts in Tel Aviv, Israel" %}</h4>
+            <p>{% tm "seo_telaviv_desc" "components/homepage" "Tel Aviv is one of our most popular destinations, offering a vibrant nightlife and diverse selection of premium escorts. Our verified profiles in Tel Aviv include Russian escorts, local Israeli companions, and international professionals." %}</p>
+            
+            <h4>{% tm "seo_paris_title" "components/homepage" "Escorts in Paris, France" %}</h4>
+            <p>{% tm "seo_paris_desc" "components/homepage" "The City of Light offers sophisticated companionship services. Our Paris escorts are known for their elegance, professionalism, and cultural sophistication." %}</p>
+            
+            <h4>{% tm "seo_moscow_title" "components/homepage" "Escorts in Moscow, Russia" %}</h4>
+            <p>{% tm "seo_moscow_desc" "components/homepage" "Moscow's elite escort scene features some of the most beautiful and professional companions in Eastern Europe. Our verified Russian escorts offer premium services with discretion and professionalism." %}</p>
+            
+            <h3>{% tm "seo_safety_title" "components/homepage" "Privacy, Security, and Discretion" %}</h3>
+            
+            <p>{% tm "seo_safety_1" "components/homepage" "At FuckNRoses, your privacy and security are our top priorities. We use advanced encryption and security measures to protect your personal information. All communications are confidential, and we never share client information with third parties." %}</p>
+            
+            <h4>{% tm "seo_discretion_title" "components/homepage" "Complete Discretion Guaranteed" %}</h4>
+            <p>{% tm "seo_discretion_desc" "components/homepage" "We understand the importance of discretion in premium escort services. Our platform ensures complete confidentiality, allowing you to browse and connect with escorts privately and securely." %}</p>
+            
+            <h3>{% tm "seo_how_title" "components/homepage" "How to Find the Perfect Escort" %}</h3>
+            
+            <p>{% tm "seo_how_1" "components/homepage" "Finding the perfect escort on FuckNRoses is simple and intuitive. Use our advanced search filters to find escorts by location, age, physical attributes, services offered, and more. Browse verified profiles with high-quality photos, detailed descriptions, and authentic client reviews." %}</p>
+            
+            <h4>{% tm "seo_search_title" "components/homepage" "Advanced Search and Filtering" %}</h4>
+            <p>{% tm "seo_search_desc" "components/homepage" "Our powerful search engine allows you to filter escorts by city, country, age, ethnicity, body type, hair color, and services. Save time by finding exactly what you're looking for with our intuitive filtering system." %}</p>
+            
+            <h4>{% tm "seo_profiles_title" "components/homepage" "Detailed Profiles and Photos" %}</h4>
+            <p>{% tm "seo_profiles_desc" "components/homepage" "Each escort profile includes professional photos, detailed descriptions, service information, rates, availability, and contact details. Read authentic reviews from verified clients to make informed decisions." %}</p>
+            
+            <h3>{% tm "seo_services_title" "components/homepage" "Premium Escort Services" %}</h3>
+            
+            <p>{% tm "seo_services_1" "components/homepage" "FuckNRoses offers a wide range of premium escort services to meet diverse needs and preferences. From intimate companionship to sophisticated social events, our verified escorts provide professional, discreet, and exceptional service." %}</p>
+            
+            <ul>
+                <li>{% tm "seo_service_1" "components/homepage" "VIP Escort Services - Premium companionship for high-profile clients" %}</li>
+                <li>{% tm "seo_service_2" "components/homepage" "Travel Companions - Professional escorts for business trips and vacations" %}</li>
+                <li>{% tm "seo_service_3" "components/homepage" "Social Events - Elegant companions for dinners, parties, and special occasions" %}</li>
+                <li>{% tm "seo_service_4" "components/homepage" "24/7 Availability - Escorts available around the clock for your convenience" %}</li>
+                <li>{% tm "seo_service_5" "components/homepage" "Incall and Outcall Services - Flexible service options to suit your needs" %}</li>
+            </ul>
+            
+            <h3>{% tm "seo_quality_title" "components/homepage" "Quality Assurance and Verification" %}</h3>
+            
+            <p>{% tm "seo_quality_1" "components/homepage" "Every escort on FuckNRoses undergoes a strict verification process. We verify identity documents, professional credentials, and photo authenticity. Our moderation team reviews all profiles to ensure they meet our quality standards." %}</p>
+            
+            <h4>{% tm "seo_verification_title" "components/homepage" "Rigorous Verification Process" %}</h4>
+            <p>{% tm "seo_verification_desc" "components/homepage" "Our verification process includes identity verification, photo verification, and professional background checks. Only verified escorts with authentic profiles are allowed on our platform." %}</p>
+            
+            <h3>{% tm "seo_conclusion_title" "components/homepage" "Join FuckNRoses Today" %}</h3>
+            
+            <p>{% tm "seo_conclusion_1" "components/homepage" "Whether you're looking for premium escorts in Tel Aviv, Paris, Moscow, or any other major city worldwide, FuckNRoses is your trusted partner. With verified profiles, authentic reviews, and a commitment to privacy and security, we provide the ultimate platform for premium escort services." %}</p>
+            
+            <p>{% tm "seo_conclusion_2" "components/homepage" "Browse our directory of" %} {{ total_escorts }} {% tm "seo_conclusion_3" "components/homepage" "verified escorts across" %} {{ total_countries }}+ {% tm "seo_conclusion_4" "components/homepage" "countries and find the perfect companion for your needs. Join thousands of satisfied clients who trust FuckNRoses for premium escort services." %}</p>
+        </article>
+    </section>
+
+    <!-- 💎 FEATURES SECTION -->
+    <section class="features-section">
+        <div class="features-container">
+            <div class="section-header">
+                <h3 class="section-title">{% tm "why_choose_fucknroses" "components/homepage" "Why Choose FuckNRoses?" %}</h3>
+                <div class="title-underline"></div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">{% tm "security_privacy" "components/homepage" "Security & Privacy" %}</h3>
+                    <p class="feature-description">{% tm "security_privacy_desc" "components/homepage" "Your privacy and safety are our top priorities. Enjoy discreet and secure browsing." %}</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3 class="feature-title">{% tm "premium_quality" "components/homepage" "Premium Quality" %}</h3>
+                    <p class="feature-description">{% tm "premium_quality_desc" "components/homepage" "Access a curated selection of high-class escorts, verified for authenticity and professionalism." %}</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3 class="feature-title">{% tm "global_network" "components/homepage" "Global Network" %}</h3>
+                    <p class="feature-description">{% tm "global_network_desc" "components/homepage" "Connect with escorts in major cities across the globe, offering diverse experiences." %}</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3 class="feature-title">{% tm "exclusive_experiences" "components/homepage" "Exclusive Experiences" %}</h3>
+                    <p class="feature-description">{% tm "exclusive_experiences_desc" "components/homepage" "From intimate dates to sophisticated companionship, find unique encounters tailored to your desires." %}</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💖</div>
+                    <h3 class="feature-title">{% tm "intuitive_interface" "components/homepage" "Intuitive Interface" %}</h3>
+                    <p class="feature-description">{% tm "intuitive_interface_desc" "components/homepage" "Our platform is designed for effortless navigation, ensuring a seamless and enjoyable user journey." %}</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📞</div>
+                    <h3 class="feature-title">{% tm "support_24_7" "components/homepage" "24/7 Support" %}</h3>
+                    <p class="feature-description">{% tm "support_24_7_desc" "components/homepage" "Our dedicated support team is always available to assist you with any inquiries or needs." %}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Smooth scrolling pour les liens d'ancrage
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+    });
+
+function handleCountryClick(countryCode) {
+    // Convertir le code pays en nom URL-friendly
+    const countryNames = {
+        'il': 'israel',
+        'fr': 'france', 
+        'de': 'germany',
+        'es': 'spain',
+        'it': 'italy',
+        'uk': 'united-kingdom',
+        'us': 'united-states',
+        'ca': 'canada',
+        'au': 'australia',
+        'jp': 'japan',
+        'kr': 'south-korea',
+        'cn': 'china',
+        'in': 'india',
+        'br': 'brazil',
+        'mx': 'mexico',
+        'ar': 'argentina',
+        'ru': 'russia',
+        'pl': 'poland',
+        'nl': 'netherlands',
+        'be': 'belgium',
+        'ch': 'switzerland',
+        'at': 'austria',
+        'se': 'sweden',
+        'no': 'norway',
+        'dk': 'denmark',
+        'fi': 'finland',
+        'pt': 'portugal',
+        'gr': 'greece',
+        'tr': 'turkey',
+        'sa': 'saudi-arabia',
+        'ae': 'united-arab-emirates',
+        'eg': 'egypt',
+        'za': 'south-africa',
+        'ng': 'nigeria',
+        'ke': 'kenya',
+        'ma': 'morocco',
+        'tn': 'tunisia',
+        'dz': 'algeria',
+        'lb': 'lebanon',
+        'sy': 'syria',
+        'jo': 'jordan',
+        'iq': 'iraq',
+        'ir': 'iran',
+        'af': 'afghanistan',
+        'pk': 'pakistan',
+        'bd': 'bangladesh',
+        'lk': 'sri-lanka',
+        'np': 'nepal',
+        'bt': 'bhutan',
+        'mv': 'maldives',
+        'my': 'malaysia',
+        'sg': 'singapore',
+        'th': 'thailand',
+        'vn': 'vietnam',
+        'la': 'laos',
+        'kh': 'cambodia',
+        'mm': 'myanmar',
+        'ph': 'philippines',
+        'id': 'indonesia',
+        'bn': 'brunei',
+        'tl': 'east-timor'
+    };
+    
+    const countryName = countryNames[countryCode] || countryCode;
+    window.location.href = `/escorts/girls/${countryName}/`;
+}
+
+</script>
+{% endblock %}

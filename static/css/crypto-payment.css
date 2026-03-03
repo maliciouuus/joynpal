@@ -1,0 +1,347 @@
+/* Modern Unicorn Startup Design */
+.fnr-crypto-payment {
+    --cp-padding: 1.5rem;
+    --cp-border-radius: 1.25rem;
+    --cp-primary: #8B5CF6;
+    --cp-secondary: #EC4899;
+    --cp-accent: #06B6D4;
+    --cp-success: #10B981;
+    --cp-warning: #F59E0B;
+    --cp-danger: #EF4444;
+    --cp-gradient-start: rgba(139, 92, 246, 0.1);
+    --cp-gradient-middle: rgba(236, 72, 153, 0.1);
+    --cp-gradient-end: rgba(6, 182, 212, 0.1);
+    --cp-text: #F9FAFB;
+    --cp-text-secondary: #9CA3AF;
+    --cp-background: #111827;
+    --cp-card-bg: rgba(17, 24, 39, 0.7);
+    --cp-border-color: rgba(255, 255, 255, 0.1);
+    
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--cp-padding);
+    color: var(--cp-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.fnr-crypto-payment .header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.fnr-crypto-payment .header-container h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--cp-primary), var(--cp-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+.fnr-crypto-payment .payment-card {
+    background: var(--cp-card-bg);
+    border-radius: var(--cp-border-radius);
+    padding: var(--cp-padding);
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(20px);
+    box-shadow: 
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.06),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--cp-border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.fnr-crypto-payment .payment-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+        circle at center,
+        var(--cp-gradient-start),
+        var(--cp-gradient-middle),
+        var(--cp-gradient-end)
+    );
+    opacity: 0.1;
+    z-index: -1;
+    animation: rotate 20s linear infinite;
+}
+
+.fnr-crypto-payment .qr-container {
+    background: white;
+    padding: 1.25rem;
+    border-radius: var(--cp-border-radius);
+    width: 100%;
+    max-width: 280px;
+    margin: 2rem auto;
+    box-shadow: 
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.fnr-crypto-payment .qr-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    pointer-events: none;
+}
+
+.fnr-crypto-payment .qr-code {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0.75rem;
+}
+
+.fnr-crypto-payment .address-container {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: calc(var(--cp-border-radius) / 2);
+    padding: 1rem;
+    margin: 1.5rem 0;
+    word-break: break-all;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border: 1px solid var(--cp-border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.fnr-crypto-payment .address-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        var(--cp-primary) 50%,
+        transparent 100%
+    );
+    opacity: 0.3;
+}
+
+.fnr-crypto-payment .copy-btn {
+    background: linear-gradient(135deg, var(--cp-primary), var(--cp-secondary));
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: calc(var(--cp-border-radius) / 2);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.fnr-crypto-payment .copy-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.fnr-crypto-payment .copy-btn:active {
+    transform: translateY(0);
+}
+
+.fnr-crypto-payment .timer-container {
+    text-align: center;
+    margin: 2.5rem 0;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--cp-border-radius);
+    position: relative;
+    overflow: hidden;
+}
+
+.fnr-crypto-payment .timer-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+        circle at center,
+        var(--cp-gradient-start),
+        transparent 70%
+    );
+    opacity: 0.5;
+    z-index: -1;
+}
+
+.fnr-crypto-payment .timer {
+    font-size: 3.5rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--cp-text);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, var(--cp-primary), var(--cp-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.05em;
+}
+
+.fnr-crypto-payment .timer.warning {
+    background: linear-gradient(135deg, var(--cp-warning), var(--cp-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.fnr-crypto-payment .timer.danger {
+    background: linear-gradient(135deg, var(--cp-danger), var(--cp-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.fnr-crypto-payment .amount-container {
+    text-align: center;
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--cp-border-radius);
+    border: 1px solid var(--cp-border-color);
+}
+
+.fnr-crypto-payment .amount-value {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin: 0.5rem 0;
+    background: linear-gradient(135deg, var(--cp-success), var(--cp-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.fnr-crypto-payment .status-container {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.fnr-crypto-payment .status-badge {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--cp-text-secondary);
+    border: 1px solid var(--cp-border-color);
+    backdrop-filter: blur(4px);
+}
+
+.fnr-crypto-payment .back-btn {
+    background: linear-gradient(135deg, var(--cp-primary), var(--cp-secondary));
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--cp-border-radius);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.fnr-crypto-payment .back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+    .fnr-crypto-payment {
+        --cp-padding: 1rem;
+        padding: 0.75rem;
+    }
+
+    .fnr-crypto-payment .header-container {
+        margin-bottom: 1.5rem;
+    }
+
+    .fnr-crypto-payment .header-container h2 {
+        font-size: 1.5rem;
+    }
+
+    .fnr-crypto-payment .payment-card {
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .fnr-crypto-payment .timer {
+        font-size: 2.5rem;
+    }
+
+    .fnr-crypto-payment .amount-value {
+        font-size: 1.75rem;
+    }
+
+    .fnr-crypto-payment .address-container {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .fnr-crypto-payment .copy-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 0.875rem;
+    }
+
+    .fnr-crypto-payment .back-btn {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+
+    .fnr-crypto-payment .qr-container {
+        padding: 1rem;
+        margin: 1.5rem auto;
+    }
+
+    .fnr-crypto-payment .timer-container {
+        padding: 1.5rem;
+        margin: 2rem 0;
+    }
+} 

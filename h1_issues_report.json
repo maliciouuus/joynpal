@@ -1,0 +1,10 @@
+{
+  "multiple_h1": [],
+  "duplicate_h1": [],
+  "h2_before_h1": [
+    "footer.html",
+    "unicorn/wizard/step_10_verification.html",
+    "unicorn/wizard/base.html",
+    "admin/moderation_change_form.html"
+  ]
+}

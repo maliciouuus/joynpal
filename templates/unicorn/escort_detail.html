@@ -1,0 +1,4549 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+{% load location_tags %}
+{% load modular_json_translation %}
+{% load i18n_helpers %}
+
+{% block title %}{{ profile.escort_name }} - Verified Escort in {{ profile.location.city.name }} | {{ profile.get_gender_display }} | FucknRoses{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/escort-detail.css' %}?v=2.0">
+<link rel="stylesheet" href="{% static 'css/reviews.css' %}?v=3.0">
+<style>
+/* 🎨 Unicorn Profile Styles */
+/* Fix pour enlever les filtres bleus sur les images */
+.theme-pink img,
+.theme-pink .carousel-slide img,
+.theme-pink .lightbox-image,
+.theme-pink .lightbox-thumbnail {
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+/* Hero Section - ULTRA PREMIUM ADDICTIVE DESIGN */
+.escort-hero {
+    position: relative;
+    background: linear-gradient(180deg, #000000 0%, #1a0a1f 30%, #2a0a2f 60%, #0a080b 100%);
+    padding: clamp(30px, 6vw, 60px) 0;
+    margin-bottom: 0;
+    border-bottom: none;
+    overflow: hidden;
+}
+
+.escort-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(254, 148, 211, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(140, 30, 214, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.escort-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+    display: grid;
+    grid-template-columns: minmax(300px, 550px) 1fr;
+    gap: clamp(30px, 5vw, 60px);
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+/* 🎠 Carousel Styles */
+.hero-carousel-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.hero-carousel {
+    position: relative;
+    width: 100%;
+    min-height: 500px;
+    aspect-ratio: 3/4;
+    max-height: 800px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid rgba(254, 148, 211, 0.4);
+    box-shadow: 
+        0 0 0 1px rgba(254, 148, 211, 0.2),
+        0 25px 80px rgba(254, 148, 211, 0.3),
+        0 0 60px rgba(254, 148, 211, 0.2),
+        inset 0 0 40px rgba(254, 148, 211, 0.1);
+    background: linear-gradient(135deg, rgba(10, 8, 11, 0.95), rgba(26, 10, 31, 0.95));
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 768px) {
+    .hero-carousel {
+        min-height: 400px;
+        max-height: 600px;
+    }
+}
+
+.hero-carousel:hover {
+    border-color: rgba(254, 148, 211, 0.7);
+    box-shadow: 
+        0 0 0 1px rgba(254, 148, 211, 0.4),
+        0 30px 100px rgba(254, 148, 211, 0.5),
+        0 0 80px rgba(254, 148, 211, 0.3),
+        inset 0 0 50px rgba(254, 148, 211, 0.15);
+    transform: translateY(-5px);
+}
+
+@media (max-width: 768px) {
+    .hero-carousel {
+        border-radius: 18px;
+        border-width: 2px;
+        min-height: 350px;
+        max-height: 500px;
+    }
+    
+    .carousel-slide img {
+        object-fit: cover;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    .gallery-item {
+        border-radius: 12px;
+    }
+    
+    .lightbox-image {
+        max-width: 98%;
+        max-height: 85vh;
+        padding: 5px;
+    }
+    
+    .lightbox-prev, .lightbox-next {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+    will-change: transform;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.carousel-slide {
+    cursor: pointer;
+}
+
+.carousel-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(10, 8, 11, 0.9), rgba(26, 10, 31, 0.9));
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    filter: none !important;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+.carousel-slide img.loading {
+    opacity: 0.5;
+}
+
+.carousel-slide img.loaded {
+    opacity: 1;
+}
+
+.carousel-slide img.error {
+    opacity: 0.3;
+    filter: grayscale(100%);
+}
+
+/* 🖼️ Lightbox Styles */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-image {
+    max-width: 95%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(255, 20, 147, 0.6);
+    filter: none !important;
+    transition: transform 0.3s ease;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+}
+
+.lightbox-image:hover {
+    transform: scale(1.02);
+}
+
+.lightbox-image.loading {
+    opacity: 0.7;
+}
+
+.lightbox-image.loaded {
+    opacity: 1;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 20, 147, 0.8);
+    border: none;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10001;
+    backdrop-filter: blur(10px);
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 20, 147, 1);
+    transform: scale(1.1);
+}
+
+.lightbox-prev, .lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 20, 147, 0.8);
+    border: none;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.lightbox-prev:hover, .lightbox-next:hover {
+    background: rgba(255, 20, 147, 1);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.lightbox-prev {
+    left: 30px;
+}
+
+.lightbox-next {
+    right: 30px;
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    backdrop-filter: blur(10px);
+}
+
+.lightbox-thumbnails {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    max-width: 90%;
+    overflow-x: auto;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.lightbox-thumbnail {
+    width: 60px;
+    height: 80px;
+    border-radius: 8px;
+    cursor: pointer;
+    object-fit: cover;
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    filter: none !important;
+}
+
+.lightbox-thumbnail:hover {
+    border-color: rgba(255, 20, 147, 0.5);
+    transform: scale(1.05);
+}
+
+.lightbox-thumbnail.active {
+    border-color: rgba(255, 20, 147, 1);
+    box-shadow: 0 0 15px rgba(255, 20, 147, 0.6);
+}
+
+@media (max-width: 768px) {
+    .lightbox-prev, .lightbox-next {
+        width: 50px;
+        height: 50px;
+        font-size: 1.4rem;
+    }
+    
+    .lightbox-prev {
+        left: 15px;
+    }
+    
+    .lightbox-next {
+        right: 15px;
+    }
+    
+    .lightbox-close {
+        top: 15px;
+        right: 15px;
+        width: 45px;
+        height: 45px;
+    }
+    
+    .lightbox-thumbnails {
+        bottom: 70px;
+        max-width: 95%;
+    }
+    
+    .lightbox-thumbnail {
+        width: 50px;
+        height: 65px;
+    }
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 20, 147, 0.8);
+    color: #fff;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+.carousel-btn:hover {
+    background: rgba(255, 20, 147, 1);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-btn.prev {
+    left: 15px;
+}
+
+.carousel-btn.next {
+    right: 15px;
+}
+
+.carousel-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.carousel-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    border: 2px solid rgba(255, 20, 147, 0.6);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.carousel-indicator.active {
+    background: #ff1493;
+    transform: scale(1.4);
+    box-shadow: 0 0 12px rgba(255, 20, 147, 0.8);
+}
+
+/* 🖼️ Carousel Thumbnails */
+.carousel-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 12px;
+    max-height: 95px;
+    overflow-x: auto;
+    padding: 8px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    border-radius: 14px;
+    border: 1.5px solid rgba(254, 148, 211, 0.25);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-thumbnails::-webkit-scrollbar {
+    height: 6px;
+}
+
+.carousel-thumbnails::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.carousel-thumbnails::-webkit-scrollbar-thumb {
+    background: rgba(254, 148, 211, 0.4);
+    border-radius: 10px;
+}
+
+.carousel-thumbnails::-webkit-scrollbar-thumb:hover {
+    background: rgba(254, 148, 211, 0.6);
+}
+
+.carousel-thumbnail {
+    aspect-ratio: 3/4;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0.65;
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-thumbnail::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.carousel-thumbnail:hover {
+    opacity: 1;
+    border-color: rgba(254, 148, 211, 0.7);
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 4px 15px rgba(254, 148, 211, 0.4);
+}
+
+.carousel-thumbnail:hover::before {
+    opacity: 1;
+}
+
+.carousel-thumbnail.active {
+    opacity: 1;
+    border-color: #FE94D3;
+    border-width: 3px;
+    box-shadow: 
+        0 0 20px rgba(254, 148, 211, 0.6),
+        0 4px 15px rgba(254, 148, 211, 0.4);
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .carousel-thumbnails {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+        gap: 8px;
+        max-height: 75px;
+    }
+}
+
+.carousel-counter {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    backdrop-filter: blur(10px);
+    z-index: 10;
+}
+
+.verification-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(135deg, #00ff88, #00cc6a);
+    color: #000;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4);
+    z-index: 10;
+}
+
+.hero-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.hero-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-title h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(135deg, #ffffff 0%, #FE94D3 50%, #8C1ED6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 clamp(15px, 3vw, 25px) 0;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    text-shadow: 0 0 30px rgba(254, 148, 211, 0.3);
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+}
+
+.hero-meta {
+    display: flex;
+    gap: clamp(12px, 2.5vw, 20px);
+    flex-wrap: wrap;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: clamp(20px, 3vw, 30px);
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 20, 147, 0.1);
+    padding: clamp(8px, 2vw, 12px) clamp(16px, 3vw, 24px);
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 20, 147, 0.3);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.meta-item:hover {
+    background: rgba(255, 20, 147, 0.18);
+    border-color: rgba(255, 20, 147, 0.5);
+    transform: translateY(-2px);
+}
+
+.meta-item i {
+    color: #ff1493;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+}
+
+.hero-description {
+    background: rgba(255, 255, 255, 0.05);
+    padding: clamp(20px, 4vw, 30px);
+    border-radius: 16px;
+    border: 2px solid rgba(255, 20, 147, 0.25);
+    line-height: 1.7;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: clamp(20px, 4vw, 30px);
+}
+
+.hero-description p {
+    margin-bottom: 0.8rem;
+}
+
+.hero-description p:last-child {
+    margin-bottom: 0;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-contact {
+    background: linear-gradient(135deg, #ff1493, #ff69b4);
+    color: #fff;
+    padding: clamp(14px, 3vw, 18px) clamp(35px, 6vw, 50px);
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 25px rgba(255, 20, 147, 0.5);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-contact:hover::before {
+    left: 100%;
+}
+
+.btn-contact:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 35px rgba(255, 20, 147, 0.7);
+}
+
+.btn-contact:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    padding: clamp(12px, 2.5vw, 16px) clamp(28px, 5vw, 40px);
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    border: 2px solid rgba(255, 20, 147, 0.3);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 20, 147, 0.25);
+    border-color: rgba(255, 20, 147, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 20, 147, 0.3);
+}
+
+/* Main Content */
+.profile-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px) clamp(50px, 8vw, 80px);
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr minmax(300px, 380px);
+    gap: clamp(25px, 4vw, 40px);
+}
+
+@media (max-width: 1024px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .profile-sidebar {
+        order: -1; /* Sidebar en premier sur mobile */
+    }
+}
+
+.profile-main {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.profile-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Info Cards */
+.info-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 24px;
+    padding: clamp(25px, 4vw, 40px);
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(254, 148, 211, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+}
+
+.info-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(254, 148, 211, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.info-card:hover::before {
+    opacity: 1;
+}
+
+.info-card:hover {
+    border-color: rgba(254, 148, 211, 0.6);
+    box-shadow: 
+        0 20px 60px rgba(254, 148, 211, 0.3),
+        0 0 0 1px rgba(254, 148, 211, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        0 0 80px rgba(254, 148, 211, 0.15);
+    transform: translateY(-5px);
+}
+
+.info-card.location-card {
+    border-color: rgba(34, 197, 94, 0.3);
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(34, 197, 94, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.info-card.location-card::before {
+    background: radial-gradient(circle, rgba(34, 197, 94, 0.1) 0%, transparent 70%);
+}
+
+.info-card.location-card:hover {
+    border-color: rgba(34, 197, 94, 0.6);
+    box-shadow: 
+        0 20px 60px rgba(34, 197, 94, 0.3),
+        0 0 0 1px rgba(34, 197, 94, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        0 0 80px rgba(34, 197, 94, 0.15);
+}
+
+.card-title {
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    font-weight: 800;
+    margin-bottom: clamp(20px, 3vw, 28px);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    padding-bottom: 18px;
+    border-bottom: 2px solid rgba(254, 148, 211, 0.3);
+    position: relative;
+    text-shadow: 0 0 30px rgba(254, 148, 211, 0.5);
+}
+
+.card-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, #FE94D3, transparent);
+    border-radius: 2px;
+}
+
+.info-card.location-card .card-title {
+    background: linear-gradient(135deg, #22c55e, #10b981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    border-bottom-color: rgba(34, 197, 94, 0.3);
+}
+
+.info-card.location-card .card-title::after {
+    background: linear-gradient(90deg, #22c55e, transparent);
+}
+
+.card-title i {
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    filter: drop-shadow(0 2px 8px rgba(254, 148, 211, 0.4));
+    animation: iconPulse 2s ease-in-out infinite;
+}
+
+.info-card.location-card .card-title i {
+    background: linear-gradient(135deg, #22c55e, #10b981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 8px rgba(34, 197, 94, 0.4));
+}
+
+@keyframes iconPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 2px 8px rgba(254, 148, 211, 0.4));
+    }
+    50% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 4px 12px rgba(254, 148, 211, 0.6));
+    }
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.1), rgba(140, 30, 214, 0.06));
+    border: 1.5px solid rgba(254, 148, 211, 0.25);
+    border-radius: 16px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.info-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(254, 148, 211, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.info-item:hover::before {
+    left: 100%;
+}
+
+.info-item:hover {
+    border-color: rgba(254, 148, 211, 0.6);
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.18), rgba(140, 30, 214, 0.12));
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 
+        0 12px 35px rgba(254, 148, 211, 0.35),
+        0 0 40px rgba(254, 148, 211, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.info-label {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.65);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    letter-spacing: 1px;
+}
+
+.info-value {
+    font-size: 1.3rem;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    text-shadow: 0 0 20px rgba(254, 148, 211, 0.4);
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+}
+
+.info-item:hover .info-value {
+    text-shadow: 0 0 30px rgba(254, 148, 211, 0.6);
+    transform: scale(1.05);
+}
+
+/* Gallery */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.gallery-item {
+    position: relative;
+    aspect-ratio: 3/4;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid rgba(254, 148, 211, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.gallery-item:hover {
+    transform: scale(1.03) translateY(-5px);
+    box-shadow: 
+        0 15px 50px rgba(254, 148, 211, 0.5),
+        0 0 30px rgba(254, 148, 211, 0.3);
+    border-color: rgba(254, 148, 211, 0.5);
+}
+
+.gallery-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+}
+
+.gallery-item {
+    background: linear-gradient(135deg, rgba(10, 8, 11, 0.9), rgba(26, 10, 31, 0.9));
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    display: block;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-item img.loading {
+    opacity: 0.6;
+}
+
+.gallery-item img.loaded {
+    opacity: 1;
+}
+
+.gallery-item img.error {
+    opacity: 0.4;
+    filter: grayscale(100%);
+}
+
+/* Services */
+.service-category {
+    margin-bottom: 20px;
+}
+
+.service-category h4 {
+    color: #ff1493;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.service-tag {
+    background: rgba(255, 20, 147, 0.12);
+    border: 2px solid rgba(255, 20, 147, 0.35);
+    padding: clamp(10px, 2vw, 14px) clamp(14px, 3vw, 20px);
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.95);
+    transition: all 0.3s ease;
+    font-size: clamp(0.88rem, 2vw, 1.02rem);
+}
+
+.service-tag:hover {
+    background: rgba(255, 20, 147, 0.25);
+    border-color: rgba(255, 20, 147, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+    color: #fff;
+}
+
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    color: #ff69b4;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Languages */
+.languages-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.language-badge {
+    background: rgba(255, 20, 147, 0.1);
+    border: 2px solid rgba(255, 20, 147, 0.3);
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.language-level {
+    background: rgba(255, 20, 147, 0.3);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+}
+
+/* Service Types (Incall/Outcall) */
+.service-types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.service-type-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 15px;
+    border-radius: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.service-type-badge.incall {
+    background: rgba(16, 185, 129, 0.12);
+    border: 2px solid rgba(16, 185, 129, 0.35);
+}
+
+.service-type-badge.incall:hover {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: rgba(16, 185, 129, 0.6);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+}
+
+.service-type-badge.outcall {
+    background: rgba(59, 130, 246, 0.12);
+    border: 2px solid rgba(59, 130, 246, 0.35);
+}
+
+.service-type-badge.outcall:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.6);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+}
+
+.service-type-badge i {
+    font-size: 2rem;
+}
+
+.service-type-badge.incall i {
+    color: #10b981;
+}
+
+.service-type-badge.outcall i {
+    color: #3b82f6;
+}
+
+.service-type-badge span {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.service-type-badge small {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+}
+
+/* Location Card - Premium Design */
+.location-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.location-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(16, 185, 129, 0.06));
+    border-radius: 18px;
+    border: 1.5px solid rgba(34, 197, 94, 0.3);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.location-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.location-item:hover::before {
+    left: 100%;
+}
+
+.location-item:hover {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(16, 185, 129, 0.14));
+    border-color: rgba(34, 197, 94, 0.6);
+    transform: translateX(10px) translateY(-4px) scale(1.02);
+    box-shadow: 
+        0 12px 40px rgba(34, 197, 94, 0.4),
+        0 0 50px rgba(34, 197, 94, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.location-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(16, 185, 129, 0.15));
+    border-radius: 14px;
+    border: 2px solid rgba(34, 197, 94, 0.4);
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.location-item:hover .location-icon {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.3), rgba(16, 185, 129, 0.25));
+    border-color: rgba(34, 197, 94, 0.6);
+    transform: scale(1.1) rotate(5deg);
+}
+
+.location-icon i {
+    font-size: 1.5rem;
+    color: #22c55e;
+    filter: drop-shadow(0 2px 4px rgba(34, 197, 94, 0.4));
+}
+
+.location-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.location-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.65);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.location-value {
+    font-size: 1.35rem;
+    background: linear-gradient(135deg, #22c55e, #10b981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    text-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+    line-height: 1.3;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+}
+
+.location-item:hover .location-value {
+    text-shadow: 0 0 30px rgba(34, 197, 94, 0.6);
+    transform: scale(1.05);
+}
+
+.location-districts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.district-tag {
+    display: inline-block;
+    background: rgba(138, 43, 226, 0.2);
+    border: 1px solid rgba(138, 43, 226, 0.4);
+    padding: 5px 12px;
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.info-note {
+    margin-top: 15px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-note i {
+    color: #ff1493;
+}
+
+/* Video Section */
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 450px;  /* Plus petit sur PC pour format vertical (9:16) */
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.video-wrapper video {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    max-height: 600px;  /* Limite la hauteur sur PC */
+}
+
+/* Sur mobile, la vidéo prend toute la largeur */
+@media (max-width: 768px) {
+    .video-wrapper {
+        max-width: 100%;
+    }
+    
+    .video-wrapper video {
+        max-height: none;
+    }
+}
+
+/* Contact Info - Premium Design */
+.contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.contact-item {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(37, 99, 235, 0.1));
+    padding: 20px 22px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border: 1.5px solid rgba(59, 130, 246, 0.35);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.contact-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.15), transparent);
+    transition: left 0.5s ease;
+}
+
+.contact-item:hover::before {
+    left: 100%;
+}
+
+.contact-item:hover {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(37, 99, 235, 0.18));
+    border-color: rgba(59, 130, 246, 0.6);
+    transform: translateX(10px) translateY(-4px) scale(1.02);
+    box-shadow: 
+        0 12px 40px rgba(59, 130, 246, 0.4),
+        0 0 50px rgba(59, 130, 246, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.contact-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover .contact-icon {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+}
+
+.contact-item.whatsapp .contact-icon {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+}
+
+.contact-item:hover.whatsapp .contact-icon {
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+}
+
+.contact-item.telegram .contact-icon {
+    background: linear-gradient(135deg, #0088cc, #006699);
+    box-shadow: 0 4px 15px rgba(0, 136, 204, 0.4);
+}
+
+.contact-item:hover.telegram .contact-icon {
+    box-shadow: 0 6px 20px rgba(0, 136, 204, 0.5);
+}
+
+.contact-item.viber .contact-icon {
+    background: linear-gradient(135deg, #665cac, #4a3f8c);
+    box-shadow: 0 4px 15px rgba(102, 92, 172, 0.4);
+}
+
+.contact-item:hover.viber .contact-icon {
+    box-shadow: 0 6px 20px rgba(102, 92, 172, 0.5);
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-label {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.contact-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover .contact-value {
+    text-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+    transform: scale(1.05);
+}
+
+.contact-item.whatsapp .contact-value {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+}
+
+.contact-item.whatsapp:hover .contact-value {
+    text-shadow: 0 0 30px rgba(37, 211, 102, 0.6);
+}
+
+.contact-item.telegram .contact-value {
+    background: linear-gradient(135deg, #0088cc, #006699);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 20px rgba(0, 136, 204, 0.4);
+}
+
+.contact-item.telegram:hover .contact-value {
+    text-shadow: 0 0 30px rgba(0, 136, 204, 0.6);
+}
+
+.contact-item.viber .contact-value {
+    background: linear-gradient(135deg, #665cac, #4a3f8c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 20px rgba(102, 92, 172, 0.4);
+}
+
+.contact-item.viber:hover .contact-value {
+    text-shadow: 0 0 30px rgba(102, 92, 172, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-content {
+        grid-template-columns: 400px 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+    }
+    
+    .hero-carousel-wrapper {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    .hero-title {
+        justify-content: center;
+        flex-direction: column;
+    }
+    
+    .hero-title h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-meta {
+        justify-content: center;
+    }
+    
+    .hero-actions {
+        justify-content: center;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    
+    .carousel-btn.prev {
+        left: 10px;
+    }
+    
+    .carousel-btn.next {
+        right: 10px;
+    }
+    
+    .carousel-counter {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+}
+
+/* 💖 Favorite Button */
+.favorite-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.favorite-btn:hover {
+    background: rgba(254, 148, 211, 0.1);
+    border-color: #FE94D3;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+}
+
+.favorite-btn i {
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.favorite-btn.active {
+    background: linear-gradient(135deg, rgba(255, 20, 147, 0.2), rgba(255, 105, 180, 0.2));
+    border-color: #ff1493;
+    color: #ff69b4;
+}
+
+.favorite-btn.active:hover {
+    background: linear-gradient(135deg, rgba(255, 20, 147, 0.3), rgba(255, 105, 180, 0.3));
+    box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+}
+
+.favorite-btn.active i {
+    color: #ff1493;
+    animation: heartbeat 1s ease infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* 🏷️ Detail Badges (in hero section) */
+.detail-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: clamp(0.5rem, 1.5vw, 0.7rem) clamp(1rem, 2.5vw, 1.4rem);
+    border-radius: 25px;
+    font-size: clamp(0.75rem, 1.8vw, 0.9rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 
+                0 0 25px rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.detail-badge.verified {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(5, 150, 105, 0.95));
+    color: white;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    animation: glow-verified 2s infinite;
+}
+
+@keyframes glow-verified {
+    0%, 100% { box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4), 0 0 25px rgba(16, 185, 129, 0.3); }
+    50% { box-shadow: 0 8px 30px rgba(16, 185, 129, 0.6), 0 0 35px rgba(16, 185, 129, 0.5); }
+}
+
+.detail-badge.verified i {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: #4ade80;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .favorite-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+    }
+    
+    .favorite-btn i {
+        font-size: 1.1rem;
+    }
+    
+    .favorite-btn span {
+        display: none;
+    }
+    
+    .detail-badge {
+        padding: 0.5rem 1rem;
+        font-size: 0.75rem;
+        border-radius: 16px;
+    }
+    
+    .detail-badge i {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .detail-badge {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.7rem;
+        border-radius: 14px;
+        letter-spacing: 0.5px;
+    }
+    
+    .detail-badge i {
+        font-size: 0.85rem;
+    }
+}
+
+/* ULTRA PREMIUM CTA SECTION - Style OnlyFans/LiveJasmin */
+.premium-cta-section {
+    position: relative;
+    margin: 2.5rem 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.cta-glow-effect {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(254, 148, 211, 0.3) 0%, transparent 70%);
+    animation: rotateGlow 8s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rotateGlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.cta-content {
+    position: relative;
+    background: linear-gradient(145deg, 
+        rgba(10, 8, 11, 0.98) 0%,
+        rgba(26, 10, 31, 0.95) 50%,
+        rgba(10, 8, 11, 0.98) 100%);
+    backdrop-filter: blur(30px);
+    border: 2px solid rgba(254, 148, 211, 0.4);
+    border-radius: 28px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    box-shadow: 
+        0 0 0 1px rgba(254, 148, 211, 0.2),
+        0 20px 60px rgba(254, 148, 211, 0.25),
+        0 0 80px rgba(254, 148, 211, 0.15),
+        inset 0 0 40px rgba(254, 148, 211, 0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cta-content:hover {
+    border-color: rgba(254, 148, 211, 0.6);
+    box-shadow: 
+        0 0 0 1px rgba(254, 148, 211, 0.3),
+        0 25px 80px rgba(254, 148, 211, 0.35),
+        0 0 100px rgba(254, 148, 211, 0.2),
+        inset 0 0 50px rgba(254, 148, 211, 0.08);
+    transform: translateY(-3px);
+}
+
+.cta-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: white;
+    box-shadow: 0 10px 40px rgba(254, 148, 211, 0.5);
+    animation: iconPulse 2s ease-in-out infinite;
+    position: relative;
+}
+
+.cta-icon-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    opacity: 0.5;
+    animation: iconRipple 2s ease-out infinite;
+}
+
+@keyframes iconPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes iconRipple {
+    0% { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+.cta-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    background: linear-gradient(135deg, #ffffff, #FE94D3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.cta-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    margin-bottom: 2rem;
+    font-weight: 500;
+}
+
+.cta-benefits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.2rem;
+    margin: 2.5rem 0;
+    padding: 2rem;
+    background: linear-gradient(145deg, rgba(254, 148, 211, 0.08), rgba(140, 30, 214, 0.05));
+    border-radius: 20px;
+    border: 1px solid rgba(254, 148, 211, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-benefits::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(254, 148, 211, 0.1), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.benefit-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.5rem 1rem;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.benefit-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.1), rgba(140, 30, 214, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.benefit-item:hover {
+    background: rgba(254, 148, 211, 0.12);
+    border-color: rgba(254, 148, 211, 0.5);
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 10px 30px rgba(254, 148, 211, 0.3);
+}
+
+.benefit-item:hover::before {
+    opacity: 1;
+}
+
+.benefit-item i {
+    font-size: 2.5rem;
+    color: #FE94D3;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 0 10px rgba(254, 148, 211, 0.5));
+    transition: all 0.3s ease;
+}
+
+.benefit-item:hover i {
+    transform: scale(1.2) rotate(5deg);
+    filter: drop-shadow(0 0 15px rgba(254, 148, 211, 0.8));
+}
+
+.benefit-item span {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.5px;
+}
+
+.cta-button-premium {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 2rem auto 1rem;
+    padding: 1.3rem 2.5rem;
+    background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 50%, #4eaaff 100%);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-weight: 900;
+    font-size: 1.2rem;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 
+        0 10px 40px rgba(254, 148, 211, 0.4),
+        0 0 30px rgba(254, 148, 211, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cta-button-premium:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 
+        0 15px 50px rgba(254, 148, 211, 0.6),
+        0 0 40px rgba(254, 148, 211, 0.4);
+}
+
+.cta-button-premium:active {
+    transform: translateY(-2px) scale(0.98);
+}
+
+.cta-button-text {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.cta-button-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    animation: buttonPulse 2s ease-out infinite;
+}
+
+@keyframes buttonPulse {
+    0% { width: 0; height: 0; opacity: 1; }
+    100% { width: 300px; height: 300px; opacity: 0; }
+}
+
+.cta-note {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    margin-top: 1.5rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.cta-note::before {
+    content: '✨';
+    font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+    .premium-cta-section {
+        margin: 1.5rem 0;
+    }
+    
+    .cta-content {
+        padding: 2rem 1.5rem;
+    }
+    
+    .cta-title {
+        font-size: 1.5rem;
+    }
+    
+    .cta-benefits {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .benefit-item {
+        padding: 1rem 0.5rem;
+    }
+    
+    .benefit-item i {
+        font-size: 2rem;
+    }
+    
+    .benefit-item span {
+        font-size: 0.85rem;
+    }
+    
+    .cta-button-premium {
+        padding: 1.1rem 2rem;
+        font-size: 1rem;
+    }
+}
+
+/* Send Roses Section - For logged in users */
+.send-roses-section {
+    margin: 2rem 0;
+    padding: 0;
+}
+
+.roses-card {
+    background: linear-gradient(135deg, 
+        rgba(254, 148, 211, 0.15) 0%,
+        rgba(140, 30, 214, 0.25) 35%,
+        rgba(78, 170, 255, 0.08) 65%,
+        rgba(10, 8, 11, 0.95) 100%);
+    backdrop-filter: blur(25px);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 24px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(254, 148, 211, 0.2);
+}
+
+.roses-header {
+    margin-bottom: 1.5rem;
+}
+
+.roses-header i {
+    font-size: 3rem;
+    color: #FE94D3;
+    margin-bottom: 1rem;
+    display: block;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.roses-header h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: #FE94D3;
+    margin: 0.5rem 0;
+}
+
+.roses-header p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.roses-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn-roses-primary {
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    color: white;
+    padding: 1rem 2.5rem;
+    border-radius: 30px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(254, 148, 211, 0.4);
+    text-decoration: none;
+}
+
+.btn-roses-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 35px rgba(254, 148, 211, 0.6);
+    color: white;
+}
+
+.roses-note {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    margin: 0;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .roses-card {
+        padding: 1.5rem;
+    }
+    
+    .roses-header h3 {
+        font-size: 1.2rem;
+    }
+    
+    .btn-roses-primary {
+        padding: 0.9rem 2rem;
+        font-size: 1rem;
+    }
+}
+
+/* Roses Modal */
+.roses-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 8, 11, 0.95);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.roses-modal.active {
+    display: flex;
+}
+
+.roses-modal-content {
+    background: linear-gradient(160deg, 
+        rgba(254, 148, 211, 0.15) 0%,
+        rgba(140, 30, 214, 0.25) 35%,
+        rgba(78, 170, 255, 0.08) 65%,
+        rgba(10, 8, 11, 0.95) 100%);
+    backdrop-filter: blur(25px);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 24px;
+    padding: 2.5rem;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+}
+
+.roses-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.5rem;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.roses-modal-close:hover {
+    background: rgba(254, 148, 211, 0.2);
+    color: #FE94D3;
+}
+
+.quick-amounts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.quick-amount-btn {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 12px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.quick-amount-btn:hover {
+    border-color: #FE94D3;
+    background: rgba(254, 148, 211, 0.1);
+    transform: translateY(-2px);
+}
+
+.quick-amount-btn.active {
+    border-color: #FE94D3;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+}
+
+.custom-amount-input {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 12px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.custom-amount-input:focus {
+    outline: none;
+    border-color: #FE94D3;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-send-roses {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    border: none;
+    color: white;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.btn-send-roses:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(254, 148, 211, 0.4);
+}
+
+.btn-send-roses:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Contact Locked State */
+.contact-locked {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: rgba(254, 148, 211, 0.05);
+    border: 2px dashed rgba(254, 148, 211, 0.3);
+    border-radius: 16px;
+}
+
+.lock-icon {
+    font-size: 4rem;
+    color: rgba(254, 148, 211, 0.5);
+    margin-bottom: 1rem;
+}
+
+.contact-locked h3 {
+    color: #FE94D3;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.contact-locked p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.btn-unlock {
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+}
+
+.btn-unlock:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 35px rgba(254, 148, 211, 0.6);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+{% include 'includes/quick_auth_modal.html' %}
+<div class="theme-pink">
+    <!-- Hero Section -->
+    <section class="escort-hero">
+        <div class="hero-content">
+            <div class="hero-carousel-wrapper">
+                {% if gallery_photos %}
+                <div class="hero-carousel">
+                    <div class="carousel-track" id="carouselTrack">
+                        {% for photo in gallery_photos %}
+                        <div class="carousel-slide" onclick="openLightbox({{ forloop.counter0 }})">
+                            <img src="{{ photo.supabase_url }}" 
+                                 alt="{% if profile.verified_id %}Verified Premium {% endif %}{% if profile.subscription and profile.subscription.plan and profile.subscription.plan.plan_type != 'BASIC' %}{{ profile.subscription.plan.plan_type|title }} {% endif %}Escort {{ profile.escort_name }}{% if profile.age %} - {{ profile.age }} {% tm "years_old" "components/escort_detail" "years old" %}{% endif %}{% if profile.location and profile.location.city %} - {% tm "escort_in" "components/escort_detail" "Escort in" %} {{ profile.location.city|get_name_in_language }}{% if profile.location.country %}, {{ profile.location.country|get_name_in_language }}{% endif %}{% endif %} | Available 24/7 | HD Photos | FuckNRoses Verified Escort Directory"
+                                 {% if forloop.first %}loading="eager"{% else %}loading="lazy"{% endif %}
+                                 width="550"
+                                 height="733">
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <!-- Carousel Controls -->
+                    <button class="carousel-btn prev" onclick="moveCarousel(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn next" onclick="moveCarousel(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    
+                    <!-- Counter -->
+                    <div class="carousel-counter">
+                        <span id="currentSlide">1</span> / <span id="totalSlides">{{ gallery_photos|length }}</span>
+                    </div>
+                    
+                    <!-- Indicators -->
+                    <div class="carousel-indicators" id="carouselIndicators">
+                        {% for photo in gallery_photos %}
+                        <div class="carousel-indicator {% if forloop.first %}active{% endif %}" 
+                             onclick="goToSlide({{ forloop.counter0 }})"></div>
+                        {% endfor %}
+                    </div>
+                    
+                    {% if verification_photo %}
+                    <div class="verification-badge">
+                        <i class="fas fa-check-circle"></i>
+                        {% tm "verified" "components/escort_detail" "Verified" %}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Thumbnails -->
+                {% if gallery_photos.count > 1 %}
+                <div class="carousel-thumbnails" id="carouselThumbnails">
+                    {% for photo in gallery_photos %}
+                    <div class="carousel-thumbnail {% if forloop.first %}active{% endif %}" 
+                         onclick="goToSlide({{ forloop.counter0 }})"
+                         style="background-image: url('{{ photo.supabase_url }}');">
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% else %}
+                <div class="hero-carousel">
+                    <div class="carousel-slide">
+                        <img src="{% static 'images/default-avatar.png' %}" 
+                             alt="{% if profile.verified_id %}Verified Premium {% endif %}{% if profile.subscription and profile.subscription.plan and profile.subscription.plan.plan_type != 'BASIC' %}{{ profile.subscription.plan.plan_type|title }} {% endif %}Escort {{ profile.escort_name }}{% if profile.age %} - {{ profile.age }} {% tm "years_old" "components/escort_detail" "years old" %}{% endif %}{% if profile.location and profile.location.city %} - {% tm "escort_in" "components/escort_detail" "Escort in" %} {{ profile.location.city|get_name_in_language }}{% if profile.location.country %}, {{ profile.location.country|get_name_in_language }}{% endif %}{% endif %} | Available 24/7 | HD Photos | FuckNRoses Verified Escort Directory"
+                             loading="eager"
+                             width="550"
+                             height="733">
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="hero-info">
+                <div class="hero-title">
+                    <h1>
+                        {{ profile.escort_name }}
+                        {% if profile.location and profile.location.city %}
+                            {% get_current_language as current_lang %}
+                            - {% tm "escort_in" "components/escort_detail" "Escort in" %} {{ profile.location.city|get_name_in_language }}
+                        {% endif %}
+                        {% if profile.age %}
+                            | {{ profile.age }} {% tm "years_old" "components/escort_detail" "years old" %}
+                        {% endif %}
+                        {% if review_count > 0 %}
+                            | {{ review_count }} {% tm "verified_reviews" "components/escort_detail" "verified reviews" %}
+                        {% endif %}
+                    </h1>
+                    <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                        {% if profile.verified_id %}
+                        <span class="detail-badge verified">
+                            <i class="fas fa-check-circle"></i>
+                            {% tm "verified" "components/escort_detail" "VERIFIED" %}
+                        </span>
+                        {% endif %}
+                        {% if is_member %}
+                        <form method="post" action="{% url 'main:toggle_unicorn_favorite' profile.slug %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="favorite-btn {% if is_favorite %}active{% endif %}" title="{% if is_favorite %}{% tm "remove_from_favorites" "components/escort_detail" "Remove from favorites" %}{% else %}{% tm "add_to_favorites" "components/escort_detail" "Add to favorites" %}{% endif %}">
+                                <i class="{% if is_favorite %}fas{% else %}far{% endif %} fa-heart"></i>
+                                <span>{% if is_favorite %}{% tm "favorited" "components/escort_detail" "Favorited" %}{% else %}{% tm "add_to_favorites" "components/escort_detail" "Add to Favorites" %}{% endif %}</span>
+                            </button>
+                        </form>
+                        {% endif %}
+                        
+                        {# 🚨 Report Button - Uniquement pour les MEMBRES (account_type='member') #}
+                        {% if user.is_authenticated and user.userprofile.account_type == 'member' %}
+                        <a href="{% url 'main:report_profile' profile.slug %}" 
+                           class="btn btn-sm btn-outline-danger report-btn" 
+                           style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 20px; text-decoration: none; border: 1px solid rgba(220, 53, 69, 0.5); color: #dc3545; background: rgba(220, 53, 69, 0.05); transition: all 0.3s ease;"
+                           title="{% tm 'report_profile' 'components/escort_detail' 'Report this profile' %}"
+                           onmouseover="this.style.background='rgba(220, 53, 69, 0.1)'; this.style.borderColor='#dc3545';"
+                           onmouseout="this.style.background='rgba(220, 53, 69, 0.05)'; this.style.borderColor='rgba(220, 53, 69, 0.5)';">
+                            <i class="fas fa-flag"></i>
+                            <span>{% tm "report" "components/escort_detail" "Report" %}</span>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="hero-meta">
+                    {% if profile.age %}
+                    <div class="meta-item">
+                        <i class="fas fa-birthday-cake"></i>
+                        <span>{{ profile.age }} {% tm "years" "components/escort_detail" "years" %}</span>
+                    </div>
+                    {% endif %}
+                    
+                    {% if profile.gender %}
+                    <div class="meta-item">
+                        <i class="fas fa-venus-mars"></i>
+                        <span>{{ profile.get_gender_display }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                {% if profile.about_me %}
+                <div class="hero-description">
+                    {{ profile.about_me|linebreaks }}
+                </div>
+                {% endif %}
+                
+                <!-- ULTRA PREMIUM CTA SECTION - Style OnlyFans/LiveJasmin -->
+                {% if not request.user.is_authenticated or not is_member %}
+                <div class="premium-cta-section">
+                    <div class="cta-glow-effect"></div>
+                    <div class="cta-content">
+                        <div class="cta-icon-wrapper">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h2 class="cta-title">Unlock {{ profile.escort_name }}'s Social Media</h2>
+                        <p class="cta-subtitle">Create a FREE account in 30 seconds to access:</p>
+                        <div class="cta-benefits">
+                            <div class="benefit-item">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>WhatsApp Contact</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fab fa-telegram"></i>
+                                <span>Telegram Username</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-phone"></i>
+                                <span>Phone Number</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-heart"></i>
+                                <span>Send Roses & Tips</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-comments"></i>
+                                <span>Private Chat Access</span>
+                            </div>
+                        </div>
+                        <button class="cta-button-premium" onclick="openQuickAuth()">
+                            <span class="cta-button-text">
+                                <i class="fas fa-rocket"></i>
+                                Create Free Account Now
+                            </span>
+                            <span class="cta-button-pulse"></span>
+                        </button>
+                        <p class="cta-note">✓ No credit card required • ✓ Instant access • ✓ 100% Free</p>
+                    </div>
+                </div>
+                {% else %}
+                <!-- Send Roses Section - For logged in users -->
+                <div class="send-roses-section">
+                    <div class="roses-card">
+                        <div class="roses-header">
+                            <i class="fas fa-heart"></i>
+                            <h3>Send Roses to {{ profile.escort_name }}</h3>
+                            <p>Show your appreciation with virtual roses</p>
+                        </div>
+                        <div class="roses-actions">
+                            <button class="btn-roses-primary" onclick="openRosesModal({{ profile.user.id }}, '{{ profile.escort_name }}')">
+                                <i class="fas fa-heart"></i>
+                                Send Roses Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if request.user.is_authenticated and is_member %}
+                <div class="hero-actions">
+                    <!-- Contacts visible for logged in members -->
+                    {% if profile.contact_info and profile.contact_info.phone %}
+                    <a href="tel:{{ profile.contact_info.country_code }}{{ profile.contact_info.phone }}" class="btn-contact">
+                        <i class="fas fa-phone"></i>
+                        {% tm "contact_me" "components/escort_detail" "Contact Me" %}
+                    </a>
+                    {% endif %}
+                    
+                    {% if profile.contact_info and profile.contact_info.whatsapp %}
+                    <a href="https://wa.me/{{ profile.contact_info.country_code|cut:'+' }}{{ profile.contact_info.phone }}?text=Hi%20{{ profile.escort_name|urlencode }}!%20I%20saw%20your%20profile%20on%20FucknRoses.com%20%F0%9F%8C%B9" target="_blank" rel="noopener" class="btn-secondary">
+                        <i class="fab fa-whatsapp"></i>
+                        {% tm "whatsapp" "components/escort_detail" "WhatsApp" %}
+                    </a>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="profile-container">
+        <div class="profile-grid">
+            <!-- Main Column -->
+            <div class="profile-main">
+                <!-- Video -->
+                {% if video %}
+                <div class="info-card">
+                    <h2 class="card-title">
+                        <i class="fas fa-video"></i>
+                        {% tm "video" "components/escort_detail" "Video" %}
+                    </h2>
+                    <div class="video-wrapper">
+                        <video controls>
+                            <source src="{{ video.supabase_url }}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Services -->
+                {% if profile.services %}
+                <div class="info-card">
+                    <h2 class="card-title">
+                        <i class="fas fa-heart"></i>
+                        {% tm "services_offered" "components/escort_detail" "Services Offered" %}
+                    </h2>
+                    
+                    <!-- Virtual Services -->
+                    {% if profile.services.service_virtual_cam or profile.services.service_virtual_chat or profile.services.service_virtual_sexting or profile.services.service_virtual_video_call or profile.services.service_virtual_phone_call or profile.services.service_virtual_photo_requests or profile.services.service_virtual_video_requests or profile.services.service_virtual_roleplay_virtual or profile.services.service_virtual_gfe_virtual %}
+                    <div class="service-category">
+                        <h4>💻 {% tm "virtual_services" "components/escort_detail" "Virtual / Online Services" %}</h4>
+                        <div class="services-grid">
+                            {% if profile.services.service_virtual_cam %}<div class="service-tag">📹 {% tm "virtual_cam" "components/escort_detail" "Cam / Webcam Shows" %}</div>{% endif %}
+                            {% if profile.services.service_virtual_chat %}<div class="service-tag">💬 {% tm "virtual_chat" "components/escort_detail" "Live Chat" %}</div>{% endif %}
+                            {% if profile.services.service_virtual_sexting %}<div class="service-tag">🔥 {% tm "virtual_sexting" "components/escort_detail" "Sexting / Hot Messages" %}</div>{% endif %}
+                            {% if profile.services.service_virtual_video_call %}<div class="service-tag">📞 {% tm "virtual_video_call" "components/escort_detail" "Video Calls" %}</div>{% endif %}
+                            {% if profile.services.service_virtual_phone_call %}<div class="service-tag">☎️ {% tm "virtual_phone_call" "components/escort_detail" "Phone Calls" %}</div>{% endif %}
+                            {% if profile.services.service_virtual_photo_requests %}<div class="service-tag">📸 {% tm "virtual_photo_requests" "components/escort_detail" "Custom Photo Requests" %}</div>{% endif %}
+                            {% if profile.services.service_virtual_video_requests %}<div class="service-tag">🎥 {% tm "virtual_video_requests" "components/escort_detail" "Custom Video Requests" %}</div>{% endif %}
+                            {% if profile.services.service_virtual_roleplay_virtual %}<div class="service-tag">🎭 {% tm "virtual_roleplay" "components/escort_detail" "Virtual Roleplay" %}</div>{% endif %}
+                            {% if profile.services.service_virtual_gfe_virtual %}<div class="service-tag">💕 {% tm "virtual_gfe" "components/escort_detail" "Virtual GFE" %}</div>{% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- AI Services -->
+                    {% if profile.services.service_ai_chatbot or profile.services.service_ai_companion or profile.services.service_ai_personality or profile.services.service_ai_roleplay or profile.services.service_ai_voice or profile.services.service_ai_image_generation %}
+                    <div class="service-category">
+                        <h4>🤖 {% tm "ai_services" "components/escort_detail" "AI / Artificial Intelligence Services" %}</h4>
+                        <div class="services-grid">
+                            {% if profile.services.service_ai_chatbot %}<div class="service-tag">💬 {% tm "ai_chatbot" "components/escort_detail" "AI Chatbot" %}</div>{% endif %}
+                            {% if profile.services.service_ai_companion %}<div class="service-tag">🤝 {% tm "ai_companion" "components/escort_detail" "AI Companion" %}</div>{% endif %}
+                            {% if profile.services.service_ai_personality %}<div class="service-tag">✨ {% tm "ai_personality" "components/escort_detail" "Custom AI Personality" %}</div>{% endif %}
+                            {% if profile.services.service_ai_roleplay %}<div class="service-tag">🎭 {% tm "ai_roleplay" "components/escort_detail" "AI Roleplay" %}</div>{% endif %}
+                            {% if profile.services.service_ai_voice %}<div class="service-tag">🎤 {% tm "ai_voice" "components/escort_detail" "AI Voice" %}</div>{% endif %}
+                            {% if profile.services.service_ai_image_generation %}<div class="service-tag">🎨 {% tm "ai_image_generation" "components/escort_detail" "AI Image Generation" %}</div>{% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Real Services -->
+                    {% if profile.services.service_real_dating or profile.services.service_real_dinner or profile.services.service_real_travel or profile.services.service_real_companion or profile.services.service_real_gfe_real %}
+                    <div class="service-category">
+                        <h4>👥 {% tm "real_services" "components/escort_detail" "Real / In-Person Services" %}</h4>
+                        <div class="services-grid">
+                            {% if profile.services.service_real_dating %}<div class="service-tag">💑 {% tm "real_dating" "components/escort_detail" "Dating / Meetups" %}</div>{% endif %}
+                            {% if profile.services.service_real_dinner %}<div class="service-tag">🍽️ {% tm "real_dinner" "components/escort_detail" "Dinner / Restaurant" %}</div>{% endif %}
+                            {% if profile.services.service_real_travel %}<div class="service-tag">✈️ {% tm "real_travel" "components/escort_detail" "Travel / Escort" %}</div>{% endif %}
+                            {% if profile.services.service_real_companion %}<div class="service-tag">🤝 {% tm "real_companion" "components/escort_detail" "Companion for Events" %}</div>{% endif %}
+                            {% if profile.services.service_real_gfe_real %}<div class="service-tag">💕 {% tm "real_gfe" "components/escort_detail" "Real GFE" %}</div>{% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                <!-- Physical Attributes -->
+                <div class="info-card">
+                    <h2 class="card-title">
+                        <i class="fas fa-user"></i>
+                        {% tm "physical_attributes" "components/escort_detail" "Physical Attributes" %}
+                    </h2>
+                    <div class="info-grid">
+                        {% if profile.height %}
+                        <div class="info-item">
+                            <span class="info-label">{% tm "height" "components/escort_detail" "Height" %}</span>
+                            <span class="info-value">{{ profile.height }} cm</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if profile.weight %}
+                        <div class="info-item">
+                            <span class="info-label">{% tm "weight" "components/escort_detail" "Weight" %}</span>
+                            <span class="info-value">{{ profile.weight }} kg</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if profile.bust_type %}
+                        <div class="info-item">
+                            <span class="info-label">{% tm "bust_type" "components/escort_detail" "Bust Type" %}</span>
+                            <span class="info-value">{{ profile.get_bust_type_display }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if profile.hair_color %}
+                        <div class="info-item">
+                            <span class="info-label">{% tm "hair_color" "components/escort_detail" "Hair Color" %}</span>
+                            <span class="info-value">{{ profile.get_hair_color_display }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if profile.eye_color %}
+                        <div class="info-item">
+                            <span class="info-label">{% tm "eye_color" "components/escort_detail" "Eye Color" %}</span>
+                            <span class="info-value">{{ profile.get_eye_color_display }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if profile.ethnicity %}
+                        <div class="info-item">
+                            <span class="info-label">{% tm "ethnicity" "components/escort_detail" "Ethnicity" %}</span>
+                            <span class="info-value">{{ profile.get_ethnicity_display }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if profile.nationality %}
+                        <div class="info-item">
+                            <span class="info-label">🌍 {% tm "nationality" "components/escort_detail" "Nationality" %}</span>
+                            <span class="info-value">{{ profile.get_nationality_display }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if profile.body_type %}
+                        <div class="info-item">
+                            <span class="info-label">💪 {% tm "body_type" "components/escort_detail" "Body Type" %}</span>
+                            <span class="info-value">{{ profile.get_body_type_display }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if profile.breast_size %}
+                        <div class="info-item">
+                            <span class="info-label">👙 {% tm "cup_size" "components/escort_detail" "Cup Size" %}</span>
+                            <span class="info-value">{{ profile.breast_size }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if profile.hair_length %}
+                        <div class="info-item">
+                            <span class="info-label">💇 {% tm "hair_length" "components/escort_detail" "Hair Length" %}</span>
+                            <span class="info-value">{{ profile.get_hair_length_display }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if profile.pubic_hair %}
+                        <div class="info-item">
+                            <span class="info-label">🪒 {% tm "pubic_hair" "components/escort_detail" "Pubic Hair" %}</span>
+                            <span class="info-value">{{ profile.get_pubic_hair_display }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if profile.has_tattoos or profile.has_piercings %}
+                        <div class="info-item" style="grid-column: 1 / -1;">
+                            <span class="info-label">💎 {% tm "body_art" "components/escort_detail" "Body Art" %}</span>
+                            <span class="info-value">
+                                {% if profile.has_tattoos %}🎨 {% tm "tattoos" "components/escort_detail" "Tattoos" %}{% endif %}
+                                {% if profile.has_tattoos and profile.has_piercings %} • {% endif %}
+                                {% if profile.has_piercings %}💎 {% tm "piercings" "components/escort_detail" "Piercings" %}{% endif %}
+                            </span>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="profile-sidebar">
+                <!-- Location Details -->
+                {% if profile.location %}
+                <div class="info-card location-card">
+                    <h2 class="card-title">
+                        <i class="fas fa-map-marked-alt"></i>
+                        {% tm "location" "components/escort_detail" "Location" %}
+                    </h2>
+                    
+                    <div class="location-details">
+                        {% if profile.location.country %}
+                        <div class="location-item country">
+                            <div class="location-icon">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                            <div class="location-info">
+                                <div class="location-label">{% tm "country" "components/escort_detail" "Country" %}</div>
+                                <div class="location-value">{{ profile.location.country.get_name }}</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if profile.location.city %}
+                        <div class="location-item city">
+                            <div class="location-icon">
+                                <i class="fas fa-city"></i>
+                            </div>
+                            <div class="location-info">
+                                <div class="location-label">{% tm "city" "components/escort_detail" "City" %}</div>
+                                <div class="location-value">{{ profile.location.city.get_name }}</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if districts_display %}
+                        <div class="location-item districts">
+                            <div class="location-icon">
+                                <i class="fas fa-map-pin"></i>
+                            </div>
+                            <div class="location-info">
+                                <div class="location-label">{% tm "service_areas" "components/escort_detail" "Service Areas" %}</div>
+                                <div class="location-districts">
+                                    {% for district in districts_display %}
+                                    <span class="district-tag">{{ district }}</span>{% if not forloop.last %}, {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                
+                <!-- Languages -->
+                {% if profile.availability %}
+                <div class="info-card">
+                    <h2 class="card-title">
+                        <i class="fas fa-language"></i>
+                        {% tm "languages" "components/escort_detail" "Languages" %}
+                    </h2>
+                    <div class="languages-list">
+                        {% if profile.availability.language_1 %}
+                        <div class="language-badge">
+                            {{ profile.availability.get_language_1_display }}
+                            {% if profile.availability.language_1_level %}
+                            <span class="language-level">({{ profile.availability.get_language_1_level_display }})</span>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                        
+                        {% if profile.availability.language_2 %}
+                        <div class="language-badge">
+                            {{ profile.availability.get_language_2_display }}
+                            {% if profile.availability.language_2_level %}
+                            <span class="language-level">({{ profile.availability.get_language_2_level_display }})</span>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                        
+                        {% if profile.availability.language_3 %}
+                        <div class="language-badge">
+                            {{ profile.availability.get_language_3_display }}
+                            {% if profile.availability.language_3_level %}
+                            <span class="language-level">({{ profile.availability.get_language_3_level_display }})</span>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Service Types (Incall/Outcall) -->
+                {% if profile.availability %}
+                <div class="info-card">
+                    <h2 class="card-title">
+                        <i class="fas fa-map-marker-alt"></i>
+                        {% tm "service_types" "components/escort_detail" "Service Types" %}
+                    </h2>
+                    <div class="service-types-grid">
+                        {% if profile.availability.incall %}
+                        <div class="service-type-badge incall">
+                            <i class="fas fa-home"></i>
+                            <span>{% tm "incall" "components/escort_detail" "Incall" %}</span>
+                            <small>{% tm "i_can_host" "components/escort_detail" "I can host" %}</small>
+                        </div>
+                        {% endif %}
+                        
+                        {% if profile.availability.outcall %}
+                        <div class="service-type-badge outcall">
+                            <i class="fas fa-car"></i>
+                            <span>{% tm "outcall" "components/escort_detail" "Outcall" %}</span>
+                            <small>{% tm "i_can_travel_to_you" "components/escort_detail" "I can travel to you" %}</small>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Contact Info -->
+                {% if profile.contact_info %}
+                <div class="info-card">
+                    <h2 class="card-title">
+                        <i class="fas fa-address-book"></i>
+                        {% tm "contact" "components/escort_detail" "Contact" %}
+                    </h2>
+                    {% if request.user.is_authenticated and is_member %}
+                        <div class="contact-methods">
+                            {% if profile.contact_info.phone %}
+                            <a href="tel:{{ profile.contact_info.country_code }}{{ profile.contact_info.phone }}" class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="contact-info">
+                                    <div class="contact-label">{% tm "phone" "components/escort_detail" "Phone" %}</div>
+                                    <div class="contact-value">{{ profile.contact_info.country_code }} {{ profile.contact_info.phone }}</div>
+                                </div>
+                            </a>
+                            {% endif %}
+                            
+                            {% if profile.contact_info.whatsapp and profile.contact_info.phone %}
+                            <a href="https://wa.me/{{ profile.contact_info.country_code|cut:'+' }}{{ profile.contact_info.phone }}?text=Hi%20{{ profile.escort_name|urlencode }}!%20I%20saw%20your%20profile%20on%20FucknRoses.com%20%F0%9F%8C%B9" target="_blank" rel="noopener" class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                                <div class="contact-info">
+                                    <div class="contact-label">{% tm "whatsapp" "components/escort_detail" "WhatsApp" %}</div>
+                                    <div class="contact-value">{% tm "message_me" "components/escort_detail" "Message Me" %}</div>
+                                </div>
+                            </a>
+                            {% endif %}
+                            
+                            {% if profile.contact_info.viber and profile.contact_info.phone %}
+                            <a href="viber://chat?number={{ profile.contact_info.country_code|cut:'+' }}{{ profile.contact_info.phone }}&text=Hi%20{{ profile.escort_name|urlencode }}!%20I%20saw%20your%20profile%20on%20FucknRoses.com%20%F0%9F%8C%B9" target="_blank" rel="noopener" class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fab fa-viber"></i>
+                                </div>
+                                <div class="contact-info">
+                                    <div class="contact-label">{% tm "viber" "components/escort_detail" "Viber" %}</div>
+                                    <div class="contact-value">{% tm "message_me" "components/escort_detail" "Message Me" %}</div>
+                                </div>
+                            </a>
+                            {% endif %}
+                            
+                            {% if profile.contact_info.telegram and profile.contact_info.telegram_id %}
+                            <a href="https://t.me/{{ profile.contact_info.telegram_id|cut:'@' }}" target="_blank" rel="noopener" class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fab fa-telegram"></i>
+                                </div>
+                                <div class="contact-info">
+                                    <div class="contact-label">{% tm "telegram" "components/escort_detail" "Telegram" %}</div>
+                                    <div class="contact-value">{% if profile.contact_info.telegram_id|slice:":1" == "@" %}{{ profile.contact_info.telegram_id }}{% else %}@{{ profile.contact_info.telegram_id }}{% endif %}</div>
+                                </div>
+                            </a>
+                            {% endif %}
+                            
+                            {% if profile.contact_info.line and profile.contact_info.line_id %}
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fab fa-line"></i>
+                                </div>
+                                <div class="contact-info">
+                                    <div class="contact-label">{% tm "line" "components/escort_detail" "Line" %}</div>
+                                    <div class="contact-value">{{ profile.contact_info.line_id }}</div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if profile.contact_info.wechat and profile.contact_info.wechat_id %}
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fab fa-weixin"></i>
+                                </div>
+                                <div class="contact-info">
+                                    <div class="contact-label">{% tm "wechat" "components/escort_detail" "WeChat" %}</div>
+                                    <div class="contact-value">{{ profile.contact_info.wechat_id }}</div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if profile.contact_info.snapchat and profile.contact_info.snapchat_id %}
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fab fa-snapchat"></i>
+                                </div>
+                                <div class="contact-info">
+                                    <div class="contact-label">{% tm "snapchat" "components/escort_detail" "Snapchat" %}</div>
+                                    <div class="contact-value">{{ profile.contact_info.snapchat_id }}</div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if profile.contact_info.website %}
+                            <a href="{{ profile.contact_info.website }}" target="_blank" rel="noopener" class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-globe"></i>
+                                </div>
+                                <div class="contact-info">
+                                    <div class="contact-label">{% tm "website" "components/escort_detail" "Website" %}</div>
+                                    <div class="contact-value">{% tm "visit_site" "components/escort_detail" "Visit Site" %}</div>
+                                </div>
+                            </a>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <div class="contact-locked">
+                            <div class="lock-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <h3>Sign In to View Contact</h3>
+                            <p>Create a free account to access contact information and send roses</p>
+                            <button class="btn-unlock" onclick="openQuickAuth()">
+                                <i class="fas fa-sign-in-alt"></i>
+                                Sign In / Sign Up
+                            </button>
+                        </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+            </div>
+        </div>
+    </div>
+    
+    <!-- 🖼️ Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="lightbox-content">
+            <button class="lightbox-prev" onclick="lightboxNavigate(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            
+            <img id="lightbox-image" class="lightbox-image" src="" alt="{% if profile.verified_id %}Verified Premium {% endif %}{% if profile.subscription and profile.subscription.plan and profile.subscription.plan.plan_type != 'BASIC' %}{{ profile.subscription.plan.plan_type|title }} {% endif %}Escort {{ profile.escort_name }}{% if profile.age %} - {{ profile.age }} {% tm "years_old" "components/escort_detail" "years old" %}{% endif %}{% if profile.location and profile.location.city %} - {% tm "escort_in" "components/escort_detail" "Escort in" %} {{ profile.location.city|get_name_in_language }}{% if profile.location.country %}, {{ profile.location.country|get_name_in_language }}{% endif %}{% endif %} | Available 24/7 | HD Photos | FuckNRoses Verified Escort Directory" loading="eager" width="400" height="300">
+            
+            <button class="lightbox-next" onclick="lightboxNavigate(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        
+        <div class="lightbox-counter" id="lightbox-counter">
+            <span id="lightbox-current">1</span> / <span id="lightbox-total">{{ gallery_photos.count }}</span>
+        </div>
+        
+        <div class="lightbox-thumbnails" id="lightbox-thumbnails">
+            {% for photo in gallery_photos %}
+            <img src="{{ photo.supabase_url }}" 
+                 class="lightbox-thumbnail {% if forloop.first %}active{% endif %}" 
+                 onclick="goToLightboxSlide({{ forloop.counter0 }})"
+                 alt="{% if profile.verified_id %}Verified Premium {% endif %}{% if profile.subscription and profile.subscription.plan and profile.subscription.plan.plan_type != 'BASIC' %}{{ profile.subscription.plan.plan_type|title }} {% endif %}Escort {{ profile.escort_name }} - {% tm "photo" "components/escort_detail" "Photo" %} {{ forloop.counter }}{% if profile.age %} - {{ profile.age }} {% tm "years_old" "components/escort_detail" "years old" %}{% endif %}{% if profile.location and profile.location.city %} - {% tm "escort_in" "components/escort_detail" "Escort in" %} {{ profile.location.city|get_name_in_language }}{% if profile.location.country %}, {{ profile.location.country|get_name_in_language }}{% endif %}{% endif %} | HD Photos | FuckNRoses Verified Escort Directory"
+                 loading="lazy"
+                 width="100"
+                 height="133">
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- ⭐ Reviews Section - ULTRA PREMIUM -->
+<section class="reviews-section-premium">
+    <div class="container">
+        <div class="reviews-header-premium">
+            <div class="reviews-title-wrapper">
+                <i class="fas fa-star reviews-title-icon"></i>
+                <h2 class="reviews-section-title-premium">
+                    {% tm "reviews_ratings" "components/escort_detail" "Reviews & Ratings" %}
+                    {% if review_count > 0 %}
+                    <span class="reviews-count-premium">({{ review_count }} {% if review_count == 1 %}{% tm "reviews_count" "components/escort_detail" "review" %}{% else %}{% tm "reviews_count_plural" "components/escort_detail" "reviews" %}{% endif %})</span>
+                    {% endif %}
+                </h2>
+            </div>
+        </div>
+
+        <!-- Average Rating Display - Premium -->
+        {% if review_count > 0 %}
+        <div class="rating-overview-premium">
+            <div class="rating-overview-content-premium">
+                <div class="rating-score-premium">
+                    <span class="rating-number">{{ average_rating|floatformat:1 }}</span>
+                    <span class="rating-max">/ 5.0</span>
+                </div>
+                <div class="rating-stars-premium">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= average_rating|floatformat:0 %}
+                            <i class="fas fa-star star-filled-premium"></i>
+                        {% else %}
+                            <i class="far fa-star star-empty-premium"></i>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <div class="rating-subtitle-premium">
+                    {% if review_count == 1 %}
+                        {% tm "based_on" "components/escort_detail" "Based on" %} {{ review_count }} {% tm "verified_review_singular" "components/escort_detail" "verified review" %}
+                    {% else %}
+                        {% tm "based_on" "components/escort_detail" "Based on" %} {{ review_count }} {% tm "verified_review_plural" "components/escort_detail" "verified reviews" %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Review Form (if user can review) -->
+        {% if can_review %}
+        <div class="review-form-card-premium">
+            <div class="review-form-glow"></div>
+            <div class="review-form-content">
+                <h3 class="review-form-title-premium">
+                    <i class="fas fa-star"></i>
+                    Share Your Experience with {{ profile.escort_name }}
+                </h3>
+                <p class="review-form-subtitle">Help others by leaving an honest review</p>
+                <form method="post" action="{% url 'main:submit_unicorn_review' profile.slug %}">
+                    {% csrf_token %}
+                    <div class="form-group-premium">
+                        <label class="form-label-premium">
+                            <i class="fas fa-star"></i> Your Rating <span class="required">*</span>
+                        </label>
+                        <div class="rating-input-premium">
+                            <input type="radio" name="rating" value="5" id="star5" required>
+                            <label for="star5"><i class="fas fa-star"></i></label>
+                            
+                            <input type="radio" name="rating" value="4" id="star4" required>
+                            <label for="star4"><i class="fas fa-star"></i></label>
+                            
+                            <input type="radio" name="rating" value="3" id="star3" required>
+                            <label for="star3"><i class="fas fa-star"></i></label>
+                            
+                            <input type="radio" name="rating" value="2" id="star2" required>
+                            <label for="star2"><i class="fas fa-star"></i></label>
+                            
+                            <input type="radio" name="rating" value="1" id="star1" required>
+                            <label for="star1"><i class="fas fa-star"></i></label>
+                        </div>
+                    </div>
+                    <div class="form-group-premium">
+                        <label class="form-label-premium">
+                            <i class="fas fa-comment-dots"></i> Your Review <span class="required">*</span>
+                        </label>
+                        <textarea name="comment" required rows="6" class="review-textarea-premium"
+                                  placeholder="Tell others about your experience with {{ profile.escort_name }}..."></textarea>
+                    </div>
+                    <button type="submit" class="review-submit-btn-premium">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit Review
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% elif has_reviewed %}
+        <div class="review-alert-premium review-alert-success-premium">
+            <i class="fas fa-check-circle"></i>
+            <span>{% tm "already_reviewed" "components/escort_detail" "You have already reviewed this profile." %}</span>
+        </div>
+        {% elif not user.is_authenticated or not is_member %}
+        <!-- ULTRA PREMIUM REVIEW CTA - Style OnlyFans -->
+        <div class="review-cta-onlyfans">
+            <div class="review-cta-background-glow"></div>
+            <div class="review-cta-container">
+                <div class="review-cta-visual">
+                    <div class="review-cta-icon-wrapper">
+                        <div class="review-cta-icon-glow"></div>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-cta-sparkles">
+                        <span class="sparkle sparkle-1">✨</span>
+                        <span class="sparkle sparkle-2">⭐</span>
+                        <span class="sparkle sparkle-3">💫</span>
+                    </div>
+                </div>
+                <div class="review-cta-text-content">
+                    <h2 class="review-cta-main-title">Share Your Experience</h2>
+                    <p class="review-cta-description">Create a FREE account to leave a review and help others discover amazing experiences</p>
+                    <div class="review-cta-benefits-grid">
+                        <div class="review-benefit-card">
+                            <div class="benefit-icon-wrapper">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Leave Verified Reviews</h4>
+                                <p>Share your authentic experience</p>
+                            </div>
+                        </div>
+                        <div class="review-benefit-card">
+                            <div class="benefit-icon-wrapper">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Rate Your Experience</h4>
+                                <p>Help others make informed decisions</p>
+                            </div>
+                        </div>
+                        <div class="review-benefit-card">
+                            <div class="benefit-icon-wrapper">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="benefit-content">
+                                <h4>Help the Community</h4>
+                                <p>Build trust and transparency</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="review-cta-main-button" onclick="openQuickAuth()">
+                        <span class="button-shine"></span>
+                        <span class="button-content">
+                            <i class="fas fa-rocket"></i>
+                            <span>Create Free Account to Review</span>
+                        </span>
+                    </button>
+                    <p class="review-cta-footer-note">
+                        <i class="fas fa-lock"></i>
+                        <span>100% Free • No Credit Card Required • Instant Access</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Reviews List - Premium -->
+        {% if reviews %}
+        <div class="reviews-list-premium">
+            {% for review in reviews %}
+            <div class="review-card-premium">
+                <div class="review-header-premium">
+                    <div class="review-user-info-premium">
+                        <div class="review-avatar-premium">
+                            {{ review.reviewer.username|slice:":1"|upper }}
+                        </div>
+                        <div class="review-user-details-premium">
+                            <div class="review-username-premium">
+                                {{ review.reviewer.username }}
+                            </div>
+                            <div class="review-date-premium">
+                                <i class="far fa-clock"></i> {{ review.created_at|timesince }} {% tm "ago" "components/escort_detail" "ago" %}
+                            </div>
+                            <div class="review-rating-premium">
+                                {% for i in "12345" %}
+                                    {% if i|add:"0" <= review.rating %}
+                                        <i class="fas fa-star star-filled-premium"></i>
+                                    {% else %}
+                                        <i class="far fa-star star-empty-premium"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% if review.is_verified %}
+                    <div class="review-verified-badge-premium">
+                        <i class="fas fa-check-circle"></i> {% tm "verified_badge" "components/escort_detail" "VERIFIED" %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="review-body-premium">
+                    <p>{{ review.comment }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- ULTRA PREMIUM NO REVIEWS STATE - Style OnlyFans -->
+        <div class="reviews-empty-onlyfans">
+            <div class="reviews-empty-background">
+                <div class="empty-glow-effect"></div>
+                <div class="empty-pattern"></div>
+            </div>
+            <div class="reviews-empty-content">
+                <div class="empty-icon-container">
+                    <div class="empty-icon-glow"></div>
+                    <i class="fas fa-star"></i>
+                    <div class="empty-icon-sparkles">
+                        <span class="sparkle">✨</span>
+                        <span class="sparkle">⭐</span>
+                        <span class="sparkle">💫</span>
+                    </div>
+                </div>
+                <h2 class="empty-main-title">No Reviews Yet</h2>
+                <p class="empty-subtitle">Be the first to share your experience!</p>
+                <div class="empty-cta-section">
+                    <p class="empty-cta-text">Help others discover this amazing experience</p>
+                    {% if not user.is_authenticated or not is_member %}
+                    <button class="empty-cta-button" onclick="openQuickAuth()">
+                        <i class="fas fa-rocket"></i>
+                        <span>Create Free Account & Leave Review</span>
+                    </button>
+                    {% else %}
+                    <p class="empty-logged-in-note">You can be the first to review this profile!</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- 🎯 SEO FOOTER CONTENT - Contenu explicite en bas de page -->
+{% with selected_city_obj=profile.location.city selected_country_obj=profile.location.country %}
+    {% include 'includes/seo_footer_content.html' %}
+{% endwith %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Quick Auth functions (if not already defined)
+if (typeof openQuickAuth === 'undefined') {
+    function openQuickAuth() {
+        document.getElementById('quickAuthModal').classList.add('active');
+    }
+    
+    function closeQuickAuth() {
+        document.getElementById('quickAuthModal').classList.remove('active');
+        const errorDiv = document.getElementById('authError');
+        if (errorDiv) errorDiv.style.display = 'none';
+    }
+    
+    function switchAuthTab(tab) {
+        document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+        document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
+        event.target.classList.add('active');
+    }
+}
+</script>
+
+<!-- Roses Modal -->
+<div class="roses-modal" id="rosesModal">
+    <div class="roses-modal-content">
+        <button class="roses-modal-close" onclick="closeRosesModal()">&times;</button>
+        <h2 style="color: #FE94D3; font-family: 'Orbitron', sans-serif; font-weight: 900; margin-bottom: 1rem;">
+            Send Roses to <span id="modelName"></span>
+        </h2>
+        <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 1.5rem;">
+            Choose an amount or enter a custom amount
+        </p>
+        
+        <div class="quick-amounts">
+            <button class="quick-amount-btn" data-amount="10" onclick="selectAmount(10)">10 🌹</button>
+            <button class="quick-amount-btn" data-amount="25" onclick="selectAmount(25)">25 🌹</button>
+            <button class="quick-amount-btn" data-amount="50" onclick="selectAmount(50)">50 🌹</button>
+            <button class="quick-amount-btn" data-amount="100" onclick="selectAmount(100)">100 🌹</button>
+        </div>
+        
+        <input type="number" 
+               id="customAmount" 
+               class="custom-amount-input" 
+               placeholder="Or enter custom amount"
+               min="1"
+               oninput="selectCustomAmount(this.value)">
+        
+        <div style="text-align: center; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; margin: 1rem 0;">
+            <span id="usdAmount">≈ $0.00 USD</span>
+        </div>
+        
+        <button class="btn-send-roses" onclick="sendRoses()" id="sendRosesBtn">
+            Send <span id="selectedAmount">0</span> Roses
+        </button>
+        
+        <div id="rosesError" style="color: #DC3545; margin-top: 1rem; display: none;"></div>
+    </div>
+</div>
+
+<script>
+// 🖼️ Image Loading Optimization
+function optimizeImageLoading() {
+    // Carousel images
+    const carouselImages = document.querySelectorAll('.carousel-slide img');
+    carouselImages.forEach((img, index) => {
+        if (img.complete && img.naturalHeight !== 0) {
+            img.classList.add('loaded');
+        } else {
+            img.classList.add('loading');
+            img.addEventListener('load', function() {
+                this.classList.remove('loading');
+                this.classList.add('loaded');
+            });
+            img.addEventListener('error', function() {
+                this.classList.remove('loading');
+                this.classList.add('error');
+                console.warn('Failed to load image:', this.src);
+            });
+        }
+    });
+    
+    // Gallery images
+    const galleryImages = document.querySelectorAll('.gallery-item img');
+    galleryImages.forEach((img) => {
+        if (img.complete && img.naturalHeight !== 0) {
+            img.classList.add('loaded');
+        } else {
+            img.classList.add('loading');
+            img.addEventListener('load', function() {
+                this.classList.remove('loading');
+                this.classList.add('loaded');
+            });
+            img.addEventListener('error', function() {
+                this.classList.remove('loading');
+                this.classList.add('error');
+            });
+        }
+    });
+    
+    // Lightbox images
+    const lightboxImages = document.querySelectorAll('.lightbox-image');
+    lightboxImages.forEach((img) => {
+        if (img.complete && img.naturalHeight !== 0) {
+            img.classList.add('loaded');
+        } else {
+            img.classList.add('loading');
+            img.addEventListener('load', function() {
+                this.classList.remove('loading');
+                this.classList.add('loaded');
+            });
+            img.addEventListener('error', function() {
+                this.classList.remove('loading');
+                this.classList.add('error');
+            });
+        }
+    });
+}
+
+// Initialize image loading optimization
+document.addEventListener('DOMContentLoaded', optimizeImageLoading);
+
+// 🎠 Carousel functionality
+let currentSlideIndex = 0;
+const carouselTrack = document.getElementById('carouselTrack');
+const indicators = document.querySelectorAll('.carousel-indicator');
+
+// Calculer le nombre total de slides depuis le DOM (plus fiable)
+const slides = document.querySelectorAll('.carousel-slide');
+const totalSlides = slides.length || {{ gallery_photos|length|default:1 }};
+
+// Mettre à jour le total dans le HTML si nécessaire
+const totalSlidesEl = document.getElementById('totalSlides');
+if (totalSlidesEl && totalSlidesEl.textContent !== totalSlides.toString()) {
+    totalSlidesEl.textContent = totalSlides;
+}
+
+function updateCarousel() {
+    if (!carouselTrack) return;
+    
+    // S'assurer que l'index est valide
+    if (currentSlideIndex < 0) {
+        currentSlideIndex = 0;
+    } else if (currentSlideIndex >= totalSlides) {
+        currentSlideIndex = totalSlides - 1;
+    }
+    
+    // Move the track with smooth transition
+    carouselTrack.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+    
+    // Preload next and previous images for smoother transitions
+    if (totalSlides > 1) {
+        const nextIndex = (currentSlideIndex + 1) % totalSlides;
+        const prevIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
+        preloadImage(nextIndex);
+        preloadImage(prevIndex);
+    }
+    
+    // Update counter - s'assurer que le numéro actuel est correct
+    const currentSlideEl = document.getElementById('currentSlide');
+    if (currentSlideEl) {
+        currentSlideEl.textContent = currentSlideIndex + 1;
+    }
+    
+    // Mettre à jour le total si nécessaire
+    const totalSlidesEl = document.getElementById('totalSlides');
+    if (totalSlidesEl && totalSlidesEl.textContent !== totalSlides.toString()) {
+        totalSlidesEl.textContent = totalSlides;
+    }
+    
+    // Update indicators
+    indicators.forEach((indicator, index) => {
+        if (index === currentSlideIndex) {
+            indicator.classList.add('active');
+        } else {
+            indicator.classList.remove('active');
+        }
+    });
+    
+    // Update thumbnails
+    const thumbnails = document.querySelectorAll('.carousel-thumbnail');
+    thumbnails.forEach((thumb, index) => {
+        if (index === currentSlideIndex) {
+            thumb.classList.add('active');
+        } else {
+            thumb.classList.remove('active');
+        }
+    });
+}
+
+function preloadImage(index) {
+    const slides = document.querySelectorAll('.carousel-slide img');
+    if (slides[index]) {
+        const img = new Image();
+        img.src = slides[index].src;
+    }
+}
+
+function moveCarousel(direction) {
+    currentSlideIndex += direction;
+    
+    // Loop around
+    if (currentSlideIndex < 0) {
+        currentSlideIndex = totalSlides - 1;
+    } else if (currentSlideIndex >= totalSlides) {
+        currentSlideIndex = 0;
+    }
+    
+    updateCarousel();
+}
+
+function goToSlide(index) {
+    currentSlideIndex = index;
+    updateCarousel();
+}
+
+// Auto-play carousel (optional)
+let autoplayInterval;
+
+function startAutoplay() {
+    autoplayInterval = setInterval(() => {
+        moveCarousel(1);
+    }, 5000); // Change slide every 5 seconds
+}
+
+function stopAutoplay() {
+    clearInterval(autoplayInterval);
+}
+
+// Start autoplay on load
+if (totalSlides > 1) {
+    startAutoplay();
+    
+    // Pause on hover
+    const carousel = document.querySelector('.hero-carousel');
+    if (carousel) {
+        carousel.addEventListener('mouseenter', stopAutoplay);
+        carousel.addEventListener('mouseleave', startAutoplay);
+    }
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+        moveCarousel(-1);
+    } else if (e.key === 'ArrowRight') {
+        moveCarousel(1);
+    }
+});
+
+// Touch swipe support
+let touchStartX = 0;
+let touchEndX = 0;
+
+if (carouselTrack) {
+    const carousel = carouselTrack.parentElement;
+    
+    carousel.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    });
+    
+    carousel.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+    });
+    
+    function handleSwipe() {
+        if (touchEndX < touchStartX - 50) {
+            // Swipe left
+            moveCarousel(1);
+        }
+        if (touchEndX > touchStartX + 50) {
+            // Swipe right
+            moveCarousel(-1);
+        }
+    }
+}
+
+// 🖼️ Lightbox functionality
+const galleryPhotos = [
+    {% for photo in gallery_photos %}
+    '{{ photo.supabase_url }}'{% if not forloop.last %},{% endif %}
+    {% endfor %}
+];
+
+let currentLightboxIndex = 0;
+
+function openLightbox(index) {
+    currentLightboxIndex = index;
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    
+    lightbox.classList.add('active');
+    lightboxImage.src = galleryPhotos[currentLightboxIndex];
+    
+    updateLightboxUI();
+    
+    // Stop carousel autoplay when lightbox opens
+    stopAutoplay();
+    
+    // Prevent body scroll
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    lightbox.classList.remove('active');
+    
+    // Resume carousel autoplay
+    if (totalSlides > 1) {
+        startAutoplay();
+    }
+    
+    // Restore body scroll
+    document.body.style.overflow = '';
+}
+
+function lightboxNavigate(direction) {
+    currentLightboxIndex += direction;
+    
+    // Loop around
+    if (currentLightboxIndex < 0) {
+        currentLightboxIndex = galleryPhotos.length - 1;
+    } else if (currentLightboxIndex >= galleryPhotos.length) {
+        currentLightboxIndex = 0;
+    }
+    
+    const lightboxImage = document.getElementById('lightbox-image');
+    lightboxImage.src = galleryPhotos[currentLightboxIndex];
+    
+    updateLightboxUI();
+}
+
+function goToLightboxSlide(index) {
+    currentLightboxIndex = index;
+    const lightboxImage = document.getElementById('lightbox-image');
+    lightboxImage.src = galleryPhotos[currentLightboxIndex];
+    
+    updateLightboxUI();
+}
+
+function updateLightboxUI() {
+    // Update counter
+    const currentEl = document.getElementById('lightbox-current');
+    if (currentEl) {
+        currentEl.textContent = currentLightboxIndex + 1;
+    }
+    
+    // Update thumbnails
+    const thumbnails = document.querySelectorAll('.lightbox-thumbnail');
+    thumbnails.forEach((thumb, index) => {
+        if (index === currentLightboxIndex) {
+            thumb.classList.add('active');
+            // Scroll thumbnail into view
+            thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+            thumb.classList.remove('active');
+        }
+    });
+}
+
+// Keyboard navigation for lightbox
+document.addEventListener('keydown', (e) => {
+    const lightbox = document.getElementById('lightbox');
+    if (lightbox.classList.contains('active')) {
+        if (e.key === 'ArrowLeft') {
+            lightboxNavigate(-1);
+        } else if (e.key === 'ArrowRight') {
+            lightboxNavigate(1);
+        } else if (e.key === 'Escape') {
+            closeLightbox();
+        }
+    }
+});
+
+// Close lightbox when clicking outside image
+document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeLightbox();
+    }
+});
+
+// Prevent image dragging
+const lightboxImage = document.getElementById('lightbox-image');
+if (lightboxImage) {
+    lightboxImage.addEventListener('dragstart', (e) => e.preventDefault());
+}
+
+// Touch swipe for lightbox
+let lightboxTouchStartX = 0;
+let lightboxTouchEndX = 0;
+
+const lightboxElement = document.getElementById('lightbox');
+
+lightboxElement.addEventListener('touchstart', (e) => {
+    lightboxTouchStartX = e.changedTouches[0].screenX;
+});
+
+lightboxElement.addEventListener('touchend', (e) => {
+    lightboxTouchEndX = e.changedTouches[0].screenX;
+    handleLightboxSwipe();
+});
+
+function handleLightboxSwipe() {
+    if (lightboxTouchEndX < lightboxTouchStartX - 50) {
+        // Swipe left
+        lightboxNavigate(1);
+    }
+    if (lightboxTouchEndX > lightboxTouchStartX + 50) {
+        // Swipe right
+        lightboxNavigate(-1);
+    }
+}
+
+// ⭐ Star Rating System with Glow Effect
+const ratingInputs = document.querySelectorAll('.rating-input input[type="radio"]');
+const ratingLabels = document.querySelectorAll('.rating-input label');
+
+ratingLabels.forEach((label, index) => {
+    label.addEventListener('mouseenter', () => {
+        // Highlight stars on hover with glow
+        for (let i = 0; i <= index; i++) {
+            ratingLabels[i].style.color = '#ffc107';
+            ratingLabels[i].style.textShadow = '0 0 20px rgba(255,193,7,0.8)';
+            ratingLabels[i].style.transform = 'scale(1.1)';
+        }
+        for (let i = index + 1; i < ratingLabels.length; i++) {
+            ratingLabels[i].style.color = 'rgba(255,193,7,0.25)';
+            ratingLabels[i].style.textShadow = '0 0 10px rgba(255,193,7,0)';
+            ratingLabels[i].style.transform = 'scale(1)';
+        }
+    });
+    
+    label.addEventListener('click', () => {
+        // Keep stars highlighted after selection
+        const value = ratingInputs[index].value;
+        for (let i = 0; i <= index; i++) {
+            ratingLabels[i].style.color = '#ffc107';
+            ratingLabels[i].style.textShadow = '0 0 15px rgba(255,193,7,0.6)';
+        }
+        for (let i = index + 1; i < ratingLabels.length; i++) {
+            ratingLabels[i].style.color = 'rgba(255,193,7,0.25)';
+            ratingLabels[i].style.textShadow = '0 0 10px rgba(255,193,7,0)';
+        }
+    });
+});
+
+// Reset stars when mouse leaves the rating input
+const ratingContainer = document.querySelector('.rating-input');
+if (ratingContainer) {
+    ratingContainer.addEventListener('mouseleave', () => {
+        const selectedInput = document.querySelector('.rating-input input[type="radio"]:checked');
+        if (selectedInput) {
+            const selectedIndex = Array.from(ratingInputs).indexOf(selectedInput);
+            for (let i = 0; i <= selectedIndex; i++) {
+                ratingLabels[i].style.color = '#ffc107';
+                ratingLabels[i].style.textShadow = '0 0 15px rgba(255,193,7,0.6)';
+                ratingLabels[i].style.transform = 'scale(1)';
+            }
+            for (let i = selectedIndex + 1; i < ratingLabels.length; i++) {
+                ratingLabels[i].style.color = 'rgba(255,193,7,0.25)';
+                ratingLabels[i].style.textShadow = '0 0 10px rgba(255,193,7,0)';
+                ratingLabels[i].style.transform = 'scale(1)';
+            }
+        } else {
+            ratingLabels.forEach(label => {
+                label.style.color = 'rgba(255,193,7,0.25)';
+                ratingLabels[label].style.textShadow = '0 0 10px rgba(255,193,7,0)';
+                label.style.transform = 'scale(1)';
+            });
+        }
+    });
+}
+
+// 🛡️ ANTI-SCRAPING PHONE PROTECTION
+function revealPhone(element) {
+    const phoneHidden = element.querySelector('.phone-hidden');
+    const phoneRevealed = element.querySelector('.phone-revealed');
+    
+    if (phoneHidden && phoneRevealed) {
+        // Décoder le numéro (anti-scraping)
+        const encodedPhone = element.getAttribute('data-phone');
+        
+        // Obfuscation: inverser + ajouter caractères invisibles
+        let phone = encodedPhone;
+        
+        // Ajouter caractères zero-width pour confondre les scrapers
+        const obfuscated = phone.split('').join('\u200B'); // Zero-width space
+        
+        // Afficher le numéro
+        phoneRevealed.textContent = phone;
+        phoneRevealed.style.display = 'inline';
+        phoneHidden.style.display = 'none';
+        
+        // Marquer comme révélé
+        element.classList.add('phone-revealed-active');
+        
+        // Désactiver le onclick après révélation
+        element.onclick = null;
+    }
+}
+
+// Protection CSS anti-copie automatique
+document.addEventListener('DOMContentLoaded', function() {
+    // Empêcher la sélection automatique des numéros révélés
+    document.querySelectorAll('.phone-revealed').forEach(el => {
+        el.style.userSelect = 'text'; // Permettre la sélection manuelle
+        el.style.webkitUserSelect = 'text';
+        el.style.mozUserSelect = 'text';
+        el.style.msUserSelect = 'text';
+    });
+});
+
+// Roses System
+let currentModelId = null;
+let currentModelName = '';
+let selectedRosesAmount = 0;
+const ROSE_TO_USD = 0.10;
+
+function openRosesModal(modelId, modelName) {
+    {% if not request.user.is_authenticated or not is_member %}
+    window.location.href = "{% url 'account_login' %}?next={{ request.path }}";
+    return;
+    {% endif %}
+    
+    currentModelId = modelId;
+    currentModelName = modelName;
+    document.getElementById('modelName').textContent = modelName;
+    document.getElementById('rosesModal').classList.add('active');
+    selectedRosesAmount = 0;
+    updateUI();
+}
+
+function closeRosesModal() {
+    document.getElementById('rosesModal').classList.remove('active');
+    selectedRosesAmount = 0;
+    document.getElementById('customAmount').value = '';
+    document.querySelectorAll('.quick-amount-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('rosesError').style.display = 'none';
+}
+
+function selectAmount(amount) {
+    selectedRosesAmount = amount;
+    document.getElementById('customAmount').value = '';
+    document.querySelectorAll('.quick-amount-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (parseInt(btn.dataset.amount) === amount) {
+            btn.classList.add('active');
+        }
+    });
+    updateUI();
+}
+
+function selectCustomAmount(value) {
+    const amount = parseInt(value) || 0;
+    if (amount > 0) {
+        selectedRosesAmount = amount;
+        document.querySelectorAll('.quick-amount-btn').forEach(btn => btn.classList.remove('active'));
+        updateUI();
+    }
+}
+
+function updateUI() {
+    document.getElementById('selectedAmount').textContent = selectedRosesAmount;
+    const usd = (selectedRosesAmount * ROSE_TO_USD).toFixed(2);
+    document.getElementById('usdAmount').textContent = `≈ $${usd} USD`;
+    document.getElementById('sendRosesBtn').disabled = selectedRosesAmount <= 0;
+}
+
+async function sendRoses() {
+    if (selectedRosesAmount <= 0 || !currentModelId) return;
+    
+    const btn = document.getElementById('sendRosesBtn');
+    const errorDiv = document.getElementById('rosesError');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    errorDiv.style.display = 'none';
+    
+    try {
+        const response = await fetch('/payments/api/quick-send-roses/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: JSON.stringify({
+                recipient_id: currentModelId,
+                roses_amount: selectedRosesAmount,
+                description: `Sent ${selectedRosesAmount} roses to ${currentModelName}`
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            alert(`✅ Successfully sent ${selectedRosesAmount} roses to ${currentModelName}!`);
+            closeRosesModal();
+            window.location.reload();
+        } else {
+            if (data.error && data.error.includes('login') || data.error.includes('authenticated')) {
+                window.location.href = "{% url 'account_login' %}?next={{ request.path }}";
+            } else {
+                errorDiv.textContent = data.error || 'Failed to send roses';
+                errorDiv.style.display = 'block';
+                btn.disabled = false;
+                btn.textContent = `Send ${selectedRosesAmount} Roses`;
+            }
+        }
+    } catch (error) {
+        errorDiv.textContent = 'An error occurred. Please try again.';
+        errorDiv.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = `Send ${selectedRosesAmount} Roses`;
+    }
+}
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+// Fermer modal en cliquant en dehors
+document.getElementById('rosesModal')?.addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeRosesModal();
+    }
+});
+</script>
+
+<style>
+/* 🛡️ PROTECTION ANTI-SCRAPING */
+.phone-protected {
+    position: relative;
+}
+
+.phone-number {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+}
+
+.phone-hidden {
+    color: rgba(254, 148, 211, 0.8);
+    font-style: italic;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.phone-protected:hover .phone-hidden {
+    color: #FE94D3;
+    text-decoration: underline;
+}
+
+.phone-revealed {
+    /* Protection contre le scraping automatique */
+    direction: ltr;
+    unicode-bidi: bidi-override;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Désactiver le lien après révélation */
+.phone-revealed-active {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+/* Protection contre l'inspection */
+.phone-revealed::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* ============================================
+   ULTRA PREMIUM REVIEW CTA - STYLE ONLYFANS
+   ============================================ */
+.review-cta-onlyfans {
+    position: relative;
+    margin: 3rem 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.review-cta-background-glow {
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 300%;
+    height: 300%;
+    background: 
+        radial-gradient(circle at 30% 30%, rgba(255, 193, 7, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(255, 152, 0, 0.25) 0%, transparent 50%);
+    animation: reviewGlowRotate 15s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes reviewGlowRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.review-cta-container {
+    position: relative;
+    background: linear-gradient(160deg, 
+        rgba(10, 8, 11, 0.98) 0%,
+        rgba(26, 10, 31, 0.95) 30%,
+        rgba(40, 20, 50, 0.92) 60%,
+        rgba(10, 8, 11, 0.98) 100%);
+    backdrop-filter: blur(40px);
+    border: 3px solid rgba(255, 193, 7, 0.5);
+    border-radius: 32px;
+    padding: 4rem 3rem;
+    box-shadow: 
+        0 0 0 2px rgba(255, 193, 7, 0.2),
+        0 30px 100px rgba(255, 193, 7, 0.3),
+        0 0 120px rgba(255, 193, 7, 0.2),
+        inset 0 0 60px rgba(255, 193, 7, 0.08);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.review-cta-container:hover {
+    border-color: rgba(255, 193, 7, 0.8);
+    box-shadow: 
+        0 0 0 2px rgba(255, 193, 7, 0.4),
+        0 40px 120px rgba(255, 193, 7, 0.4),
+        0 0 150px rgba(255, 193, 7, 0.3),
+        inset 0 0 80px rgba(255, 193, 7, 0.12);
+    transform: translateY(-5px);
+}
+
+.review-cta-visual {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.review-cta-icon-wrapper {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 2rem;
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 50%, #ff5722 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: #000;
+    box-shadow: 
+        0 20px 60px rgba(255, 193, 7, 0.6),
+        0 0 80px rgba(255, 193, 7, 0.4);
+    animation: reviewIconPulse 2.5s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+}
+
+.review-cta-icon-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffc107, #ff9800);
+    opacity: 0.6;
+    animation: reviewIconRipple 2.5s ease-out infinite;
+    z-index: -1;
+}
+
+@keyframes reviewIconPulse {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.15) rotate(5deg); }
+}
+
+@keyframes reviewIconRipple {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+.review-cta-sparkles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.review-cta-sparkles .sparkle {
+    position: absolute;
+    font-size: 2rem;
+    animation: sparkleFloat 3s ease-in-out infinite;
+    opacity: 0.8;
+}
+
+.review-cta-sparkles .sparkle-1 {
+    top: 20%;
+    left: 15%;
+    animation-delay: 0s;
+}
+
+.review-cta-sparkles .sparkle-2 {
+    top: 30%;
+    right: 20%;
+    animation-delay: 1s;
+}
+
+.review-cta-sparkles .sparkle-3 {
+    bottom: 25%;
+    left: 50%;
+    animation-delay: 2s;
+}
+
+@keyframes sparkleFloat {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.8; }
+    50% { transform: translateY(-20px) scale(1.2); opacity: 1; }
+}
+
+.review-cta-text-content {
+    position: relative;
+    z-index: 1;
+}
+
+.review-cta-main-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    background: linear-gradient(135deg, #ffffff 0%, #ffc107 50%, #ff9800 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    text-align: center;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    text-shadow: 0 0 40px rgba(255, 193, 7, 0.3);
+}
+
+.review-cta-description {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    text-align: center;
+    margin-bottom: 3rem;
+    font-weight: 500;
+    line-height: 1.6;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.review-cta-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0;
+    padding: 2rem;
+    background: linear-gradient(145deg, rgba(255, 193, 7, 0.1), rgba(255, 152, 0, 0.08));
+    border-radius: 24px;
+    border: 2px solid rgba(255, 193, 7, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.review-cta-benefits-grid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 193, 7, 0.15), transparent);
+    animation: reviewShimmer 4s infinite;
+}
+
+@keyframes reviewShimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.review-benefit-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    border: 2px solid rgba(255, 193, 7, 0.25);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.review-benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.15), rgba(255, 152, 0, 0.15));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.review-benefit-card:hover {
+    background: rgba(255, 193, 7, 0.15);
+    border-color: rgba(255, 193, 7, 0.6);
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 193, 7, 0.4);
+}
+
+.review-benefit-card:hover::before {
+    opacity: 1;
+}
+
+.benefit-icon-wrapper {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #ffc107, #ff9800);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #000;
+    box-shadow: 0 10px 30px rgba(255, 193, 7, 0.5);
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.review-benefit-card:hover .benefit-icon-wrapper {
+    transform: scale(1.2) rotate(10deg);
+    box-shadow: 0 15px 40px rgba(255, 193, 7, 0.7);
+}
+
+.benefit-content {
+    position: relative;
+    z-index: 1;
+}
+
+.benefit-content h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: #ffc107;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+}
+
+.benefit-content p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    margin: 0;
+    font-weight: 500;
+}
+
+.review-cta-main-button {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: 3rem auto 1.5rem;
+    padding: 1.5rem 3rem;
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 50%, #ff5722 100%);
+    border: none;
+    border-radius: 60px;
+    color: #000;
+    font-weight: 900;
+    font-size: 1.3rem;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 
+        0 15px 50px rgba(255, 193, 7, 0.5),
+        0 0 50px rgba(255, 193, 7, 0.3);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+}
+
+.review-cta-main-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+.review-cta-main-button:hover::before {
+    left: 100%;
+}
+
+.review-cta-main-button:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 
+        0 20px 60px rgba(255, 193, 7, 0.7),
+        0 0 70px rgba(255, 193, 7, 0.5);
+}
+
+.review-cta-main-button:active {
+    transform: translateY(-4px) scale(1.02);
+}
+
+.button-shine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+    animation: buttonShine 3s infinite;
+}
+
+@keyframes buttonShine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(200%) translateY(200%) rotate(45deg); }
+}
+
+.button-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.review-cta-footer-note {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.review-cta-footer-note i {
+    color: #ffc107;
+    font-size: 1.1rem;
+}
+
+/* ============================================
+   ULTRA PREMIUM NO REVIEWS STATE - STYLE ONLYFANS
+   ============================================ */
+.reviews-empty-onlyfans {
+    position: relative;
+    margin: 4rem 0;
+    padding: 5rem 3rem;
+    overflow: hidden;
+    border-radius: 32px;
+}
+
+.reviews-empty-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(160deg, 
+        rgba(10, 8, 11, 0.98) 0%,
+        rgba(26, 10, 31, 0.95) 30%,
+        rgba(40, 20, 50, 0.92) 60%,
+        rgba(10, 8, 11, 0.98) 100%);
+    border: 3px solid rgba(255, 193, 7, 0.4);
+    border-radius: 32px;
+    box-shadow: 
+        0 0 0 2px rgba(255, 193, 7, 0.2),
+        0 30px 100px rgba(255, 193, 7, 0.25),
+        0 0 120px rgba(255, 193, 7, 0.15),
+        inset 0 0 60px rgba(255, 193, 7, 0.05);
+}
+
+.empty-glow-effect {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 193, 7, 0.2) 0%, transparent 70%);
+    animation: emptyGlowRotate 12s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes emptyGlowRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.empty-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 2px 2px, rgba(255, 193, 7, 0.1) 1px, transparent 0);
+    background-size: 40px 40px;
+    opacity: 0.3;
+    animation: patternMove 20s linear infinite;
+}
+
+@keyframes patternMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(40px, 40px); }
+}
+
+.reviews-empty-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.empty-icon-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 2.5rem;
+}
+
+.empty-icon-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffc107, #ff9800);
+    opacity: 0.4;
+    animation: emptyIconGlow 3s ease-in-out infinite;
+    filter: blur(20px);
+}
+
+@keyframes emptyIconGlow {
+    0%, 100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.3); opacity: 0.6; }
+}
+
+.empty-icon-container i {
+    position: relative;
+    z-index: 2;
+    font-size: 5rem;
+    color: #ffc107;
+    filter: drop-shadow(0 0 30px rgba(255, 193, 7, 0.8));
+    animation: emptyIconPulse 2s ease-in-out infinite;
+}
+
+@keyframes emptyIconPulse {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.1) rotate(5deg); }
+}
+
+.empty-icon-sparkles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.empty-icon-sparkles .sparkle {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: emptySparkleFloat 4s ease-in-out infinite;
+    opacity: 0.9;
+}
+
+.empty-icon-sparkles .sparkle:nth-child(1) {
+    top: 10%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.empty-icon-sparkles .sparkle:nth-child(2) {
+    top: 20%;
+    right: 15%;
+    animation-delay: 1.3s;
+}
+
+.empty-icon-sparkles .sparkle:nth-child(3) {
+    bottom: 15%;
+    left: 50%;
+    animation-delay: 2.6s;
+}
+
+@keyframes emptySparkleFloat {
+    0%, 100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.9; }
+    50% { transform: translateY(-30px) scale(1.3) rotate(180deg); opacity: 1; }
+}
+
+.empty-main-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    background: linear-gradient(135deg, #ffffff 0%, #ffc107 50%, #ff9800 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    text-shadow: 0 0 50px rgba(255, 193, 7, 0.3);
+}
+
+.empty-subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    margin-bottom: 3rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.empty-cta-section {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 2px solid rgba(255, 193, 7, 0.3);
+}
+
+.empty-cta-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    font-weight: 500;
+}
+
+.empty-cta-button {
+    position: relative;
+    padding: 1.4rem 3rem;
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 50%, #ff5722 100%);
+    border: none;
+    border-radius: 60px;
+    color: #000;
+    font-weight: 900;
+    font-size: 1.2rem;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 
+        0 15px 50px rgba(255, 193, 7, 0.5),
+        0 0 50px rgba(255, 193, 7, 0.3);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.empty-cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+.empty-cta-button:hover::before {
+    left: 100%;
+}
+
+.empty-cta-button:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 
+        0 20px 60px rgba(255, 193, 7, 0.7),
+        0 0 70px rgba(255, 193, 7, 0.5);
+}
+
+.empty-cta-button:active {
+    transform: translateY(-4px) scale(1.02);
+}
+
+.empty-logged-in-note {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+    font-style: italic;
+    margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+    .review-cta-container {
+        padding: 2.5rem 1.5rem;
+    }
+    
+    .review-cta-icon-wrapper {
+        width: 100px;
+        height: 100px;
+        font-size: 3rem;
+    }
+    
+    .review-cta-benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .review-benefit-card {
+        padding: 1.5rem 1rem;
+    }
+    
+    .reviews-empty-onlyfans {
+        padding: 3rem 1.5rem;
+    }
+    
+    .empty-icon-container {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .empty-icon-container i {
+        font-size: 4rem;
+    }
+}
+</style>
+{% endblock %}

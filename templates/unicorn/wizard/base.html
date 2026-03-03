@@ -1,0 +1,153 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/unicorn-wizard.css' %}?v=1.0">
+<style>
+    /* Cacher le bouton sidebar toggle sur mobile pour le wizard unicorn */
+    @media (max-width: 991.98px) {
+        .btn-sidebar-toggle {
+            display: none !important;
+        }
+    }
+    
+    /* Forcer la largeur complète sur mobile pour le wizard */
+    @media (max-width: 768px) {
+        .dashboard-container {
+            padding-top: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        
+        .main-content {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        .wizard-container {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        
+        .wizard-progress,
+        .wizard-content {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        
+        /* S'assurer que tous les éléments de formulaire prennent toute la largeur */
+        .form-group,
+        .form-input,
+        .form-textarea,
+        .form-row-2,
+        .form-row-3,
+        .radio-group,
+        .checkbox-row,
+        .checkbox-grid,
+        .pricing-grid,
+        .language-row,
+        .phone-input-group {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .dashboard-container {
+            padding: 0 !important;
+        }
+        
+        .main-content {
+            padding: 0 !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="wizard-container">
+    <!-- Progress Bar -->
+    <div class="wizard-progress">
+        <div class="progress-info">
+            <h2 class="progress-title">🦄 {% tm "unicorn_profile_builder" "components/unicorn" "Unicorn Profile Builder" %}</h2>
+            <div class="progress-stats">
+                <span class="step-counter">{% tm "step" "components/unicorn" "Step" %} {{ step }}/{{ total_steps }}</span>
+                <span class="progress-percentage">{{ progress_percentage }}%</span>
+            </div>
+        </div>
+        <div class="progress-bar-track">
+            <div class="progress-bar-fill" style="width: {{ progress_percentage }}%"></div>
+        </div>
+        <div class="steps-indicator">
+            {% for s in "0123456789" %}
+                {% if forloop.counter <= total_steps %}
+                <div class="step-dot {% if forloop.counter <= step %}active{% endif %} {% if forloop.counter < step %}completed{% endif %}">
+                    {% if forloop.counter < step %}
+                        <i class="fas fa-check"></i>
+                    {% else %}
+                        {{ forloop.counter }}
+                    {% endif %}
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Step Content -->
+    <div class="wizard-content">
+        <div class="step-header">
+            <h3 class="step-title">{{ step_config.title }}</h3>
+            <p class="step-description">{% tm step_config.name|add:"_desc" "components/unicorn" "" %}</p>
+        </div>
+
+        <!-- Messages - Seulement les erreurs importantes -->
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                {% if message.tags == 'error' %}
+                <div class="message message-{{ message.tags }}">
+                    <i class="fas fa-exclamation-circle"></i>
+                    {{ message }}
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Form -->
+        <form method="POST" enctype="multipart/form-data" class="wizard-form">
+            {% csrf_token %}
+            
+            {% block step_content %}
+            <!-- Le contenu de chaque step va ici -->
+            {% endblock %}
+
+            <!-- Navigation Buttons -->
+            <div class="wizard-navigation">
+                {% if prev_step %}
+                <a href="{% url 'main:unicorn_wizard_step' step=prev_step %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i>
+                    {% tm "previous" "components/unicorn" "Previous" %}
+                </a>
+                {% endif %}
+
+                <button type="submit" class="btn btn-primary">
+                    {% if step < total_steps %}
+                        {% tm "save_and_next" "components/unicorn" "Save & Next" %}
+                        <i class="fas fa-arrow-right"></i>
+                    {% else %}
+                        {% tm "complete_profile" "components/unicorn" "Complete Profile" %}
+                        <i class="fas fa-check"></i>
+                    {% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

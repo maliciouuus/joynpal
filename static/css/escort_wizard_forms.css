@@ -1,0 +1,187 @@
+/* 🌟 ESCORT WIZARD FORMS - WALLET STYLE 🌟 */
+
+/* Progress Card */
+.cyber-progress-card {
+    background: linear-gradient(135deg, 
+        rgba(254, 148, 211, 0.1) 0%,
+        rgba(140, 30, 214, 0.15) 50%,
+        rgba(78, 170, 255, 0.1) 100%);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+}
+
+.progress-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.stat-box {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    min-width: 120px;
+}
+
+.stat-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #FE94D3, #4eaaff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cyber-progress {
+    height: 8px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.cyber-progress::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent);
+    animation: shimmer 2s infinite;
+    pointer-events: none;
+}
+
+.cyber-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #FE94D3, #8C1ED6, #4eaaff);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+    position: relative;
+}
+
+.cyber-progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+    .cyber-progress-card {
+        margin: -1rem -1rem 1rem -1rem;
+        border-radius: 0;
+        padding: 1rem;
+        background: linear-gradient(135deg,
+            rgba(254, 148, 211, 0.15) 0%,
+            rgba(140, 30, 214, 0.25) 50%,
+            rgba(78, 170, 255, 0.15) 100%);
+    }
+
+    .progress-stats {
+        margin-bottom: 1rem;
+    }
+
+    .stat-box {
+        padding: 0.75rem;
+        min-width: 100px;
+    }
+
+    .stat-label {
+        font-size: 0.7rem;
+    }
+
+    .stat-value {
+        font-size: 1.2rem;
+    }
+
+    .cyber-progress {
+        height: 6px;
+    }
+
+    /* Adjust grid layout for mobile */
+    .wallet-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem;
+    }
+
+    .steps-card {
+        position: static;
+        margin-bottom: 1rem;
+    }
+
+    /* Make cards more compact on mobile */
+    .wallet-card {
+        padding: 1rem;
+    }
+
+    /* Adjust form elements for touch */
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .form-control,
+    .form-select {
+        padding: 0.75rem;
+        font-size: 16px; /* Prevent zoom on iOS */
+    }
+
+    /* Make buttons more touchable */
+    .unicorn-btn {
+        padding: 1rem;
+        font-size: 1rem;
+        min-height: 44px; /* iOS minimum touch target */
+    }
+
+    /* Improve grid layouts for services/languages */
+    .services-grid,
+    .languages-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+
+    .form-check {
+        min-height: 44px;
+    }
+
+    /* Stats grid for mobile */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .stat-item {
+        padding: 0.75rem;
+    }
+}
+
+/* Rest of your existing CSS... */

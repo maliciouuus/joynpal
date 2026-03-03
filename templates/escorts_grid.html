@@ -1,0 +1,434 @@
+{% extends "base.html" %}
+    {% load static %}
+    {% load modular_json_translation %}
+    {% load escort_filters %}
+    {% load i18n %}
+    {% load i18n_helpers %}
+    {% load location_tags %}
+
+{% block title %}{% if meta_title %}{{ meta_title }}{% else %}{% if category %}{% if category == 'girls' %}{% tm "girls" "components/escorts_grid" "GIRLS" %}{% elif category == 'boys' %}{% tm "boys" "components/escorts_grid" "BOYS" %}{% elif category == 'trans' %}{% tm "trans" "components/escorts_grid" "TRANS" %}{% elif category == 'creators' %}{% tm "creators" "components/escorts_grid" "CREATORS" %}{% else %}{{ category|title }}{% endif %} {% tm "escorts" "components/escorts_grid" "ESCORTS" %} - Verified{% elif selected_district %}{% tm "escorts_in" "components/escorts_grid" "ESCORTS IN" %} {{ selected_district }}, {% city_name selected_city_obj %}{% elif selected_city %}{% tm "escorts_in" "components/escorts_grid" "ESCORTS IN" %} {% city_name selected_city_obj %}{% elif selected_country %}{% tm "escorts_in" "components/escorts_grid" "ESCORTS IN" %} {% country_name selected_country_obj %}{% else %}Premium Verified Escorts Directory{% endif %} | FuckNRoses{% endif %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/escorts_grid.css' %}">
+<link rel="stylesheet" href="{% static 'css/badges.css' %}?v=3">
+{% endblock %}
+
+{% block content %}
+<div class="escorts-main-container">
+    
+    <!-- 🌍 SIDEBAR -->
+    {% include 'includes/escorts_sidebar.html' %}
+    
+    <!-- 📋 CONTENT AREA -->
+    <div class="escorts-content-area">
+        
+        <!-- 🎯 HEADER (H1 DOIT ÊTRE EN PREMIER - AVANT BREADCRUMBS) -->
+        <!-- DEBUG: Language = {{ LANGUAGE_CODE }} | Category = {{ category }} -->
+        <div class="escorts-header">
+            <h1 class="escorts-title">
+                {% if category %}
+                    {% if category == 'girls' %}
+                        {% tm "girls" "components/escorts_grid" "GIRLS" %}
+                    {% elif category == 'boys' %}
+                        {% tm "boys" "components/escorts_grid" "BOYS" %}
+                    {% elif category == 'trans' %}
+                        {% tm "trans" "components/escorts_grid" "TRANS" %}
+                    {% elif category == 'creators' %}
+                        {% tm "creators" "components/escorts_grid" "CREATORS" %}
+                    {% else %}
+                        {{ category|upper }}
+                    {% endif %}
+                    {% tm "escorts" "components/escorts_grid" "ESCORTS" %}
+                    {% if selected_district %}
+                        {% tm "in" "components/escorts_grid" "in" %} {{ selected_district }}, {{ selected_city }}
+                    {% elif selected_city %}
+                        {% tm "in" "components/escorts_grid" "in" %} {{ selected_city }}
+                    {% elif selected_country %}
+                        {% tm "in" "components/escorts_grid" "in" %} {{ selected_country }}
+                    {% endif %}
+                {% elif selected_district %}
+                    {% tm "escorts_in" "components/escorts_grid" "ESCORTS IN" %} {{ selected_district }}, {% city_name selected_city_obj %}
+                {% elif selected_city %}
+                    {% tm "escorts_in" "components/escorts_grid" "ESCORTS IN" %} {% city_name selected_city_obj %}
+                {% elif selected_country %}
+                    {% get_current_language as current_lang %}
+                    {% if current_lang == 'he' and selected_country_obj.code|lower == 'il' %}
+                        נערות ליווי בישראל
+                    {% else %}
+                        {% tm "escorts_in" "components/escorts_grid" "ESCORTS IN" %} {% country_name selected_country_obj %}
+                    {% endif %}
+                {% else %}
+                    {% tm "all_escorts" "components/escorts_grid" "ALL ESCORTS" %}
+                {% endif %}
+                {% if total_escorts %}
+                    <span class="escorts-count">({{ total_escorts }} {% tm "verified" "components/escorts_grid" "verified" %})</span>
+                {% endif %}
+            </h1>
+            <p class="escorts-subtitle">
+                {{ total_escorts|default:escorts.count }} {% tm "profiles_available" "components/escorts_grid" "profiles available" %}
+            </p>
+        </div>
+        
+        <!-- 🍞 BREADCRUMBS (APRÈS H1) -->
+        {% include 'includes/breadcrumbs.html' %}
+        
+        <!-- 🏙️ CITIES SECTION (APRÈS LE H1) -->
+        {% include 'includes/cities_section.html' %}
+
+        <!-- 🎨 ESCORTS GRID -->
+        {% if escorts %}
+            <div class="escorts-grid">
+                {% for escort in escorts %}
+                    {% include 'includes/escort_card.html' with escort=escort show_stats=True %}
+                {% endfor %}
+                    </div>
+            
+            <!-- 📄 PAGINATION -->
+            {% if page_obj and page_obj.paginator.num_pages > 1 %}
+            <div class="escorts-pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1" class="pagination-btn">
+                        <i class="fas fa-angle-double-left"></i>
+                    </a>
+                    <a href="?page={{ page_obj.previous_page_number }}" class="pagination-btn">
+                        <i class="fas fa-angle-left"></i>
+                    </a>
+                        {% endif %}
+                
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                        <span class="pagination-btn active">{{ num }}</span>
+                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                        <a href="?page={{ num }}" class="pagination-btn">{{ num }}</a>
+                        {% endif %}
+                {% endfor %}
+                
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}" class="pagination-btn">
+                        <i class="fas fa-angle-right"></i>
+                    </a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}" class="pagination-btn">
+                        <i class="fas fa-angle-double-right"></i>
+                    </a>
+                        {% endif %}
+                        </div>
+                        {% endif %}
+                    
+                        {% else %}
+            <!-- 👻 EMPTY STATE -->
+            <div class="escorts-empty">
+                <div class="escorts-empty-icon">🔍</div>
+                <h3 class="escorts-empty-title">{% tm "no_escorts_found" "components/escorts_grid" "No Escorts Found" %}</h3>
+                <p class="escorts-empty-text">
+                    {% tm "try_different_filters" "components/escorts_grid" "Try adjusting your filters or search in a different location." %}
+                </p>
+            </div>
+            {% endif %}
+            
+            <!-- 🎯 SEO CONTENT SECTION - Israël en hébreu uniquement -->
+            {% get_current_language as current_lang %}
+            {% if current_lang == 'he' and selected_country_obj and selected_country_obj.code|lower == 'il' and not selected_city %}
+            <section class="seo-content-section-israel">
+                <article class="seo-content-article">
+                    <h2 class="seo-content-title">{% tm "seo_content_title" "components/escorts_grid/israel_seo_content_he" "נערות ליווי ישראליות פרטיות – מדריך מקיף לכל הערים" %}</h2>
+                    
+                    <div class="seo-content-paragraphs">
+                        <p>{% tm "seo_content_paragraph_1" "components/escorts_grid/israel_seo_content_he" "אם אתם מחפשים נערות ליווי ישראליות פרטיות, הגעתם למקום הנכון. FuckNRoses מציע את המבחר הגדול ביותר של נערות ליווי מאומתות ברחבי ישראל, מתל אביב ועד אילת, מחיפה ועד אשדוד. כל הפרופילים שלנו עוברים תהליך אימות קפדני כדי להבטיח איכות וביטחון מקסימליים." %}</p>
+                        
+                        <p>{% tm "seo_content_paragraph_2" "components/escorts_grid/israel_seo_content_he" "דירות דיסקרטיות מחיר משתנה בהתאם למיקום ולשירותים המבוקשים. אנו מציעים דירות דיסקרטיות זולות בכל רחבי הארץ, מדירות דיסקרטיות באשדוד מחיר נוח ועד דירות דיסקרטיות בירושלים מחיר פרימיום. בין אם אתם מחפשים דירות דיסקרטיות בבאר שבע מחיר תחרותי, דירות דיסקרטיות בחיפה מחיר הוגן, או דירות דיסקרטיות בנתניה מחיר סביר – תמצאו אצלנו את הפתרון המושלם." %}</p>
+                        
+                        <p>{% tm "seo_content_paragraph_3" "components/escorts_grid/israel_seo_content_he" "לחיפה יש היצע עשיר של שירותי ליווי. זונות בחיפה להשכרה זמינות 24/7, וקוקס מארחת בחיפה מציעה שירותים מקצועיים בדירות דיסקרטיות בחיפה מחיר משתלם. נערות ליווי בחיפה/פרטי הן מהאיכותיות ביותר בישראל, עם פרופילים מאומתים ותמונות אמיתיות. בנוסף, עיסוי אירוטי מפנק בחיפה זמין במגוון מקומות בעיר." %}</p>
+                        
+                        <p>{% tm "seo_content_paragraph_4" "components/escorts_grid/israel_seo_content_he" "תל אביב היא בירת הליווי של ישראל. זונות פרטיות בתל אביב מציעות שירותים ברמה גבוהה, ונערת ליווי תל אביב המלצות של לקוחות קודמים עוזרות לכם לבחור את הבחירה הטובה ביותר. דירות דיסקרטיות בחולון מחיר נוח נמצאות במרחק קצר מתל אביב, מה שמאפשר גישה קלה לשירותי ליווי איכותיים." %}</p>
+                        
+                        <p>{% tm "seo_content_paragraph_5" "components/escorts_grid/israel_seo_content_he" "אילת מציעה חוויה ייחודית עם סקס באילת פרטי וקוקסינליות באילת/מארחת. נערות ליווי באילת/פרטי מתמחות בשירותים מפנקים, וקוקסינליות ליווי בעיר מציעות חוויה בלתי נשכחת. דירות דיסקרטיות בעיר זמינות במחירים תחרותיים." %}</p>
+                        
+                        <p>{% tm "seo_content_paragraph_6" "components/escorts_grid/israel_seo_content_he" "אשדוד היא עיר נוספת עם היצע עשיר. נערות ליווי אשדוד פרטיות מציעות שירותים מקצועיים, ודירות דיסקרטיות באשדוד מחיר נוח זמינות בכל שעות היממה. עיסוי אירוטי מפנק באשדוד הוא שירות פופולרי נוסף שזמין בעיר." %}</p>
+                        
+                        <p>{% tm "seo_content_paragraph_7" "components/escorts_grid/israel_seo_content_he" "ראשון לציון מציעה גם היא מבחר איכותי. נערות ליווי בראשון לציון/פרטי מאומתות ומקצועיות, ודירות דיסקרטיות בראשון לציון מחיר הוגן זמינות לנוחותכם. העיר נמצאת במרחק קצר מתל אביב, מה שמאפשר גישה קלה לשירותי ליווי איכותיים." %}</p>
+                        
+                        <p>{% tm "seo_content_paragraph_8" "components/escorts_grid/israel_seo_content_he" "הרצליה היא עיר נוספת עם היצע איכותי. עיסוי אירוטי מפנק בהרצליה זמין במגוון מקומות, והעיר מציעה גם דירות דיסקרטיות במחירים תחרותיים. נערות ליווי צפון מחיר משתנה בהתאם למיקום ולשירותים, אבל תמיד תמצאו אצלנו את המחירים הטובים ביותר." %}</p>
+                        
+                        <p>{% tm "seo_content_paragraph_9" "components/escorts_grid/israel_seo_content_he" "כל הפרופילים באתר שלנו עוברים תהליך אימות קפדני. אנו בודקים את זהותן של הנערות, את התמונות והמידע המקצועי כדי להבטיח שאתם מקבלים את השירות הטוב ביותר. בנוסף, מערכת הביקורות שלנו מאפשרת לכם לקרוא המלצות אמיתיות מלקוחות קודמים." %}</p>
+                        
+                        <p>{% tm "seo_content_paragraph_10" "components/escorts_grid/israel_seo_content_he" "FuckNRoses מחויבת לספק לכם את החוויה הטובה ביותר. בין אם אתם מחפשים נערות ליווי ישראליות פרטיות, דירות דיסקרטיות מחיר נוח, או שירותים מיוחדים כמו עיסוי אירוטי מפנק – תמצאו אצלנו את כל מה שאתם צריכים. כל השירותים שלנו מאומתים, מקצועיים וזמינים 24/7." %}</p>
+                    </div>
+                </article>
+            </section>
+            {% endif %}
+            
+            <!-- 🎯 SEO CONTENT SECTION - Contenu spécifique pour les districts -->
+            {% if selected_district and district_seo_content %}
+            <section class="seo-content-section" style="max-width: 1200px; margin: 60px auto; padding: 40px; background: rgba(26, 0, 54, 0.3); border-radius: 15px;">
+                <article>
+                    <h3 style="color: #FE94D3; margin-bottom: 20px; font-size: 2rem;">
+                        {{ district_seo_content.title }}
+                    </h3>
+                    
+                    <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                        {{ district_seo_content.intro }}
+                    </p>
+                    
+                    <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px;">{{ district_seo_content.verified_title }}</h3>
+                    <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                        {{ district_seo_content.verified_desc }}
+                    </p>
+                    
+                    <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px;">{{ district_seo_content.services_title }}</h3>
+                    <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                        {{ district_seo_content.services_desc }}
+                    </p>
+                    
+                    {% if district_seo_content.escort_title %}
+                    <!-- Contenu supplémentaire en français -->
+                    <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px;">{{ district_seo_content.escort_title }}</h3>
+                    <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                        {{ district_seo_content.escort_desc_1 }}
+                    </p>
+                    <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                        {{ district_seo_content.escort_desc_2 }}
+                    </p>
+                    
+                    <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px;">{{ district_seo_content.escort_experienced_title }}</h3>
+                    <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 15px; font-weight: 500;">
+                        {{ district_seo_content.escort_experienced_desc_1 }}
+                    </p>
+                    <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                        {{ district_seo_content.escort_experienced_desc_2 }}
+                    </p>
+                    
+                    <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px;">{{ district_seo_content.escorts_title }}</h3>
+                    <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                        {{ district_seo_content.escorts_desc }}
+                    </p>
+                    
+                    <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px;">{{ district_seo_content.premium_title }}</h3>
+                    <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                        {{ district_seo_content.premium_desc }}
+                    </p>
+                    
+                    <p style="color: #E0E0E0; line-height: 1.8;">
+                        {{ district_seo_content.final_desc }}
+                    </p>
+                    {% endif %}
+                </article>
+            </section>
+            
+            <!-- 🎯 SEO CONTENT SECTION - Pour les autres langues/pays (pas Israël, pas districts) -->
+            {% elif not current_lang == 'he' or not selected_country_obj or selected_country_obj.code|lower != 'il' or selected_city %}
+            <section class="seo-content-section" style="max-width: 1200px; margin: 60px auto; padding: 40px; background: rgba(26, 0, 54, 0.3); border-radius: 15px;">
+                <article>
+                    <h2 style="color: #FE94D3; margin-bottom: 20px; font-size: 2rem;">
+                        {% if category %}{% if category == 'girls' %}{% tm "girls" "components/escorts_grid" "GIRLS" %}{% elif category == 'boys' %}{% tm "boys" "components/escorts_grid" "BOYS" %}{% elif category == 'trans' %}{% tm "trans" "components/escorts_grid" "TRANS" %}{% elif category == 'creators' %}{% tm "creators" "components/escorts_grid" "CREATORS" %}{% else %}{{ category|title }}{% endif %} {% tm "escorts" "components/escorts_grid" "ESCORTS" %} - {% tm "verified_escort_directory" "components/escorts_grid" "Verified Escort Directory" %}{% elif selected_district %}{% tm "escorts_in" "components/escorts_grid" "ESCORTS IN" %} {{ selected_district }}, {% city_name selected_city_obj %} - {% tm "verified_escort_directory" "components/escorts_grid" "Verified Escort Directory" %}{% elif selected_city %}{% tm "escorts_in" "components/escorts_grid" "ESCORTS IN" %} {% city_name selected_city_obj %} - {% tm "verified_escort_directory" "components/escorts_grid" "Verified Escort Directory" %}{% elif selected_country %}{% tm "escorts_in" "components/escorts_grid" "ESCORTS IN" %} {% country_name selected_country_obj %} - {% tm "verified_escort_directory" "components/escorts_grid" "Verified Escort Directory" %}{% else %}{% tm "premium_escort_directory" "components/escorts_grid" "Premium Escort Directory" %} - {% tm "verified_escorts_worldwide" "components/escorts_grid" "Verified Escorts Worldwide" %}{% endif %}
+                    </h2>
+                    
+                    <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                        {% if selected_city %}
+                            {% tm "seo_city_intro" "components/escorts_grid" "Discover verified premium escorts in" %} {% city_name selected_city_obj %}. {% tm "seo_city_desc" "components/escorts_grid" "FuckNRoses is the world's leading premium escort directory, featuring verified escort profiles with HD photos, authentic reviews, and secure booking. Browse our verified escorts directory to find premium escorts in" %} {% city_name selected_city_obj %} {% tm "seo_city_end" "components/escorts_grid" "and connect with professional, verified escorts." %}
+                        {% elif selected_country %}
+                            {% tm "seo_country_intro" "components/escorts_grid" "Browse verified premium escorts in" %} {% country_name selected_country_obj %}. {% tm "seo_country_desc" "components/escorts_grid" "FuckNRoses offers the largest selection of verified escorts in" %} {% country_name selected_country_obj %}. {% tm "seo_country_end" "components/escorts_grid" "Our premium escort directory features verified escort profiles with HD photos, authentic client reviews, and secure booking. Find verified escorts in major cities across" %} {% country_name selected_country_obj %}.
+                        {% else %}
+                            {% tm "seo_worldwide_intro" "components/escorts_grid" "FuckNRoses is the world's leading premium escort directory, connecting clients with verified, high-class escorts worldwide. Our verified escort directory features" %} {{ total_escorts|default:escorts.count }} {% tm "seo_worldwide_mid" "components/escorts_grid" "verified escort profiles from major cities including Tel Aviv, Paris, Moscow, and worldwide destinations. Browse authentic escort profiles with HD photos, verified reviews, and secure booking on our premium escort platform." %}
+                        {% endif %}
+                    </p>
+                    
+                    <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px;">{% tm "seo_verified_title" "components/escorts_grid" "Verified Escort Profiles" %}</h3>
+                    <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                        {% tm "seo_verified_desc" "components/escorts_grid" "All escorts in our directory are verified through our comprehensive verification process. We verify identity, photos, and professional credentials to ensure you're connecting with authentic, professional escorts. Our escort directory features only verified escorts who meet our high standards for quality and professionalism." %}
+                    </p>
+                    
+                    <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px;">{% tm "seo_services_title" "components/escorts_grid" "Premium Escort Services" %}</h3>
+                    <p style="color: #E0E0E0; line-height: 1.8;">
+                        {% tm "seo_services_desc" "components/escorts_grid" "Browse our premium escort directory to find verified escorts offering professional escort services. Each verified escort profile includes detailed information about services, rates, availability, and authentic client reviews. FuckNRoses connects you with verified, high-class escorts from our trusted escort directory." %}
+                    </p>
+                </article>
+            </section>
+            {% endif %}
+            
+            <!-- 🎯 SEO FOOTER CONTENT - Contenu explicite en bas de page -->
+            {% include 'includes/seo_footer_content.html' %}
+        
+        </div>
+        </div>
+
+        
+
+<!-- Scroll to Top Button -->
+<button class="scroll-top-btn" id="scrollTopBtn" style="display: none;">
+    <i class="fas fa-arrow-up"></i>
+</button>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/escorts_grid.js' %}"></script>
+
+<!-- 🌍 Système de traduction JavaScript -->
+{% translation_script "components/escorts_grid" %}
+
+<style>
+/* Scroll to Top Button */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(254, 148, 211, 0.4);
+    transition: all 0.3s ease;
+    z-index: 998;
+}
+
+.scroll-top-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(254, 148, 211, 0.6);
+}
+
+.seo-landing-section {
+    margin: 60px 0 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+/* SEO Content Section for Israel */
+.seo-content-section-israel {
+    margin: 60px 0 40px;
+    padding: 40px;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.08) 0%, rgba(140, 30, 214, 0.08) 100%);
+    border: 2px solid rgba(254, 148, 211, 0.25);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.seo-content-article {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.seo-content-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FE94D3;
+    margin-bottom: 30px;
+    text-align: center;
+    line-height: 1.4;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.seo-content-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.seo-content-paragraphs p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #e0e0e0;
+    text-align: right;
+    direction: rtl;
+    margin: 0;
+}
+
+.seo-content-paragraphs p:first-of-type {
+    font-size: 1.15rem;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .seo-content-section-israel {
+        margin: 40px 0 30px;
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+    
+    .seo-content-title {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+    
+    .seo-content-paragraphs p {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+    
+    .seo-content-paragraphs p:first-of-type {
+        font-size: 1.05rem;
+    }
+}
+
+.seo-landing-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    color: #fff;
+}
+
+.seo-landing-card h2,
+.seo-landing-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.seo-landing-card p {
+    color: #d9d9e3;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.seo-landing-card strong {
+    color: #ff9dd9;
+}
+
+.seo-landing-card.hero {
+    background: linear-gradient(135deg, rgba(142, 45, 226, 0.35), rgba(74, 0, 224, 0.35));
+}
+
+.seo-landing-card.faq {
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.seo-faq-item + .seo-faq-item {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.seo-faq-item h4 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: #ffbdf1;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+    .seo-landing-section {
+        margin: 40px 0 30px;
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .seo-landing-card {
+        padding: 20px;
+    }
+    
+    .seo-landing-card h2,
+    .seo-landing-card h3 {
+        font-size: 1.25rem;
+    }
+}
+</style>
+{% endblock %}
+

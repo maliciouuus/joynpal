@@ -1,0 +1,21 @@
+{
+  "confirm_deletion": "⚠️ Confirm Profile Deletion",
+  "confirm_deletion_title": "⚠️ CONFIRM PROFILE DELETION",
+  "warning": "WARNING!",
+  "about_to_delete": "You are about to DELETE the following profile:",
+  "profile_name": "Profile Name:",
+  "photos_videos": "Photos/Videos:",
+  "files": "file(s)",
+  "reviews": "Reviews:",
+  "review_s": "review(s)",
+  "what_will_happen": "What will happen:",
+  "hidden_immediately": "Your profile will be hidden immediately",
+  "kept_30_days": "Your data will be kept for 30 days",
+  "restore_within_30": "You can restore it by contacting support within 30 days",
+  "permanent_after_30": "After 30 days, all data will be permanently deleted",
+  "understand_action": "I understand that this action will delete my profile and all associated data.",
+  "yes_delete": "Yes, Delete My Profile",
+  "cancel_go_back": "Cancel - Go Back",
+  "data_safe": "Your data is safe. We keep backups for 30 days."
+}
+

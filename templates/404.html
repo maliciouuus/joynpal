@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | FuckNRoses Premium Escort Directory | FuckNRoses Premium Escort Directory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+<style>
+    /* Fond animé similaire au design du site */
+    body {
+        background: linear-gradient(120deg, #0A080B 0%, #1a0036 100%);
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+    }
+    
+    body::before {
+        content: '';
+        position: fixed;
+        z-index: 0;
+        top: 0; left: 0; width: 100vw; height: 100vh;
+        background: radial-gradient(ellipse at 20% 30%, #FE94D3 0%, transparent 60%),
+                    radial-gradient(ellipse at 80% 70%, #8C1ED6 0%, transparent 70%),
+                    linear-gradient(120deg, #0A080B 0%, #1a0036 100%);
+        opacity: 0.7;
+        animation: bgmove 12s ease-in-out infinite alternate;
+        pointer-events: none;
+    }
+    
+    @keyframes bgmove {
+        0% { background-position: 0% 0%, 100% 100%, 0% 0%; }
+        100% { background-position: 20% 40%, 80% 60%, 0% 0%; }
+    }
+
+    /* Container principal */
+    .error-container {
+        position: relative;
+        z-index: 10;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        font-family: 'Sofia Sans Condensed', sans-serif;
+    }
+
+    .error-content {
+        text-align: center;
+        max-width: 800px;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(20px);
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        border-radius: 30px;
+        padding: 60px 40px;
+        box-shadow: 0 25px 50px rgba(254, 148, 211, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .error-content::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 30% 20%, rgba(254, 148, 211, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 70% 80%, rgba(140, 30, 214, 0.1) 0%, transparent 50%);
+        pointer-events: none;
+        animation: float 15s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        33% { transform: translateY(-10px) rotate(1deg); }
+        66% { transform: translateY(5px) rotate(-1deg); }
+    }
+
+    /* Numéro 404 */
+    .error-number {
+        font-size: 120px;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3, #FF1F7A, #8C1ED6);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradient-shift 3s ease-in-out infinite;
+        margin: 0;
+        text-shadow: 0 0 30px rgba(254, 148, 211, 0.5);
+        position: relative;
+        z-index: 2;
+    }
+
+    @keyframes gradient-shift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+
+    /* Titre principal */
+    .error-title {
+        font-size: 42px;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 20px 0;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Sous-titre */
+    .error-subtitle {
+        font-size: 20px;
+        color: #FE94D3;
+        margin: 20px 0 40px;
+        font-weight: 500;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Description */
+    .error-description {
+        font-size: 18px;
+        color: #cccccc;
+        line-height: 1.6;
+        margin: 30px 0 50px;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Boutons d'action */
+    .error-actions {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 40px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #FE94D3, #FF1F7A);
+        color: #ffffff;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(254, 148, 211, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s;
+    }
+
+    .btn-primary:hover::before {
+        left: 100%;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(254, 148, 211, 0.4);
+    }
+
+    .btn-secondary {
+        background: rgba(254, 148, 211, 0.1);
+        color: #FE94D3;
+        padding: 15px 30px;
+        border: 2px solid rgba(254, 148, 211, 0.4);
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+        background: rgba(254, 148, 211, 0.2);
+        border-color: #FE94D3;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(254, 148, 211, 0.3);
+    }
+
+    /* Animation d'apparition */
+    .error-content {
+        animation: slideUp 0.8s ease-out forwards;
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    @keyframes slideUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Icône décorative */
+    .error-icon {
+        font-size: 60px;
+        color: #FE94D3;
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 2;
+        animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+        40% { transform: translateY(-10px); }
+        60% { transform: translateY(-5px); }
+    }
+
+    /* Responsive - Mobile First */
+    @media (max-width: 768px) {
+        .error-container {
+            padding: 10px;
+            min-height: 100vh;
+            align-items: flex-start;
+            padding-top: 20px;
+        }
+        
+        .error-content {
+            padding: 30px 20px;
+            margin: 10px;
+            border-radius: 20px;
+            max-width: 100%;
+            width: calc(100% - 20px);
+        }
+        
+        .error-number {
+            font-size: 72px;
+            margin-bottom: 10px;
+        }
+        
+        .error-title {
+            font-size: 24px;
+            margin: 15px 0;
+            letter-spacing: 2px;
+        }
+        
+        .error-subtitle {
+            font-size: 16px;
+            margin: 15px 0 25px;
+        }
+        
+        .error-description {
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 20px 0 30px;
+        }
+        
+        .error-actions {
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn-primary,
+        .btn-secondary {
+            width: 100%;
+            max-width: 280px;
+            padding: 12px 20px;
+            font-size: 14px;
+            border-radius: 20px;
+        }
+        
+        .error-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        /* Optimisation des animations pour mobile */
+        body::before {
+            animation: bgmove 8s ease-in-out infinite alternate;
+        }
+        
+        .error-content::before {
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        .particle {
+            width: 3px;
+            height: 3px;
+        }
+    }
+    
+    /* Très petits écrans */
+    @media (max-width: 480px) {
+        .error-container {
+            padding: 5px;
+            padding-top: 15px;
+        }
+        
+        .error-content {
+            padding: 25px 15px;
+            margin: 5px;
+            border-radius: 15px;
+        }
+        
+        .error-number {
+            font-size: 64px;
+        }
+        
+        .error-title {
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+        
+        .error-subtitle {
+            font-size: 14px;
+        }
+        
+        .error-description {
+            font-size: 13px;
+        }
+        
+        .btn-primary,
+        .btn-secondary {
+            padding: 10px 16px;
+            font-size: 13px;
+        }
+        
+        .error-icon {
+            font-size: 35px;
+        }
+    }
+    
+    /* Orientation paysage sur mobile */
+    @media (max-width: 768px) and (orientation: landscape) {
+        .error-container {
+            padding-top: 10px;
+        }
+        
+        .error-content {
+            padding: 20px 15px;
+        }
+        
+        .error-number {
+            font-size: 60px;
+        }
+        
+        .error-title {
+            font-size: 20px;
+        }
+        
+        .error-description {
+            margin: 15px 0 20px;
+        }
+        
+        .error-actions {
+            margin-top: 20px;
+        }
+    }
+
+    /* Particules flottantes */
+    .particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: #FE94D3;
+        border-radius: 50%;
+        animation: float-particle 8s ease-in-out infinite;
+    }
+
+    .particle:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+    .particle:nth-child(2) { top: 60%; left: 80%; animation-delay: 2s; }
+    .particle:nth-child(3) { top: 80%; left: 20%; animation-delay: 4s; }
+    .particle:nth-child(4) { top: 30%; left: 70%; animation-delay: 6s; }
+
+    @keyframes float-particle {
+        0%, 100% { transform: translateY(0px); opacity: 0.7; }
+        50% { transform: translateY(-20px); opacity: 1; }
+    }
+</style>
+
+
+</head>
+<body>
+<div class="error-container">
+    <!-- Particules flottantes -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="error-content">
+        <div class="error-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        
+        <h1 class="error-number">404 - Page Not Found</h1>
+        
+        <h2 class="error-title">Page Not Found</h2>
+        
+        <p class="error-subtitle">Oops! The page you're looking for doesn't exist.</p>
+        
+        <p class="error-description">
+            The page you were trying to access may have been moved, deleted, or the URL might be incorrect. 
+            Don't worry, you can find what you're looking for using the links below.
+        </p>
+        
+        <div class="error-actions">
+            <a href="/" class="btn-primary">
+                <i class="fas fa-home"></i> Go Home
+            </a>
+            <a href="/agencies/" class="btn-secondary">
+                <i class="fas fa-search"></i> Browse Agencies
+            </a>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    // Animation supplémentaire au chargement
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animation des particules
+        const particles = document.querySelectorAll('.particle');
+        particles.forEach((particle, index) => {
+            particle.style.animationDelay = (index * 2) + 's';
+        });
+        
+        // Effet de hover/touch sur les boutons
+        const buttons = document.querySelectorAll('.btn-primary, .btn-secondary');
+        buttons.forEach(button => {
+            // Effet pour desktop (mouse)
+            button.addEventListener('mouseenter', function() {
+                if (window.innerWidth > 768) {
+                this.style.transform = 'translateY(-3px) scale(1.05)';
+                }
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                if (window.innerWidth > 768) {
+                    this.style.transform = 'translateY(0) scale(1)';
+                }
+            });
+            
+            // Effet pour mobile (touch)
+            button.addEventListener('touchstart', function() {
+                this.style.transform = 'translateY(-2px) scale(1.02)';
+                this.style.transition = 'transform 0.1s ease';
+            });
+            
+            button.addEventListener('touchend', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+                this.style.transition = 'transform 0.2s ease';
+            });
+        });
+        
+        // Optimisation pour mobile
+        if (window.innerWidth <= 768) {
+            // Réduire les animations sur mobile pour économiser la batterie
+            const animatedElements = document.querySelectorAll('.error-content, .particle');
+            animatedElements.forEach(element => {
+                element.style.animationDuration = '1.5s';
+            });
+        }
+        
+        // Gestion de l'orientation
+        window.addEventListener('orientationchange', function() {
+            setTimeout(function() {
+                // Recalculer les dimensions après changement d'orientation
+                const container = document.querySelector('.error-container');
+                if (container) {
+                    container.style.minHeight = window.innerHeight + 'px';
+                }
+            }, 100);
+        });
+    });
+</script>
+ </body></html>

@@ -1,0 +1,10 @@
+{
+  "subject": "⚠️ Modifications rejetées",
+  "greeting": "Bonjour {{name}},",
+  "body": "Malheureusement, nous n'avons pas pu approuver les modifications suivantes : {{reason}}",
+  "action_required": "Veuillez consulter la raison ci-dessous et apporter les corrections nécessaires :",
+  "help_text": "Si vous avez besoin d'aide, veuillez contacter notre équipe de support.",
+  "cta": "Modifier mon profil",
+  "footer": "L'équipe FuckNRoses"
+}
+

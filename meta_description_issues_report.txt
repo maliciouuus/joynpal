@@ -1,0 +1,5 @@
+======================================================================
+RAPPORT DES PROBLÈMES DE META DESCRIPTIONS
+======================================================================
+
+META DESCRIPTIONS TROP LONGUES (> 155 caractères):

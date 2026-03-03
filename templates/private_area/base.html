@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block body_class %}private-area{% endblock %}
+
+{% block header %}
+<header class="private-header">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'main:dashboard' %}">
+                <img src="{% static 'images/logo.png' %}" alt="Logo" height="30" width="150" height="40">
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#privateNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="privateNavbar">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" 
+                           href="{% url 'main:dashboard' %}">
+                            <i class="fas fa-home"></i> {% trans "Tableau de bord" %}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'manage_profiles' %}active{% endif %}" 
+                           href="{% url 'main:manage_profiles' %}">
+                            <i class="fas fa-user-edit"></i> {% trans "Gérer les profils" %}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'messages' %}active{% endif %}" 
+                           href="{% url 'main:messages' %}">
+                            <i class="fas fa-envelope"></i> {% trans "Messages" %}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'settings' %}active{% endif %}" 
+                           href="{% url 'main:settings' %}">
+                            <i class="fas fa-cog"></i> {% trans "Paramètres" %}
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" 
+                           data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> {{ user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="{% url 'main:profile' %}">
+                                    <i class="fas fa-id-card"></i> {% trans "Mon profil" %}
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'main:security' %}">
+                                    <i class="fas fa-shield-alt"></i> {% trans "Sécurité" %}
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'account_logout' %}">
+                                    <i class="fas fa-sign-out-alt"></i> {% trans "Déconnexion" %}
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+{% endblock %}
+
+{% block content %}{% endblock %}
+
+{% block footer %}
+<footer class="private-footer py-3 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <p class="mb-0">
+                    &copy; {% now "Y" %} FuckNRoses - {% trans "Tous droits réservés" %}
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/header-fnr.css' %}">
+<style>
+.private-header {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.private-footer {
+    margin-top: auto;
+    box-shadow: 0 -2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255,255,255,.8);
+    padding: 1rem;
+    transition: color 0.3s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+}
+
+.navbar-dark .navbar-nav .nav-link i {
+    margin-right: 0.5rem;
+}
+
+.dropdown-item i {
+    width: 1.5rem;
+    text-align: center;
+    margin-right: 0.5rem;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-nav .nav-link {
+        padding: 0.5rem 1rem;
+    }
+    
+    .dropdown-menu {
+        border: none;
+        padding: 0;
+        margin: 0;
+        background: transparent;
+    }
+    
+    .dropdown-item {
+        color: rgba(255,255,255,.8) !important;
+        padding: 0.5rem 1rem;
+    }
+    
+    .dropdown-item:hover {
+        background: rgba(255,255,255,0.1);
+        color: #fff !important;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Active dropdown on hover for desktop
+    if (window.innerWidth > 991.98) {
+        document.querySelectorAll('.dropdown').forEach(function(dropdown) {
+            dropdown.addEventListener('mouseenter', function() {
+                this.querySelector('.dropdown-toggle').click();
+            });
+            
+            dropdown.addEventListener('mouseleave', function() {
+                this.querySelector('.dropdown-toggle').click();
+            });
+        });
+    }
+});
+</script>
+{% endblock %}

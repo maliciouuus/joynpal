@@ -1,0 +1,237 @@
+/* VIP Cards Styling */
+.vip-section-title {
+    font-size: 2.1rem;
+    font-family: 'Sofia Sans Condensed', Arial, sans-serif;
+    font-weight: 900;
+    background: linear-gradient(90deg, #FE94D3 0%, #8C1ED6 60%, #FF00FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    margin-top: 38px;
+    text-shadow: 0 2px 24px #FE94D3aa, 0 0 2px #fff;
+    animation: fadeInUp 1s 1.1s both;
+}
+
+.vip-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 38px;
+    justify-content: flex-start;
+    animation: fadeInUp 1s 1.2s both;
+}
+
+.vip-card {
+    background: rgba(30, 10, 40, 0.55);
+    border-radius: 28px;
+    min-width: 250px;
+    max-width: 250px;
+    flex: 1 1 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    backdrop-filter: blur(8px);
+    z-index: 1;
+    animation: fadeInUp 1s 1.3s both;
+    /* Style de base pour les cartes non-VIP */
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 32px rgba(0, 0, 0, 0.2);
+}
+
+.vip-card:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transform: translateY(-4px);
+}
+
+.vip-card .vip-card-city {
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.vip-card .vip-card-name {
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.vip-card .vip-badge {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.2));
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.vip-card .vip-badge svg {
+    width: 16px;
+    height: 16px;
+}
+
+.vip-card-content {
+    padding: 1rem;
+    width: 100%;
+}
+
+.vip-card-badges {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 2;
+}
+
+/* Gold theme */
+.vip-card.theme-gold {
+    border-color: #FFD700;
+    box-shadow: 0 4px 32px #FFD70044, 0 0 0 2px #FFD700;
+}
+.vip-card.theme-gold:hover {
+    box-shadow: 0 0 32px #FFA500cc, 0 0 0 3px #FFD700;
+    transform: translateY(-8px) scale(1.02);
+}
+.vip-card.theme-gold .vip-card-city {
+    color: #FFD700;
+}
+.vip-card.theme-gold .vip-badge {
+    background: linear-gradient(90deg, #FFD700 0%, #FFA500 100%);
+}
+
+/* Purple theme */
+.vip-card.theme-purple {
+    border-color: #9B6DFF;
+    box-shadow: 0 4px 32px #9B6DFF44, 0 0 0 2px #9B6DFF;
+}
+.vip-card.theme-purple:hover {
+    box-shadow: 0 0 32px #8A2BE2cc, 0 0 0 3px #9B6DFF;
+    transform: translateY(-8px) scale(1.02);
+}
+.vip-card.theme-purple .vip-card-city {
+    color: #9B6DFF;
+}
+.vip-card.theme-purple .vip-badge {
+    background: linear-gradient(90deg, #9B6DFF 0%, #8A2BE2 100%);
+}
+
+/* Blue theme */
+.vip-card.theme-blue {
+    border-color: #00BFFF;
+    box-shadow: 0 4px 32px #00BFFF44, 0 0 0 2px #00BFFF;
+}
+.vip-card.theme-blue:hover {
+    box-shadow: 0 0 32px #0066FFcc, 0 0 0 3px #00BFFF;
+    transform: translateY(-8px) scale(1.02);
+}
+.vip-card.theme-blue .vip-card-city {
+    color: #00BFFF;
+}
+.vip-card.theme-blue .vip-badge {
+    background: linear-gradient(90deg, #00BFFF 0%, #0066FF 100%);
+}
+
+/* Emerald theme */
+.vip-card.theme-emerald {
+    border-color: #50C878;
+    box-shadow: 0 4px 32px #50C87844, 0 0 0 2px #50C878;
+}
+.vip-card.theme-emerald:hover {
+    box-shadow: 0 0 32px #00FF7Fcc, 0 0 0 3px #50C878;
+    transform: translateY(-8px) scale(1.02);
+}
+.vip-card.theme-emerald .vip-card-city {
+    color: #50C878;
+}
+.vip-card.theme-emerald .vip-badge {
+    background: linear-gradient(90deg, #50C878 0%, #00FF7F 100%);
+}
+
+/* Ruby theme */
+.vip-card.theme-ruby {
+    border-color: #E0115F;
+    box-shadow: 0 4px 32px #E0115F44, 0 0 0 2px #E0115F;
+}
+.vip-card.theme-ruby:hover {
+    box-shadow: 0 0 32px #FF0000cc, 0 0 0 3px #E0115F;
+    transform: translateY(-8px) scale(1.02);
+}
+.vip-card.theme-ruby .vip-card-city {
+    color: #E0115F;
+}
+.vip-card.theme-ruby .vip-badge {
+    background: linear-gradient(90deg, #E0115F 0%, #FF0000 100%);
+}
+
+/* Pink theme */
+.vip-card.theme-pink {
+    border-color: #FE94D3;
+    box-shadow: 0 4px 32px #FE94D344, 0 0 0 2px #FE94D3;
+}
+.vip-card.theme-pink:hover {
+    box-shadow: 0 0 32px #FF00FFcc, 0 0 0 3px #FE94D3;
+    transform: translateY(-8px) scale(1.02);
+}
+.vip-card.theme-pink .vip-card-city {
+    color: #FE94D3;
+}
+.vip-card.theme-pink .vip-badge {
+    background: linear-gradient(90deg, #FE94D3 0%, #FF00FF 100%);
+}
+
+/* Image styles */
+.vip-card-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 28px 28px 0 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1100px) {
+    .vip-cards {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+    .vip-card {
+        min-width: 250px;
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 700px) {
+    .vip-section-title {
+        font-size: 1.2rem;
+    }
+    .vip-card-img {
+        width: 250px;
+        height: 400px;
+    }
+    .vip-card-content {
+        padding: 10px 8px 8px 8px;
+    }
+} 

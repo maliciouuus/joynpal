@@ -1,0 +1,80 @@
+Poland
+------
+Bełchatów
+Biała Podlaska
+Bielsko-Biała
+Bytom
+Będzin
+Chełm
+Chorzów
+Częstochowa
+Dąbrowa Górnicza
+Elbląg
+Ełk
+Gdynia
+Gliwice
+Gniezno
+Gorzów Wielkopolski
+Grudziądz
+Głogów
+Inowrocław
+Jastrzębie-Zdrój
+Jaworzno
+Jelenia Góra
+Kalisz
+Katowice
+Kielce
+Konin
+Koszalin
+Kraków
+Kędzierzyn-Koźle
+Legionowo
+Legnica
+Leszno
+Lubin
+Lublin
+Mielec
+Mysłowice
+Nowy Sącz
+Olsztyn
+Ostrowiec Świętokrzyski
+Ostrołęka
+Ostrów Wielkopolski
+Pabianice
+Piekary Śląskie
+Piotrków Trybunalski
+Piła
+Poznań
+Pruszków
+Przemyśl
+Płock
+Racibórz
+Radom
+Ruda Śląska
+Rybnik
+Rzeszów
+Siedlce
+Siemianowice Śląskie
+Sosnowiec
+Stalowa Wola
+Stargard
+Suwałki
+Słupsk
+Tarnowskie Góry
+Tarnów
+Tczew
+Tomaszów Mazowiecki
+Toruń
+Tychy
+Warsaw
+Wałbrzych
+Wrocław
+Włocławek
+Zabrze
+Zamość
+Zgierz
+Zielona Góra
+Łomża
+Łódź
+Świdnica
+Żory

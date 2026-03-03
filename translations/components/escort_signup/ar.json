@@ -1,0 +1,19 @@
+{
+    "register_as_escort": "التسجيل كمرافقة مستقلة",
+    "join_escort_community": "انضم إلى مجتمع المرافقات وابدأ رحلتك",
+    "username": "اسم المستخدم",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "confirm_password": "تأكيد كلمة المرور",
+    "create_escort_account": "إنشاء حساب مرافقة",
+    "already_have_account": "هل لديك حساب بالفعل؟",
+    "sign_in": "تسجيل الدخول",
+    "registration_successful": "تم التسجيل بنجاح!",
+    "welcome_escort": "مرحباً بك في FuckNRoses!",
+    "check_email_verification": "يرجى التحقق من بريدك الإلكتروني للحصول على رابط التحقق.",
+    "click_link_activate": "انقر على الرابط لتفعيل حسابك.",
+    "email_not_received": "لم تستلم البريد الإلكتروني؟",
+    "check_spam_folder": "تحقق من مجلد الرسائل غير المرغوب فيها أو",
+    "reset_password": "إعادة تعيين كلمة المرور",
+    "to_resend_verification": "لإعادة إرسال التحقق."
+}

@@ -1,0 +1,19 @@
+{
+  "reset_your_password": "איפוס סיסמה",
+  "enter_email_verification_code": "הזן את כתובת האימייל שלך כדי לקבל קוד אימות",
+  "email_address": "כתובת אימייל",
+  "enter_email_placeholder": "הזן את כתובת האימייל שלך",
+  "verification_code_help": "נשלח קוד אימות בן 6 ספרות לאימייל שלך",
+  "send_verification_code": "שלח קוד אימות",
+  "back_to_login": "חזור להתחברות",
+  "create_account": "צור חשבון",
+  "back_to_home": "חזור לעמוד הבית",
+  "reset_password": "איפוס סיסמה",
+  "enter_email_to_reset": "הזן את האימייל שלך לאיפוס הסיסמה",
+  "enter_registered_email": "הזן את האימייל הרשום שלך",
+  "send_reset_link": "שלח קישור איפוס",
+  "what_happens_next": "מה קורה הלאה?",
+  "email_with_reset_link": "נשלח לך אימייל עם קישור איפוס סיסמה",
+  "click_link_to_set_password": "לחץ על הקישור באימייל כדי להגדיר סיסמה חדשה",
+  "use_new_password_to_login": "השתמש בסיסמה החדשה שלך להתחברות"
+}

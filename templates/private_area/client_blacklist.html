@@ -1,0 +1,861 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load modular_json_translation %}
+{% load static %}
+
+{% block title %}{% tm "title" "components/client_blacklist" %}{% endblock %}
+
+{% block extra_head %}
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* 🛡️ BLACKLIST STARTUP UNICORN DESIGN */
+    .blacklist-unicorn {
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    /* 🎯 Hero Section */
+    .security-hero {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+
+    .security-hero h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 3rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FF4444 0%, #FE94D3 25%, #8C1ED6 50%, #4eaaff 75%, #FF4444 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        position: relative;
+    }
+
+    .security-hero h1::before {
+        content: '🛡️';
+        position: absolute;
+        left: -4rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2.5rem;
+        animation: shield-pulse 2s ease-in-out infinite;
+    }
+
+    .security-hero h1::after {
+        content: '⚠️';
+        position: absolute;
+        right: -4rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2.5rem;
+        animation: warning-blink 1.5s ease-in-out infinite;
+    }
+
+    @keyframes shield-pulse {
+        0%, 100% { transform: translateY(-50%) scale(1); }
+        50% { transform: translateY(-50%) scale(1.2); }
+    }
+
+    @keyframes warning-blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+    }
+
+    .security-hero p {
+        color: rgba(254, 148, 211, 0.8);
+        font-size: 1.2rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    /* 📊 Stats Display */
+    .security-stats {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .stat-card {
+        background: linear-gradient(160deg, 
+            rgba(255, 68, 68, 0.15) 0%,
+            rgba(254, 148, 211, 0.15) 35%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(255, 68, 68, 0.15), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FF4444, #FE94D3, #8C1ED6);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        min-width: 200px;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-8px) scale(1.05);
+    }
+
+    .stat-number {
+        display: block;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #FF4444;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+    }
+
+    /* 🎯 Action Cards Grid */
+    .action-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    /* 💎 Security Cards */
+    .security-card {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.12) 0%,
+            rgba(140, 30, 214, 0.20) 35%,
+            rgba(78, 170, 255, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(254, 148, 211, 0.12), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FE94D3, #8C1ED6, #4eaaff);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 24px;
+        padding: 2.5rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            0 20px 40px rgba(254, 148, 211, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .security-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 
+            0 30px 60px rgba(254, 148, 211, 0.25),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .security-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(254, 148, 211, 0.8), transparent);
+        animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+
+    .security-card h2 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    /* 🎨 Form Elements */
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        color: rgba(254, 148, 211, 0.9);
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    .security-input, .security-textarea, .security-select {
+        width: 100%;
+        padding: 1rem 1.5rem;
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 600;
+        font-family: 'Sofia Sans Condensed', sans-serif;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+        resize: vertical;
+    }
+
+    .security-input:focus, .security-textarea:focus, .security-select:focus {
+        outline: none;
+        border-color: #FE94D3;
+        background: rgba(254, 148, 211, 0.15);
+        box-shadow: 0 0 0 4px rgba(254, 148, 211, 0.2);
+        transform: scale(1.02);
+    }
+
+    .security-input::placeholder, .security-textarea::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* 🚀 Buttons Premium */
+    .security-btn {
+        padding: 1.25rem 2rem;
+        border: none;
+        border-radius: 20px;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+    }
+
+    .btn-add {
+        background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 25%, #8C1ED6 75%, #4eaaff 100%);
+        color: #0A080B;
+        box-shadow: 0 10px 30px rgba(254, 148, 211, 0.4);
+    }
+
+    .btn-add:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(254, 148, 211, 0.6);
+        background: linear-gradient(135deg, #4eaaff 0%, #8C1ED6 25%, #FF69B4 75%, #FE94D3 100%);
+    }
+
+    .btn-search {
+        background: linear-gradient(135deg, #32CD32 0%, #00FF7F 50%, #20B2AA 100%);
+        color: #0A080B;
+        box-shadow: 0 10px 30px rgba(50, 205, 50, 0.4);
+    }
+
+    .btn-search:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(50, 205, 50, 0.6);
+        background: linear-gradient(135deg, #20B2AA 0%, #00FF7F 50%, #32CD32 100%);
+    }
+
+    /* 📊 Results & Items */
+    .result-box {
+        margin-top: 2rem;
+        border-radius: 20px;
+        padding: 2rem;
+        backdrop-filter: blur(15px);
+        display: none;
+        animation: fadeInUp 0.5s ease;
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-found {
+        background: rgba(255, 68, 68, 0.15);
+        border: 2px solid rgba(255, 68, 68, 0.4);
+        color: #FF6B6B;
+    }
+
+    .result-not-found {
+        background: rgba(50, 205, 50, 0.15);
+        border: 2px solid rgba(50, 205, 50, 0.4);
+        color: #32CD32;
+    }
+
+    .result-item {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .result-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .result-escort {
+        font-weight: 700;
+        color: #FE94D3;
+        margin-top: 0.5rem;
+    }
+
+    .result-date {
+        font-size: 0.9em;
+        opacity: 0.8;
+        margin-top: 0.5rem;
+    }
+
+    .client-list {
+        margin-top: 3rem;
+    }
+
+    .client-list h2 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 2rem;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .client-item {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+    }
+
+    .client-item:hover {
+        transform: translateX(8px);
+        border-color: rgba(254, 148, 211, 0.4);
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .client-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .client-phone {
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 700;
+        color: #FF4444;
+        font-size: 1.1rem;
+    }
+
+    .client-date {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+    }
+
+    .client-message {
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 0.75rem;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        border-left: 4px solid #FE94D3;
+    }
+
+    .client-escort {
+        color: rgba(254, 148, 211, 0.8);
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    /* 🛡️ Alert Box */
+    .alert-box {
+        background: rgba(255, 193, 7, 0.15);
+        border: 2px solid rgba(255, 193, 7, 0.4);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        color: #FFD700;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        backdrop-filter: blur(10px);
+    }
+
+    .alert-box i {
+        font-size: 1.5rem;
+    }
+
+    /* 📱 RESPONSIVE MOBILE DESIGN */
+    @media (max-width: 768px) {
+        /* Forcer l'affichage correct sur mobile */
+        .main-content {
+            padding: 1rem !important;
+            margin: 0 !important;
+            width: 100% !important;
+            max-width: 100vw !important;
+            overflow-x: hidden !important;
+        }
+        
+        .blacklist-unicorn {
+            padding: 0 !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            width: 100% !important;
+            position: relative !important;
+            z-index: 1 !important;
+        }
+        
+        /* Corrections pour quand le menu mobile est ouvert */
+        body.fnr-menu-open .main-content,
+        body.fnr-menu-open .blacklist-unicorn {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+        
+        .security-hero {
+            margin-bottom: 2rem;
+            padding-top: 1rem;
+            width: 100% !important;
+        }
+        
+        .security-hero h1 {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+        
+        .security-hero h1::before,
+        .security-hero h1::after {
+            display: none;
+        }
+        
+        .action-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1.5rem;
+            padding: 0;
+            max-width: 100%;
+        }
+        
+        .security-card {
+            padding: 1.5rem;
+            border-radius: 20px;
+            max-width: 100%;
+            margin: 0;
+        }
+        
+        .security-stats {
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            min-width: 200px;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        /* Force l'affichage du contenu principal */
+        .dashboard-container,
+        .main-content {
+            display: block !important;
+            position: relative !important;
+        }
+        
+        /* Assurer que tout reste dans l'écran */
+        * {
+            box-sizing: border-box;
+        }
+        
+        .security-card,
+        .action-grid,
+        .blacklist-table {
+            max-width: 100%;
+            word-wrap: break-word;
+        }
+        
+        /* Pas de transformation sur mobile */
+        .security-card:hover {
+            transform: none !important;
+        }
+        
+        /* Formulaires responsive */
+        .form-group,
+        .input-group {
+            width: 100%;
+        }
+        
+        input, select, textarea {
+            width: 100% !important;
+            max-width: 100%;
+        }
+        
+        /* Boutons responsive */
+        .btn-security,
+        .blacklist-btn {
+            width: 100%;
+            margin: 0.5rem 0;
+        }
+        
+        /* Tables responsive */
+        .blacklist-table {
+            overflow-x: auto;
+            display: block;
+            white-space: nowrap;
+        }
+        
+        .blacklist-table table {
+            min-width: 100%;
+        }
+    }
+    
+    /* 📱 TRÈS PETITS ÉCRANS */
+    @media (max-width: 480px) {
+        .security-hero h1 {
+            font-size: 1.8rem;
+        }
+        
+        .security-card {
+            padding: 1.2rem;
+        }
+        
+        .action-grid {
+            gap: 1rem;
+        }
+        
+        .stat-card {
+            min-width: 150px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="blacklist-unicorn" id="blacklist-container">
+    <!-- 🛡️ Hero Section -->
+    <div class="security-hero">
+        <h1>{% tm "hero_title" "components/client_blacklist" %}</h1>
+        <p>{% tm "hero_subtitle" "components/client_blacklist" %}</p>
+    </div>
+
+    <!-- 🎯 Main Action Grid -->
+    <div class="action-grid">
+        <!-- 🚨 Add Threat Card -->
+        <div class="security-card">
+            <form id="addForm" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add">
+                
+                <div class="form-group">
+                    <label for="phone" style="font-size: 1.4rem; margin-bottom: 1.5rem; font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff;">
+                        {% tm "phone_label" "components/client_blacklist" %}
+                    </label>
+                    <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                        <div style="font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #4eaaff; font-size: 1.4rem; margin-bottom: 1rem;">
+                            {% tm "examples_title" "components/client_blacklist" %}
+                        </div>
+                        <div>{% tm "france_example" "components/client_blacklist" %}</div>
+                        <div>{% tm "uk_example" "components/client_blacklist" %}</div>
+                        <div>{% tm "germany_example" "components/client_blacklist" %}</div>
+                    </div>
+                    {{ form.phone_number }}
+                </div>
+                
+                <div class="form-group">
+                    <label for="message" style="font-size: 1.2rem; margin-bottom: 1rem;">
+                        {% tm "message_label" "components/client_blacklist" %}
+                    </label>
+                    <div style="position: relative;">
+                        {{ form.message }}
+                        <div style="position: absolute; bottom: -1.5rem; right: 0; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+                            <span id="charCount">0</span>/200 {% tm "char_count" "components/client_blacklist" %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    {{ form.hcaptcha }}
+                </div>
+                
+                <button type="submit" class="security-btn btn-add">
+                    <i class="fas fa-shield-alt"></i>
+                    {% tm "add_button" "components/client_blacklist" %}
+                </button>
+            </form>
+        </div>
+
+        <!-- 🔍 Threat Scanner Card -->
+        <div class="security-card">
+            <form id="searchForm" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="search">
+                
+                <div class="form-group">
+                    <label for="search_phone" style="font-size: 1.2rem; margin-bottom: 1rem;">
+                        {% tm "search_label" "components/client_blacklist" %}
+                    </label>
+                    <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                        <div style="color: rgba(255, 255, 255, 0.8); font-size: 1.1rem; margin-bottom: 1rem; font-family: 'Sofia Sans Condensed', sans-serif;">
+                            {% tm "search_placeholder" "components/client_blacklist" %}
+                        </div>
+                        <div style="font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #4eaaff; font-size: 1.4rem; margin-bottom: 1rem;">
+                            {% tm "search_examples_title" "components/client_blacklist" %}
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <div><strong>{% tm "search_example1" "components/client_blacklist" %}</strong></div>
+                            <div><strong>{% tm "search_example2" "components/client_blacklist" %}</strong></div>
+                        </div>
+                        <div style="color: #FE94D3; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem;">
+                            <span style="font-size: 1.5rem;"></span>
+                            <span>{% tm "search_tip" "components/client_blacklist" %}</span>
+                        </div>
+                    </div>
+                    <input type="text" id="search_phone" name="phone_number" 
+                           placeholder="{% tm "search_example1" "components/client_blacklist" %}" required class="security-input">
+                </div>
+                
+                <button type="submit" class="security-btn btn-search">
+                    <i class="fas fa-search"></i>
+                    {% tm "search_button" "components/client_blacklist" %}
+                </button>
+            </form>
+            
+            <div id="searchResult" class="result-box"></div>
+        </div>
+    </div>
+
+    <!-- 📊 Community Threat Database -->
+    <div class="client-list">
+        {% if blacklisted_clients %}
+            {% for client in blacklisted_clients %}
+                <div class="client-item">
+                    <div class="client-header">
+                        <div class="client-phone">
+                            📱 {{ client.phone_number }}
+                        </div>
+                        <div class="client-date">
+                            📅 {{ client.created_at|date:"M d, Y H:i" }}
+                        </div>
+                    </div>
+                    <div class="client-message">
+                        💬 {{ client.message }}
+                    </div>
+                    <div class="client-reporter" style="margin-top: 0.5rem; color: #FE94D3; font-size: 0.9rem;">
+                        {% tm "added_by" "components/client_blacklist" %} {{ client.added_by.username }}
+                    </div>
+                </div>
+            {% endfor %}
+
+            <!-- Pagination -->
+            {% if page_obj.has_other_pages %}
+            <div class="pagination-container" style="margin-top: 2rem; text-align: center;">
+                <div style="display: inline-flex; gap: 0.5rem; align-items: center;">
+                    {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}" class="pagination-btn" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #FE94D3, #8C1ED6); border-radius: 8px; color: white; text-decoration: none; font-weight: 600;">{% tm "previous" "components/client_blacklist" %}</a>
+                    {% endif %}
+                    
+                    <span style="color: rgba(255, 255, 255, 0.8); font-weight: 600;">
+                        {% tm "page_info" "components/client_blacklist" %}
+                    </span>
+                    
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}" class="pagination-btn" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #FE94D3, #8C1ED6); border-radius: 8px; color: white; text-decoration: none; font-weight: 600;">{% tm "next" "components/client_blacklist" %}</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+        {% else %}
+            <div class="client-item" style="text-align: center; padding: 3rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🛡️</div>
+                <div style="color: rgba(255, 255, 255, 0.6); font-size: 1.2rem; margin-bottom: 0.5rem;">
+                    {% tm "no_threats" "components/client_blacklist" %}
+                </div>
+                <div style="color: rgba(255, 255, 255, 0.4); font-size: 1rem;">
+                    {% tm "help_community" "components/client_blacklist" %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+document.getElementById('addForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    
+    fetch('/private-area/client-blacklist/', {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('✅ ' + data.message);
+            this.reset();
+            hcaptcha.reset(); // Reset hCaptcha after successful submission
+            location.reload(); // Refresh to show updated list
+        } else {
+            alert('❌ ' + data.message);
+            hcaptcha.reset(); // Reset hCaptcha on error
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('❌ ' + t('error_add', 'components/client_blacklist'));
+        hcaptcha.reset(); // Reset hCaptcha on error
+    });
+});
+
+document.getElementById('searchForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const resultsDiv = document.getElementById('searchResult');
+    
+    fetch('/private-area/client-blacklist/', {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            if (data.results && data.results.length > 0) {
+                // Numéro trouvé dans la blacklist
+                let html = '<div class="result-found">';
+                html += '<strong><i class="fas fa-exclamation-triangle"></i> ' + t('threat_detected', 'components/client_blacklist') + '</strong>';
+                html += '<div style="margin-top: 15px;">';
+                
+                data.results.forEach(result => {
+                    html += '<div class="result-item">';
+                    html += '<div><strong>' + t('phone_label_result', 'components/client_blacklist') + '</strong> ' + result.phone + '</div>';
+                    html += '<div><strong>' + t('report_label', 'components/client_blacklist') + '</strong> ' + result.message + '</div>';
+                    html += '<div class="result-date">' + t('date_label', 'components/client_blacklist') + ' ' + result.date + '</div>';
+                    html += '<div style="color: #FE94D3; margin-top: 0.5rem; font-size: 0.9rem;">' + t('added_by', 'components/client_blacklist') + ' ' + result.added_by + '</div>';
+                    html += '</div>';
+                });
+                
+                html += '</div></div>';
+                resultsDiv.innerHTML = html;
+            } else {
+                // Numéro non trouvé
+                resultsDiv.innerHTML = '<div class="result-not-found"><strong><i class="fas fa-check-circle"></i> ' + t('all_clear', 'components/client_blacklist') + '</strong></div>';
+            }
+            resultsDiv.style.display = 'block';
+        } else {
+            alert('❌ ' + (data.message || t('error_search', 'components/client_blacklist')));
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('❌ ' + t('error_search', 'components/client_blacklist'));
+    });
+});
+
+// Gestion de l'affichage mobile avec menu ouvert
+document.addEventListener('DOMContentLoaded', function() {
+    // Observer les changements de classe sur body
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.attributeName === 'class') {
+                const body = document.body;
+                const blacklistContainer = document.getElementById('blacklist-container');
+                
+                if (body.classList.contains('fnr-menu-open')) {
+                    // Menu ouvert - ajuster l'affichage
+                    if (blacklistContainer) {
+                        blacklistContainer.style.transform = 'translateX(0)';
+                        blacklistContainer.style.width = '100%';
+                    }
+                } else {
+                    // Menu fermé - réinitialiser
+                    if (blacklistContainer) {
+                        blacklistContainer.style.transform = '';
+                        blacklistContainer.style.width = '';
+                    }
+                }
+            }
+        });
+    });
+    
+    // Observer les changements sur body
+    observer.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class']
+    });
+    
+    // Forcer la fermeture du menu quand on interagit avec la blacklist
+    const blacklistContainer = document.getElementById('blacklist-container');
+    if (blacklistContainer) {
+        blacklistContainer.addEventListener('click', function() {
+            // Fermer le menu mobile si ouvert
+            document.body.classList.remove('fnr-menu-open');
+        });
+    }
+
+    // Compteur de caractères pour le message
+    const messageField = document.querySelector('textarea[name="message"]');
+    const charCount = document.getElementById('charCount');
+    const maxLength = 200;
+
+    if (messageField && charCount) {
+        // Ajouter l'attribut maxlength
+        messageField.setAttribute('maxlength', maxLength);
+
+        // Mettre à jour le compteur initial
+        charCount.textContent = messageField.value.length;
+
+        // Mettre à jour le compteur quand l'utilisateur tape
+        messageField.addEventListener('input', function() {
+            const length = this.value.length;
+            charCount.textContent = length;
+            
+            // Changer la couleur si proche de la limite
+            if (length >= maxLength) {
+                charCount.style.color = '#FF4444';
+            } else if (length >= maxLength * 0.8) {
+                charCount.style.color = '#FFA500';
+            } else {
+                charCount.style.color = 'rgba(255, 255, 255, 0.6)';
+            }
+        });
+    }
+});
+</script>
+{% endblock %} {% translation_script "components/client_blacklist" %}

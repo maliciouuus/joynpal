@@ -1,0 +1,200 @@
+{% extends 'unicorn/wizard/base.html' %}
+{% load modular_json_translation %}
+
+{% block step_content %}
+
+{% if profile.verified_id %}
+<!-- Already Verified Badge -->
+<div class="verified-success-box">
+    <div class="verified-icon">
+        <i class="fas fa-check-circle"></i>
+    </div>
+    <h2 style="color: #4ade80; margin: 20px 0 15px 0; font-size: 1.8rem;">
+        ✅ {% tm "account_verified" "components/unicorn" "Your Account is Verified!" %}
+    </h2>
+    <p style="color: rgba(255, 255, 255, 0.9); font-size: 1.1rem; margin-bottom: 15px;">
+        🎉 {% tm "verified_success_msg" "components/unicorn" "Congratulations! Your profile has been verified by our admin team." %}
+    </p>
+    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem;">
+        💎 {% tm "verified_benefits" "components/unicorn" "You now have the VERIFIED badge on your profile, which increases trust and visibility." %}
+    </p>
+    
+    {% if existing_verification %}
+    <div class="verified-photo-preview">
+        <h4 style="color: #ff1493; margin: 25px 0 15px 0;">📸 {% tm "your_verification_photo" "components/unicorn" "Your Verification Photo" %}</h4>
+        <img src="{{ existing_verification.supabase_url }}" alt="Verification" style="max-width: 300px; border-radius: 15px; border: 3px solid rgba(74, 222, 128, 0.3);" width="400" height="300">
+        <div style="margin-top: 10px; color: rgba(255, 255, 255, 0.6);">
+            <small>📅 {% tm "verified_on" "components/unicorn" "Verified on" %}: {{ existing_verification.updated_at|date:"d/m/Y" }}</small>
+        </div>
+    </div>
+    {% endif %}
+    
+    <div class="verified-lock-message">
+        <i class="fas fa-lock"></i>
+        <span>{% tm "verification_locked" "components/unicorn" "Verification is complete. No further action needed." %}</span>
+    </div>
+</div>
+
+{% else %}
+<!-- Not Yet Verified - Show Upload Form -->
+<div class="info-box">
+    <p>✅ {% tm "verification_desc" "components/unicorn" "Verify your profile with ID card" %}</p>
+    <p>🔒 {% tm "verification_note" "components/unicorn" "Your ID will be securely verified and never shown to clients" %}</p>
+</div>
+
+<!-- Existing Verification Photo -->
+{% if existing_verification %}
+<div class="existing-verification-section">
+    <h4 style="color: #ff1493; margin-bottom: 15px;">📸 {% tm "current_verification" "components/unicorn" "Current Verification Photo" %}</h4>
+    <div class="verification-preview-container">
+        <img src="{{ existing_verification.supabase_url }}" alt="Verification" style="max-width: 400px; border-radius: 15px; border: 3px solid rgba(255, 20, 147, 0.3);" width="400" height="300">
+        <div class="verification-status" style="margin-top: 10px;">
+            {% if existing_verification.is_verified %}
+            <span style="color: #4ade80; font-weight: 700;">✅ {% tm "verified" "components/unicorn" "Verified" %}</span>
+            {% else %}
+            <span style="color: #fbbf24; font-weight: 700;">⏳ {% tm "pending_verification" "components/unicorn" "Pending Verification" %}</span>
+            {% endif %}
+        </div>
+        <div class="verification-info" style="margin-top: 5px; color: rgba(255, 255, 255, 0.7);">
+            <small>📅 {% tm "uploaded_on" "components/unicorn" "Uploaded on" %}: {{ existing_verification.created_at|date:"d/m/Y H:i" }}</small>
+        </div>
+    </div>
+    <div class="form-note" style="margin-top: 15px;">
+        💡 {% tm "replace_verification_note" "components/unicorn" "Upload a new photo below to replace the current one" %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Upload New Verification Photo -->
+<div class="form-group" style="margin-top: 30px;">
+    <label class="form-label">📸 {% tm "upload_id" "components/unicorn" "Upload ID Photo" %}{% if not existing_verification %} <span style="color: rgba(255, 255, 255, 0.5);">(Optional)</span>{% endif %}</label>
+    <input type="file" name="verification_photo" id="verification-upload" class="form-input" accept="image/*">
+    <small class="form-hint">Clear photo of your ID card • JPG or PNG • Max 10MB</small>
+</div>
+
+<!-- Preview New Verification Photo -->
+<div id="new-verification-preview" style="display: none; margin-top: 20px;">
+    <h4 style="color: #ff1493; margin-bottom: 10px;">👁️ {% tm "preview" "components/unicorn" "Preview" %}</h4>
+    <img id="preview-verification" src="" alt="Preview" style="max-width: 400px; border-radius: 15px; border: 3px solid rgba(255, 20, 147, 0.5);" width="400" height="300">
+</div>
+
+<p class="form-note" style="margin-top: 20px;">💡 Verification is optional but increases your profile credibility by 10x</p>
+{% endif %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const verificationUpload = document.getElementById('verification-upload');
+    const previewContainer = document.getElementById('new-verification-preview');
+    const previewImg = document.getElementById('preview-verification');
+    
+    verificationUpload.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            // Check if it's an image
+            if (!file.type.startsWith('image/')) {
+                alert('⚠️ Please select an image file!');
+                verificationUpload.value = '';
+                return;
+            }
+            
+            // Check file size (10MB max)
+            const maxSize = 10 * 1024 * 1024; // 10MB
+            if (file.size > maxSize) {
+                alert('⚠️ Image file is too large! Maximum size is 10MB.');
+                verificationUpload.value = '';
+                previewContainer.style.display = 'none';
+                return;
+            }
+            
+            // Create preview
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                previewContainer.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            previewContainer.style.display = 'none';
+        }
+    });
+});
+</script>
+
+<style>
+.verified-success-box {
+    background: linear-gradient(135deg, rgba(74, 222, 128, 0.15), rgba(34, 197, 94, 0.1));
+    border: 3px solid rgba(74, 222, 128, 0.4);
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(74, 222, 128, 0.2);
+}
+
+.verified-icon {
+    font-size: 4rem;
+    color: #4ade80;
+    margin-bottom: 10px;
+    animation: pulse-verified 2s infinite;
+}
+
+@keyframes pulse-verified {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.verified-photo-preview {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.verified-lock-message {
+    margin-top: 30px;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+}
+
+.verified-lock-message i {
+    color: #fbbf24;
+    font-size: 1.2rem;
+}
+
+.existing-verification-section {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 20, 147, 0.2);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.verification-preview-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.verification-status {
+    font-size: 1.1rem;
+}
+
+.form-note {
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+}
+</style>
+{% endblock %}
+

@@ -1,0 +1,1077 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load modular_json_translation %}
+{% load static %}
+
+{% block extra_head %}
+<meta name="csrf-token" content="{{ csrf_token }}">
+{% endblock %}
+
+{% block title %}{% tm "title" "components/settings" "Settings" %} - Account Settings | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ⚙️ SETTINGS STARTUP UNICORN DESIGN */
+    .settings-unicorn {
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    /* 🎯 Hero Section */
+    .control-hero {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+
+    .control-hero h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 3rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 25%, #4eaaff 50%, #32CD32 75%, #FE94D3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        position: relative;
+    }
+
+    .control-hero h1::before {
+        content: '⚙️';
+        position: absolute;
+        left: -4rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2.5rem;
+        animation: gear-spin 3s linear infinite;
+    }
+
+    .control-hero h1::after {
+        content: '🔧';
+        position: absolute;
+        right: -4rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2.5rem;
+        animation: tool-bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes gear-spin {
+        0% { transform: translateY(-50%) rotate(0deg); }
+        100% { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    @keyframes tool-bounce {
+        0%, 100% { transform: translateY(-50%) rotate(0deg); }
+        50% { transform: translateY(-50%) rotate(10deg) scale(1.1); }
+    }
+
+    .control-hero p {
+        color: rgba(254, 148, 211, 0.8);
+        font-size: 1.2rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    /* 🎯 Settings Grid */
+    .settings-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    /* 🚨 Danger Zone - Modern Design */
+    .danger-zone {
+        background: linear-gradient(135deg, 
+            rgba(255, 107, 107, 0.15) 0%,
+            rgba(255, 68, 68, 0.25) 25%,
+            rgba(255, 99, 71, 0.20) 50%,
+            rgba(220, 20, 60, 0.30) 75%,
+            rgba(255, 107, 107, 0.15) 100%);
+        backdrop-filter: blur(20px) saturate(1.3);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(135deg, rgba(255, 107, 107, 0.15), rgba(220, 20, 60, 0.30)),
+            linear-gradient(90deg, #FF6B6B, #DC143C, #FF6347);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 28px;
+        padding: 3rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            0 25px 50px rgba(255, 107, 107, 0.25),
+            0 0 100px rgba(255, 107, 107, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        margin-top: 2rem;
+        animation: danger-pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes danger-pulse {
+        0%, 100% { 
+            box-shadow: 
+                0 25px 50px rgba(255, 107, 107, 0.25),
+                0 0 100px rgba(255, 107, 107, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        50% { 
+            box-shadow: 
+                0 25px 50px rgba(255, 107, 107, 0.35),
+                0 0 120px rgba(255, 107, 107, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+    }
+
+    .danger-zone::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #FF6B6B, #DC143C, #FF6347, #FF6B6B);
+        background-size: 200% 100%;
+        animation: danger-shimmer 3s linear infinite;
+    }
+
+    @keyframes danger-shimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+
+    .danger-zone h2 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FF6B6B 0%, #DC143C 50%, #FF6347 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-align: center;
+        margin-bottom: 2rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        position: relative;
+    }
+
+    .danger-zone h2::before {
+        content: '⚠️';
+        position: absolute;
+        left: -3rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2rem;
+        animation: warning-bounce 2s ease-in-out infinite;
+    }
+
+    .danger-zone h2::after {
+        content: '🚨';
+        position: absolute;
+        right: -3rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2rem;
+        animation: warning-bounce 2s ease-in-out infinite 0.5s;
+    }
+
+    @keyframes warning-bounce {
+        0%, 100% { transform: translateY(-50%) scale(1) rotate(0deg); }
+        50% { transform: translateY(-50%) scale(1.2) rotate(10deg); }
+    }
+
+    .danger-warning {
+        background: linear-gradient(135deg, 
+            rgba(255, 165, 0, 0.25) 0%,
+            rgba(255, 140, 0, 0.35) 100%);
+        border: 2px solid rgba(255, 165, 0, 0.6);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        backdrop-filter: blur(10px);
+        box-shadow: 
+            0 10px 30px rgba(255, 165, 0, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        animation: warning-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes warning-glow {
+        0%, 100% { 
+            box-shadow: 
+                0 10px 30px rgba(255, 165, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        50% { 
+            box-shadow: 
+                0 10px 30px rgba(255, 165, 0, 0.3),
+                0 0 20px rgba(255, 165, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+    }
+
+    .danger-warning i {
+        font-size: 2rem;
+        color: #FFA500;
+        animation: warning-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes warning-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    .danger-warning div {
+        color: #FFD700;
+        font-weight: 600;
+        font-size: 1.1rem;
+        line-height: 1.5;
+    }
+
+    .danger-warning strong {
+        color: #FFA500;
+        font-weight: 700;
+    }
+
+    .toggle-wrapper {
+        background: linear-gradient(135deg, 
+            rgba(255, 107, 107, 0.1) 0%,
+            rgba(220, 20, 60, 0.15) 100%);
+        border: 2px solid rgba(255, 107, 107, 0.4);
+        border-radius: 20px;
+        padding: 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        backdrop-filter: blur(15px);
+        box-shadow: 
+            0 15px 35px rgba(255, 107, 107, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+    }
+
+    .toggle-wrapper:hover {
+        transform: translateY(-2px);
+        box-shadow: 
+            0 20px 40px rgba(255, 107, 107, 0.25),
+            inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 107, 107, 0.6);
+    }
+
+    .toggle-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #FF6B6B;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .toggle-description {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    .btn-danger {
+        background: linear-gradient(135deg, #FF6B6B 0%, #DC143C 50%, #FF6347 100%);
+        border: none;
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 
+            0 8px 25px rgba(255, 107, 107, 0.4),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-danger::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .btn-danger:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 
+            0 15px 35px rgba(255, 107, 107, 0.6),
+            0 0 30px rgba(255, 107, 107, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        background: linear-gradient(135deg, #FF6347 0%, #FF6B6B 50%, #DC143C 100%);
+    }
+
+    .btn-danger:hover::before {
+        left: 100%;
+    }
+
+    .btn-danger:active {
+        transform: translateY(-1px) scale(1.02);
+    }
+
+    .btn-danger i {
+        margin-right: 0.5rem;
+        font-size: 1.2rem;
+    }
+
+    /* 💎 Settings Cards */
+    .control-card {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.12) 0%,
+            rgba(140, 30, 214, 0.20) 35%,
+            rgba(78, 170, 255, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(254, 148, 211, 0.12), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FE94D3, #8C1ED6, #4eaaff);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 24px;
+        padding: 2.5rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            0 20px 40px rgba(254, 148, 211, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .control-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 
+            0 30px 60px rgba(254, 148, 211, 0.25),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .control-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(254, 148, 211, 0.8), transparent);
+        animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+
+    .control-card h2 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    /* 🎨 Form Elements Premium */
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        color: rgba(254, 148, 211, 0.9);
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    .control-input, .control-select {
+        width: 100%;
+        padding: 1rem 1.5rem;
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 600;
+        font-family: 'Sofia Sans Condensed', sans-serif;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+    }
+
+    .control-input:focus, .control-select:focus {
+        outline: none;
+        border-color: #FE94D3;
+        background: rgba(254, 148, 211, 0.15);
+        box-shadow: 0 0 0 4px rgba(254, 148, 211, 0.2);
+        transform: scale(1.02);
+    }
+
+    .control-input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* 🔘 Toggle Switches Premium */
+    .toggle-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .toggle-wrapper:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(254, 148, 211, 0.4);
+    }
+
+    .toggle-info {
+        flex: 1;
+    }
+
+    .toggle-title {
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 700;
+        color: #fff;
+        font-size: 1.1rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .toggle-description {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+    }
+
+    /* Custom Toggle Switch */
+    .toggle-switch {
+        position: relative;
+        width: 60px;
+        height: 30px;
+        margin-left: 1rem;
+    }
+
+    .toggle-switch input {
+        display: none;
+    }
+
+    .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        border-radius: 30px;
+        transition: 0.3s;
+    }
+
+    .toggle-slider:before {
+        position: absolute;
+        content: "";
+        height: 20px;
+        width: 20px;
+        left: 2px;
+        bottom: 2px;
+        background: #fff;
+        border-radius: 50%;
+        transition: 0.3s;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    input:checked + .toggle-slider {
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border-color: #FE94D3;
+    }
+
+    input:checked + .toggle-slider:before {
+        transform: translateX(26px);
+        box-shadow: 0 2px 15px rgba(254, 148, 211, 0.5);
+    }
+
+    /* 🚀 Buttons Premium */
+    .control-btn {
+        padding: 1.25rem 2rem;
+        border: none;
+        border-radius: 20px;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 25%, #8C1ED6 75%, #4eaaff 100%);
+        color: #0A080B;
+        box-shadow: 0 10px 30px rgba(254, 148, 211, 0.4);
+    }
+
+    .btn-save:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(254, 148, 211, 0.6);
+        background: linear-gradient(135deg, #4eaaff 0%, #8C1ED6 25%, #FF69B4 75%, #FE94D3 100%);
+    }
+
+    .btn-email {
+        background: linear-gradient(135deg, #4eaaff 0%, #00BFFF 50%, #1E90FF 100%);
+        color: #0A080B;
+        box-shadow: 0 10px 30px rgba(78, 170, 255, 0.4);
+    }
+
+    .btn-email:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(78, 170, 255, 0.6);
+        background: linear-gradient(135deg, #1E90FF 0%, #00BFFF 50%, #4eaaff 100%);
+    }
+
+    /* 🚨 Danger Zone Title */
+    .danger-zone-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.5rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 2rem;
+        padding: 1rem 0;
+        text-align: center;
+        position: relative;
+        color: #FFFFFF !important;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        background: none !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+
+    .danger-zone-title::before {
+        content: '⚠️';
+        font-size: 2.5rem;
+        animation: pulse-warning 2s infinite;
+        margin-right: 0.5rem;
+    }
+
+    @keyframes pulse-warning {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.1); opacity: 0.7; }
+    }
+
+    /* 🚨 Danger Zone */
+    .danger-zone {
+        grid-column: 1 / -1;
+        background: linear-gradient(160deg, 
+            rgba(255, 68, 68, 0.15) 0%,
+            rgba(255, 107, 107, 0.20) 35%,
+            rgba(255, 0, 0, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(255, 68, 68, 0.15), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FF4444, #FF6B6B, #FF0000);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 24px;
+        padding: 2.5rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            0 20px 40px rgba(255, 68, 68, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-danger {
+        background: linear-gradient(135deg, #FF4444 0%, #FF6B6B 25%, #FF0000 75%, #DC143C 100%);
+        color: #fff;
+        box-shadow: 0 10px 30px rgba(255, 68, 68, 0.4);
+    }
+
+    .danger-warning {
+        background: rgba(255, 193, 7, 0.15);
+        border: 2px solid rgba(255, 193, 7, 0.4);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        color: #FFD700;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        backdrop-filter: blur(10px);
+    }
+
+    .danger-warning i {
+        font-size: 1.5rem;
+    }
+
+    /* 📱 RESPONSIVE MOBILE DESIGN */
+    @media (max-width: 768px) {
+        /* Forcer l'affichage correct sur mobile */
+        .main-content {
+            padding: 1rem !important;
+            margin: 0 !important;
+            width: 100% !important;
+            max-width: 100vw !important;
+            overflow-x: hidden !important;
+        }
+        
+        .settings-unicorn {
+            padding: 0 !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            width: 100% !important;
+            position: relative !important;
+            z-index: 1 !important;
+        }
+        
+        /* Corrections pour quand le menu mobile est ouvert */
+        body.fnr-menu-open .main-content,
+        body.fnr-menu-open .settings-unicorn {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+        
+        .control-hero {
+            margin-bottom: 2rem;
+            padding-top: 1rem;
+            width: 100% !important;
+        }
+        
+        .control-hero h1 {
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+        
+        .control-hero h1::before,
+        .control-hero h1::after {
+            display: none;
+        }
+        
+        .settings-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1.5rem;
+            padding: 0;
+            max-width: 100%;
+        }
+        
+        .control-card {
+            padding: 1.5rem;
+            border-radius: 20px;
+            max-width: 100%;
+            margin: 0;
+        }
+        
+        .toggle-wrapper {
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
+        }
+        
+        .toggle-switch {
+            margin-left: 0;
+        }
+        
+        /* Force l'affichage du contenu principal */
+        .dashboard-container,
+        .main-content {
+            display: block !important;
+            position: relative !important;
+        }
+        
+        /* Assurer que tout reste dans l'écran */
+        * {
+            box-sizing: border-box;
+        }
+        
+        .control-card,
+        .settings-grid {
+            max-width: 100%;
+            word-wrap: break-word;
+        }
+        
+        /* Pas de transformation sur mobile */
+        .control-card:hover {
+            transform: none !important;
+        }
+        
+        /* Formulaires et inputs responsive */
+        .form-group,
+        .input-group {
+            width: 100%;
+        }
+        
+        input, select, textarea {
+            width: 100% !important;
+            max-width: 100%;
+        }
+    }
+    
+    /* 📱 TRÈS PETITS ÉCRANS */
+    @media (max-width: 480px) {
+        .control-hero h1 {
+            font-size: 1.8rem;
+        }
+        
+        .control-card {
+            padding: 1.2rem;
+        }
+        
+        .settings-grid {
+            gap: 1rem;
+        }
+    }
+
+    /* 🎭 Modal Styling */
+    .modal-content {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.12) 0%,
+            rgba(140, 30, 214, 0.20) 35%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px);
+        border: 2px solid rgba(254, 148, 211, 0.4);
+        border-radius: 20px;
+        color: #fff;
+    }
+
+    .modal-header {
+        border-bottom: 1px solid rgba(254, 148, 211, 0.3);
+    }
+
+    .modal-footer {
+        border-top: 1px solid rgba(254, 148, 211, 0.3);
+    }
+
+    .modal-title {
+        font-family: 'Orbitron', sans-serif;
+        color: #FE94D3;
+    }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="settings-unicorn" id="settings-container">
+    <!-- ⚙️ Hero Section -->
+    <div class="control-hero">
+        <h1>{% tm "control_center" "components/settings" %}</h1>
+        <p>{% tm "customize_description" "components/settings" %}</p>
+    </div>
+
+    <!-- 🎯 Settings Grid -->
+    <div class="settings-grid">
+        <!-- 👤 Profile Settings Card -->
+        <div class="control-card">
+            <h2>👤 {% tm "profile_settings" "components/settings" %}</h2>
+            
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="update_profile">
+                
+                <div class="form-group">
+                    <label for="username">🏷️ {% tm "username" "components/settings" %}</label>
+                    <input type="text" id="username" name="username" 
+                           value="{{ user.username }}" 
+                           placeholder="{% tm "username_placeholder" "components/settings" %}" 
+                           class="control-input" 
+                           readonly 
+                           disabled
+                           style="background: rgba(255, 255, 255, 0.05); color: rgba(255, 255, 255, 0.6); cursor: not-allowed;">
+                    <small style="color: rgba(255, 255, 255, 0.5); font-size: 0.8rem; margin-top: 0.5rem; display: block;">
+                        🔒 {% tm "username_security_note" "components/settings" %}
+                    </small>
+                </div>
+                
+                <!-- Bouton désactivé car username ne peut pas être modifié -->
+                <button type="button" class="control-btn btn-save" 
+                        disabled 
+                        style="opacity: 0.5; cursor: not-allowed; background: rgba(255, 255, 255, 0.1);">
+                    <i class="fas fa-lock"></i>
+                    {% tm "username_locked" "components/settings" %}
+                </button>
+            </form>
+        </div>
+
+        <!-- 📧 Email Management Card -->
+        <div class="control-card">
+            <h2>📧 {% tm "email_settings" "components/settings" %}</h2>
+            
+            <div class="form-group">
+                <label>📮 {% tm "current_email" "components/settings" %}</label>
+                <div style="color: rgba(255, 255, 255, 0.8); padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px; border: 2px solid rgba(254, 148, 211, 0.3);">
+                    {{ user.email }}
+                </div>
+            </div>
+            
+            <form id="changeEmailForm" autocomplete="off">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="change_email">
+                
+                <div class="form-group">
+                    <label for="new_email">✨ {% tm "new_email" "components/settings" %}</label>
+                    <input type="email" id="new_email" class="control-input" name="new_email" 
+                           placeholder="{% tm "new_email_placeholder" "components/settings" %}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm_email">🔄 {% tm "confirm_email" "components/settings" %}</label>
+                    <input type="email" id="confirm_email" class="control-input" name="confirm_email" 
+                           placeholder="{% tm "confirm_email_placeholder" "components/settings" %}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="current_password">🔐 {% tm "current_password" "components/settings" %}</label>
+                    <input type="password" id="current_password" class="control-input" name="current_password" 
+                           placeholder="{% tm "current_password_placeholder" "components/settings" %}" required>
+                </div>
+                
+                <div id="changeEmailMsg" style="color:#FE94D3; margin-bottom:10px;"></div>
+
+                <button type="submit" class="control-btn btn-email">
+                    <i class="fas fa-save"></i> {% tm "change_email" "components/settings" %}
+            </button>
+            </form>
+        </div>
+
+        <!-- 🚨 Danger Zone -->
+        <div class="danger-zone">
+            <h2 class="danger-zone-title">{% tm "danger_zone" "components/settings" %}</h2>
+            
+            <div class="danger-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <strong>{% tm "warning" "components/settings" %}</strong> {% tm "warning_text" "components/settings" %}
+                </div>
+            </div>
+            
+            <div class="toggle-wrapper" style="border-color: rgba(255, 68, 68, 0.4);">
+                <div class="toggle-info">
+                    <div class="toggle-title" style="color: #FF6B6B;">{% tm "delete_account" "components/settings" %}</div>
+                    <div class="toggle-description">{% tm "delete_account_description" "components/settings" %}</div>
+                </div>
+                <button type="button" class="btn-danger" id="deleteAccountBtn">
+                    <i class="fas fa-trash-alt"></i>
+                    {% tm "delete_account_button" "components/settings" %}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// {% tm "change_email" "components/settings" %} Form Handler
+document.getElementById('changeEmailForm').onsubmit = function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const msgDiv = document.getElementById('changeEmailMsg');
+    msgDiv.textContent = "";
+
+    if (formData.get('new_email') !== formData.get('confirm_email')) {
+        msgDiv.textContent = "❌ The new email addresses do not match.";
+        return;
+    }
+
+    fetch(window.location.pathname, {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            msgDiv.style.color = '#32CD32';
+            msgDiv.textContent = "✅ Email changed successfully! Please check your new email for verification.";
+            setTimeout(() => { location.reload(); }, 1500);
+        } else {
+            msgDiv.style.color = '#FE94D3';
+            msgDiv.textContent = '❌ ' + (data.message || 'An error occurred.');
+        }
+    })
+    .catch(error => {
+        msgDiv.style.color = '#FE94D3';
+        msgDiv.textContent = '❌ Error changing email.';
+    });
+};
+
+// Toggle Switches Animation
+document.querySelectorAll('.toggle-switch input').forEach(toggle => {
+    toggle.addEventListener('change', function() {
+        const slider = this.nextElementSibling;
+        if (this.checked) {
+            slider.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                slider.style.transform = 'scale(1)';
+            }, 200);
+        }
+    });
+});
+
+// Settings Form Handler
+document.querySelector('form[method="post"]').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    
+    fetch(window.location.pathname, {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Show success animation
+            const saveBtn = this.querySelector('.btn-save');
+            const originalText = saveBtn.innerHTML;
+            saveBtn.innerHTML = '<i class="fas fa-check"></i> Saved!';
+            saveBtn.style.background = 'linear-gradient(135deg, #32CD32, #00FF7F)';
+            
+            setTimeout(() => {
+                saveBtn.innerHTML = originalText;
+                saveBtn.style.background = '';
+            }, 2000);
+        } else {
+            alert('❌ Error saving settings: ' + (data.message || 'Unknown error'));
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('❌ Error saving settings');
+    });
+});
+
+// Gestion de l'affichage mobile avec menu ouvert
+document.addEventListener('DOMContentLoaded', function() {
+    // Observer les changements de classe sur body
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.attributeName === 'class') {
+                const body = document.body;
+                const settingsContainer = document.getElementById('settings-container');
+                
+                if (body.classList.contains('fnr-menu-open')) {
+                    // Menu ouvert - ajuster l'affichage
+                    if (settingsContainer) {
+                        settingsContainer.style.transform = 'translateX(0)';
+                        settingsContainer.style.width = '100%';
+                    }
+                } else {
+                    // Menu fermé - réinitialiser
+                    if (settingsContainer) {
+                        settingsContainer.style.transform = '';
+                        settingsContainer.style.width = '';
+                    }
+                }
+            }
+        });
+    });
+    
+    // Observer les changements sur body
+    observer.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class']
+    });
+    
+    // Forcer la fermeture du menu quand on interagit avec les settings
+    const settingsContainer = document.getElementById('settings-container');
+    if (settingsContainer) {
+        settingsContainer.addEventListener('click', function() {
+            // Fermer le menu mobile si ouvert
+            document.body.classList.remove('fnr-menu-open');
+        });
+    }
+    
+    // {% tm "delete_account" "components/settings" %} Handler
+    const deleteAccountBtn = document.getElementById('deleteAccountBtn');
+    if (deleteAccountBtn) {
+        deleteAccountBtn.addEventListener('click', function() {
+            // Demander confirmation
+            const currentPassword = prompt('Enter your current password:');
+            if (!currentPassword) return;
+            
+            const confirmDelete = prompt('Type DELETE to confirm account deletion:');
+            if (confirmDelete !== 'DELETE') {
+                alert('Account deletion cancelled.');
+                return;
+            }
+            
+            // Créer les données de formulaire
+            const formData = new FormData();
+            formData.append('action', 'delete_account');
+            formData.append('current_password', currentPassword);
+            formData.append('confirm_delete', confirmDelete);
+            // Récupérer le token CSRF
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]')?.value || 
+                             document.querySelector('meta[name=csrf-token]')?.getAttribute('content') ||
+                             '{{ csrf_token }}';
+            formData.append('csrfmiddlewaretoken', csrfToken);
+            
+            // Envoyer la requête
+            fetch(window.location.pathname, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('✅ ' + data.message);
+                    if (data.redirect) {
+                        window.location.href = data.redirect;
+                    }
+                } else {
+                    alert('❌ ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('❌ Error deleting account');
+            });
+        });
+    }
+});
+</script>
+{% endblock %} {% translation_script "components/settings" %}

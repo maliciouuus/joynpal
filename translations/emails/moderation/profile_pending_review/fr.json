@@ -1,0 +1,9 @@
+{
+  "subject": "🔍 Votre profil est en cours de vérification",
+  "greeting": "Bonjour {{name}},",
+  "body": "Merci d'avoir mis à jour votre profil ! Vos modifications sont actuellement en cours de vérification par notre équipe. Vous recevrez une notification dès que votre profil sera approuvé.",
+  "estimated_time": "⏱️ Temps de vérification estimé : 2-4 heures",
+  "cta": "Voir mon profil",
+  "footer": "L'équipe FuckNRoses"
+}
+

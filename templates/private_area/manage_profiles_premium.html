@@ -1,0 +1,2517 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load i18n %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}🦄 Manage Profiles - FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* 🦄 MILLION DOLLAR PROFILES DESIGN - ADAPTED TO DASHBOARD */
+    .profiles-wallet {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+        font-family: 'Sofia Sans Condensed', sans-serif;
+    }
+
+    .profiles-content {
+        position: relative;
+        z-index: 1;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0;
+    }
+
+    /* 💎 HERO SECTION - DASHBOARD ADAPTED */
+    .profiles-hero {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+        padding: 1rem 0;
+    }
+
+    .profiles-hero h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 25%, #8C1ED6 50%, #4eaaff 75%, #FE94D3 100%);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        position: relative;
+        animation: gradientShift 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 15px rgba(254, 148, 211, 0.2));
+    }
+
+    .profiles-hero h1::after {
+        content: '🦄';
+        position: absolute;
+        right: -3.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2.5rem;
+        animation: unicornFloat 3s ease-in-out infinite;
+    }
+
+    .profiles-hero p {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: clamp(0.95rem, 2vw, 1.2rem);
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* 🎯 Stats Dashboard */
+    .stats-dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        border-radius: 20px;
+        padding: 2.5rem 2rem;
+        text-align: center;
+        position: relative;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(20px);
+        overflow: hidden;
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, #FE94D3, #FF69B4, #8C1ED6, #4eaaff, #FE94D3);
+        background-size: 200% 100%;
+        animation: shimmer 2s linear infinite;
+    }
+
+    .stat-card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(254, 148, 211, 0.05) 0%, transparent 50%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(254, 148, 211, 0.2);
+        border-color: rgba(254, 148, 211, 0.5);
+    }
+
+    .stat-card:hover::after {
+        opacity: 1;
+    }
+
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 1rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        color: white;
+    }
+
+    .stat-value {
+        display: block;
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #ffffff;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: rgba(254, 148, 211, 0.8);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* 🚀 Action Header - Dashboard Style */
+    .action-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2.5rem;
+        padding: 1.5rem 2rem;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 20px;
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .action-header:hover {
+        border-color: rgba(254, 148, 211, 0.3);
+        box-shadow: 0 6px 25px rgba(254, 148, 211, 0.15);
+    }
+
+    .header-info h2 {
+        color: #FE94D3;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    .header-info p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1rem;
+        font-weight: 400;
+    }
+
+    .unicorn-btn {
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+    }
+
+    .unicorn-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(254, 148, 211, 0.4);
+        background: linear-gradient(135deg, #FE94D3, #4eaaff);
+        color: white;
+        text-decoration: none;
+    }
+
+    /* 🌟 Profiles Grid */
+    .profiles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    /* 🎨 MODERN PROFILE CARDS */
+    .profile-card-modern {
+        background: rgba(255, 255, 255, 0.03);
+        border: 2px solid rgba(254, 148, 211, 0.2);
+        border-radius: 24px;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        backdrop-filter: blur(20px);
+    }
+
+    .profile-card-modern:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 60px rgba(254, 148, 211, 0.3);
+        border-color: rgba(254, 148, 211, 0.5);
+    }
+
+    .profile-card-image {
+        width: 100%;
+        height: 280px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    }
+
+    .profile-card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .profile-card-modern:hover .profile-card-image img {
+        transform: scale(1.05);
+    }
+
+    .profile-card-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Badges overlay sur la photo */
+    .profile-plan-overlay {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        padding: 0.6rem 1.2rem;
+        border-radius: 30px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        z-index: 2;
+    }
+
+    .profile-status-overlay {
+        position: absolute;
+        bottom: 16px;
+        left: 16px;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        z-index: 2;
+    }
+
+    .status-active {
+        background: rgba(74, 222, 128, 0.9);
+        color: #fff;
+    }
+
+    .status-inactive {
+        background: rgba(156, 163, 175, 0.9);
+        color: #fff;
+    }
+
+    .status-pending_moderation {
+        background: rgba(251, 146, 60, 0.9);
+        color: #fff;
+        animation: pulse 2s infinite;
+    }
+
+    .status-rejected {
+        background: rgba(239, 68, 68, 0.9);
+        color: #fff;
+    }
+
+    .status-suspended {
+        background: rgba(107, 114, 128, 0.9);
+        color: #fff;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+
+    .profile-card-body {
+        padding: 1.5rem;
+    }
+
+    .profile-card-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff;
+        margin: 0 0 0.5rem 0;
+    }
+
+    .profile-card-location {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .profile-card-location i {
+        color: #FE94D3;
+    }
+
+    .profile-card-stats {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background: rgba(254, 148, 211, 0.05);
+        border-radius: 12px;
+        border: 1px solid rgba(254, 148, 211, 0.1);
+    }
+
+    .stat-mini {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .stat-mini i {
+        color: #FE94D3;
+        font-size: 1rem;
+    }
+
+    /* 📅 SUBSCRIPTION EXPIRATION INFO */
+    .subscription-expiry-info {
+        margin: 1rem 0;
+        padding: 0;
+    }
+
+    .expiry-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.8rem 1rem;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .expiry-badge i {
+        font-size: 1rem;
+    }
+
+    .expiry-label {
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .expiry-date {
+        font-weight: 600;
+        margin-left: 0.3rem;
+    }
+
+    .expiry-days {
+        margin-left: auto;
+        padding: 0.2rem 0.6rem;
+        background: rgba(16, 185, 129, 0.2);
+        color: #10b981;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+    .expiry-warning {
+        margin-left: auto;
+        padding: 0.2rem 0.6rem;
+        background: rgba(251, 146, 60, 0.2);
+        color: #fb923c;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* Styles par type d'expiration */
+    .expiry-active {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        color: #10b981;
+    }
+
+    .expiry-expired {
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1));
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #ef4444;
+    }
+
+    .expiry-free {
+        background: linear-gradient(135deg, rgba(156, 163, 175, 0.1), rgba(107, 114, 128, 0.1));
+        border: 1px solid rgba(156, 163, 175, 0.3);
+        color: #9ca3af;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.6; }
+    }
+
+    /* 🚨 MEGA BOUTON DE RENOUVELLEMENT (IMPOSSIBLE À RATER) */
+    .renewal-alert-box {
+        margin: 1.5rem 0;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        animation: shake 0.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes shake {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(2px); }
+    }
+
+    .renewal-alert-header {
+        padding: 1.2rem;
+        font-weight: 900;
+        font-size: 1.3rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        justify-content: center;
+    }
+
+    .expired-header {
+        background: linear-gradient(135deg, #dc2626, #991b1b);
+        color: white;
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .warning-header {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: white;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    .renewal-alert-body {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .renewal-alert-text {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+
+    .mega-renew-button {
+        width: 100%;
+        padding: 2rem 1.5rem;
+        border: none;
+        border-radius: 16px;
+        font-size: 1.5rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .mega-renew-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s;
+    }
+
+    .mega-renew-button:hover::before {
+        left: 100%;
+    }
+
+    .expired-button {
+        background: linear-gradient(135deg, #dc2626, #991b1b);
+        color: white;
+    }
+
+    .expired-button:hover {
+        background: linear-gradient(135deg, #991b1b, #7f1d1d);
+        transform: scale(1.05);
+        box-shadow: 0 12px 32px rgba(220, 38, 38, 0.6);
+    }
+
+    .warning-button {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: white;
+    }
+
+    .warning-button:hover {
+        background: linear-gradient(135deg, #d97706, #b45309);
+        transform: scale(1.05);
+        box-shadow: 0 12px 32px rgba(245, 158, 11, 0.6);
+    }
+
+    .mega-button-icon {
+        font-size: 3rem;
+        animation: bounce 1s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .mega-button-text {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .mega-button-subtext {
+        font-size: 1rem;
+        font-weight: 600;
+        opacity: 0.9;
+        text-transform: none;
+        letter-spacing: 0.5px;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+        .mega-renew-button {
+            padding: 1.5rem 1rem;
+        }
+
+        .mega-button-icon {
+            font-size: 2.5rem;
+        }
+
+        .mega-button-text {
+            font-size: 1.4rem;
+        }
+
+        .mega-button-subtext {
+            font-size: 0.9rem;
+        }
+
+        .renewal-alert-header {
+            font-size: 1.1rem;
+        }
+
+        .renewal-alert-text {
+            font-size: 1rem;
+        }
+    }
+
+    /* BOUTONS D'ACTION MODERNES */
+    .profile-card-actions {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .modern-action-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 1rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .modern-action-btn::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s ease, height 0.6s ease;
+    }
+
+    .modern-action-btn:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+
+    .modern-action-btn i,
+    .modern-action-btn span {
+        position: relative;
+        z-index: 1;
+    }
+
+    .edit-btn {
+        background: linear-gradient(135deg, #8B5CF6, #6366F1);
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+    }
+
+    .edit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(139, 92, 246, 0.6);
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .view-btn {
+        background: linear-gradient(135deg, #06B6D4, #0EA5E9);
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+    }
+
+    .view-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(6, 182, 212, 0.6);
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .delete-btn {
+        background: linear-gradient(135deg, #EF4444, #DC2626);
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+    }
+
+    .delete-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(239, 68, 68, 0.6);
+        border-color: rgba(255, 255, 255, 0.3);
+        background: linear-gradient(135deg, #DC2626, #B91C1C);
+    }
+
+    .profile-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .profile-content {
+        padding: 1.5rem;
+        position: relative;
+        z-index: 2;
+    }
+
+    .profile-name {
+        color: #ffffff;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .profile-location {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .profile-stats {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+    }
+
+    .profile-stat {
+        text-align: center;
+    }
+
+    .profile-stat-value {
+        color: #ffffff;
+        font-size: 1.1rem;
+        font-weight: 600;
+        display: block;
+    }
+
+    .profile-stat-label {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+    }
+
+    .profile-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    .action-btn {
+        flex: 1;
+        padding: 0.7rem;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .action-btn.primary {
+        background: linear-gradient(135deg, #ff6b9d, #c44569);
+        color: white;
+    }
+
+    .action-btn.secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .action-btn.view {
+        background: linear-gradient(135deg, rgba(78, 170, 255, 0.2), rgba(140, 30, 214, 0.2));
+        color: white;
+        border: 1px solid rgba(78, 170, 255, 0.4);
+    }
+
+    .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .action-btn.primary:hover {
+        background: linear-gradient(135deg, #FF69B4, #8C1ED6);
+        box-shadow: 0 5px 20px rgba(254, 148, 211, 0.4);
+    }
+
+    .action-btn.view:hover {
+        background: linear-gradient(135deg, rgba(78, 170, 255, 0.3), rgba(140, 30, 214, 0.3));
+        border-color: rgba(78, 170, 255, 0.6);
+        box-shadow: 0 5px 20px rgba(78, 170, 255, 0.3);
+    }
+
+    .action-btn.upgrade {
+        background: linear-gradient(135deg, #FFD700, #FFA500);
+        color: #000;
+        border: 1px solid rgba(255, 215, 0, 0.6);
+        font-weight: 700;
+    }
+
+    .action-btn.upgrade:hover {
+        background: linear-gradient(135deg, #FFA500, #FF8C00);
+        border-color: rgba(255, 165, 0, 0.8);
+        box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+    }
+
+    /* 💎 Subscription Badges */
+    .subscription-badge {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        backdrop-filter: blur(10px);
+        z-index: 10;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    /* 💎 Subscription Badge Inline (dans les stats) */
+    .subscription-badge-inline {
+        padding: 0.3rem 0.8rem;
+        border-radius: 15px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: inline-block;
+    }
+
+    .subscription-free,
+    .subscription-badge-inline.subscription-free {
+        background: linear-gradient(135deg, rgba(100, 100, 100, 0.9), rgba(60, 60, 60, 0.9));
+        color: white;
+    }
+
+    .subscription-basic,
+    .subscription-badge-inline.subscription-basic {
+        background: linear-gradient(135deg, rgba(254, 148, 211, 0.9), rgba(254, 148, 211, 0.9));
+        color: white;
+        box-shadow: 0 4px 15px rgba(254, 148, 211, 0.4);
+    }
+
+    .subscription-premium,
+    .subscription-badge-inline.subscription-premium {
+        background: linear-gradient(135deg, rgba(255, 105, 180, 0.9), rgba(140, 30, 214, 0.9));
+        color: white;
+        box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+    }
+
+    .subscription-vip,
+    .subscription-badge-inline.subscription-vip {
+        background: linear-gradient(135deg, rgba(140, 30, 214, 0.9), rgba(78, 170, 255, 0.9));
+        color: white;
+        box-shadow: 0 4px 15px rgba(78, 170, 255, 0.4);
+    }
+
+    /* 🎨 Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        margin: 2rem 0;
+    }
+
+    .empty-state-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        animation: emptyPulse 2s ease-in-out infinite;
+    }
+
+    .empty-state h3 {
+        color: #ffffff;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* 🎭 Animations */
+    @keyframes heroGlow {
+        0%, 100% { text-shadow: 0 0 20px rgba(255, 107, 157, 0.5); }
+        50% { text-shadow: 0 0 30px rgba(255, 107, 157, 0.8); }
+    }
+
+    @keyframes unicornFloat {
+        0%, 100% { transform: translateY(-50%) rotate(0deg); }
+        50% { transform: translateY(-60%) rotate(5deg); }
+    }
+
+    @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+    }
+
+    @keyframes emptyPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    /* 🎭 MILLION DOLLAR ANIMATIONS */
+    @keyframes backgroundFloat {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        33% { transform: translate(30px, -30px) rotate(1deg); }
+        66% { transform: translate(-20px, 20px) rotate(-1deg); }
+    }
+
+    @keyframes heroGlow {
+        0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+        50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.6; }
+    }
+
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    @keyframes textGlow {
+        0% { filter: drop-shadow(0 0 20px rgba(254, 148, 211, 0.3)); }
+        100% { filter: drop-shadow(0 0 30px rgba(254, 148, 211, 0.6)); }
+    }
+
+    @keyframes unicornFloat {
+        0%, 100% { transform: translateY(-50%) rotate(0deg); }
+        50% { transform: translateY(-60%) rotate(5deg); }
+    }
+
+    @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+    }
+
+    @keyframes teamPulse {
+        0%, 100% { transform: translateY(-50%) scale(1); }
+        50% { transform: translateY(-50%) scale(1.2); }
+    }
+
+    /* 📱 ULTRA RESPONSIVE - DASHBOARD ADAPTED */
+    @media (max-width: 1200px) {
+        .profiles-hero h1::after {
+            right: -3rem;
+            font-size: 2.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .profiles-hero {
+            margin-bottom: 2rem;
+            padding: 0.5rem 0;
+        }
+
+        .profiles-hero h1 {
+            font-size: clamp(1.8rem, 7vw, 2.8rem);
+            letter-spacing: 1.5px;
+        }
+
+        .profiles-hero h1::after {
+            display: none;
+        }
+
+        .profiles-hero p {
+            font-size: clamp(0.85rem, 3.5vw, 1rem);
+        }
+
+        .action-header {
+            flex-direction: column;
+            text-align: center;
+            gap: 1.5rem;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .header-info h2 {
+            font-size: 1.5rem;
+        }
+
+        .stats-dashboard {
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            padding: 1.5rem 1rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+        }
+
+        .profiles-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .profile-card-modern {
+            margin: 0 auto;
+            max-width: 400px;
+        }
+
+        .profile-card-image {
+            height: 240px;
+        }
+
+        .profile-card-body {
+            padding: 1.2rem;
+        }
+
+        .profile-card-actions {
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .modern-action-btn {
+            padding: 0.9rem;
+            font-size: 0.9rem;
+        }
+
+        .profile-plan-overlay {
+            top: 12px;
+            right: 12px;
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+        }
+
+        .profile-status-overlay {
+            bottom: 12px;
+            left: 12px;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.75rem;
+        }
+
+        .profile-card-stats {
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .profiles-hero {
+            margin-bottom: 1.5rem;
+        }
+
+        .profiles-hero h1 {
+            font-size: clamp(1.6rem, 9vw, 2.2rem);
+            letter-spacing: 1px;
+        }
+
+        .action-header {
+            padding: 1rem;
+        }
+
+        .stats-dashboard {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+        }
+
+        .stat-card {
+            padding: 1rem 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+        }
+
+        .profiles-grid {
+            gap: 1rem;
+        }
+
+        .profile-card-modern {
+            max-width: 100%;
+        }
+
+        .profile-card-image {
+            height: 200px;
+        }
+
+        .profile-card-body {
+            padding: 1rem;
+        }
+
+        .profile-card-name {
+            font-size: 1.2rem;
+        }
+
+        .profile-card-stats {
+            flex-direction: column;
+            gap: 0.6rem;
+            padding: 0.8rem;
+        }
+
+        .modern-action-btn {
+            padding: 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .modern-action-btn span {
+            font-size: 0.8rem;
+        }
+
+        .unicorn-btn {
+            padding: 0.8rem 1.5rem;
+            font-size: 0.9rem;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .profiles-hero h1 {
+            font-size: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .stats-dashboard {
+            grid-template-columns: 1fr;
+        }
+        
+        .stat-card {
+            padding: 1.2rem 1rem;
+        }
+        
+        .unicorn-btn {
+            padding: 0.7rem 1.2rem;
+            font-size: 0.85rem;
+        }
+    }
+
+    /* 💎 UPGRADE MODAL STYLES */
+    .upgrade-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 999999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .upgrade-modal-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(10px);
+    }
+
+    .upgrade-modal-content {
+        position: relative;
+        background: linear-gradient(135deg, rgba(20, 20, 30, 0.98), rgba(10, 10, 20, 0.98));
+        border: 1px solid rgba(254, 148, 211, 0.3);
+        border-radius: 20px;
+        max-width: 1200px;
+        width: 95%;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 2rem;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 20px 60px rgba(254, 148, 211, 0.2);
+    }
+
+    .upgrade-modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        font-size: 2rem;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+    }
+
+    .upgrade-modal-close:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: rotate(90deg);
+    }
+
+    .upgrade-modal-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .upgrade-modal-header h2 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.5rem;
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
+    }
+
+    .upgrade-modal-header p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.1rem;
+    }
+
+    .billing-toggle {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .billing-btn {
+        padding: 0.8rem 2rem;
+        border-radius: 30px;
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+    }
+
+    .billing-btn.active {
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border-color: #FE94D3;
+    }
+
+    .billing-btn:hover {
+        border-color: rgba(254, 148, 211, 0.6);
+    }
+
+    .save-badge {
+        background: #FFD700;
+        color: #000;
+        padding: 0.2rem 0.5rem;
+        border-radius: 10px;
+        font-size: 0.8rem;
+        margin-left: 0.5rem;
+    }
+
+    .upgrade-plans-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .upgrade-plan-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 2px solid rgba(254, 148, 211, 0.2);
+        border-radius: 15px;
+        padding: 2rem;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .upgrade-plan-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(254, 148, 211, 0.5);
+        box-shadow: 0 10px 30px rgba(254, 148, 211, 0.2);
+    }
+
+    .upgrade-plan-card.recommended {
+        border-color: #FE94D3;
+        transform: scale(1.05);
+    }
+
+    .recommended-badge, .elite-badge {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 0.5rem 1.5rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .recommended-badge {
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        color: white;
+    }
+
+    .elite-badge {
+        background: linear-gradient(135deg, #8C1ED6, #4eaaff);
+        color: white;
+    }
+
+    .plan-header h3 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        color: white;
+    }
+
+    .plan-subtitle {
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 1.5rem;
+    }
+
+    .plan-price {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .price-amount {
+        font-size: 3rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .price-period {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 1rem;
+    }
+
+    .plan-features {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 1.5rem;
+    }
+
+    .plan-features li {
+        color: rgba(255, 255, 255, 0.9);
+        padding: 0.5rem 0;
+        font-size: 0.95rem;
+    }
+
+    .upgrade-plan-btn {
+        width: 100%;
+        padding: 1rem;
+        border-radius: 12px;
+        border: none;
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .upgrade-plan-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(254, 148, 211, 0.4);
+    }
+
+    .upgrade-plan-btn.primary {
+        background: linear-gradient(135deg, #FF69B4, #8C1ED6);
+    }
+
+    .upgrade-plan-btn.vip {
+        background: linear-gradient(135deg, #8C1ED6, #4eaaff);
+    }
+
+    .upgrade-footer {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(254, 148, 211, 0.2);
+    }
+
+    .trust-badges {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .trust-badge {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+        .upgrade-modal-content {
+            padding: 1.5rem;
+            width: 98%;
+        }
+
+        .upgrade-plans-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .upgrade-plan-card.recommended {
+            transform: none;
+        }
+
+        .billing-toggle {
+            flex-direction: column;
+        }
+    }
+    
+    /* === NEW STYLES FOR ENHANCED EMPTY STATE === */
+    
+    .empty-state-main {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin: 1rem 0;
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .empty-state-sub {
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 2rem;
+    }
+    
+    .benefits-badges {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+    }
+    
+    .benefit-badge {
+        padding: 0.6rem 1.2rem;
+        background: rgba(16, 185, 129, 0.2);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        border-radius: 20px;
+        color: #10b981;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+    
+    .testimonials-mini {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin: 2rem 0;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 15px;
+    }
+    
+    .testimonial-mini {
+        text-align: left;
+        padding: 1rem;
+        background: rgba(254, 148, 211, 0.05);
+        border-left: 3px solid #FE94D3;
+        border-radius: 8px;
+    }
+    
+    .testimonial-mini i {
+        color: #FE94D3;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .testimonial-mini p {
+        font-style: italic;
+        color: rgba(255, 255, 255, 0.9);
+        margin: 0.5rem 0;
+        font-size: 0.95rem;
+    }
+    
+    .testimonial-mini cite {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.85rem;
+    }
+    
+    .help-link {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: center;
+        color: rgba(255, 255, 255, 0.7);
+    }
+    
+    .help-link a {
+        color: #FE94D3;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    
+    .help-link a:hover {
+        text-decoration: underline;
+    }
+    
+    /* Tooltips */
+    [data-tooltip] {
+        position: relative;
+        cursor: help;
+    }
+    
+    [data-tooltip]:hover::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 0.5rem 1rem;
+        background: rgba(0, 0, 0, 0.95);
+        color: white;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        animation: tooltipFade 0.2s ease-in;
+    }
+    
+    [data-tooltip]:hover::before {
+        content: '';
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(6px);
+        border: 6px solid transparent;
+        border-top-color: rgba(0, 0, 0, 0.95);
+        z-index: 1000;
+    }
+    
+    @keyframes tooltipFade {
+        from {
+            opacity: 0;
+            transform: translateX(-50%) translateY(-5px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .testimonials-mini {
+            grid-template-columns: 1fr;
+        }
+        
+        .benefits-badges {
+            flex-direction: column;
+        }
+        
+        [data-tooltip]:hover::after {
+            white-space: normal;
+            max-width: 200px;
+            left: 0;
+            transform: translateX(0);
+        }
+    }
+    
+    /* 💎 UPGRADE SECTION - Big & Visible */
+    .upgrade-section {
+        margin: 3rem 0;
+        padding: 2.5rem;
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.15) 0%,
+            rgba(140, 30, 214, 0.25) 35%,
+            rgba(78, 170, 255, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(254, 148, 211, 0.15), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FE94D3, #8C1ED6, #4eaaff);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 24px;
+    }
+    
+    .upgrade-section-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        position: relative;
+    }
+    
+    .upgrade-header-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        animation: diamondFloat 3s ease-in-out infinite;
+        display: inline-block;
+    }
+    
+    @keyframes diamondFloat {
+        0%, 100% {
+            transform: translateY(0) rotate(0deg);
+        }
+        50% {
+            transform: translateY(-10px) rotate(5deg);
+        }
+    }
+    
+    .upgrade-section-header h2 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3, #4eaaff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+    
+    .upgrade-main-pitch {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        line-height: 1.6;
+    }
+    
+    .upgrade-social-proof {
+        display: none;
+        gap: 1.5rem;
+        margin: 1.5rem 0;
+        padding: 1.2rem;
+        background: rgba(254, 148, 211, 0.1);
+        border-radius: 16px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .social-proof-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+    }
+    
+    .proof-number {
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: #FE94D3;
+        font-family: 'Orbitron', sans-serif;
+    }
+    
+    .proof-rating {
+        font-size: 1.2rem;
+    }
+    
+    .proof-label {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.7);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .social-proof-divider {
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 1.5rem;
+    }
+    
+    .upgrade-subtitle {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1.1rem;
+        margin-top: 1.5rem;
+    }
+    
+    .upgrade-profiles-simple {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        margin-top: 2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .upgrade-simple-card {
+        background: linear-gradient(135deg, rgba(254, 148, 211, 0.08), rgba(140, 30, 214, 0.08));
+        border: 2px solid rgba(254, 148, 211, 0.2);
+        border-radius: 20px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+    }
+    
+    .upgrade-simple-card:hover {
+        border-color: rgba(254, 148, 211, 0.4);
+        box-shadow: 0 10px 40px rgba(254, 148, 211, 0.2);
+    }
+    
+    .upgrade-simple-header {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .upgrade-simple-avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: linear-gradient(135deg, rgba(254, 148, 211, 0.2), rgba(140, 30, 214, 0.2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .upgrade-simple-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .upgrade-simple-avatar i {
+        font-size: 2.5rem;
+        color: #FE94D3;
+    }
+    
+    .upgrade-simple-info {
+        flex: 1;
+    }
+    
+    .upgrade-simple-info h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff;
+        margin: 0 0 0.5rem 0;
+    }
+    
+    .simple-plan-badge {
+        display: inline-block;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    /* MEGA UPGRADE BUTTON - Impossible to miss! */
+    .mega-upgrade-button {
+        width: 100%;
+        background: linear-gradient(135deg, #4ade80, #22c55e);
+        border: none;
+        border-radius: 16px;
+        padding: 1.5rem 2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 10px 30px rgba(74, 222, 128, 0.4);
+        animation: megaPulse 2s ease-in-out infinite;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .mega-upgrade-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s ease;
+    }
+    
+    .mega-upgrade-button:hover::before {
+        left: 100%;
+    }
+    
+    .mega-upgrade-button:hover {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: 0 20px 50px rgba(74, 222, 128, 0.6);
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+    }
+    
+    @keyframes megaPulse {
+        0%, 100% {
+            box-shadow: 0 10px 30px rgba(74, 222, 128, 0.4);
+        }
+        50% {
+            box-shadow: 0 15px 40px rgba(74, 222, 128, 0.7);
+        }
+    }
+    
+    .mega-button-icon {
+        font-size: 2rem;
+        animation: iconBounce 1s ease-in-out infinite;
+    }
+    
+    @keyframes iconBounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+    }
+    
+    .mega-button-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+    
+    .mega-button-text strong {
+        font-size: 1.3rem;
+        font-weight: 900;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: 'Orbitron', sans-serif;
+    }
+    
+    .mega-button-text small {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 600;
+    }
+    
+    .plan-badge {
+        display: inline-block;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .plan-badge.plan-free {
+        background: rgba(156, 163, 175, 0.2);
+        color: #9CA3AF;
+        border: 1px solid #9CA3AF;
+    }
+    
+    .plan-badge.plan-basic {
+        background: rgba(59, 130, 246, 0.2);
+        color: #60A5FA;
+        border: 1px solid #60A5FA;
+    }
+    
+    .plan-badge.plan-premium {
+        background: rgba(168, 85, 247, 0.2);
+        color: #A855F7;
+        border: 1px solid #A855F7;
+    }
+    
+    .plan-badge.plan-vip {
+        background: rgba(251, 191, 36, 0.2);
+        color: #FCD34D;
+        border: 1px solid #FCD34D;
+    }
+    
+    .upgrade-arrow {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        flex-shrink: 0;
+    }
+    
+    .upgrade-label {
+        font-weight: 600;
+        color: #FE94D3;
+        font-size: 1rem;
+        white-space: nowrap;
+    }
+    
+    .upgrade-arrow i {
+        color: #FE94D3;
+        font-size: 1.2rem;
+        transition: transform 0.3s ease;
+    }
+    
+    .upgrade-profile-item:hover .upgrade-arrow i {
+        transform: translateX(5px);
+    }
+    
+    @media (max-width: 768px) {
+        .upgrade-section {
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .upgrade-urgency-badge {
+            font-size: 0.85rem;
+            padding: 0.5rem 1rem;
+        }
+        
+        .upgrade-header-icon {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .upgrade-section-header h2 {
+            font-size: 1.8rem;
+        }
+        
+        .upgrade-main-pitch {
+            font-size: 1.1rem;
+        }
+        
+        .upgrade-main-pitch strong {
+            font-size: 1.2rem;
+        }
+        
+        .upgrade-social-proof {
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem;
+        }
+        
+        .social-proof-divider {
+            display: none;
+        }
+        
+        .upgrade-simple-card {
+            padding: 1.5rem;
+        }
+        
+        .upgrade-simple-avatar {
+            width: 60px;
+            height: 60px;
+        }
+        
+        .upgrade-simple-avatar i {
+            font-size: 2rem;
+        }
+        
+        .upgrade-simple-info h3 {
+            font-size: 1.2rem;
+        }
+        
+        .mega-upgrade-button {
+            padding: 1.2rem 1.5rem;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .mega-button-icon {
+            font-size: 1.5rem;
+        }
+        
+        .mega-button-text {
+            align-items: center;
+            text-align: center;
+        }
+        
+        .mega-button-text strong {
+            font-size: 1.1rem;
+        }
+        
+        .mega-button-text small {
+            font-size: 0.85rem;
+        }
+    }
+    
+    /* 🚀 STARTUP-STYLE NOTIFICATIONS */
+    .startup-notification {
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        max-width: 420px;
+        background: linear-gradient(135deg, rgba(254, 148, 211, 0.98), rgba(140, 30, 214, 0.98));
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: 0 20px 60px rgba(254, 148, 211, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+        z-index: 999999;
+        transform: translateX(500px);
+        transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .startup-notification.show {
+        transform: translateX(0);
+    }
+    
+    .startup-notification.success {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(5, 150, 105, 0.95));
+    }
+    
+    .startup-notification.warning {
+        background: linear-gradient(135deg, rgba(251, 191, 36, 0.95), rgba(245, 158, 11, 0.95));
+    }
+    
+    .startup-notification.error {
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.95), rgba(220, 38, 38, 0.95));
+    }
+    
+    .notification-content {
+        position: relative;
+    }
+    
+    .notification-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    
+    .notification-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+        font-family: 'Orbitron', sans-serif;
+    }
+    
+    .notification-close {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: #fff;
+        font-size: 24px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+    
+    .notification-close:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: rotate(90deg);
+    }
+    
+    .notification-message {
+        color: rgba(255, 255, 255, 0.95);
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+    
+    .notification-progress {
+        height: 3px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 3px;
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .notification-progress::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.8);
+        animation: progressBar 2s linear forwards;
+    }
+    
+    @keyframes progressBar {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(0); }
+    }
+    
+    @media (max-width: 768px) {
+        .startup-notification {
+            top: 80px;
+            right: 10px;
+            left: 10px;
+            max-width: none;
+            transform: translateY(-200px);
+            padding: 20px;
+        }
+        
+        .startup-notification.show {
+            transform: translateY(0);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="profiles-wallet">
+    <div class="profiles-content">
+        <!-- 💎 Hero Section -->
+        <div class="profiles-hero">
+            <h1>{% tm "profile_management" "components/manage_profiles" "Manage Profiles" %}</h1>
+            <p>{% tm "manage_profiles_description" "components/manage_profiles" "Manage your profiles, track performance, and maximize your earnings - all in one place" %}</p>
+        </div>
+
+        <!-- 🎯 Stats Dashboard -->
+        <div class="stats-dashboard">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-value">{{ profiles|length }}</div>
+                <div class="stat-label">{% tm "total_profiles" "components/manage_profiles" "Total Profiles" %}</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-value">{{ profiles|length }}</div>
+                <div class="stat-label">{% tm "active_profiles" "components/manage_profiles" "Active Profiles" %}</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="stat-value">∞</div>
+                <div class="stat-label">{% tm "client_satisfaction" "components/manage_profiles" "Client Satisfaction" %}</div>
+            </div>
+        </div>
+
+        <!-- 💎 UPGRADE SECTION - Big & Visible -->
+        {% if profiles %}
+        <div class="upgrade-section">
+            <!-- DEBUG: Language = {{ LANGUAGE_CODE }} -->
+            <div class="upgrade-section-header">
+                <div class="upgrade-header-icon">💎</div>
+                <h2>{% tm "upgrade_your_profile" "components/manage_profiles" "Upgrade Your Profile" %}</h2>
+                <p class="upgrade-main-pitch">
+                    {% tm "get_more_visibility" "components/manage_profiles" "Get more visibility, appear first in search results, and attract premium clients" %}
+                </p>
+                <p class="upgrade-subtitle">{% tm "select_profile_to_see_plans" "components/manage_profiles" "Select a profile to see available plans:" %}</p>
+            </div>
+            
+            <div class="upgrade-profiles-simple">
+                {% for profile in profiles %}
+                {% if profile.type == 'unicorn' %}
+                <div class="upgrade-simple-card">
+                    <div class="upgrade-simple-header">
+                        <div class="upgrade-simple-avatar">
+                            {% if profile.photo %}
+                                <img src="{{ profile.photo }}" alt="{{ profile.name }}" width="200" height="200">
+                            {% else %}
+                                <i class="fas fa-user-circle"></i>
+                            {% endif %}
+                        </div>
+                        <div class="upgrade-simple-info">
+                            <h3>{{ profile.name }}</h3>
+                            <span class="simple-plan-badge plan-{{ profile.subscription.plan_name|lower }}">
+                                {{ profile.subscription.plan_name|upper }} PLAN
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <button class="mega-upgrade-button" onclick="openUpgradeModal({{ profile.id }}, '{{ profile.subscription.plan_name|lower }}')">
+                        <span class="mega-button-icon">💎</span>
+                        <span class="mega-button-text">
+                            <strong>{% tm "upgrade_now_earn_more" "components/manage_profiles" "UPGRADE NOW & EARN MORE" %}</strong>
+                            <small>{% tm "see_plans_pricing" "components/manage_profiles" "See Plans & Pricing" %} →</small>
+                        </span>
+                    </button>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- 🚀 Action Header -->
+        <div class="action-header">
+            <div class="header-info">
+                <h2>{% tm "profile_management" "components/manage_profiles" "Profile Management" %}</h2>
+                <p>{% tm "manage_profiles_description" "components/manage_profiles" "Manage your profiles, track performance, and maximize your earnings - all in one place" %}</p>
+            </div>
+            
+            {% if user_profile.account_type == 'escort' and not profiles %}
+                <a href="{% url 'main:unicorn_wizard_step' step=1 %}" class="unicorn-btn">
+                    <i class="fas fa-plus"></i>
+                    {% tm "create_escort_profile" "components/manage_profiles" "Create Escort Profile" %}
+                </a>
+            {% elif user_profile.account_type == 'agency' %}
+                <a href="{% url 'main:create_profile' %}" class="unicorn-btn">
+                    <i class="fas fa-plus"></i>
+                    {% tm "add_escort_profile" "components/manage_profiles" "Add Escort Profile" %}
+                </a>
+            {% endif %}
+        </div>
+
+        <!-- 🌟 Profiles Grid -->
+        {% if profiles %}
+            <div class="profiles-grid">
+                {% for profile in profiles %}
+                    <div class="profile-card-modern">
+                        <!-- Photo principale avec overlay -->
+                        <div class="profile-card-image">
+                            {% if profile.photo %}
+                                <img src="{{ profile.photo }}" alt="{{ profile.name }}" width="200" height="200">
+                            {% else %}
+                                <div class="profile-card-placeholder">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                            {% endif %}
+                            
+                            <!-- Plan badge sur la photo -->
+                            {% if profile.type == 'unicorn' and profile.subscription %}
+                            <div class="profile-plan-overlay subscription-{{ profile.subscription.plan_name|lower }}">
+                                {{ profile.subscription.plan_emoji }} {{ profile.subscription.plan_name|upper }}
+                            </div>
+                            {% endif %}
+                            
+                            <!-- Moderation Status badge -->
+                            <div class="profile-status-overlay status-{{ profile.moderation_status|lower }}">
+                                {% if profile.moderation_status == 'ACTIVE' %}
+                                    <i class="fas fa-check-circle"></i> {% tm "active" "components/manage_profiles" "Active" %}
+                                {% elif profile.moderation_status == 'PENDING_MODERATION' %}
+                                    <i class="fas fa-hourglass-half"></i> {% tm "pending" "components/manage_profiles" "Pending Review" %}
+                                {% elif profile.moderation_status == 'REJECTED' %}
+                                    <i class="fas fa-times-circle"></i> {% tm "rejected" "components/manage_profiles" "Rejected" %}
+                                {% elif profile.moderation_status == 'SUSPENDED' %}
+                                    <i class="fas fa-ban"></i> {% tm "suspended" "components/manage_profiles" "Suspended" %}
+                                {% else %}
+                                    <i class="fas fa-pause-circle"></i> {% tm "inactive" "components/manage_profiles" "Inactive" %}
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Rejection reason removed (not needed) -->
+                        </div>
+                        
+                        <!-- Contenu -->
+                        <div class="profile-card-body">
+                            <h3 class="profile-card-name">{{ profile.name }}</h3>
+                            <div class="profile-card-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                {{ profile.city }}, {{ profile.country }}
+                            </div>
+                            
+                            <!-- Stats rapides -->
+                            <div class="profile-card-stats">
+                                <div class="stat-mini">
+                                    <i class="fas fa-calendar-plus"></i>
+                                    <span>{{ profile.created_at|date:"M j, Y" }}</span>
+                                </div>
+                                <div class="stat-mini">
+                                    <i class="fas fa-clock"></i>
+                                    <span>{{ profile.updated_at|timesince }} {% tm "ago" "components/manage_profiles" "ago" %}</span>
+                                </div>
+                            </div>
+                            
+                            <!-- 📅 Subscription Expiration -->
+                            {% if profile.type == 'unicorn' and profile.subscription %}
+                            <div class="subscription-expiry-info">
+                                {% if profile.subscription.is_active and not profile.subscription.is_expired %}
+                                    <div class="expiry-badge expiry-active">
+                                        <i class="fas fa-calendar-check"></i>
+                                        <span class="expiry-label">{% tm "expires" "components/manage_profiles" "Expires" %}:</span>
+                                        <span class="expiry-date">{{ profile.subscription.expires_at|date:"M j, Y" }}</span>
+                                        {% if profile.subscription.days_remaining <= 7 %}
+                                        <span class="expiry-warning">⚠️ {{ profile.subscription.days_remaining }} {% tm "days_left" "components/manage_profiles" "days left" %}</span>
+                                        {% else %}
+                                        <span class="expiry-days">{{ profile.subscription.days_remaining }} {% tm "days_left" "components/manage_profiles" "days left" %}</span>
+                                        {% endif %}
+                                    </div>
+                                {% elif profile.subscription.is_expired %}
+                                    <div class="expiry-badge expiry-expired">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <span class="expiry-label">{% tm "expired" "components/manage_profiles" "Expired" %}:</span>
+                                        <span class="expiry-date">{{ profile.subscription.expires_at|date:"M j, Y" }}</span>
+                                    </div>
+                                {% else %}
+                                    <div class="expiry-badge expiry-free">
+                                        <i class="fas fa-infinity"></i>
+                                        <span class="expiry-label">{% tm "free_plan" "components/manage_profiles" "Free Plan" %}</span>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- 🚨 GROS BOUTON DE RENOUVELLEMENT (pour les QI de 2) -->
+                            {% if profile.subscription.is_expired or profile.subscription.days_remaining <= 7 %}
+                            <div class="renewal-alert-box">
+                                {% if profile.subscription.is_expired %}
+                                    <div class="renewal-alert-header expired-header">
+                                        <i class="fas fa-exclamation-circle"></i>
+                                        <span>{% tm "subscription_expired" "components/manage_profiles" "YOUR SUBSCRIPTION EXPIRED!" %}</span>
+                                    </div>
+                                    <div class="renewal-alert-body">
+                                        <p class="renewal-alert-text">{% tm "nobody_sees_you" "components/manage_profiles" "❌ Nobody can see your profile! You're losing money!" %}</p>
+                                        <button class="mega-renew-button expired-button" onclick="openUpgradeModal({{ profile.id }}, '{{ profile.subscription.plan.plan_type|default:'BASIC' }}', '{{ profile.subscription.billing_cycle|default:'monthly' }}')">
+                                            <span class="mega-button-icon">🔥</span>
+                                            <span class="mega-button-text">{% tm "renew_now" "components/manage_profiles" "RENEW NOW!" %}</span>
+                                            <span class="mega-button-subtext">{% tm "restore_visibility" "components/manage_profiles" "Restore your visibility" %}</span>
+                                        </button>
+                                    </div>
+                                {% else %}
+                                    <div class="renewal-alert-header warning-header">
+                                        <i class="fas fa-clock"></i>
+                                        <span>{% tm "expires_soon" "components/manage_profiles" "EXPIRES SOON!" %}</span>
+                                    </div>
+                                    <div class="renewal-alert-body">
+                                        <p class="renewal-alert-text">⏰ {% tm "only_x_days" "components/manage_profiles" "Only" %} {{ profile.subscription.days_remaining }} {% tm "days_left" "components/manage_profiles" "days left" %}! {% tm "renew_before_expire" "components/manage_profiles" "Renew before it's too late!" %}</p>
+                                        <button class="mega-renew-button warning-button" onclick="openUpgradeModal({{ profile.id }}, '{{ profile.subscription.plan.plan_type }}', '{{ profile.subscription.billing_cycle }}')">
+                                            <span class="mega-button-icon">⚡</span>
+                                            <span class="mega-button-text">{% tm "renew_now" "components/manage_profiles" "RENEW NOW!" %}</span>
+                                            <span class="mega-button-subtext">{% tm "keep_premium" "components/manage_profiles" "Keep your premium position" %}</span>
+                                        </button>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                            {% endif %}
+                            
+                            <!-- Boutons d'action AMÉLIORÉS -->
+                            <div class="profile-card-actions">
+                                {% if profile.type == 'unicorn' %}
+                                    <a href="{% url 'main:unicorn_wizard_step' step=1 %}?profile_id={{ profile.id }}" class="modern-action-btn edit-btn">
+                                        <i class="fas fa-edit"></i>
+                                        <span>{% tm "edit_profile" "components/manage_profiles" "Edit Profile" %}</span>
+                                    </a>
+                                    <a href="{{ profile.url }}" target="_blank" rel="noopener" class="modern-action-btn view-btn">
+                                        <i class="fas fa-eye"></i>
+                                        <span>{% tm "preview_as_client" "components/manage_profiles" "Preview as Client" %}</span>
+                                    </a>
+                                    <a href="{% url 'main:delete_unicorn_profile' profile.id %}" class="modern-action-btn delete-btn">
+                                        <i class="fas fa-trash"></i>
+                                        <span>{% tm "delete_profile" "components/manage_profiles" "Delete Profile" %}</span>
+                                    </a>
+                                {% else %}
+                                    <a href="#" class="modern-action-btn edit-btn">
+                                        <i class="fas fa-edit"></i>
+                                        <span>{% tm "edit_profile" "components/manage_profiles" "Edit Profile" %}</span>
+                                    </a>
+                                    <a href="{{ profile.url }}" target="_blank" rel="noopener" class="modern-action-btn view-btn">
+                                        <i class="fas fa-eye"></i>
+                                        <span>{% tm "preview_as_client" "components/manage_profiles" "Preview as Client" %}</span>
+                                    </a>
+                                    <a href="{% url 'main:delete_profile' profile.id %}" class="modern-action-btn delete-btn">
+                                        <i class="fas fa-trash"></i>
+                                        <span>{% tm "delete_profile" "components/manage_profiles" "Delete Profile" %}</span>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <!-- 🎨 Empty State -->
+            <div class="empty-state">
+                <div class="empty-state-icon">✨</div>
+                <h3>{% tm "no_profiles_yet" "components/manage_profiles" "No Profiles Yet" %}</h3>
+                <p class="empty-state-main">{% tm "join_successful_escorts" "components/manage_profiles" "Join 10,000+ Successful Escorts Earning Premium Income!" %}</p>
+                <p class="empty-state-sub">{% tm "create_profile_under_10min" "components/manage_profiles" "Create your professional profile in less than 10 minutes and start receiving bookings from premium clients worldwide" %}</p>
+                
+                <!-- Benefits badges -->
+                <div class="benefits-badges">
+                    <span class="benefit-badge">✅ {% tm "free_to_create" "components/manage_profiles" "Free to create" %}</span>
+                    <span class="benefit-badge">✅ {% tm "no_credit_card" "components/manage_profiles" "No credit card needed" %}</span>
+                    <span class="benefit-badge">✅ {% tm "active_in_24h" "components/manage_profiles" "Active in 24 hours" %}</span>
+                </div>
+                
+                <!-- Social proof -->
+                <div class="testimonials-mini">
+                    <div class="testimonial-mini">
+                        <i class="fas fa-quote-left"></i>
+                        <p>💬 "{% tm "testimonial_maria" "components/manage_profiles" "I got my first client within 48 hours!" %}"</p>
+                        <cite>- {% tm "maria_tel_aviv" "components/manage_profiles" "Maria, Tel Aviv" %}</cite>
+                    </div>
+                    <div class="testimonial-mini">
+                        <i class="fas fa-quote-left"></i>
+                        <p>💬 "{% tm "testimonial_sophie" "components/manage_profiles" "Best platform for escorts, hands down" %}"</p>
+                        <cite>- {% tm "sophie_paris" "components/manage_profiles" "Sophie, Paris" %}</cite>
+                    </div>
+                </div>
+                
+                <a href="{% url 'main:unicorn_wizard_step' step=1 %}" class="unicorn-btn">
+                    <i class="fas fa-plus"></i>
+                    {% tm "create_escort_profile" "components/manage_profiles" "Create Escort Profile" %}
+                </a>
+                
+                <!-- Help link -->
+                <div class="help-link">
+                    <i class="fas fa-question-circle"></i>
+                    <span>{% tm "need_help" "components/manage_profiles" "Need help?" %} <a href="{% url 'main:faq' %}">{% tm "visit_faq" "components/manage_profiles" "Visit our FAQ" %}</a></span>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 💎 UPGRADE MODAL -->
+<div id="upgradeModal" class="upgrade-modal" style="display: none;">
+    <div class="upgrade-modal-overlay" onclick="closeUpgradeModal()"></div>
+    <div class="upgrade-modal-content">
+        <button class="upgrade-modal-close" onclick="closeUpgradeModal()">×</button>
+        
+        <div class="upgrade-modal-header">
+            <h2>⬆️ {% tm "upgrade_your_profile" "components/manage_profiles" "Upgrade Your Profile" %}</h2>
+            <p>{% tm "choose_perfect_plan" "components/manage_profiles" "Choose the perfect plan to boost your visibility" %}</p>
+        </div>
+        
+        <!-- Billing Toggle -->
+        <div class="billing-toggle">
+            <button class="billing-btn active" data-cycle="monthly">{% tm "monthly" "components/manage_profiles" "Monthly" %}</button>
+            <button class="billing-btn" data-cycle="yearly">{% tm "yearly" "components/manage_profiles" "Yearly" %} <span class="save-badge">{% tm "save_50" "components/manage_profiles" "Save 50%" %}</span></button>
+        </div>
+        
+        <!-- Plans Grid -->
+        <div class="upgrade-plans-grid">
+            {% if plans.basic %}
+            <div class="upgrade-plan-card" data-plan="basic">
+                <div class="plan-header">
+                    <h3>💎 {% tm "basic" "components/manage_profiles" "basic" %}</h3>
+                    <p class="plan-subtitle">{% tm "essential visibility boost" "components/manage_profiles" "essential visibility boost" %}</p>
+                </div>
+                <div class="plan-price">
+                    <span class="price-amount monthly-price">${{ plans.basic.monthly_price|floatformat:0 }}</span>
+                    <span class="price-amount yearly-price" style="display:none;">${{ plans.basic.yearly_price|floatformat:0 }}</span>
+                    <span class="price-period monthly-period">/{% tm "month" "components/manage_profiles" "month" %}</span>
+                    <span class="price-period yearly-period" style="display:none;">/{% tm "year" "components/manage_profiles" "year" %}</span>
+                </div>
+                <ul class="plan-features">
+                    <li>✓ {% tm "featured profile boost" "components/manage_profiles" "featured profile boost" %}</li>
+                    <li>✓ {% tm "priority messages" "components/manage_profiles" "priority messages" %}</li>
+                    <li>✓ {% tm "premium badge" "components/manage_profiles" "premium badge" %}</li>
+                    <li><strong>💫 2x {% tm "more views" "components/manage_profiles" "more views" %}</strong></li>
+                </ul>
+                <button class="upgrade-plan-btn" onclick="selectPlan('basic', {{ plans.basic.id }})">
+                    {% tm "select basic" "components/manage_profiles" "select basic" %}
+                </button>
+            </div>
+            {% endif %}
+            
+            {% if plans.premium %}
+            <div class="upgrade-plan-card recommended" data-plan="premium">
+                <div class="recommended-badge">{% tm "most popular" "components/manage_profiles" "most popular" %}</div>
+                <div class="plan-header">
+                    <h3>👑 {% tm "premium" "components/manage_profiles" "premium" %}</h3>
+                    <p class="plan-subtitle">{% tm "proven success formula" "components/manage_profiles" "proven success formula" %}</p>
+                </div>
+                <div class="plan-price">
+                    <span class="price-amount monthly-price">${{ plans.premium.monthly_price|floatformat:0 }}</span>
+                    <span class="price-amount yearly-price" style="display:none;">${{ plans.premium.yearly_price|floatformat:0 }}</span>
+                    <span class="price-period monthly-period">/{% tm "month" "components/manage_profiles" "month" %}</span>
+                    <span class="price-period yearly-period" style="display:none;">/{% tm "year" "components/manage_profiles" "year" %}</span>
+                </div>
+                <ul class="plan-features">
+                    <li>✓ {% tm "all basic features" "components/manage_profiles" "all basic features" %}</li>
+                    <li>✓ {% tm "guaranteed premium position" "components/manage_profiles" "guaranteed premium position" %}</li>
+                    <li>✓ {% tm "high-end client access" "components/manage_profiles" "high-end client access" %}</li>
+                    <li><strong>💫 5x {% tm "more engagement" "components/manage_profiles" "more engagement" %}</strong></li>
+                </ul>
+                <button class="upgrade-plan-btn primary" onclick="selectPlan('premium', {{ plans.premium.id }})">
+                    {% tm "select premium" "components/manage_profiles" "select premium" %}
+                </button>
+            </div>
+            {% endif %}
+            
+            {% if plans.vip %}
+            <div class="upgrade-plan-card" data-plan="vip">
+                <div class="elite-badge">{% tm "elite status" "components/manage_profiles" "elite status" %}</div>
+                <div class="plan-header">
+                    <h3>⭐ {% tm "vip" "components/manage_profiles" "vip" %}</h3>
+                    <p class="plan-subtitle">{% tm "exclusive luxury experience" "components/manage_profiles" "exclusive luxury experience" %}</p>
+                </div>
+                <div class="plan-price">
+                    <span class="price-amount monthly-price">${{ plans.vip.monthly_price|floatformat:0 }}</span>
+                    <span class="price-amount yearly-price" style="display:none;">${{ plans.vip.yearly_price|floatformat:0 }}</span>
+                    <span class="price-period monthly-period">/{% tm "month" "components/manage_profiles" "month" %}</span>
+                    <span class="price-period yearly-period" style="display:none;">/{% tm "year" "components/manage_profiles" "year" %}</span>
+                </div>
+                <ul class="plan-features">
+                    <li>✓ {% tm "all premium features" "components/manage_profiles" "all premium features" %}</li>
+                    <li>✓ {% tm "#1 position guaranteed" "components/manage_profiles" "#1 position guaranteed" %}</li>
+                    <li>✓ {% tm "exclusive vip badge" "components/manage_profiles" "exclusive vip badge" %}</li>
+                    <li><strong>💫 10x {% tm "more elite clients" "components/manage_profiles" "more elite clients" %}</strong></li>
+                </ul>
+                <button class="upgrade-plan-btn vip" onclick="selectPlan('vip', {{ plans.vip.id }})">
+                    {% tm "select vip" "components/manage_profiles" "select vip" %}
+                </button>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="upgrade-footer">
+            <div class="trust-badges">
+                <div class="trust-badge">🔒 {% tm "secure payment" "components/manage_profiles" "secure payment" %}</div>
+                <div class="trust-badge">⚡ {% tm "instant activation" "components/manage_profiles" "instant activation" %}</div>
+                <div class="trust-badge">💎 {% tm "premium support" "components/manage_profiles" "premium support" %}</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- 🌍 Système de traduction JavaScript -->
+<script src="{% static 'js/manage_profiles.js' %}?v=3.1"></script>
+{% translation_script "components/manage_profiles" %}
+{% endblock %}

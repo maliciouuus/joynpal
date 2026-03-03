@@ -1,0 +1,675 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}Dashboard | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* 🎨 PREMIUM DASHBOARD DESIGN - UX Designer Level */
+:root {
+    --primary-gradient: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 50%, #4eaaff 100%);
+    --card-bg: rgba(15, 15, 25, 0.6);
+    --card-border: rgba(254, 148, 211, 0.15);
+    --hover-glow: rgba(254, 148, 211, 0.3);
+    --text-primary: #FFFFFF;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --text-muted: rgba(255, 255, 255, 0.5);
+    --success: #10B981;
+    --warning: #F59E0B;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+    --shadow-xl: 0 16px 48px rgba(254, 148, 211, 0.15);
+}
+
+.dashboard-premium {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* 🎯 Hero Welcome Section */
+.welcome-section {
+    background: var(--primary-gradient);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+}
+
+.welcome-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-30px, -30px) scale(1.1); }
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.welcome-subtitle {
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 400;
+}
+
+/* 📊 Premium Stats Grid */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.stat-card-premium {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: default;
+}
+
+.stat-card-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--primary-gradient);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.stat-card-premium:hover {
+    transform: translateY(-8px);
+    border-color: rgba(254, 148, 211, 0.4);
+    box-shadow: 0 12px 40px rgba(254, 148, 211, 0.2);
+}
+
+.stat-card-premium:hover::before {
+    opacity: 1;
+}
+
+.stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--primary-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(254, 148, 211, 0.3);
+}
+
+.stat-trend {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--success);
+}
+
+.stat-trend.down {
+    background: rgba(239, 68, 68, 0.15);
+    color: #EF4444;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stat-description {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+
+/* 🎯 Quick Actions - Premium Cards */
+.quick-actions {
+    margin-bottom: 3rem;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.section-title::before {
+    content: '';
+    width: 4px;
+    height: 24px;
+    background: var(--primary-gradient);
+    border-radius: 2px;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.action-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 2rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+}
+
+.action-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--primary-gradient);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.action-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(254, 148, 211, 0.5);
+    box-shadow: 0 16px 48px rgba(254, 148, 211, 0.25);
+}
+
+.action-card:hover::before {
+    opacity: 0.05;
+}
+
+.action-card-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.action-icon-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--primary-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 24px rgba(254, 148, 211, 0.3);
+    transition: all 0.4s ease;
+}
+
+.action-card:hover .action-icon-wrapper {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 12px 32px rgba(254, 148, 211, 0.4);
+}
+
+.action-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+}
+
+.action-description {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    flex: 1;
+}
+
+.action-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    background: rgba(254, 148, 211, 0.1);
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #FE94D3;
+    width: fit-content;
+}
+
+.action-card:hover .action-badge {
+    background: rgba(254, 148, 211, 0.2);
+    border-color: rgba(254, 148, 211, 0.4);
+}
+
+/* 🎯 Priority Card - Featured */
+.action-card.priority {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.15), rgba(140, 30, 214, 0.15));
+    border: 2px solid rgba(254, 148, 211, 0.4);
+    min-height: 240px;
+    flex-direction: row;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.action-card.priority .action-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    font-size: 2.5rem;
+    flex-shrink: 0;
+}
+
+.action-card.priority .action-title {
+    font-size: 1.75rem;
+}
+
+.action-card.priority .action-description {
+    font-size: 1rem;
+}
+
+/* 📈 Performance Chart Area */
+.performance-section {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.performance-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+
+.performance-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.performance-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.performance-item {
+    text-align: center;
+}
+
+.performance-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.performance-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* 🎨 Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-secondary);
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 1024px) {
+    .dashboard-premium {
+        padding: 2rem 1.5rem;
+    }
+    
+    .actions-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    
+    .action-card.priority {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-premium {
+        padding: 1.5rem 1rem;
+    }
+    
+    .welcome-section {
+        padding: 2rem 1.5rem;
+    }
+    
+    .welcome-title {
+        font-size: 1.75rem;
+    }
+    
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .stat-card-premium {
+        padding: 1.5rem;
+    }
+    
+    .stat-value {
+        font-size: 2rem;
+    }
+    
+    .actions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-card.priority {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .welcome-title {
+        font-size: 1.5rem;
+    }
+    
+    .action-card {
+        padding: 1.5rem;
+        min-height: 180px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="dashboard-premium">
+    <!-- 🎯 Welcome Hero Section -->
+    <div class="welcome-section">
+        <div class="welcome-content">
+            <h1 class="welcome-title">Bienvenue sur ton Dashboard</h1>
+            <p class="welcome-subtitle">Gère ton activité, tes revenus et ta communauté en un seul endroit</p>
+        </div>
+    </div>
+
+    <!-- 📊 Premium Stats -->
+    <div class="stats-container">
+        <div class="stat-card-premium">
+            <div class="stat-header">
+                <div class="stat-icon">💰</div>
+                <div class="stat-trend">
+                    <span>↑</span>
+                    <span>+12%</span>
+                </div>
+            </div>
+            <div class="stat-value">${{ wallet_balance|default:0|floatformat:2 }}</div>
+            <div class="stat-label">Solde Wallet</div>
+            <div class="stat-description">Disponible pour retrait</div>
+        </div>
+
+        <div class="stat-card-premium">
+            <div class="stat-header">
+                <div class="stat-icon">📈</div>
+                <div class="stat-trend">
+                    <span>↑</span>
+                    <span>+8%</span>
+                </div>
+            </div>
+            <div class="stat-value">${{ total_earnings|default:0|floatformat:2 }}</div>
+            <div class="stat-label">Revenus (30j)</div>
+            <div class="stat-description">Ce mois-ci</div>
+        </div>
+
+        <div class="stat-card-premium">
+            <div class="stat-header">
+                <div class="stat-icon">💖</div>
+                <div class="stat-trend">
+                    <span>↑</span>
+                    <span>+5</span>
+                </div>
+            </div>
+            <div class="stat-value">{{ fans_count|default:0 }}</div>
+            <div class="stat-label">Fans</div>
+            <div class="stat-description">Abonnés actifs</div>
+        </div>
+
+        <div class="stat-card-premium">
+            <div class="stat-header">
+                <div class="stat-icon">💬</div>
+                {% if unread_messages|default:0 > 0 %}
+                <div class="stat-trend" style="background: rgba(239, 68, 68, 0.15); color: #EF4444;">
+                    <span>!</span>
+                </div>
+                {% endif %}
+            </div>
+            <div class="stat-value">{{ unread_messages|default:0 }}</div>
+            <div class="stat-label">Messages</div>
+            <div class="stat-description">Non lus</div>
+        </div>
+    </div>
+
+    <!-- 🎯 Quick Actions - Priority -->
+    <div class="quick-actions">
+        <div class="section-header">
+            <h2 class="section-title">Actions Rapides</h2>
+        </div>
+        <div class="actions-grid">
+            <a href="{% url 'main:manage_profiles' %}" class="action-card priority">
+                <div class="action-icon-wrapper">👑</div>
+                <div class="action-card-content">
+                    <h3 class="action-title">Gérer mes Profils</h3>
+                    <p class="action-description">Crée, modifie et optimise toutes tes annonces. Ajoute des photos, vidéos et mets à jour tes informations pour attirer plus de clients.</p>
+                    <span class="action-badge">
+                        <span>Commencer</span>
+                        <span>→</span>
+                    </span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 💰 Finance & Earnings -->
+    <div class="quick-actions">
+        <div class="section-header">
+            <h2 class="section-title">Finance & Revenus</h2>
+        </div>
+        <div class="actions-grid">
+            <a href="{% url 'payments:my_wallet' %}" class="action-card">
+                <div class="action-card-content">
+                    <div class="action-icon-wrapper">💎</div>
+                    <h3 class="action-title">Mon Wallet</h3>
+                    <p class="action-description">Consulte tes paiements, abonnements et transactions. Gère tes fonds en toute simplicité.</p>
+                    <span class="action-badge">
+                        <span>Voir</span>
+                        <span>→</span>
+                    </span>
+                </div>
+            </a>
+
+            <a href="{% url 'payments:clients_tracking' %}" class="action-card">
+                <div class="action-card-content">
+                    <div class="action-icon-wrapper">📊</div>
+                    <h3 class="action-title">Clients & Revenus</h3>
+                    <p class="action-description">Suis tes clients, leurs dépenses et génère des liens de paiement personnalisés.</p>
+                    <span class="action-badge">
+                        <span>Analyser</span>
+                        <span>→</span>
+                    </span>
+                </div>
+            </a>
+
+            <a href="{% url 'payments:verification_and_payout' %}" class="action-card">
+                <div class="action-card-content">
+                    <div class="action-icon-wrapper">💳</div>
+                    <h3 class="action-title">Retraits</h3>
+                    <p class="action-description">Configure ton compte de retrait et retire tes gains en toute sécurité.</p>
+                    <span class="action-badge">
+                        <span>Configurer</span>
+                        <span>→</span>
+                    </span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 👥 Communauté -->
+    <div class="quick-actions">
+        <div class="section-header">
+            <h2 class="section-title">Ma Communauté</h2>
+        </div>
+        <div class="actions-grid">
+            <a href="{% url 'main:my_fans' %}" class="action-card">
+                <div class="action-card-content">
+                    <div class="action-icon-wrapper">💖</div>
+                    <h3 class="action-title">Mes Fans</h3>
+                    <p class="action-description">Découvre qui t'aime, te suit et interagit avec ton contenu.</p>
+                    <span class="action-badge">
+                        <span>Explorer</span>
+                        <span>→</span>
+                    </span>
+                </div>
+            </a>
+
+            <a href="{% url 'main:comments' %}" class="action-card">
+                <div class="action-card-content">
+                    <div class="action-icon-wrapper">⭐</div>
+                    <h3 class="action-title">Mes Avis</h3>
+                    <p class="action-description">Lis les retours authentiques de tes clients et améliore ta réputation.</p>
+                    <span class="action-badge">
+                        <span>Lire</span>
+                        <span>→</span>
+                    </span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 🛠️ Outils & Paramètres -->
+    <div class="quick-actions">
+        <div class="section-header">
+            <h2 class="section-title">Outils & Paramètres</h2>
+        </div>
+        <div class="actions-grid">
+            <a href="{% url 'main:client_blacklist' %}" class="action-card">
+                <div class="action-card-content">
+                    <div class="action-icon-wrapper">🚫</div>
+                    <h3 class="action-title">Liste Noire</h3>
+                    <p class="action-description">Bloque les clients indésirables et protège ton espace de travail.</p>
+                    <span class="action-badge">
+                        <span>Gérer</span>
+                        <span>→</span>
+                    </span>
+                </div>
+            </a>
+
+            <a href="{% url 'main:support' %}" class="action-card">
+                <div class="action-card-content">
+                    <div class="action-icon-wrapper">🎧</div>
+                    <h3 class="action-title">Support</h3>
+                    <p class="action-description">Besoin d'aide ? Notre équipe est là pour t'accompagner 24/7.</p>
+                    <span class="action-badge">
+                        <span>Contacter</span>
+                        <span>→</span>
+                    </span>
+                </div>
+            </a>
+
+            <a href="{% url 'main:settings' %}" class="action-card">
+                <div class="action-card-content">
+                    <div class="action-icon-wrapper">⚙️</div>
+                    <h3 class="action-title">Paramètres</h3>
+                    <p class="action-description">Personnalise ton compte, tes préférences et tes notifications.</p>
+                    <span class="action-badge">
+                        <span>Configurer</span>
+                        <span>→</span>
+                    </span>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,793 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}Retraits | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<style>
+    .withdraw-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .page-header h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 900;
+        font-size: 2.5rem;
+        background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 50%, #4eaaff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.1rem;
+    }
+
+    .steps-indicator {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+
+    .steps-indicator::before {
+        content: '';
+        position: absolute;
+        top: 25px;
+        left: 15%;
+        right: 15%;
+        height: 2px;
+        background: rgba(254, 148, 211, 0.2);
+        z-index: 0;
+    }
+
+    .step-item {
+        text-align: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    .step-number {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.5);
+        margin: 0 auto 0.75rem;
+        transition: all 0.3s ease;
+    }
+
+    .step-item.active .step-number {
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border-color: #FE94D3;
+        color: white;
+        box-shadow: 0 0 20px rgba(254, 148, 211, 0.4);
+    }
+
+    .step-item.completed .step-number {
+        background: #10B981;
+        border-color: #10B981;
+        color: white;
+    }
+
+    .step-item.completed .step-number::after {
+        content: '✓';
+        font-size: 1.5rem;
+    }
+
+    .step-label {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .step-item.active .step-label {
+        color: #FE94D3;
+    }
+
+    .section-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(254, 148, 211, 0.1);
+    }
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .section-title h2 {
+        margin: 0;
+        color: #FE94D3;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .status-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+    }
+
+    .status-pending {
+        background: rgba(245, 158, 11, 0.2);
+        color: #F59E0B;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .status-approved {
+        background: rgba(16, 185, 129, 0.2);
+        color: #10B981;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .status-not-started {
+        background: rgba(108, 117, 125, 0.2);
+        color: #9CA3AF;
+        border: 1px solid rgba(108, 117, 125, 0.3);
+    }
+
+    .alert-box {
+        padding: 1.25rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: start;
+        gap: 1rem;
+    }
+
+    .alert-info {
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .alert-warning {
+        background: rgba(245, 158, 11, 0.1);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .alert-success {
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-label {
+        display: block;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .form-label .required {
+        color: #EF4444;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(254, 148, 211, 0.3);
+        border-radius: 10px;
+        color: #fff;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+        outline: none;
+        border-color: #FE94D3;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 0 3px rgba(254, 148, 211, 0.1);
+    }
+
+    .form-textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .file-upload {
+        border: 2px dashed rgba(254, 148, 211, 0.3);
+        border-radius: 12px;
+        padding: 2rem;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.02);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .file-upload:hover {
+        border-color: #FE94D3;
+        background: rgba(254, 148, 211, 0.05);
+    }
+
+    .file-upload.dragover {
+        border-color: #FE94D3;
+        background: rgba(254, 148, 211, 0.1);
+    }
+
+    .file-upload-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.75rem;
+        color: #FE94D3;
+    }
+
+    .file-upload-text {
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .file-upload-hint {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.85rem;
+    }
+
+    .file-input {
+        display: none;
+    }
+
+    .file-preview {
+        margin-top: 1rem;
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .preview-item {
+        position: relative;
+        width: 150px;
+        height: 150px;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 2px solid rgba(254, 148, 211, 0.3);
+    }
+
+    .preview-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .preview-remove {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: rgba(239, 68, 68, 0.9);
+        border: none;
+        color: white;
+        cursor: pointer;
+        font-weight: 700;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border: none;
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(254, 148, 211, 0.4);
+    }
+
+    .btn-primary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .payment-methods {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .payment-method {
+        padding: 1.5rem;
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    .payment-method:hover {
+        border-color: #FE94D3;
+        background: rgba(254, 148, 211, 0.05);
+    }
+
+    .payment-method.active {
+        border-color: #FE94D3;
+        background: rgba(254, 148, 211, 0.1);
+    }
+
+    .payment-method input {
+        display: none;
+    }
+
+    .payment-method-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .payment-method-label {
+        font-weight: 700;
+        color: #FE94D3;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    @media (max-width: 768px) {
+        .withdraw-container {
+            padding: 1rem;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .payment-methods {
+            grid-template-columns: 1fr;
+        }
+
+        .steps-indicator {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .steps-indicator::before {
+            display: none;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="withdraw-container">
+    <div class="page-header">
+        <h1>💰 Retraits</h1>
+        <p>Configurez votre compte pour retirer vos gains en toute sécurité</p>
+    </div>
+
+    <!-- Steps Indicator -->
+    <div class="steps-indicator">
+        <div class="step-item {% if verification.status == 'approved' %}completed{% elif verification.status == 'pending' or verification.status == 'approved' %}active{% endif %}">
+            <div class="step-number">1</div>
+            <div class="step-label">Vérification</div>
+        </div>
+        <div class="step-item {% if payout_account.is_active and payout_account.is_verified %}completed{% elif account_verified and payout_account %}active{% endif %}">
+            <div class="step-number">2</div>
+            <div class="step-label">Compte de Retrait</div>
+        </div>
+        <div class="step-item {% if account_verified and payout_account.is_active and payout_account.is_verified %}completed{% else %}active{% endif %}">
+            <div class="step-number">3</div>
+            <div class="step-label">Prêt</div>
+        </div>
+    </div>
+
+    <!-- Step 1: Verification -->
+    <div class="section-card">
+        <div class="section-header">
+            <div class="section-title">
+                <span style="font-size: 1.5rem;">🆔</span>
+                <h2>Vérification d'Identité</h2>
+            </div>
+            {% if verification %}
+                <span class="status-badge {% if verification.status == 'approved' %}status-approved{% elif verification.status == 'pending' %}status-pending{% else %}status-not-started{% endif %}">
+                    {% if verification.status == 'approved' %}✓ Approuvé
+                    {% elif verification.status == 'pending' %}⏳ En Attente
+                    {% elif verification.status == 'rejected' %}✗ Rejeté
+                    {% else %}Non Commencé{% endif %}
+                </span>
+            {% else %}
+                <span class="status-badge status-not-started">Non Commencé</span>
+            {% endif %}
+        </div>
+
+        {% if verification.status == 'approved' %}
+            <div class="alert-box alert-success">
+                <span>✓</span>
+                <div>
+                    <strong>Compte Vérifié !</strong>
+                    <p style="margin: 0.5rem 0 0 0;">Votre identité a été vérifiée. Vous pouvez configurer votre compte de retrait.</p>
+                </div>
+            </div>
+        {% elif verification.status == 'rejected' %}
+            <div class="alert-box alert-warning">
+                <span>⚠️</span>
+                <div>
+                    <strong>Vérification Rejetée</strong>
+                    {% if verification.rejection_reason %}
+                        <p style="margin: 0.5rem 0 0 0;">{{ verification.rejection_reason }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        {% elif verification.status == 'pending' %}
+            <div class="alert-box alert-warning">
+                <span>⏳</span>
+                <div>
+                    <strong>En Attente</strong>
+                    <p style="margin: 0.5rem 0 0 0;">Vos documents sont en cours de vérification.</p>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert-box alert-info">
+                <span>ℹ️</span>
+                <div>
+                    <strong>Informations Requises</strong>
+                    <p style="margin: 0.5rem 0 0 0;">Complétez la vérification pour activer les retraits. Tous les documents sont sécurisés.</p>
+                </div>
+            </div>
+        {% endif %}
+
+        {% if verification.status != 'approved' %}
+        <form method="post" enctype="multipart/form-data" id="verification-form">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="verification">
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Nom Complet <span class="required">*</span></label>
+                    <input type="text" name="full_name" class="form-input" 
+                           value="{{ verification.full_name|default:'' }}" 
+                           placeholder="Votre nom complet" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Date de Naissance <span class="required">*</span></label>
+                    <input type="date" name="date_of_birth" class="form-input" 
+                           value="{{ verification.date_of_birth|default:'' }}" required>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Pays <span class="required">*</span></label>
+                    <input type="text" name="country" class="form-input" 
+                           value="{{ verification.country|default:'' }}" 
+                           placeholder="Votre pays" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Ville <span class="required">*</span></label>
+                    <input type="text" name="city" class="form-input" 
+                           value="{{ verification.city|default:'' }}" 
+                           placeholder="Votre ville" required>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label class="form-label">Adresse Complète <span class="required">*</span></label>
+                <textarea name="address" class="form-textarea" 
+                          placeholder="Votre adresse complète" required>{{ verification.address|default:'' }}</textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label class="form-label">Type de Document <span class="required">*</span></label>
+                <select name="id_document_type" class="form-select" required>
+                    <option value="">Sélectionnez un type</option>
+                    <option value="passport" {% if verification.id_document_type == 'passport' %}selected{% endif %}>Passeport</option>
+                    <option value="id_card" {% if verification.id_document_type == 'id_card' %}selected{% endif %}>Carte d'Identité</option>
+                    <option value="drivers_license" {% if verification.id_document_type == 'drivers_license' %}selected{% endif %}>Permis de Conduire</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label class="form-label">Document d'Identité - Recto <span class="required">*</span></label>
+                <div class="file-upload" onclick="document.getElementById('id_front').click()">
+                    <div class="file-upload-icon">📄</div>
+                    <div class="file-upload-text">Cliquez ou glissez-déposez</div>
+                    <div class="file-upload-hint">JPG, PNG ou PDF (max 5MB)</div>
+                    <input type="file" name="id_document_front" accept="image/*,.pdf" class="file-input" id="id_front">
+                </div>
+                <div class="file-preview" id="id_front_preview"></div>
+            </div>
+
+            <div class="form-group full-width">
+                <label class="form-label">Document d'Identité - Verso <span class="required">*</span></label>
+                <div class="file-upload" onclick="document.getElementById('id_back').click()">
+                    <div class="file-upload-icon">📄</div>
+                    <div class="file-upload-text">Cliquez ou glissez-déposez</div>
+                    <div class="file-upload-hint">JPG, PNG ou PDF (max 5MB)</div>
+                    <input type="file" name="id_document_back" accept="image/*,.pdf" class="file-input" id="id_back">
+                </div>
+                <div class="file-preview" id="id_back_preview"></div>
+            </div>
+
+            <div class="form-group full-width">
+                <label class="form-label">Selfie avec Document <span class="required">*</span></label>
+                <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; margin-bottom: 1rem;">
+                    Prenez un selfie en tenant votre document à côté de votre visage.
+                </p>
+                <div class="file-upload" onclick="document.getElementById('selfie').click()">
+                    <div class="file-upload-icon">📸</div>
+                    <div class="file-upload-text">Cliquez ou glissez-déposez</div>
+                    <div class="file-upload-hint">JPG ou PNG (max 5MB)</div>
+                    <input type="file" name="selfie_with_id" accept="image/*" required class="file-input" id="selfie">
+                </div>
+                <div class="file-preview" id="selfie_preview"></div>
+            </div>
+
+            <button type="submit" class="btn-primary">
+                Soumettre la Vérification
+            </button>
+        </form>
+        {% endif %}
+    </div>
+
+    <!-- Step 2: Payout Account -->
+    <div class="section-card">
+        <div class="section-header">
+            <div class="section-title">
+                <span style="font-size: 1.5rem;">💳</span>
+                <h2>Compte de Retrait</h2>
+            </div>
+            {% if payout_account and payout_account.is_active and payout_account.is_verified %}
+                <span class="status-badge status-approved">✓ Actif</span>
+            {% elif payout_account %}
+                <span class="status-badge status-pending">⏳ En Attente</span>
+            {% else %}
+                <span class="status-badge status-not-started">Non Configuré</span>
+            {% endif %}
+        </div>
+
+        {% if not account_verified %}
+            <div class="alert-box alert-warning">
+                <span>⚠️</span>
+                <div>
+                    <strong>Vérification Requise</strong>
+                    <p style="margin: 0.5rem 0 0 0;">Complétez la vérification d'identité (Étape 1) avant de configurer votre compte de retrait.</p>
+                </div>
+            </div>
+        {% else %}
+            <form method="post" id="payout-form">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="payout">
+                
+                <div class="payment-methods">
+                    <label class="payment-method {% if not payout_account or payout_account.payment_method == 'bank_transfer' %}active{% endif %}">
+                        <input type="radio" name="payment_method" value="bank_transfer" 
+                               {% if not payout_account or payout_account.payment_method == 'bank_transfer' %}checked{% endif %}>
+                        <div class="payment-method-icon">🏦</div>
+                        <div class="payment-method-label">Virement Bancaire</div>
+                    </label>
+                    <label class="payment-method {% if payout_account and payout_account.payment_method == 'crypto' %}active{% endif %}">
+                        <input type="radio" name="payment_method" value="crypto"
+                               {% if payout_account and payout_account.payment_method == 'crypto' %}checked{% endif %}>
+                        <div class="payment-method-icon">₿</div>
+                        <div class="payment-method-label">Cryptomonnaie</div>
+                    </label>
+                </div>
+
+                <!-- Bank Form -->
+                <div id="bank_form" class="{% if payout_account and payout_account.payment_method == 'crypto' %}hidden{% endif %}">
+                    <div class="form-group full-width">
+                        <label class="form-label">Nom du Titulaire <span class="required">*</span></label>
+                        <input type="text" name="bank_account_holder" class="form-input" 
+                               value="{{ payout_account.bank_account_holder|default:'' }}" 
+                               placeholder="Nom complet" required>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">IBAN <span class="required">*</span></label>
+                            <input type="text" name="bank_iban" class="form-input" 
+                                   value="{{ payout_account.bank_iban|default:'' }}" 
+                                   placeholder="GB82 WEST 1234 5698 7654 32" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">SWIFT/BIC <span class="required">*</span></label>
+                            <input type="text" name="bank_swift" class="form-input" 
+                                   value="{{ payout_account.bank_swift|default:'' }}" 
+                                   placeholder="NWBKGB2L" required>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Nom de la Banque <span class="required">*</span></label>
+                            <input type="text" name="bank_name" class="form-input" 
+                                   value="{{ payout_account.bank_name|default:'' }}" 
+                                   placeholder="Nom de votre banque" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Pays <span class="required">*</span></label>
+                            <input type="text" name="bank_country" class="form-input" 
+                                   value="{{ payout_account.bank_country|default:'' }}" 
+                                   placeholder="Pays" required>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Adresse de la Banque <span class="required">*</span></label>
+                        <textarea name="bank_address" class="form-textarea" 
+                                  placeholder="Adresse complète" required>{{ payout_account.bank_address|default:'' }}</textarea>
+                    </div>
+                </div>
+
+                <!-- Crypto Form -->
+                <div id="crypto_form" class="{% if not payout_account or payout_account.payment_method == 'bank_transfer' %}hidden{% endif %}">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Cryptomonnaie <span class="required">*</span></label>
+                            <select name="crypto_type" class="form-select" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="bitcoin" {% if payout_account.crypto_type == 'bitcoin' %}selected{% endif %}>Bitcoin (BTC)</option>
+                                <option value="ethereum" {% if payout_account.crypto_type == 'ethereum' %}selected{% endif %}>Ethereum (ETH)</option>
+                                <option value="usdt" {% if payout_account.crypto_type == 'usdt' %}selected{% endif %}>USDT</option>
+                                <option value="usdc" {% if payout_account.crypto_type == 'usdc' %}selected{% endif %}>USDC</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Réseau <span class="required">*</span></label>
+                            <select name="crypto_network" class="form-select" required>
+                                <option value="">Sélectionnez</option>
+                                <option value="bitcoin" {% if payout_account.crypto_network == 'bitcoin' %}selected{% endif %}>Bitcoin</option>
+                                <option value="ethereum" {% if payout_account.crypto_network == 'ethereum' %}selected{% endif %}>Ethereum (ERC-20)</option>
+                                <option value="tron" {% if payout_account.crypto_network == 'tron' %}selected{% endif %}>TRON (TRC-20)</option>
+                                <option value="bsc" {% if payout_account.crypto_network == 'bsc' %}selected{% endif %}>BSC (BEP-20)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Adresse du Wallet <span class="required">*</span></label>
+                        <input type="text" name="crypto_wallet_address" class="form-input" 
+                               value="{{ payout_account.crypto_wallet_address|default:'' }}" 
+                               placeholder="0x..." required>
+                        <small style="color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; display: block; margin-top: 0.5rem;">
+                            ⚠️ Vérifiez bien votre adresse. Les transactions ne peuvent pas être annulées.
+                        </small>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" {% if not account_verified %}disabled{% endif %}>
+                    Enregistrer le Compte
+                </button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Payment method toggle
+    const paymentMethods = document.querySelectorAll('.payment-method');
+    const bankForm = document.getElementById('bank_form');
+    const cryptoForm = document.getElementById('crypto_form');
+    
+    paymentMethods.forEach(method => {
+        method.addEventListener('click', function() {
+            const radio = this.querySelector('input[type="radio"]');
+            radio.checked = true;
+            
+            paymentMethods.forEach(m => m.classList.remove('active'));
+            this.classList.add('active');
+            
+            if (radio.value === 'bank_transfer') {
+                bankForm.classList.remove('hidden');
+                cryptoForm.classList.add('hidden');
+            } else {
+                bankForm.classList.add('hidden');
+                cryptoForm.classList.remove('hidden');
+            }
+        });
+    });
+    
+    // File upload preview
+    const fileInputs = document.querySelectorAll('.file-input');
+    
+    fileInputs.forEach(input => {
+        input.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Fichier trop volumineux (max 5MB)');
+                    this.value = '';
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const previewId = input.id + '_preview';
+                    const preview = document.getElementById(previewId);
+                    if (preview) {
+                        preview.innerHTML = `
+                            <div class="preview-item">
+                                <img src="${e.target.result}" alt="Preview">
+                                <button type="button" class="preview-remove" onclick="this.closest('.preview-item').remove(); document.getElementById('${input.id}').value='';">×</button>
+                            </div>
+                        `;
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    });
+    
+    // Drag and drop
+    const fileUploads = document.querySelectorAll('.file-upload');
+    fileUploads.forEach(upload => {
+        upload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            upload.classList.add('dragover');
+        });
+        
+        upload.addEventListener('dragleave', () => {
+            upload.classList.remove('dragover');
+        });
+        
+        upload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            upload.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                const input = upload.querySelector('.file-input');
+                input.files = files;
+                input.dispatchEvent(new Event('change'));
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

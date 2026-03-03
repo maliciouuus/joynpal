@@ -1,0 +1,9 @@
+{
+  "subject": "🔍 Your profile is under review",
+  "greeting": "Hello {{name}},",
+  "body": "Thank you for updating your profile! Your changes are currently being reviewed by our team. You will receive a notification as soon as your profile is approved.",
+  "estimated_time": "⏱️ Estimated review time: 2-4 hours",
+  "cta": "View My Profile",
+  "footer": "The FuckNRoses Team"
+}
+

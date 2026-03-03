@@ -1,0 +1,19 @@
+{
+    "register_as_escort": "Register as Independent Escort",
+    "join_escort_community": "Join our escort community and start your journey",
+    "username": "Username",
+    "email": "Email",
+    "password": "Password",
+    "confirm_password": "Confirm Password",
+    "create_escort_account": "CREATE ESCORT ACCOUNT",
+    "already_have_account": "Already have an account?",
+    "sign_in": "Sign In",
+    "registration_successful": "Registration Successful!",
+    "welcome_escort": "Welcome to FuckNRoses!",
+    "check_email_verification": "Please check your email for verification link.",
+    "click_link_activate": "Click the link to activate your account.",
+    "email_not_received": "Email not received?",
+    "check_spam_folder": "Check your spam folder or",
+    "reset_password": "reset your password",
+    "to_resend_verification": "to resend verification."
+}

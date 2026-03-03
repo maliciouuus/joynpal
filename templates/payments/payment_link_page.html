@@ -1,0 +1,824 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load account %}
+
+{% block title %}Cadeau - {{ payment_link.title|default:"Demande de Cadeau" }} | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse {
+        0%, 100% { opacity: 1; box-shadow: 0 0 20px rgba(254, 148, 211, 0.3); }
+        50% { opacity: 0.8; box-shadow: 0 0 40px rgba(254, 148, 211, 0.5); }
+    }
+    
+    @keyframes shimmer {
+        0% { background-position: -1000px 0; }
+        100% { background-position: 1000px 0; }
+    }
+    
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .payment-page {
+        min-height: 100vh;
+        background: #0A080B;
+        padding: 3rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    
+    .payment-page::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+            radial-gradient(circle at 20% 30%, rgba(254, 148, 211, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(140, 30, 214, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 50% 50%, rgba(78, 170, 255, 0.08) 0%, transparent 50%);
+        z-index: 0;
+        animation: backgroundShift 20s ease-in-out infinite;
+    }
+    
+    @keyframes backgroundShift {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.8; transform: scale(1.1); }
+    }
+    
+    .payment-container {
+        max-width: 650px;
+        width: 100%;
+        background: rgba(15, 15, 25, 0.95);
+        border: 1px solid rgba(254, 148, 211, 0.2);
+        border-radius: 32px;
+        padding: 3.5rem;
+        backdrop-filter: blur(30px);
+        position: relative;
+        z-index: 1;
+        box-shadow: 
+            0 20px 60px rgba(0, 0, 0, 0.5),
+            0 0 80px rgba(254, 148, 211, 0.1);
+        transition: all 0.4s ease;
+    }
+    
+    .payment-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, 
+            transparent,
+            #FE94D3,
+            #8C1ED6,
+            #4eaaff,
+            transparent);
+        border-radius: 32px 32px 0 0;
+        animation: shimmer 3s linear infinite;
+        background-size: 200% 100%;
+    }
+    
+    .payment-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        position: relative;
+    }
+    
+    .payment-icon {
+        font-size: 5rem;
+        margin-bottom: 1.5rem;
+        display: inline-block;
+        animation: float 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 30px rgba(254, 148, 211, 0.6));
+        position: relative;
+    }
+    
+    .payment-icon::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 120%;
+        height: 120%;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(254, 148, 211, 0.2) 0%, transparent 70%);
+        animation: pulse 2s ease-in-out infinite;
+        z-index: -1;
+    }
+    
+    .payment-header h1 {
+        font-size: 2.5rem;
+        background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 50%, #4eaaff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.75rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+    
+    .payment-header .subtitle {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1.15rem;
+        font-weight: 400;
+    }
+    
+    .amount-card {
+        background: linear-gradient(135deg, 
+            rgba(254, 148, 211, 0.1) 0%,
+            rgba(140, 30, 214, 0.1) 50%,
+            rgba(78, 170, 255, 0.1) 100%);
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        border-radius: 20px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .amount-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(254, 148, 211, 0.1) 0%, transparent 70%);
+        animation: rotate 20s linear infinite;
+    }
+    
+    .amount-content {
+        position: relative;
+        z-index: 1;
+    }
+    
+    .amount-label {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 1rem;
+        display: block;
+    }
+    
+    .amount-value {
+        font-size: 3.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 50%, #4eaaff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+        margin-bottom: 1rem;
+        text-shadow: 0 0 30px rgba(254, 148, 211, 0.3);
+    }
+    
+    .amount-description {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(254, 148, 211, 0.2);
+    }
+    
+    /* Quick Auth Section */
+    .quick-auth-section {
+        background: rgba(255, 255, 255, 0.03);
+        border: 2px solid rgba(254, 148, 211, 0.2);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        animation: slideIn 0.5s ease-out;
+    }
+    
+    .auth-tabs {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid rgba(254, 148, 211, 0.1);
+    }
+    
+    .auth-tab {
+        flex: 1;
+        padding: 0.875rem 1.5rem;
+        background: transparent;
+        border: none;
+        border-bottom: 3px solid transparent;
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        bottom: -2px;
+    }
+    
+    .auth-tab.active {
+        color: #FE94D3;
+        border-bottom-color: #FE94D3;
+    }
+    
+    .auth-tab:hover {
+        color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .auth-form-content {
+        display: none;
+    }
+    
+    .auth-form-content.active {
+        display: block;
+        animation: slideIn 0.3s ease-out;
+    }
+    
+    .social-auth-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .btn-social {
+        width: 100%;
+        padding: 1rem 1.5rem;
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        text-decoration: none;
+    }
+    
+    .btn-social:hover {
+        background: rgba(254, 148, 211, 0.1);
+        border-color: #FE94D3;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(254, 148, 211, 0.2);
+    }
+    
+    .btn-social.google {
+        background: rgba(255, 255, 255, 0.08);
+    }
+    
+    .btn-social.google:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.4);
+    }
+    
+    .btn-social.apple {
+        background: rgba(0, 0, 0, 0.3);
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+    
+    .btn-social.apple:hover {
+        background: rgba(0, 0, 0, 0.4);
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+    
+    .divider {
+        display: flex;
+        align-items: center;
+        margin: 1.5rem 0;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.9rem;
+    }
+    
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: rgba(254, 148, 211, 0.2);
+    }
+    
+    .divider span {
+        padding: 0 1rem;
+    }
+    
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+    
+    .form-input {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        border-radius: 12px;
+        color: #fff;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+    }
+    
+    .form-input::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+    }
+    
+    .form-input:focus {
+        outline: none;
+        border-color: #FE94D3;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 0 4px rgba(254, 148, 211, 0.1);
+    }
+    
+    .form-label {
+        display: block;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+    }
+    
+    .form-select {
+        width: 100%;
+        padding: 1.125rem 1.5rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        border-radius: 14px;
+        color: #fff;
+        font-size: 1.05rem;
+        font-family: inherit;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23FE94D3' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1.5rem center;
+        padding-right: 3rem;
+    }
+    
+    .form-select:focus {
+        outline: none;
+        border-color: #FE94D3;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 
+            0 0 0 4px rgba(254, 148, 211, 0.1),
+            0 8px 20px rgba(254, 148, 211, 0.15);
+        transform: translateY(-2px);
+    }
+    
+    .form-select option {
+        background: #1a1a2e;
+        color: #fff;
+    }
+    
+    .btn-pay {
+        width: 100%;
+        padding: 1.5rem 2rem;
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border: none;
+        border-radius: 14px;
+        color: white;
+        font-weight: 700;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            0 8px 25px rgba(254, 148, 211, 0.4),
+            0 0 40px rgba(254, 148, 211, 0.2);
+        letter-spacing: 0.02em;
+    }
+    
+    .btn-pay::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+    
+    .btn-pay:hover {
+        transform: translateY(-3px);
+        box-shadow: 
+            0 12px 35px rgba(254, 148, 211, 0.5),
+            0 0 60px rgba(254, 148, 211, 0.3);
+    }
+    
+    .btn-pay:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .btn-pay:active {
+        transform: translateY(-1px);
+    }
+    
+    .btn-pay i {
+        margin-left: 0.5rem;
+        transition: transform 0.3s ease;
+    }
+    
+    .btn-pay:hover i {
+        transform: translateX(5px);
+    }
+    
+    .btn-submit {
+        width: 100%;
+        padding: 1.125rem;
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border: none;
+        border-radius: 12px;
+        color: white;
+        font-weight: 700;
+        font-size: 1.05rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 0.5rem;
+    }
+    
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(254, 148, 211, 0.4);
+    }
+    
+    .auth-error {
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        border-radius: 12px;
+        padding: 1rem;
+        color: #EF4444;
+        margin-top: 1rem;
+        display: none;
+        font-size: 0.9rem;
+    }
+    
+    .auth-success {
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        border-radius: 12px;
+        padding: 1rem;
+        color: #10B981;
+        margin-top: 1rem;
+        display: none;
+        font-size: 0.9rem;
+    }
+    
+    .security-footer {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.9rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(254, 148, 211, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+    
+    .security-footer i {
+        color: #10B981;
+        font-size: 1.1rem;
+    }
+    
+    @media (max-width: 768px) {
+        .payment-page {
+            padding: 2rem 1rem;
+        }
+        
+        .payment-container {
+            padding: 2.5rem 1.5rem;
+            border-radius: 24px;
+        }
+        
+        .payment-header h1 {
+            font-size: 2rem;
+        }
+        
+        .amount-value {
+            font-size: 2.5rem;
+        }
+        
+        .payment-icon {
+            font-size: 4rem;
+        }
+        
+        .social-auth-buttons {
+            gap: 0.75rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="payment-page">
+    <div class="payment-container">
+        <div class="payment-header">
+            <div class="payment-icon">
+                {% if payment_link.gift_type == 'support' %}💝
+                {% elif payment_link.gift_type == 'attention' %}⭐
+                {% elif payment_link.gift_type == 'gift' %}🎁
+                {% elif payment_link.gift_type == 'personal_goal' %}🎯
+                {% else %}🎁{% endif %}
+            </div>
+            <h1>
+                {% if payment_link.gift_type == 'support' %}Soutien
+                {% elif payment_link.gift_type == 'attention' %}Attention
+                {% elif payment_link.gift_type == 'gift' %}Cadeau
+                {% elif payment_link.gift_type == 'personal_goal' %}Objectif Personnel
+                {% else %}Cadeau{% endif %}
+            </h1>
+            {% if payment_link.title %}
+            <p class="subtitle">{{ payment_link.title }}</p>
+            {% endif %}
+            {% if payment_link.personal_goal_description %}
+            <p class="subtitle" style="color: rgba(255, 255, 255, 0.7); font-size: 1rem; margin-top: 0.5rem;">{{ payment_link.personal_goal_description }}</p>
+            {% endif %}
+            {% if payment_link.description %}
+            <p class="subtitle" style="color: rgba(255, 255, 255, 0.6); font-size: 0.95rem; margin-top: 1rem; line-height: 1.6;">{{ payment_link.description }}</p>
+            {% endif %}
+        </div>
+        
+        <div class="amount-card">
+            <div class="amount-content">
+                <span class="amount-label">Montant du cadeau</span>
+                <div class="amount-value">${{ payment_link.amount|floatformat:2 }}</div>
+                {% if payment_link.description %}
+                <div class="amount-description">
+                    {{ payment_link.description }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        {% if not user.is_authenticated %}
+        <!-- Quick Auth Section -->
+        <div class="quick-auth-section">
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Connexion</button>
+                <button class="auth-tab" onclick="switchAuthTab('signup')">Inscription</button>
+            </div>
+            
+            <!-- Social Auth Buttons -->
+            <div class="social-auth-buttons">
+                <a href="{% url 'account_login' %}?next={{ request.path }}" class="btn-social google">
+                    <i class="fab fa-google"></i>
+                    Continuer avec Google
+                </a>
+                <a href="{% url 'account_login' %}?next={{ request.path }}" class="btn-social apple">
+                    <i class="fab fa-apple"></i>
+                    Continuer avec Apple
+                </a>
+            </div>
+            
+            <div class="divider">
+                <span>ou</span>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="auth-form-content active" id="loginForm">
+                <form id="quickLoginForm" onsubmit="quickLogin(event)">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <input type="text" name="login" class="form-input" placeholder="Email ou nom d'utilisateur" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" name="password" class="form-input" placeholder="Mot de passe" required autocomplete="current-password">
+                    </div>
+                    <input type="hidden" name="next" value="{{ request.path }}">
+                    <button type="submit" class="btn-submit">Se connecter</button>
+                </form>
+                <div class="auth-error" id="loginError"></div>
+            </div>
+            
+            <!-- Signup Form -->
+            <div class="auth-form-content" id="signupForm">
+                <form id="quickSignupForm" onsubmit="quickSignup(event)">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <input type="text" name="username" class="form-input" placeholder="Nom d'utilisateur" required minlength="3" maxlength="30" autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" class="form-input" placeholder="Email" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" name="password1" class="form-input" placeholder="Mot de passe" required minlength="8" autocomplete="new-password">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" name="password2" class="form-input" placeholder="Confirmer le mot de passe" required autocomplete="new-password">
+                    </div>
+                    <input type="hidden" name="account_type" value="member">
+                    <input type="hidden" name="next" value="{{ request.path }}">
+                    <button type="submit" class="btn-submit">Créer mon compte</button>
+                </form>
+                <div class="auth-error" id="signupError"></div>
+                <div class="auth-success" id="signupSuccess"></div>
+                <p style="color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; margin-top: 1rem; text-align: center;">
+                    En créant un compte, vous acceptez nos Conditions d'utilisation
+                </p>
+            </div>
+        </div>
+        
+        <!-- Payment Form (hidden until logged in) -->
+        <form method="post" class="payment-form" id="paymentForm" style="display: none;">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-credit-card" style="margin-right: 0.5rem; color: #FE94D3;"></i>
+                    Méthode de paiement
+                </label>
+                <select name="provider" class="form-select" required>
+                    <option value="couverture">💳 Carte Bancaire (Couverture)</option>
+                    <option value="btcpay">₿ Cryptomonnaie (BTCPay)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-pay">
+                Offrir ${{ payment_link.amount|floatformat:2 }}
+                <i class="fas fa-heart"></i>
+            </button>
+        </form>
+        {% else %}
+        <!-- Payment Form (visible when logged in) -->
+        <form method="post" class="payment-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-credit-card" style="margin-right: 0.5rem; color: #FE94D3;"></i>
+                    Méthode de paiement
+                </label>
+                <select name="provider" class="form-select" required>
+                    <option value="couverture">💳 Carte Bancaire (Couverture)</option>
+                    <option value="btcpay">₿ Cryptomonnaie (BTCPay)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-pay">
+                Offrir ${{ payment_link.amount|floatformat:2 }}
+                <i class="fas fa-heart"></i>
+            </button>
+        </form>
+        {% endif %}
+        
+        <div class="security-footer">
+            <i class="fas fa-shield-alt"></i>
+            <span>Paiement 100% sécurisé • FuckNRoses</span>
+        </div>
+    </div>
+</div>
+
+<script>
+function switchAuthTab(tab) {
+    // Update tabs
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    // Update forms
+    document.getElementById('loginForm').classList.toggle('active', tab === 'login');
+    document.getElementById('signupForm').classList.toggle('active', tab === 'signup');
+    
+    // Clear errors
+    document.getElementById('loginError').style.display = 'none';
+    document.getElementById('signupError').style.display = 'none';
+    document.getElementById('signupSuccess').style.display = 'none';
+}
+
+function quickLogin(event) {
+    event.preventDefault();
+    const form = event.target;
+    const formData = new FormData(form);
+    const errorDiv = document.getElementById('loginError');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Connexion...';
+    errorDiv.style.display = 'none';
+    
+    fetch('{% url "account_login" %}', {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+        }
+    })
+    .then(response => {
+        if (response.redirected) {
+            // Success - reload page to show payment form
+            window.location.reload();
+        } else {
+            return response.text();
+        }
+    })
+    .then(html => {
+        if (html) {
+            // Parse error from response
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            const errorElement = doc.querySelector('.errorlist, .alert-danger, .form-error');
+            const errorMessage = errorElement ? errorElement.textContent : 'Erreur de connexion. Vérifiez vos identifiants.';
+            
+            errorDiv.textContent = errorMessage;
+            errorDiv.style.display = 'block';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        errorDiv.textContent = 'Une erreur est survenue. Veuillez réessayer.';
+        errorDiv.style.display = 'block';
+    })
+    .finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+    });
+}
+
+function quickSignup(event) {
+    event.preventDefault();
+    const form = event.target;
+    const formData = new FormData(form);
+    const errorDiv = document.getElementById('signupError');
+    const successDiv = document.getElementById('signupSuccess');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Création...';
+    errorDiv.style.display = 'none';
+    successDiv.style.display = 'none';
+    
+    fetch('{% url "main:custom_signup" %}', {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+        }
+    })
+    .then(response => {
+        if (response.redirected) {
+            // Check if redirected to verification page
+            if (response.url.includes('verification-sent')) {
+                successDiv.textContent = 'Compte créé ! Vérifiez votre email pour confirmer votre compte.';
+                successDiv.style.display = 'block';
+                // Auto-login might happen, reload after a moment
+                setTimeout(() => {
+                    window.location.href = '{{ request.path }}';
+                }, 2000);
+            } else {
+                // Success - reload page
+                window.location.reload();
+            }
+        } else {
+            return response.text();
+        }
+    })
+    .then(html => {
+        if (html) {
+            // Parse error from response
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            const errorElement = doc.querySelector('.errorlist, .alert-danger, .form-error');
+            const errorMessage = errorElement ? errorElement.textContent : 'Erreur lors de la création du compte.';
+            
+            errorDiv.textContent = errorMessage;
+            errorDiv.style.display = 'block';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        errorDiv.textContent = 'Une erreur est survenue. Veuillez réessayer.';
+        errorDiv.style.display = 'block';
+    })
+    .finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+{% load location_tags %}
+{% block title %}Trending Escorts - Most Popular Verified | FuckNRoses{% endblock %}
+{% block extra_css %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/trending.css' %}">
+<link rel="stylesheet" href="{% static 'css/trending_hero_addon.css' %}?v=2.0">
+{% endblock %}
+
+{% block content %}
+<div class="trending-page">
+    <!-- 🔥 Trending Hero Title (Style inspiré de Reviews/Videos) -->
+    <div class="trending-hero">
+        <h1 class="trending-title">
+            <i class="fas fa-fire trending-icon-left"></i>
+            {% tm "trending" "components/trending" "TRENDING" %} {% tm "escorts" "components/trending" "ESCORTS" %}
+            {% if total_escorts %}
+                <span class="trending-count">({{ total_escorts }} {% tm "verified" "components/trending" "verified" %})</span>
+            {% endif %}
+            <i class="fas fa-fire trending-icon-right"></i>
+        </h1>
+        <p class="trending-subtitle">
+            {% tm "trending_subtitle" "components/trending" "Most Popular Verified Escorts Right Now" %}
+        </p>
+    </div>
+    
+    <!-- 🎴 Cards Grid with Bootstrap -->
+    <div class="container-fluid">
+        <div class="row g-4">
+            {% for escort in escorts %}
+            <div class="col-12 col-lg-4">
+                <a href="{% url 'main:unicorn_escort_detail' escort.slug %}" class="escort-card">
+                    <!-- Image Section -->
+                    <div class="card-image-wrapper">
+                        {% if escort.primary_photo_url %}
+                            <img src="{{ escort.primary_photo_url }}" alt="{{ escort.escort_name }}" class="card-image" width="400" height="600">
+                        {% else %}
+                            <img src="{% static 'images/default-profile.jpg' %}" alt="Default" class="card-image" width="400" height="600">
+                        {% endif %}
+                        
+                        <!-- Badges -->
+                        <div class="badges-wrapper">
+                            {% if escort.verified_id %}
+                            <span class="badge-verified">
+                                <i class="fas fa-check-circle"></i> {% tm "verified" "components/trending" "VERIFIED" %}
+                            </span>
+                            {% endif %}
+                            {% if escort.subscription and escort.subscription.plan_name == 'VIP' or escort.subscription.plan_name == 'PREMIUM' %}
+                            <span class="badge-vip">
+                                <i class="fas fa-star"></i> {% tm "vip" "components/trending" "VIP" %}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Content Section -->
+                    <div class="card-body-custom">
+                        <div>
+                            <h5 class="escort-name">
+                                {{ escort.escort_name }}
+                                {% if escort.verified_id %}
+                                <i class="fas fa-check-circle verified-badge"></i>
+                                {% endif %}
+                            </h5>
+                            <p class="escort-info">
+                                {{ escort.age }} • 
+                                {% if escort.location %}
+                                    {% if escort.location.city %}
+                                        {% city_name escort.location.city %}
+                                    {% elif escort.location.country %}
+                                        {% country_name escort.location.country %}
+                                    {% endif %}
+                                {% endif %}
+                            </p>
+                        </div>
+                        
+                        <!-- Stats -->
+                        <div>
+                            <div class="stats-container">
+                                <div class="stat-item">
+                                    <i class="fas fa-heart stat-heart"></i>
+                                    <span class="stat-value">{{ escort.total_favorites|default:0 }}</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-comments stat-comment"></i>
+                                    <span class="stat-value">{{ escort.total_reviews|default:0 }}</span>
+                                </div>
+                            </div>
+                            <p class="update-date">
+                                {% tm "updated" "components/trending" "Updated" %} {% if escort.updated_at %}{{ escort.updated_at|date:"d M Y" }}{% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="empty-state">
+                    <h3>🔍 {% tm "no_trending_escorts" "components/trending" "No Trending Escorts" %}</h3>
+                    <p>{% tm "no_trending_text" "components/trending" "Be the first to leave a review and help escorts trend!" %}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- 🎯 SEO CONTENT SECTION - Contenu riche pour Google -->
+    <section class="seo-content-section" style="max-width: 1200px; margin: 60px auto; padding: 40px; background: rgba(26, 0, 54, 0.3); border-radius: 15px;">
+        <article>
+            <h2 style="color: #FE94D3; margin-bottom: 20px; font-size: 2rem;">{% tm "trending_seo_title" "components/trending" "Trending Escorts - Most Popular Verified Escorts" %}</h2>
+            
+            <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                {% tm "trending_seo_intro" "components/trending" "Discover the most popular and trending escorts on FuckNRoses, the world's leading premium escort directory. Our trending escorts section features verified escort profiles that are currently receiving the most attention from clients worldwide. These premium escorts have been verified for authenticity, professionalism, and quality service." %}
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px;">{% tm "trending_seo_why_title" "components/trending" "Why Browse Trending Escorts?" %}</h3>
+            <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                {% tm "trending_seo_why_desc" "components/trending" "Trending escorts are verified professionals who have received positive reviews and high engagement from our community. These premium escort profiles represent the best of our verified escort directory, featuring escorts from major cities like Tel Aviv, Paris, Moscow, and worldwide. Each trending escort profile includes HD photos, verified reviews, and detailed service information." %}
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px;">{% tm "trending_seo_verified_title" "components/trending" "Verified Escort Profiles" %}</h3>
+            <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                {% tm "trending_seo_verified_desc" "components/trending" "All trending escorts on FuckNRoses are verified through our comprehensive verification process. We verify identity, photos, and professional credentials to ensure you're connecting with authentic, professional escorts. Our escort directory features only verified escorts who meet our high standards for quality and professionalism." %}
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px;">{% tm "trending_seo_services_title" "components/trending" "Premium Escort Services" %}</h3>
+            <p style="color: #E0E0E0; line-height: 1.8;">
+                {% tm "trending_seo_services_desc" "components/trending" "Browse trending escorts from our premium escort directory to find the perfect companion. Whether you're looking for escorts in Israel, France, Russia, or worldwide, FuckNRoses connects you with verified, high-class escorts. Each escort profile includes detailed information about services, rates, availability, and authentic client reviews to help you make informed decisions." %}
+            </p>
+        </article>
+    </section>
+    
+    <!-- 🎯 SEO FOOTER CONTENT - Contenu explicite en bas de page -->
+    {% include 'includes/seo_footer_content.html' %}
+    
+    <!-- 📄 Pagination -->
+    {% if page_obj.has_other_pages %}
+    <div class="pagination-custom">
+        {% if page_obj.has_previous %}
+            <a href="?page=1" class="btn">
+                <i class="fas fa-angle-double-left"></i>
+            </a>
+            <a href="?page={{ page_obj.previous_page_number }}" class="btn">
+                <i class="fas fa-angle-left"></i>
+            </a>
+        {% else %}
+            <button class="btn" disabled>
+                <i class="fas fa-angle-double-left"></i>
+            </button>
+            <button class="btn" disabled>
+                <i class="fas fa-angle-left"></i>
+            </button>
+        {% endif %}
+        
+        <div class="page-info">
+            {% tm "page" "components/trending" "Page" %} {{ page_obj.number }} {% tm "of" "components/trending" "of" %} {{ page_obj.paginator.num_pages }}
+        </div>
+        
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="btn">
+                <i class="fas fa-angle-right"></i>
+            </a>
+            <a href="?page={{ page_obj.paginator.num_pages }}" class="btn">
+                <i class="fas fa-angle-double-right"></i>
+            </a>
+        {% else %}
+            <button class="btn" disabled>
+                <i class="fas fa-angle-right"></i>
+            </button>
+            <button class="btn" disabled>
+                <i class="fas fa-angle-double-right"></i>
+            </button>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

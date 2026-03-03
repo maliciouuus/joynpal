@@ -1,0 +1,106 @@
+{
+  "tel_aviv": {
+    "center": "Center",
+    "florentin": "Florentin",
+    "neve_tzedek": "Neve Tzedek",
+    "ramat_aviv": "Ramat Aviv",
+    "old_north": "Old North",
+    "north": "North",
+    "south": "South",
+    "jaffa": "Jaffa",
+    "port": "Port",
+    "azrieli": "Azrieli",
+    "dizengoff": "Dizengoff",
+    "rothschild": "Rothschild"
+  },
+  "jerusalem": {
+    "old_city": "Old City",
+    "west_jerusalem": "West Jerusalem",
+    "east_jerusalem": "East Jerusalem",
+    "german_colony": "German Colony",
+    "rehavia": "Rehavia",
+    "mea_shearim": "Mea Shearim",
+    "machane_yehuda": "Machane Yehuda",
+    "talpiot": "Talpiot",
+    "arnona": "Arnona",
+    "baka": "Baka"
+  },
+  "haifa": {
+    "downtown": "Downtown",
+    "carmel_center": "Carmel Center",
+    "bat_galim": "Bat Galim",
+    "hadar": "Hadar",
+    "neve_sha_anan": "Neve Sha'anan",
+    "khalisa": "Khalisa",
+    "wadi_nisnas": "Wadi Nisnas",
+    "german_colony": "German Colony",
+    "merkaz_hacarmel": "Merkaz HaCarmel"
+  },
+  "beer_sheva": {
+    "old_city": "Old City",
+    "north": "North",
+    "south": "South",
+    "university": "University",
+    "ramot": "Ramot",
+    "neve_ze'ev": "Neve Ze'ev",
+    "dalet": "Dalet",
+    "bet": "Bet",
+    "gimel": "Gimel"
+  },
+  "netanya": {
+    "center": "Center",
+    "north": "North",
+    "south": "South",
+    "beach": "Beach",
+    "ir_yamim": "Ir Yamim",
+    "ramat_poleg": "Ramat Poleg",
+    "gan_hasharon": "Gan Hasharon",
+    "kiryat_sanzer": "Kiryat Sanzer"
+  },
+  "rishon_lezion": {
+    "center": "Center",
+    "north": "North",
+    "south": "South",
+    "west": "West",
+    "ramat_eliyahu": "Ramat Eliyahu",
+    "kiryat_hariel": "Kiryat Harel",
+    "neve_moshe": "Neve Moshe"
+  },
+  "petah_tikva": {
+    "center": "Center",
+    "north": "North",
+    "south": "South",
+    "east": "East",
+    "ramat_gan": "Ramat Gan",
+    "kiryat_matalon": "Kiryat Matalon",
+    "neve_oz": "Neve Oz"
+  },
+  "ashdod": {
+    "center": "Center",
+    "north": "North",
+    "south": "South",
+    "port": "Port",
+    "ad_halom": "Ad Halom",
+    "ramat_gan": "Ramat Gan",
+    "yud_alef": "Yud Alef",
+    "yud_bet": "Yud Bet"
+  },
+  "holon": {
+    "center": "Center",
+    "north": "North",
+    "south": "South",
+    "east": "East",
+    "kiryat_ben_gurion": "Kiryat Ben Gurion",
+    "azor": "Azor",
+    "wolfson": "Wolfson"
+  },
+  "ramat_gan": {
+    "center": "Center",
+    "north": "North",
+    "south": "South",
+    "diamond_exchange": "Diamond Exchange",
+    "ramat_hen": "Ramat Hen",
+    "neve_ganim": "Neve Ganim",
+    "ramat_ivrit": "Ramat Ivrit"
+  }
+}

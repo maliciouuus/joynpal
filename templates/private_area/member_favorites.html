@@ -1,0 +1,581 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load modular_json_translation %}
+{% load static %}
+{% load location_tags %}
+
+{% block title %}My Favorites - Saved Escort Profiles | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* 🦄 FAVORITES STARTUP UNICORN DESIGN */
+    .favorites-unicorn {
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    /* 🎯 Hero Section */
+    .favorites-hero {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+
+    .favorites-hero h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 3.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 20%, #8C1ED6 40%, #4eaaff 60%, #FF00FF 80%, #FE94D3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        position: relative;
+        text-shadow: 0 8px 32px rgba(254, 148, 211, 0.4);
+    }
+
+    .favorites-hero h1::before {
+        content: '💖';
+        position: absolute;
+        left: -5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 3rem;
+        animation: heart-beat 2s ease-in-out infinite;
+    }
+
+    .favorites-hero h1::after {
+        content: '⭐';
+        position: absolute;
+        right: -5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 3rem;
+        animation: star-twinkle 1.8s ease-in-out infinite;
+    }
+
+    @keyframes heart-beat {
+        0%, 100% { 
+            transform: translateY(-50%) scale(1);
+            filter: brightness(1) hue-rotate(0deg);
+        }
+        50% { 
+            transform: translateY(-50%) scale(1.4);
+            filter: brightness(1.5) hue-rotate(20deg) drop-shadow(0 0 20px #FF69B4);
+        }
+    }
+
+    @keyframes star-twinkle {
+        0%, 100% { 
+            transform: translateY(-50%) scale(1) rotate(0deg);
+            filter: brightness(1);
+        }
+        50% { 
+            transform: translateY(-50%) scale(1.3) rotate(180deg);
+            filter: brightness(2) drop-shadow(0 0 25px #FFD700);
+        }
+    }
+
+    .favorites-slogan {
+        font-family: 'Sofia Sans Condensed', sans-serif;
+        font-size: 1.5rem;
+        color: rgba(254, 148, 211, 0.9);
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+        font-style: italic;
+        margin: 0;
+    }
+
+    /* 💎 Empty State Card */
+    .favorites-empty-state {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.15) 0%,
+            rgba(255, 105, 180, 0.18) 20%,
+            rgba(140, 30, 214, 0.25) 40%,
+            rgba(78, 170, 255, 0.12) 70%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.3);
+        border: 3px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(254, 148, 211, 0.15), rgba(10, 8, 11, 0.95)),
+            linear-gradient(45deg, #FE94D3, #FF69B4, #8C1ED6, #4eaaff, #FE94D3);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 30px;
+        padding: 4rem 3rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            0 25px 50px rgba(254, 148, 211, 0.2),
+            0 15px 35px rgba(140, 30, 214, 0.15),
+            inset 0 2px 0 rgba(255, 255, 255, 0.1);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .favorites-empty-state:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 
+            0 35px 70px rgba(254, 148, 211, 0.3),
+            0 25px 50px rgba(140, 30, 214, 0.2),
+            inset 0 2px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .favorites-empty-state::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, 
+            transparent, 
+            rgba(254, 148, 211, 0.9), 
+            rgba(255, 105, 180, 0.9),
+            rgba(140, 30, 214, 0.9), 
+            transparent);
+        animation: card-shimmer 4s ease-in-out infinite;
+    }
+
+    @keyframes card-shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+
+    /* ✨ Empty State Icon */
+    .empty-icon {
+        font-size: 5rem;
+        background: linear-gradient(135deg, #FE94D3, #FF69B4, #8C1ED6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: drop-shadow(0 8px 25px rgba(254, 148, 211, 0.4));
+        margin-bottom: 1.5rem;
+        animation: empty-float 4s ease-in-out infinite;
+    }
+
+    @keyframes empty-float {
+        0%, 100% { 
+            transform: translateY(0px) scale(1);
+            filter: drop-shadow(0 8px 25px rgba(254, 148, 211, 0.4));
+        }
+        50% { 
+            transform: translateY(-20px) scale(1.1);
+            filter: drop-shadow(0 15px 40px rgba(254, 148, 211, 0.7));
+        }
+    }
+
+    /* 💬 Empty Message */
+    .empty-message {
+        font-size: 1.4rem;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 600;
+        line-height: 1.7;
+        margin-bottom: 2rem;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .empty-message strong {
+        color: #FF69B4;
+        font-weight: 700;
+        background: linear-gradient(135deg, #FF69B4, #FE94D3);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* 🎯 CTA Button */
+    .explore-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.2rem 2.5rem;
+        background: linear-gradient(135deg, rgba(254, 148, 211, 0.2), rgba(140, 30, 214, 0.3));
+        border: 2px solid rgba(254, 148, 211, 0.4);
+        border-radius: 50px;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(254, 148, 211, 0.3);
+    }
+
+    .explore-cta::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    .explore-cta:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 15px 40px rgba(254, 148, 211, 0.5);
+        border-color: rgba(254, 148, 211, 0.8);
+        color: #FE94D3;
+    }
+
+    .explore-cta:hover::before {
+        left: 100%;
+    }
+
+    .explore-cta i {
+        font-size: 1.2rem;
+        animation: icon-bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes icon-bounce {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(5px); }
+    }
+
+    /* 💫 Floating Elements */
+    .favorites-unicorn::before {
+        content: '';
+        position: absolute;
+        top: 15%;
+        right: 8%;
+        width: 6px;
+        height: 6px;
+        background: #FF69B4;
+        border-radius: 50%;
+        box-shadow: 
+            0 0 15px #FF69B4,
+            25px 35px 0 #FE94D3,
+            50px 15px 0 #8C1ED6,
+            75px 55px 0 #4eaaff,
+            100px 25px 0 #FFD700,
+            125px 45px 0 #FF6347;
+        animation: constellation-hearts 8s ease-in-out infinite;
+    }
+
+    @keyframes constellation-hearts {
+        0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+        33% { transform: translateY(-25px) rotate(120deg); opacity: 1; }
+        66% { transform: translateY(-15px) rotate(240deg); opacity: 0.9; }
+    }
+
+    .favorites-unicorn::after {
+        content: '💕';
+        position: absolute;
+        top: 25%;
+        left: 5%;
+        font-size: 2rem;
+        animation: twinkle-love 4s ease-in-out infinite;
+    }
+
+    @keyframes twinkle-love {
+        0%, 100% { opacity: 0.6; transform: scale(1) rotate(0deg); }
+        50% { opacity: 1; transform: scale(1.5) rotate(180deg); }
+    }
+
+    /* 📅 Future Favorites Grid */
+    .favorites-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .favorite-card {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.1) 0%,
+            rgba(140, 30, 214, 0.15) 50%,
+            rgba(10, 8, 11, 0.9) 100%);
+        backdrop-filter: blur(15px);
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        border-radius: 20px;
+        padding: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        opacity: 1;
+    }
+
+    .favorite-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(254, 148, 211, 0.6);
+        box-shadow: 0 15px 40px rgba(254, 148, 211, 0.2);
+    }
+
+    /* Favorite Escort Card Styles */
+    .favorite-escort-photo {
+        position: relative;
+        width: 100%;
+        height: 200px;
+        border-radius: 15px;
+        overflow: hidden;
+        margin-bottom: 1rem;
+    }
+
+    .favorite-escort-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .favorite-card:hover .favorite-escort-photo img {
+        transform: scale(1.05);
+    }
+
+    .favorite-badges {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .badge-vip-fav, .badge-premium-fav, .badge-verified-fav, .badge-id-verified-fav {
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 3px 8px;
+        border-radius: 12px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        backdrop-filter: blur(10px);
+    }
+
+    .badge-vip-fav {
+        background: linear-gradient(135deg, #FFD700, #FFA500);
+        color: #000;
+    }
+
+    .badge-premium-fav {
+        background: linear-gradient(135deg, #9C27B0, #E91E63);
+    }
+
+    .badge-verified-fav {
+        background: linear-gradient(135deg, #4CAF50, #8BC34A);
+    }
+
+    .badge-id-verified-fav {
+        background: linear-gradient(135deg, #2196F3, #03A9F4);
+    }
+
+    .favorite-escort-info {
+        text-align: center;
+    }
+
+    .favorite-escort-name {
+        color: #FE94D3;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .favorite-escort-location,
+    .favorite-escort-age {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .favorite-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 1rem;
+    }
+
+    .btn-view-profile,
+    .btn-remove-favorite {
+        flex: 1;
+        padding: 10px 15px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: none;
+    }
+
+    .btn-view-profile {
+        background: linear-gradient(135deg, #FE94D3, #FF69B4);
+        color: #000;
+    }
+
+    .btn-view-profile:hover {
+        background: linear-gradient(135deg, #FF69B4, #FE94D3);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(254, 148, 211, 0.4);
+    }
+
+    .btn-remove-favorite {
+        background: linear-gradient(135deg, #FF4444, #CC0000);
+        color: white;
+    }
+
+    .btn-remove-favorite:hover {
+        background: linear-gradient(135deg, #CC0000, #FF4444);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 68, 68, 0.4);
+    }
+
+    .btn-remove-favorite.loading {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+
+    .btn-remove-favorite.loading i {
+        animation: spin 1s linear infinite;
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 768px) {
+        .favorites-hero h1 {
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+        
+        .favorites-hero h1::before,
+        .favorites-hero h1::after {
+            display: none;
+        }
+        
+        .favorites-slogan {
+            font-size: 1.2rem;
+        }
+        
+        .favorites-empty-state {
+            padding: 2.5rem 1.5rem;
+        }
+        
+        .empty-icon {
+            font-size: 4rem;
+        }
+        
+        .empty-message {
+            font-size: 1.2rem;
+        }
+        
+        .explore-cta {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+        }
+        
+        .favorites-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="favorites-unicorn">
+    <!-- 💖 Hero Section -->
+    <div class="favorites-hero">
+        <h1>{% tm "my_favorites" "components/member_favorites" %}</h1>
+        <h2 style="color: #FE94D3; font-size: 1.2rem; font-family: 'Sofia Sans', sans-serif; margin-bottom: 2rem; font-weight: 400;">{% tm "handpicked_collection" "components/member_favorites" %}</h2>
+        <div class="favorites-slogan" style="display: none;">{% tm "handpicked_collection" "components/member_favorites" %}</div>
+    </div>
+
+    <!-- 💎 Empty State Card -->
+    {% if total_favorites == 0 %}
+    <div class="favorites-empty-state">
+        <div class="empty-icon">
+            <i class="fas fa-heart-broken"></i>
+        </div>
+        
+        <div class="empty-message">
+            {% tm "favorite_escorts_will_appear" "components/member_favorites" "Your favorite escorts will appear here" %}
+        </div>
+        
+        <a href="{% url 'main:girls_list' %}" class="explore-cta">
+            <i class="fas fa-search"></i>
+            <span>{% tm "explore_escorts" "components/member_favorites" "Explore Escorts" %}</span>
+        </a>
+    </div>
+    {% else %}
+    
+    {% endif %}
+
+    <!-- 🎯 Favorites Grid -->
+    {% if total_favorites > 0 %}
+    <div class="favorites-grid" style="display: grid;">
+        {% for fav_item in favorites %}
+        <div class="favorite-card" style="opacity: 1;" data-favorite-id="{{ fav_item.id }}">
+            <div class="favorite-escort-photo">
+                {% with first_photo=fav_item.profile.media_files.all|first %}
+                {% if first_photo and first_photo.supabase_url %}
+                <img src="{{ first_photo.supabase_url }}" alt="{{ fav_item.profile.escort_name }}" width="400" height="600">
+                {% else %}
+                <img src="{% static 'images/default-profile.jpg' %}" alt="{% tm 'no_photo' 'components/member_favorites' 'No Photo' %}" width="400" height="600">
+                {% endif %}
+                {% endwith %}
+                
+                <!-- Badges -->
+                <div class="favorite-badges">
+                    {% if fav_item.profile.subscription and fav_item.profile.subscription.plan_name == 'VIP' %}
+                    <span class="badge-vip-fav">⭐ {% tm "vip" "components/member_favorites" "VIP" %}</span>
+                    {% endif %}
+                    {% if fav_item.profile.subscription and fav_item.profile.subscription.plan_name == 'PREMIUM' %}
+                    <span class="badge-premium-fav">👑 {% tm "premium" "components/member_favorites" "PREMIUM" %}</span>
+                    {% endif %}
+                    {% if fav_item.profile.verified_id %}
+                    <span class="badge-verified-fav">✅ {% tm "verified" "components/member_favorites" "VERIFIED" %}</span>
+                    {% endif %}
+                    {% if fav_item.profile.creator_certified %}
+                    <span class="badge-id-verified-fav">🎥 {% tm "creator" "components/member_favorites" "CREATOR" %}</span>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="favorite-escort-info">
+                <h3 class="favorite-escort-name">{{ fav_item.profile.escort_name }}</h3>
+                <p class="favorite-escort-age">
+                    <i class="fas fa-birthday-cake"></i>
+                    {{ fav_item.profile.age }} {% tm "years_old" "components/member_favorites" "years old" %}
+                </p>
+                <p class="favorite-escort-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    {% if fav_item.profile.location and fav_item.profile.location.city %}
+                        {% city_name fav_item.profile.location.city %}{% if fav_item.profile.location.country %}, {% country_name fav_item.profile.location.country %}{% endif %}
+                    {% else %}
+                        {% tm "location_not_set" "components/member_favorites" "Location not set" %}
+                    {% endif %}
+                </p>
+                
+                <div class="favorite-actions">
+                    <a href="{% url 'main:unicorn_escort_detail' fav_item.profile.slug %}" class="btn-view-profile">
+                        <i class="fas fa-eye"></i>
+                        {% tm "view_profile" "components/member_favorites" "View Profile" %}
+                    </a>
+                    <form method="post" action="{% url 'main:toggle_unicorn_favorite' fav_item.profile.slug %}" style="flex: 1; margin: 0;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-remove-favorite" style="width: 100%;">
+                            <i class="fas fa-heart-broken"></i>
+                            {% tm "remove" "components/member_favorites" "Remove" %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %} 

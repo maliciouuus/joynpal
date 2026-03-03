@@ -1,0 +1,546 @@
+{% extends "private_area/dashboard_base.html" %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}{% tm "confirm_deletion" "components/profile_delete" "⚠️ Confirm Profile Deletion" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+/* 🦄 UNICORN DELETE CONFIRMATION - MILLION DOLLAR DESIGN */
+.delete-unicorn {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* 💎 HERO SECTION - DANGER THEME */
+.delete-hero {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+    animation: fadeInDown 0.6s ease;
+}
+
+.delete-hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 25%, #bd2130 50%, #b21f2d 75%, #a71d2a 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: gradientShift 3s ease-in-out infinite, shake 0.5s ease-in-out;
+    filter: drop-shadow(0 0 15px rgba(220, 53, 69, 0.3));
+}
+
+.delete-hero h1::before {
+    content: '⚠️';
+    position: absolute;
+    left: -3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.delete-hero h1::after {
+    content: '⚠️';
+    position: absolute;
+    right: -3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        opacity: 1; 
+        transform: translateY(-50%) scale(1);
+    }
+    50% { 
+        opacity: 0.6; 
+        transform: translateY(-50%) scale(1.15);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.delete-hero p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* 🚨 MAIN DELETE CARD */
+.delete-card {
+    background: linear-gradient(160deg, 
+        rgba(220, 53, 69, 0.1) 0%,
+        rgba(200, 35, 51, 0.12) 20%,
+        rgba(189, 33, 48, 0.15) 40%,
+        rgba(10, 8, 11, 0.95) 100%);
+    backdrop-filter: blur(20px) saturate(1.2);
+    border: 2px solid transparent;
+    background-image: 
+        linear-gradient(160deg, rgba(220, 53, 69, 0.1), rgba(10, 8, 11, 0.95)),
+        linear-gradient(45deg, #dc3545, #c82333, #bd2130, #b21f2d, #dc3545);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border-radius: 25px;
+    padding: 3rem;
+    position: relative;
+    box-shadow: 
+        0 20px 60px rgba(220, 53, 69, 0.25),
+        0 10px 30px rgba(189, 33, 48, 0.15),
+        inset 0 2px 0 rgba(255, 255, 255, 0.08);
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* 💀 WARNING BANNER */
+.warning-banner {
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.9), rgba(200, 35, 51, 0.95));
+    border: 2px solid #dc3545;
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    animation: slideInLeft 0.6s ease;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.warning-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        transparent,
+        rgba(255, 255, 255, 0.5),
+        transparent
+    );
+    animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.warning-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.warning-icon {
+    font-size: 3rem;
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.warning-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: white;
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.profile-details {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    border-left: 4px solid #fff;
+}
+
+.profile-details p {
+    margin: 0.5rem 0;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.profile-details strong {
+    color: #FFD700;
+    font-weight: 700;
+}
+
+/* 📋 INFO BOX */
+.info-box {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.15), rgba(255, 152, 0, 0.15));
+    border: 2px solid rgba(255, 193, 7, 0.4);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    animation: slideInRight 0.6s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.info-box h5 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #FFC107;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.info-box li {
+    padding: 0.8rem 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-box li:last-child {
+    border-bottom: none;
+}
+
+/* 🎯 CONFIRMATION FORM */
+.confirmation-form {
+    animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.checkbox-container {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(220, 53, 69, 0.3);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+}
+
+.checkbox-container:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(220, 53, 69, 0.5);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    accent-color: #dc3545;
+}
+
+.checkbox-label strong {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* 🔘 BUTTONS */
+.buttons-container {
+    display: grid;
+    gap: 1rem;
+}
+
+.unicorn-btn {
+    padding: 1.2rem 2rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    color: white;
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-danger::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-danger:hover::before {
+    left: 100%;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(220, 53, 69, 0.5);
+    background: linear-gradient(135deg, #c82333, #bd2130);
+}
+
+.btn-danger:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-danger:disabled:hover {
+    transform: none;
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+    color: white;
+}
+
+/* 🛡️ SECURITY NOTE */
+.security-note {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: rgba(72, 187, 120, 0.1);
+    border: 2px solid rgba(72, 187, 120, 0.3);
+    border-radius: 12px;
+    animation: fadeIn 1s ease 0.5s both;
+}
+
+.security-note p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.security-note i {
+    color: #48bb78;
+    font-size: 1.3rem;
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 768px) {
+    .delete-unicorn {
+        padding: 1rem 0.5rem;
+    }
+
+    .delete-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .delete-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .delete-hero h1::before,
+    .delete-hero h1::after {
+        display: none;
+    }
+
+    .warning-title {
+        font-size: 1.3rem;
+    }
+
+    .unicorn-btn {
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="delete-unicorn">
+    <!-- 💎 Hero Section -->
+    <div class="delete-hero">
+        <h1>{% tm "confirm_deletion_title" "components/profile_delete" "⚠️ CONFIRM PROFILE DELETION" %}</h1>
+        <p>{% tm "danger_zone" "components/profile_delete" "You are entering the danger zone. Please read carefully." %}</p>
+    </div>
+
+    <!-- 🚨 Main Delete Card -->
+    <div class="delete-card">
+        <!-- 💀 Warning Banner -->
+        <div class="warning-banner">
+            <div class="warning-header">
+                <div class="warning-icon">💀</div>
+                <h4 class="warning-title">{% tm "warning" "components/profile_delete" "WARNING!" %}</h4>
+                </div>
+            <p style="color: white; font-size: 1.1rem; margin: 0;">
+                {% tm "about_to_delete" "components/profile_delete" "You are about to DELETE the following profile:" %}
+            </p>
+            
+            <div class="profile-details">
+                <p><strong>{% tm "profile_name" "components/profile_delete" "Profile Name:" %}</strong> {{ profile_name }}</p>
+                <p><strong>{% tm "photos_videos" "components/profile_delete" "Photos/Videos:" %}</strong> {{ media_count }} {% tm "files" "components/profile_delete" "file(s)" %}</p>
+                <p><strong>{% tm "reviews" "components/profile_delete" "Reviews:" %}</strong> {{ review_count }} {% tm "review_s" "components/profile_delete" "review(s)" %}</p>
+            </div>
+                    </div>
+
+        <!-- 📋 Info Box -->
+        <div class="info-box">
+            <h5><i class="fas fa-info-circle"></i> {% tm "what_will_happen" "components/profile_delete" "What will happen:" %}</h5>
+            <ul>
+                <li>✅ {% tm "hidden_immediately" "components/profile_delete" "Your profile will be hidden immediately" %}</li>
+                <li>✅ {% tm "kept_30_days" "components/profile_delete" "Your data will be kept for 30 days" %}</li>
+                <li>✅ {% tm "restore_within_30" "components/profile_delete" "You can restore it by contacting support within 30 days" %}</li>
+                <li>❌ {% tm "permanent_after_30" "components/profile_delete" "After 30 days, all data will be permanently deleted" %}</li>
+                        </ul>
+                    </div>
+
+        <!-- 🎯 Confirmation Form -->
+        <form method="POST" action="{% url 'main:delete_unicorn_profile' profile.id %}" class="confirmation-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="confirm_delete" value="yes">
+                        
+            <div class="checkbox-container">
+                <label class="checkbox-label" for="confirmCheckbox">
+                    <input type="checkbox" id="confirmCheckbox" required>
+                    <strong>{% tm "understand_action" "components/profile_delete" "I understand that this action will delete my profile and all associated data." %}</strong>
+                            </label>
+                        </div>
+
+            <div class="buttons-container">
+                <button type="submit" class="unicorn-btn btn-danger" id="deleteButton" disabled>
+                    <i class="fas fa-trash-alt"></i>
+                    {% tm "yes_delete" "components/profile_delete" "Yes, Delete My Profile" %}
+                            </button>
+                <a href="{% url 'main:manage_profiles' %}" class="unicorn-btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i>
+                    {% tm "cancel_go_back" "components/profile_delete" "Cancel - Go Back" %}
+                            </a>
+                        </div>
+                    </form>
+
+        <!-- 🛡️ Security Note -->
+        <div class="security-note">
+            <p>
+                <i class="fas fa-shield-alt"></i>
+                {% tm "data_safe" "components/profile_delete" "Your data is safe. We keep backups for 30 days." %}
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Enable delete button only when checkbox is checked
+    document.getElementById('confirmCheckbox').addEventListener('change', function() {
+    const deleteButton = document.getElementById('deleteButton');
+    deleteButton.disabled = !this.checked;
+    
+    if (this.checked) {
+        deleteButton.style.animation = 'pulse 2s ease-in-out infinite';
+    } else {
+        deleteButton.style.animation = 'none';
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,47 @@
+Australia
+---------
+Adelaide
+Albany
+Albury-Wodonga
+Ballarat
+Ballina
+Bathurst
+Bendigo
+Bowral
+Brisbane
+Bunbury
+Bundaberg
+Busselton
+Cairns
+Canberra
+Central Coast
+Coffs Harbour
+Darwin
+Devonport
+Dubbo
+Geelong
+Geraldton
+Gladstone
+Gold Coast
+Hervey Bay
+Hobart
+Kalgoorlie
+Launceston
+Mackay
+Melbourne
+Mildura
+Mount Gambier
+Newcastle
+Nowra
+Port Macquarie
+Rockhampton
+Shepparton
+Sunshine Coast
+Sydney
+Toowoomba
+Townsville
+Traralgon
+Wagga Wagga
+Warragul
+Warrnambool
+Wollongong

@@ -1,0 +1,19 @@
+{
+    "register_as_escort": "独立エスコートとして登録",
+    "join_escort_community": "エスコートコミュニティに参加して旅を始めましょう",
+    "username": "ユーザー名",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "confirm_password": "パスワード確認",
+    "create_escort_account": "エスコートアカウント作成",
+    "already_have_account": "すでにアカウントをお持ちですか？",
+    "sign_in": "サインイン",
+    "registration_successful": "登録成功！",
+    "welcome_escort": "FuckNRosesへようこそ！",
+    "check_email_verification": "確認リンクのメールをご確認ください。",
+    "click_link_activate": "リンクをクリックしてアカウントを有効化してください。",
+    "email_not_received": "メールが届いていませんか？",
+    "check_spam_folder": "スパムフォルダを確認するか、",
+    "reset_password": "パスワードをリセット",
+    "to_resend_verification": "して確認を再送信してください。"
+}

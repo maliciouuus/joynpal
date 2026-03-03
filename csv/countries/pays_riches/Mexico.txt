@@ -1,0 +1,101 @@
+Mexico
+------
+Acapulco
+Aguascalientes
+Buenavista
+Cabo San Lucas
+Campeche
+Cancún
+Celaya
+Chalco
+Chetumal
+Chicoloapan
+Chihuahua
+Chilpancingo
+Chimalhuacán
+Ciudad Acuña
+Ciudad Apodaca
+Ciudad Benito Juárez
+Ciudad Juárez
+Ciudad López Mateos
+Ciudad Madero
+Ciudad Nicolás Romero
+Ciudad Obregón
+Ciudad Victoria
+Ciudad del Carmen
+Coatzacoalcos
+Colima
+Cuautitlán Izcalli
+Cuautla
+Cuernavaca
+Culiacán
+Durango
+Ecatepec
+Ensenada
+García
+General Escobedo
+Guadalajara
+Guadalupe
+Gómez Palacio
+Hermosillo
+Irapuato
+Ixtapaluca
+Jiutepec
+La Paz
+León
+Los Mochis
+Manzanillo
+Matamoros
+Mazatlán
+Mexicali
+Mexico City
+Minatitlán
+Miramar
+Monclova
+Monterrey
+Morelia
+Mérida
+Naucalpan
+Nezahualcóyotl
+Nogales
+Nuevo Laredo
+Oaxaca
+Ojo de Agua
+Pachuca
+Piedras Negras
+Playa del Carmen
+Poza Rica
+Puebla
+Puerto Vallarta
+Querétaro
+Reynosa
+Salamanca
+Saltillo
+San Cristóbal
+San Francisco Coacalco
+San Juan del Río
+San Luis Potosí
+San Luis Río Colorado
+San Nicolás
+San Pablo de las Salinas
+Santa Catarina
+Soledad
+Tampico
+Tapachula
+Tehuacán
+Tepic
+Tijuana
+Tlalnepantla
+Tlaquepaque
+Toluca
+Tonalá
+Torreón
+Tuxtla Gutiérrez
+Uruapan
+Veracruz
+Villa de Álvarez
+Villahermosa
+Xalapa
+Xico
+Zamora
+Zapopan

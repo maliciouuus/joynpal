@@ -1,0 +1,63 @@
+{
+  "pages_without_title": [
+    "footer.html",
+    "header.html",
+    "index_new.html",
+    "private_area/buy_subscription.html",
+    "private_area/subscription_plans.html",
+    "private_area/base.html",
+    "unicorn/components/checkbox_group.html",
+    "unicorn/components/form_input.html",
+    "unicorn/components/section_nav.html",
+    "unicorn/components/section_buttons.html",
+    "unicorn/wizard/step_4_location.html",
+    "unicorn/wizard/complete.html",
+    "unicorn/wizard/step_2_media.html",
+    "unicorn/wizard/step_6_pricing.html",
+    "unicorn/wizard/step_1_basic.html",
+    "unicorn/wizard/step_7_languages.html",
+    "unicorn/wizard/step_10_verification.html",
+    "unicorn/wizard/step_9_video.html",
+    "unicorn/wizard/step_5_services.html",
+    "unicorn/wizard/step_8_creator.html",
+    "unicorn/wizard/step_3_contact.html",
+    "unicorn/wizard/base.html",
+    "admin/moderation_change_form.html"
+  ],
+  "pages_without_meta": [
+    "footer.html",
+    "header.html",
+    "404.html",
+    "index_new.html",
+    "500.html",
+    "base.html",
+    "private_area/dashboard_base.html",
+    "unicorn/components/checkbox_group.html",
+    "unicorn/components/form_input.html",
+    "unicorn/components/section_nav.html",
+    "unicorn/components/section_buttons.html",
+    "admin/moderation_change_form.html"
+  ],
+  "h2_before_h1": [
+    "footer.html",
+    "unicorn/wizard/step_10_verification.html",
+    "unicorn/wizard/base.html",
+    "admin/moderation_change_form.html"
+  ],
+  "urls_with_underscores": [
+    "agency_detail.html",
+    "agencies.html",
+    "escorts_grid.html",
+    "video_gallery.html",
+    "reviews.html",
+    "trending_escorts.html",
+    "private_area/my_fans.html",
+    "private_area/support.html",
+    "private_area/client_blacklist.html",
+    "private_area/unicorn_favorites.html",
+    "private_area/russian_payment_instructions.html",
+    "private_area/comments.html",
+    "search/search_results.html",
+    "unicorn/escort_detail.html"
+  ]
+}

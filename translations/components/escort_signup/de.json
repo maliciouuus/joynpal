@@ -1,0 +1,19 @@
+{
+    "register_as_escort": "Als Unabhängige Escort anmelden",
+    "join_escort_community": "Treten Sie unserer Escort-Community bei und beginnen Sie Ihre Reise",
+    "username": "Benutzername",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "confirm_password": "Passwort bestätigen",
+    "create_escort_account": "ESCORT-KONTO ERSTELLEN",
+    "already_have_account": "Haben Sie bereits ein Konto?",
+    "sign_in": "Anmelden",
+    "registration_successful": "Registrierung erfolgreich!",
+    "welcome_escort": "Willkommen bei FuckNRoses!",
+    "check_email_verification": "Bitte überprüfen Sie Ihre E-Mail für den Bestätigungslink.",
+    "click_link_activate": "Klicken Sie auf den Link, um Ihr Konto zu aktivieren.",
+    "email_not_received": "E-Mail nicht erhalten?",
+    "check_spam_folder": "Überprüfen Sie Ihren Spam-Ordner oder",
+    "reset_password": "Passwort zurücksetzen",
+    "to_resend_verification": "um die Bestätigung erneut zu senden."
+}

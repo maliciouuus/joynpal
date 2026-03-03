@@ -1,0 +1,62 @@
+version: '3.9'
+
+# 🚀 Docker Compose pour DÉVELOPPEMENT LOCAL
+# Usage: docker-compose -f docker-compose.dev.yml up
+
+services:
+  web:
+    build: .
+    container_name: fucknroses_dev
+    restart: unless-stopped
+    ports:
+      - "8080:80"      # HTTP
+      - "8443:443"     # HTTPS
+      - "8081:81"      # Tor/Nginx
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DEBUG=True
+      - GUNICORN_BIND=0.0.0.0:8000
+      - REDIS_HOST=redis
+      - DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0
+    volumes:
+      # Mount code for hot reload during development
+      - .:/app
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    networks:
+      - fucknroses_network
+    depends_on:
+      - redis
+    command: >
+      sh -c "
+        python manage.py collectstatic --noinput &&
+        python manage.py migrate &&
+        gunicorn --config gunicorn.conf.py --reload fucknroses.wsgi:application
+      "
+
+  redis:
+    image: redis:7-alpine
+    container_name: fucknroses_redis_dev
+    restart: unless-stopped
+    ports:
+      - "6379:6379"  # Exposé pour accès depuis l'hôte
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 1gb --maxmemory-policy allkeys-lru
+    networks:
+      - fucknroses_network
+
+volumes:
+  redis_data:
+    driver: local
+  static_volume:
+    driver: local
+  media_volume:
+    driver: local
+
+networks:
+  fucknroses_network:
+    driver: bridge
+

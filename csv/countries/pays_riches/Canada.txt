@@ -1,0 +1,84 @@
+Canada
+------
+Abbotsford
+Airdrie
+Barrie
+Belleville
+Brampton
+Brandon
+Brant
+Brantford
+Burlington
+Burnaby
+Calgary
+Cambridge
+Campbell River
+Charlottetown
+Chilliwack
+Coquitlam
+Cornwall
+Delta
+Edmonton
+Grande Prairie
+Greater Sudbury
+Guelph
+Haldimand County
+Hamilton
+Kamloops
+Kawartha Lakes
+Kelowna
+Kitchener
+Langford
+Leduc
+Lethbridge
+London
+Maple Ridge
+Markham
+Medicine Hat
+Mission
+Mississauga
+Moose Jaw
+Nanaimo
+New Westminster
+Niagara Falls
+Norfolk County
+North Bay
+North Vancouver
+Orillia
+Oshawa
+Ottawa
+Penticton
+Peterborough
+Pickering
+Port Coquitlam
+Port Moody
+Prince Albert
+Prince George
+Quinte West
+Red Deer
+Regina
+Richmond
+Richmond Hill
+Sarnia
+Saskatoon
+Sault Ste. Marie
+Spruce Grove
+St. Albert
+St. Catharines
+St. John's
+St. Thomas
+Stratford
+Surrey
+Thunder Bay
+Timmins
+Toronto
+Vancouver
+Vaughan
+Vernon
+Victoria
+Waterloo
+Welland
+West Kelowna
+Windsor
+Winnipeg
+Woodstock

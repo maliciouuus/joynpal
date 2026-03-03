@@ -1,0 +1,318 @@
+{% extends "private_area/dashboard_base.html" %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}Profile Dashboard - Manage Escort Profile | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/unicorn-base.css' %}">
+<link rel="stylesheet" href="{% static 'css/unicorn-components.css' %}">
+<style>
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.dashboard-title {
+    font-size: 48px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+}
+
+.dashboard-subtitle {
+    font-size: 20px;
+    color: #718096;
+    font-weight: 400;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.sections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.section-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    padding: 32px;
+    border: 2px solid #e2e8f0;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.section-card:hover {
+    transform: translateY(-8px);
+    border-color: #667eea;
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);
+}
+
+.section-card.completed {
+    border-color: #48bb78;
+    background: linear-gradient(135deg, rgba(72, 187, 120, 0.05) 0%, rgba(255, 255, 255, 0.95) 100%);
+}
+
+.section-card.completed::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.section-icon {
+    font-size: 32px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+}
+
+.section-card.completed .section-icon {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    box-shadow: 0 4px 16px rgba(72, 187, 120, 0.3);
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 0;
+}
+
+.section-description {
+    color: #718096;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.section-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-section {
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.8);
+    color: #4a5568;
+    border: 2px solid #e2e8f0;
+}
+
+.btn-secondary:hover {
+    background: rgba(102, 126, 234, 0.05);
+    border-color: #667eea;
+    color: #4a5568;
+    text-decoration: none;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-pending {
+    background: rgba(255, 193, 7, 0.1);
+    color: #f6ad55;
+}
+
+.status-completed {
+    background: rgba(72, 187, 120, 0.1);
+    color: #48bb78;
+}
+
+.progress-section {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.progress-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 16px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: rgba(226, 232, 240, 0.5);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    transition: width 0.8s ease;
+    width: 0%;
+}
+
+.progress-text {
+    color: #718096;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .dashboard-title {
+        font-size: 36px;
+    }
+    
+    .dashboard-subtitle {
+        font-size: 18px;
+    }
+    
+    .sections-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .section-card {
+        padding: 24px;
+    }
+    
+    .section-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 28px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="dashboard-container">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <h1 class="dashboard-title">{% if page_title %}{{ page_title }} - Profile Builder Dashboard{% else %}Profile Builder Dashboard - Manage Your Escort Profile{% endif %}</h1>
+        <p class="dashboard-subtitle">{{ page_subtitle }}</p>
+    </div>
+    
+    <!-- Sections Grid -->
+    <div class="sections-grid">
+        {% for section in sections %}
+        <div class="section-card {% if section.completed %}completed{% endif %}">
+            <div class="section-header">
+                <div class="section-icon">{{ section.icon }}</div>
+                <div>
+                    <h3 class="section-title">{{ section.title }}</h3>
+                    <div class="status-badge {% if section.completed %}status-completed{% else %}status-pending{% endif %}">
+                        {% if section.completed %}Completed{% else %}Pending{% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <p class="section-description">{{ section.description }}</p>
+            
+            <div class="section-actions">
+                <a href="{{ section.url }}" class="btn-section btn-primary">
+                    <i class="fas fa-arrow-right"></i>
+                    {% if section.completed %}Edit{% else %}Start{% endif %}
+                </a>
+                {% if section.completed %}
+                <span class="btn-section btn-secondary">
+                    <i class="fas fa-check"></i>
+                    Done
+                </span>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Progress Section -->
+    <div class="progress-section">
+        <h3 class="progress-title">Profile Completion</h3>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+        <p class="progress-text">
+            <span id="completedCount">0</span> of {{ sections|length }} sections completed
+        </p>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Simuler le progrès (à remplacer par des données réelles)
+    const totalSections = {{ sections|length }};
+    let completedSections = 0;
+    
+    // Compter les sections complétées
+    document.querySelectorAll('.section-card.completed').forEach(() => {
+        completedSections++;
+    });
+    
+    // Calculer le pourcentage
+    const percentage = Math.round((completedSections / totalSections) * 100);
+    
+    // Mettre à jour l'affichage
+    document.getElementById('progressFill').style.width = percentage + '%';
+    document.getElementById('completedCount').textContent = completedSections;
+});
+</script>
+{% endblock %}

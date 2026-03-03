@@ -1,0 +1,353 @@
+<!-- Quick Auth Modal -->
+<div class="quick-auth-modal" id="quickAuthModal">
+    <div class="quick-auth-content">
+        <button class="quick-auth-close" onclick="closeQuickAuth()">&times;</button>
+        
+        <!-- Tabs -->
+        <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+            <button class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+        </div>
+        
+        <!-- Login Form -->
+        <div class="auth-form" id="loginForm">
+            <h2>Welcome Back</h2>
+            <p class="auth-subtitle">Sign in to view contact info and send roses</p>
+            
+            <form id="quickLoginForm" onsubmit="quickLogin(event)">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input type="text" name="login" placeholder="Username or Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button type="submit" class="auth-submit-btn">Sign In</button>
+            </form>
+            
+            <div class="auth-links">
+                <a href="{% url 'account_reset_password' %}">Forgot password?</a>
+            </div>
+        </div>
+        
+        <!-- Signup Form -->
+        <div class="auth-form" id="signupForm" style="display: none;">
+            <h2>Create Free Account</h2>
+            <p class="auth-subtitle">Join in 30 seconds to access all features</p>
+            
+            <form id="quickSignupForm" onsubmit="quickSignup(event)">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input type="text" name="username" placeholder="Username" required minlength="3" maxlength="30">
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" name="password1" placeholder="Password" required minlength="8">
+                </div>
+                <div class="form-group">
+                    <input type="password" name="password2" placeholder="Confirm Password" required>
+                </div>
+                <input type="hidden" name="account_type" value="member">
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button type="submit" class="auth-submit-btn">Create Account</button>
+            </form>
+            
+            <p class="auth-terms">By creating an account, you agree to our Terms of Service</p>
+        </div>
+        
+        <div id="authError" class="auth-error" style="display: none;"></div>
+    </div>
+</div>
+
+<style>
+.quick-auth-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 8, 11, 0.95);
+    z-index: 10001;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.quick-auth-modal.active {
+    display: flex;
+}
+
+.quick-auth-content {
+    background: linear-gradient(160deg, 
+        rgba(254, 148, 211, 0.15) 0%,
+        rgba(140, 30, 214, 0.25) 35%,
+        rgba(78, 170, 255, 0.08) 65%,
+        rgba(10, 8, 11, 0.95) 100%);
+    backdrop-filter: blur(25px);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 24px;
+    padding: 2.5rem;
+    max-width: 450px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(254, 148, 211, 0.3);
+}
+
+.quick-auth-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.5rem;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.quick-auth-close:hover {
+    background: rgba(254, 148, 211, 0.2);
+    color: #FE94D3;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid rgba(254, 148, 211, 0.2);
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 1rem;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+}
+
+.auth-tab.active {
+    color: #FE94D3;
+    border-bottom-color: #FE94D3;
+}
+
+.auth-tab:hover {
+    color: #FE94D3;
+}
+
+.auth-form h2 {
+    color: #FE94D3;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.auth-subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #FE94D3;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.auth-submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    border: none;
+    color: white;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.auth-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(254, 148, 211, 0.4);
+}
+
+.auth-submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.auth-links a {
+    color: rgba(254, 148, 211, 0.8);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.auth-links a:hover {
+    color: #FE94D3;
+}
+
+.auth-terms {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.8rem;
+    margin-top: 1rem;
+}
+
+.auth-error {
+    background: rgba(220, 53, 69, 0.2);
+    border: 1px solid rgba(220, 53, 69, 0.5);
+    border-radius: 12px;
+    padding: 1rem;
+    color: #ff6b6b;
+    margin-top: 1rem;
+    text-align: center;
+}
+</style>
+
+<script>
+function openQuickAuth() {
+    document.getElementById('quickAuthModal').classList.add('active');
+}
+
+function closeQuickAuth() {
+    document.getElementById('quickAuthModal').classList.remove('active');
+    document.getElementById('authError').style.display = 'none';
+}
+
+function switchAuthTab(tab) {
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+    document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
+    event.target.classList.add('active');
+}
+
+async function quickLogin(event) {
+    event.preventDefault();
+    const form = event.target;
+    const btn = form.querySelector('.auth-submit-btn');
+    const errorDiv = document.getElementById('authError');
+    
+    btn.disabled = true;
+    btn.textContent = 'Signing in...';
+    errorDiv.style.display = 'none';
+    
+    const formData = new FormData(form);
+    
+    try {
+        const response = await fetch('{% url "account_login" %}', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken')
+            }
+        });
+        
+        if (response.redirected) {
+            window.location.href = response.url;
+        } else {
+            const data = await response.text();
+            errorDiv.textContent = 'Invalid credentials. Please try again.';
+            errorDiv.style.display = 'block';
+            btn.disabled = false;
+            btn.textContent = 'Sign In';
+        }
+    } catch (error) {
+        errorDiv.textContent = 'An error occurred. Please try again.';
+        errorDiv.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+    }
+}
+
+async function quickSignup(event) {
+    event.preventDefault();
+    const form = event.target;
+    const btn = form.querySelector('.auth-submit-btn');
+    const errorDiv = document.getElementById('authError');
+    
+    btn.disabled = true;
+    btn.textContent = 'Creating account...';
+    errorDiv.style.display = 'none';
+    
+    const formData = new FormData(form);
+    
+    try {
+        const response = await fetch('{% url "account_signup" %}', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken')
+            }
+        });
+        
+        if (response.redirected) {
+            window.location.href = response.url;
+        } else {
+            const data = await response.text();
+            errorDiv.textContent = 'Please check your information and try again.';
+            errorDiv.style.display = 'block';
+            btn.disabled = false;
+            btn.textContent = 'Create Account';
+        }
+    } catch (error) {
+        errorDiv.textContent = 'An error occurred. Please try again.';
+        errorDiv.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Create Account';
+    }
+}
+
+// Fermer modal en cliquant en dehors
+document.getElementById('quickAuthModal')?.addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeQuickAuth();
+    }
+});
+</script>
+

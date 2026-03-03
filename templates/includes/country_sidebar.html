@@ -1,0 +1,211 @@
+{% load static %}
+{% load location_tags %}
+{% load category_urls %}
+
+<div class="country-sidebar">
+    <div class="sidebar-header">
+        {% if selected_country_obj %}
+            <h4>📍 {% country_name selected_country_obj %}</h4>
+        {% else %}
+            <h4>📍 Locations</h4>
+        {% endif %}
+        <div class="search-box">
+            <input type="text" id="locationSearch" placeholder="Search city...">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+    </div>
+    <div class="sidebar-content">
+        <!-- All Country (if a country is selected) -->
+        {% if selected_country_obj %}
+        <a href="{% category_url 'country' category=current_category country_name=selected_country_obj.get_slug %}" 
+           class="country-link {% if not selected_city %}active{% endif %}">
+            <div class="country-info">
+                <div class="flag-wrapper">
+                    {{ selected_country_obj.flag_emoji|default:"🌍" }}
+                </div>
+                <span class="country-name">All {% country_name selected_country_obj %}</span>
+            </div>
+            <span class="escort-count">{{ total_escorts|default:0 }}</span>
+        </a>
+        {% endif %}
+        
+        <!-- Cities -->
+        {% for city in cities %}
+        <div class="city-section">
+            <a href="{% category_url 'city' category=current_category country_name=selected_country_obj.get_slug city_name=city.get_slug %}" 
+               class="city-link {% if selected_city == city.code %}active{% endif %}"
+               data-city="{{ city.code }}">
+                <div class="city-info">
+                    <div class="city-icon">
+                        🏙️
+                    </div>
+                    <span class="city-name">{% city_name city %}</span>
+                </div>
+                <span class="escort-count">{{ city.escort_count|default:0 }}</span>
+            </a>
+            
+            <!-- Districts for this city (if selected) -->
+            {% if selected_city == city.code and city_has_districts and districts %}
+            <div class="districts-container">
+                {% for district in districts %}
+                {% if district.active %}
+                <a href="{% category_url 'district' category=current_category country_name=selected_country_obj.get_slug city_name=city.get_slug district_slug=district.code %}"
+                   class="district-link {% if selected_district == district.code %}active{% endif %}"
+                   data-district="{{ district.code }}">
+                    <div class="district-info">
+                        <div class="district-icon">
+                            🏛️
+                        </div>
+                        <span class="district-name">{{ district.get_name }}</span>
+                    </div>
+                    <span class="escort-count">{{ district.escort_count|default:0 }}</span>
+                </a>
+                {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.country-sidebar {
+    width: 280px;
+    background-color: #1a1a1a;
+    height: calc(100vh - 80px); /* Ajusté pour la hauteur du header */
+    position: fixed;
+    left: 0;
+    top: 80px; /* Hauteur du header */
+    overflow-y: auto;
+    border-right: 1px solid #333;
+    z-index: 998; /* En dessous du header qui est à 999 */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.country-sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid #333;
+    background-color: #1f1f1f;
+}
+
+.sidebar-header h4 {
+    margin: 0 0 15px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #FE94D3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 35px 10px 15px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #FE94D3;
+}
+
+.search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+.sidebar-content {
+    padding: 0;
+}
+
+.country-link, .city-link, .district-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.country-link:hover, .city-link:hover, .district-link:hover {
+    background-color: rgba(254, 148, 211, 0.1);
+    padding-left: 25px;
+}
+
+.country-link.active, .city-link.active, .district-link.active {
+    background-color: rgba(254, 148, 211, 0.2);
+    border-left: 3px solid #FE94D3;
+    padding-left: 22px;
+}
+
+.country-info, .city-info, .district-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.flag-wrapper, .city-icon, .district-icon {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.country-name, .city-name, .district-name {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.escort-count {
+    font-size: 12px;
+    color: #888;
+    background: rgba(254, 148, 211, 0.1);
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.districts-container {
+    background-color: rgba(0,0,0,0.3);
+    border-left: 2px solid rgba(254, 148, 211, 0.3);
+    margin-left: 20px;
+}
+
+.district-link {
+    padding: 12px 20px 12px 30px;
+    font-size: 13px;
+}
+
+.district-icon {
+    font-size: 16px;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .country-sidebar {
+        width: 100%;
+        position: relative;
+        height: auto;
+        top: 0;
+        border-right: none;
+        border-bottom: 1px solid #333;
+    }
+}
+</style>

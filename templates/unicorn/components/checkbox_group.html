@@ -1,0 +1,13 @@
+<!-- ☑️ Checkbox Group Component -->
+<div class="form-group">
+    <label class="form-label" v-text="title"></label>
+    <div class="checkbox-group">
+        <div v-for="item in items" :key="item.key" 
+             class="checkbox-item" 
+             :class="{ checked: modelValue[item.key] }" 
+             @click="modelValue[item.key] = !modelValue[item.key]">
+            <input type="checkbox" class="checkbox-input" v-model="modelValue[item.key]">
+            <label class="checkbox-label" v-text="item.label"></label>
+        </div>
+    </div>
+</div>

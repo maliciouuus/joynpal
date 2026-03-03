@@ -1,0 +1,199 @@
+{% extends 'unicorn/wizard/base.html' %}
+{% load modular_json_translation %}
+
+{% block step_content %}
+<div class="form-group">
+    <label class="form-label">
+        👤 {% tm "escort_name" "components/unicorn" "Name" %} <span class="required">*</span>
+    </label>
+    <input 
+        type="text" 
+        name="escort_name" 
+        class="form-input" 
+        value="{{ profile.escort_name }}"
+        placeholder="{% tm 'escort_name_placeholder' 'components/unicorn' 'Your name' %}"
+        required
+    >
+</div>
+
+<div class="form-group">
+    <label class="form-label">
+        ⚧ {% tm "gender" "components/unicorn" "Gender" %} <span class="required">*</span>
+    </label>
+    <select name="gender" class="form-input" required>
+        <option value="">{% tm "select_gender" "components/unicorn" "Select Gender" %}</option>
+        <option value="female" {% if profile.gender == 'female' %}selected{% endif %}>{% tm "female" "components/unicorn" "Female" %}</option>
+        <option value="male" {% if profile.gender == 'male' %}selected{% endif %}>{% tm "male" "components/unicorn" "Male" %}</option>
+        <option value="transsexual" {% if profile.gender == 'transsexual' %}selected{% endif %}>{% tm "transsexual" "components/unicorn" "Transsexual" %}</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label class="form-label">
+        📅 {% tm "age" "components/unicorn" "Age" %} <span class="required">*</span>
+    </label>
+    <input 
+        type="number" 
+        name="age" 
+        class="form-input" 
+        value="{{ profile.age }}"
+        min="18" 
+        max="99"
+        required
+    >
+</div>
+
+<div class="form-row-2">
+    <div class="form-group">
+        <label class="form-label">{% tm "ethnicity" "components/unicorn" "Ethnicity" %}</label>
+        <select name="ethnicity" class="form-input">
+            <option value="">{% tm "select_ethnicity" "components/unicorn" "Select Ethnicity" %}</option>
+            <option value="caucasian" {% if profile.ethnicity == 'caucasian' %}selected{% endif %}>{% tm "ethnicity_caucasian" "components/unicorn" "Caucasian" %}</option>
+            <option value="black" {% if profile.ethnicity == 'black' %}selected{% endif %}>{% tm "ethnicity_black" "components/unicorn" "Black" %}</option>
+            <option value="asian" {% if profile.ethnicity == 'asian' %}selected{% endif %}>{% tm "ethnicity_asian" "components/unicorn" "Asian" %}</option>
+            <option value="latin" {% if profile.ethnicity == 'latin' %}selected{% endif %}>{% tm "ethnicity_latin" "components/unicorn" "Latin" %}</option>
+            <option value="indian" {% if profile.ethnicity == 'indian' %}selected{% endif %}>{% tm "ethnicity_indian" "components/unicorn" "Indian" %}</option>
+            <option value="arabic" {% if profile.ethnicity == 'arabic' %}selected{% endif %}>{% tm "ethnicity_arabic" "components/unicorn" "Arabic" %}</option>
+            <option value="mixed" {% if profile.ethnicity == 'mixed' %}selected{% endif %}>{% tm "ethnicity_mixed" "components/unicorn" "Mixed" %}</option>
+            <option value="other" {% if profile.ethnicity == 'other' %}selected{% endif %}>{% tm "ethnicity_other" "components/unicorn" "Other" %}</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">🌍 {% tm "nationality" "components/unicorn" "Nationality" %}</label>
+        <select name="nationality" class="form-input">
+            <option value="">{% tm "select_nationality" "components/nationalities" "Select Nationality" %}</option>
+            {% for code, label in nationality_choices %}
+                {% if code %}
+                <option value="{{ code }}" {% if profile.nationality == code %}selected{% endif %}>
+                    {% tm code "components/nationalities" label %}
+                </option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </div>
+</div>
+
+<div class="form-row-3">
+    <div class="form-group">
+        <label class="form-label">{% tm "hair_color" "components/unicorn" "Hair Color" %}</label>
+        <select name="hair_color" class="form-input">
+            <option value="">Select</option>
+            <option value="blonde" {% if profile.hair_color == 'blonde' %}selected{% endif %}>{% tm "hair_blonde" "components/unicorn" "Blonde" %}</option>
+            <option value="brunette" {% if profile.hair_color == 'brunette' %}selected{% endif %}>{% tm "hair_brunette" "components/unicorn" "Brunette" %}</option>
+            <option value="black" {% if profile.hair_color == 'black' %}selected{% endif %}>{% tm "hair_black" "components/unicorn" "Black" %}</option>
+            <option value="red" {% if profile.hair_color == 'red' %}selected{% endif %}>{% tm "hair_red" "components/unicorn" "Red" %}</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">{% tm "hair_length" "components/unicorn" "Hair Length" %}</label>
+        <select name="hair_length" class="form-input">
+            <option value="">Select</option>
+            <option value="short" {% if profile.hair_length == 'short' %}selected{% endif %}>{% tm "hair_short" "components/unicorn" "Short" %}</option>
+            <option value="medium" {% if profile.hair_length == 'medium' %}selected{% endif %}>{% tm "hair_medium" "components/unicorn" "Medium" %}</option>
+            <option value="long" {% if profile.hair_length == 'long' %}selected{% endif %}>{% tm "hair_long" "components/unicorn" "Long" %}</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">{% tm "eye_color" "components/unicorn" "Eye Color" %}</label>
+        <select name="eye_color" class="form-input">
+            <option value="">Select</option>
+            <option value="brown" {% if profile.eye_color == 'brown' %}selected{% endif %}>{% tm "eyes_brown" "components/unicorn" "Brown" %}</option>
+            <option value="blue" {% if profile.eye_color == 'blue' %}selected{% endif %}>{% tm "eyes_blue" "components/unicorn" "Blue" %}</option>
+            <option value="green" {% if profile.eye_color == 'green' %}selected{% endif %}>{% tm "eyes_green" "components/unicorn" "Green" %}</option>
+            <option value="hazel" {% if profile.eye_color == 'hazel' %}selected{% endif %}>{% tm "eyes_hazel" "components/unicorn" "Hazel" %}</option>
+        </select>
+    </div>
+</div>
+
+<div class="form-row-3">
+    <div class="form-group">
+        <label class="form-label">📏 {% tm "height" "components/unicorn" "Height (cm)" %}</label>
+        <input type="number" name="height" class="form-input" value="{{ profile.height|default:'' }}" placeholder="170">
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">⚖️ {% tm "weight" "components/unicorn" "Weight (kg)" %}</label>
+        <input type="number" name="weight" class="form-input" value="{{ profile.weight|default:'' }}" placeholder="60">
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">💪 {% tm "body_type" "components/unicorn" "Body Type" %}</label>
+        <select name="body_type" class="form-input">
+            <option value="">{% tm "select_body_type" "components/unicorn" "Select" %}</option>
+            <option value="slim" {% if profile.body_type == 'slim' %}selected{% endif %}>{% tm "body_slim" "components/unicorn" "Slim" %}</option>
+            <option value="athletic" {% if profile.body_type == 'athletic' %}selected{% endif %}>{% tm "body_athletic" "components/unicorn" "Athletic" %}</option>
+            <option value="average" {% if profile.body_type == 'average' %}selected{% endif %}>{% tm "body_average" "components/unicorn" "Average" %}</option>
+            <option value="curvy" {% if profile.body_type == 'curvy' %}selected{% endif %}>{% tm "body_curvy" "components/unicorn" "Curvy" %}</option>
+            <option value="voluptuous" {% if profile.body_type == 'voluptuous' %}selected{% endif %}>{% tm "body_voluptuous" "components/unicorn" "Voluptuous" %}</option>
+            <option value="bbw" {% if profile.body_type == 'bbw' %}selected{% endif %}>{% tm "body_bbw" "components/unicorn" "BBW" %}</option>
+            <option value="muscular" {% if profile.body_type == 'muscular' %}selected{% endif %}>{% tm "body_muscular" "components/unicorn" "Muscular" %}</option>
+        </select>
+    </div>
+</div>
+
+<div class="form-row-2">
+    <div class="form-group">
+        <label class="form-label">💄 {% tm "bust_type" "components/unicorn" "Bust Type" %}</label>
+        <select name="bust_type" class="form-input">
+            <option value="">{% tm "select_bust_type" "components/unicorn" "Select" %}</option>
+            <option value="natural" {% if profile.bust_type == 'natural' %}selected{% endif %}>{% tm "bust_natural" "components/unicorn" "Natural" %}</option>
+            <option value="silicone" {% if profile.bust_type == 'silicone' %}selected{% endif %}>{% tm "bust_silicone" "components/unicorn" "Silicone" %}</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">👙 {% tm "breast_size" "components/unicorn" "Cup Size" %}</label>
+        <select name="breast_size" class="form-input">
+            <option value="">{% tm "select_cup_size" "components/unicorn" "Select" %}</option>
+            <option value="A" {% if profile.breast_size == 'A' %}selected{% endif %}>A Cup</option>
+            <option value="B" {% if profile.breast_size == 'B' %}selected{% endif %}>B Cup</option>
+            <option value="C" {% if profile.breast_size == 'C' %}selected{% endif %}>C Cup</option>
+            <option value="D" {% if profile.breast_size == 'D' %}selected{% endif %}>D Cup</option>
+            <option value="DD" {% if profile.breast_size == 'DD' %}selected{% endif %}>DD Cup</option>
+            <option value="E" {% if profile.breast_size == 'E' %}selected{% endif %}>E Cup</option>
+            <option value="F" {% if profile.breast_size == 'F' %}selected{% endif %}>F Cup</option>
+            <option value="G" {% if profile.breast_size == 'G' %}selected{% endif %}>G Cup</option>
+            <option value="G+" {% if profile.breast_size == 'G+' %}selected{% endif %}>G+ Cup</option>
+        </select>
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="form-label">🪒 {% tm "pubic_hair" "components/unicorn" "Pubic Hair" %}</label>
+    <select name="pubic_hair" class="form-input">
+        <option value="">Select</option>
+        <option value="natural" {% if profile.pubic_hair == 'natural' %}selected{% endif %}>{% tm "pubic_natural" "components/unicorn" "Natural" %}</option>
+        <option value="trimmed" {% if profile.pubic_hair == 'trimmed' %}selected{% endif %}>{% tm "pubic_trimmed" "components/unicorn" "Trimmed" %}</option>
+        <option value="shaved" {% if profile.pubic_hair == 'shaved' %}selected{% endif %}>{% tm "pubic_shaved" "components/unicorn" "Shaved" %}</option>
+        <option value="waxed" {% if profile.pubic_hair == 'waxed' %}selected{% endif %}>{% tm "pubic_waxed" "components/unicorn" "Waxed" %}</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label class="form-label">💎 Body Art</label>
+    <div class="checkbox-row">
+        <label class="checkbox-option">
+            <input type="checkbox" name="has_tattoos" {% if profile.has_tattoos %}checked{% endif %}>
+            <span>🎨 {% tm "has_tattoos" "components/unicorn" "Has Tattoos" %}</span>
+        </label>
+        <label class="checkbox-option">
+            <input type="checkbox" name="has_piercings" {% if profile.has_piercings %}checked{% endif %}>
+            <span>💎 {% tm "has_piercings" "components/unicorn" "Has Piercings" %}</span>
+        </label>
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="form-label">📝 {% tm "about_me" "components/unicorn" "About Me" %}</label>
+    <textarea 
+        name="about_me" 
+        class="form-textarea" 
+        rows="6"
+        placeholder="{% tm 'about_me_placeholder' 'components/unicorn' 'Tell clients about yourself...' %}"
+    >{{ profile.about_me }}</textarea>
+</div>
+{% endblock %}
+

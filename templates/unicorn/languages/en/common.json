@@ -1,0 +1,38 @@
+{
+  "unicorn": {
+    "title": "Unicorn Profile Builder",
+    "subtitle": "Create your perfect escort profile",
+    "progress": "Complete",
+    "previous": "Previous",
+    "next": "Next",
+    "save_profile": "Save Profile",
+    "success_message": "Profile saved successfully! Your unicorn profile is now complete and ready to attract clients!",
+    "error_message": "Error saving profile:"
+  },
+  "sections": {
+    "basic": {
+      "title": "Basic Information",
+      "description": "Your personal information and main details"
+    },
+    "contact": {
+      "title": "Contact Information", 
+      "description": "How clients can reach you"
+    },
+    "appearance": {
+      "title": "Physical Appearance",
+      "description": "Your physical characteristics"
+    },
+    "services": {
+      "title": "Services Offered",
+      "description": "What services do you provide?"
+    },
+    "pricing": {
+      "title": "Pricing & Rates",
+      "description": "Set your rates for different durations"
+    },
+    "availability": {
+      "title": "Availability & Languages",
+      "description": "When and how clients can contact you"
+    }
+  }
+}

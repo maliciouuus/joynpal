@@ -1,0 +1,19 @@
+{
+  "reset_your_password": "Réinitialiser Votre Mot de Passe",
+  "enter_email_verification_code": "Entrez votre adresse email pour recevoir un code de vérification",
+  "email_address": "Adresse Email",
+  "enter_email_placeholder": "Entrez votre adresse email",
+  "verification_code_help": "Nous enverrons un code de vérification à 6 chiffres à votre email",
+  "send_verification_code": "Envoyer le Code de Vérification",
+  "back_to_login": "Retour à la Connexion",
+  "create_account": "Créer un Compte",
+  "back_to_home": "Retour à l'Accueil",
+  "reset_password": "Réinitialiser le Mot de Passe",
+  "enter_email_to_reset": "Entrez votre email pour réinitialiser votre mot de passe",
+  "enter_registered_email": "Entrez votre email enregistré",
+  "send_reset_link": "Envoyer le Lien de Réinitialisation",
+  "what_happens_next": "Que se passe-t-il ensuite ?",
+  "email_with_reset_link": "Nous vous enverrons un email avec un lien de réinitialisation de mot de passe",
+  "click_link_to_set_password": "Cliquez sur le lien dans l'email pour définir un nouveau mot de passe",
+  "use_new_password_to_login": "Utilisez votre nouveau mot de passe pour vous connecter"
+}

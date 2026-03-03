@@ -1,0 +1,349 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block extra_head %}
+<title>🗑️ Delete Profile - Confirm Deletion | FuckNRoses</title>
+<meta name="description" content="Confirm deletion of your escort profile">
+<style>
+/* 🗑️ DELETE CONFIRMATION CSS */
+:root {
+    --danger-primary: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+    --danger-secondary: linear-gradient(135deg, #fed7d7 0%, #ffffff 100%);
+    --danger-border: #fc8181;
+    --unicorn-dark: #2d3748;
+    --unicorn-light: #f7fafc;
+    --unicorn-border: #e2e8f0;
+    --unicorn-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.delete-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background: var(--danger-secondary);
+    border-radius: 25px;
+    box-shadow: var(--unicorn-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.delete-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="danger" patternUnits="userSpaceOnUse" width="20" height="20"><circle cx="10" cy="10" r="1" fill="rgba(229,62,62,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23danger)"/></svg>');
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.delete-header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--unicorn-dark);
+    position: relative;
+    z-index: 1;
+}
+
+.delete-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+    color: #e53e3e;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.delete-subtitle {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    margin-bottom: 0;
+}
+
+.delete-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--unicorn-shadow);
+    position: relative;
+    z-index: 1;
+    border-left: 5px solid #e53e3e;
+}
+
+.profile-info {
+    background: #fef5e7;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    border: 2px solid #f6e05e;
+}
+
+.profile-info h3 {
+    color: var(--unicorn-dark);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.profile-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.profile-detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-detail strong {
+    color: var(--unicorn-dark);
+    min-width: 80px;
+}
+
+.profile-detail span {
+    color: #718096;
+}
+
+.warning-box {
+    background: linear-gradient(135deg, #fed7d7 0%, #ffffff 100%);
+    border: 2px solid var(--danger-border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.warning-box h4 {
+    color: #e53e3e;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.warning-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.warning-list li {
+    padding: 8px 0;
+    color: #c53030;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.warning-list li::before {
+    content: '⚠️';
+    font-size: 1.1rem;
+}
+
+.actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    min-width: 150px;
+}
+
+.btn-danger {
+    background: var(--danger-primary);
+    color: white;
+    box-shadow: 0 5px 15px rgba(229, 62, 62, 0.3);
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(229, 62, 62, 0.4);
+    text-decoration: none;
+    color: white;
+}
+
+.btn-secondary {
+    background: #e2e8f0;
+    color: var(--unicorn-dark);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+    color: var(--unicorn-dark);
+    background: #cbd5e0;
+}
+
+.profile-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .delete-container {
+        margin: 20px;
+        padding: 15px;
+    }
+    
+    .delete-content {
+        padding: 25px;
+    }
+    
+    .delete-title {
+        font-size: 2rem;
+    }
+    
+    .profile-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+
+/* ANIMATIONS */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.btn-danger:hover {
+    animation: shake 0.5s ease-in-out;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="delete-container">
+    <div class="delete-header">
+        <h1 class="delete-title">🗑️ Delete Profile - Confirm Profile Deletion</h1>
+        <h2 style="color: #FE94D3; font-size: 16px; font-family: 'Sofia Sans', sans-serif; margin: 0;">This action cannot be undone!</h2>
+    </div>
+
+    <div class="delete-content">
+        <div class="profile-info">
+            <h3>📋 Profile Information</h3>
+            <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
+                {% if profile.photo %}
+                <img src="{{ profile.photo.url }}" alt="{{ profile.name }}" class="profile-photo" width="200" height="200">
+                {% else %}
+                <div class="profile-photo" style="background: var(--unicorn-border); display: flex; align-items: center; justify-content: center; color: #718096; font-size: 2rem;">👤</div>
+                {% endif %}
+                <div>
+                    <h4 style="margin: 0; color: var(--unicorn-dark);">{{ profile.name }}</h4>
+                    <p style="margin: 5px 0 0 0; color: #718096;">{{ profile.city }}, {{ profile.country }}</p>
+                    <span style="display: inline-block; padding: 4px 12px; background: #e53e3e; color: white; border-radius: 20px; font-size: 0.8rem; margin-top: 10px;">
+                        {% if profile.type == 'unicorn' %}🦄 Perfect Profile{% else %}📜 Legacy Profile{% endif %}
+                    </span>
+                </div>
+            </div>
+            
+            <div class="profile-details">
+                <div class="profile-detail">
+                    <strong>Created:</strong>
+                    <span>{{ profile.created_at|date:"M d, Y" }}</span>
+                </div>
+                <div class="profile-detail">
+                    <strong>Updated:</strong>
+                    <span>{{ profile.updated_at|date:"M d, Y" }}</span>
+                </div>
+                <div class="profile-detail">
+                    <strong>Status:</strong>
+                    <span style="color: #38a169;">Active</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <h4>⚠️ Warning: This action is permanent!</h4>
+            <ul class="warning-list">
+                <li>All profile data will be permanently deleted</li>
+                <li>Photos and media will be removed</li>
+                <li>Reviews and ratings will be lost</li>
+                <li>This action cannot be undone</li>
+            </ul>
+        </div>
+
+        <div class="actions">
+            <a href="{% url 'main:manage_profiles' %}" class="btn btn-secondary">
+                ← Cancel & Keep Profile
+            </a>
+            {% if profile.type == 'unicorn' %}
+            <a href="{% url 'main:delete_unicorn_profile' profile.id %}?confirm=yes" class="btn btn-danger" onclick="return confirm('Are you absolutely sure you want to delete this profile? This action cannot be undone!')">
+                🗑️ Delete Perfect Profile
+            </a>
+            {% else %}
+            <a href="{% url 'main:delete_profile' profile.id %}" class="btn btn-danger" onclick="return confirm('Are you absolutely sure you want to delete this profile? This action cannot be undone!')">
+                🗑️ Delete Legacy Profile
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+// 🗑️ DELETE CONFIRMATION JAVASCRIPT
+document.addEventListener('DOMContentLoaded', function() {
+    const deleteButton = document.querySelector('.btn-danger');
+    
+    if (deleteButton) {
+        deleteButton.addEventListener('click', function(e) {
+            const profileName = '{{ profile.name }}';
+            const confirmed = confirm(`Are you absolutely sure you want to delete "${profileName}"?\n\nThis action is PERMANENT and cannot be undone!\n\nClick OK to delete or Cancel to keep the profile.`);
+            
+            if (!confirmed) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Show loading state
+            this.innerHTML = '🗑️ Deleting...';
+            this.style.opacity = '0.7';
+            this.style.pointerEvents = 'none';
+        });
+    }
+    
+    // Add shake animation to delete button on hover
+    const deleteBtn = document.querySelector('.btn-danger');
+    if (deleteBtn) {
+        deleteBtn.addEventListener('mouseenter', function() {
+            this.style.animation = 'shake 0.5s ease-in-out';
+        });
+        
+        deleteBtn.addEventListener('mouseleave', function() {
+            this.style.animation = '';
+        });
+    }
+});
+</script>
+{% endblock %}

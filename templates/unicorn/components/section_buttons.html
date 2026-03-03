@@ -1,0 +1,25 @@
+<!-- 🎯 Section Action Buttons Component -->
+<div class="section-actions">
+    <button 
+        type="button"
+        class="btn btn-save" 
+        @click="saveSection('{{ section_name }}')"
+        :disabled="isSaving"
+    >
+        <i class="fas fa-save"></i>
+        <span v-if="!isSaving">Save</span>
+        <span v-else>Saving...</span>
+    </button>
+    
+    <button 
+        type="button"
+        class="btn btn-save-next" 
+        @click="saveAndNext('{{ section_name }}')"
+        :disabled="isSaving"
+    >
+        <span v-if="!isSaving">Save & Next</span>
+        <span v-else>Saving...</span>
+        <i class="fas fa-arrow-right"></i>
+    </button>
+</div>
+

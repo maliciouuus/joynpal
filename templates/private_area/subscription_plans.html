@@ -1,0 +1,1213 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block dashboard_content %}
+<div class="plans-container">
+    <div class="plans-header">
+        <div class="offer-badge">
+            <div class="offer-pulse"></div>
+            <span>{% tm "limited_offer" "components/subscription_plans" "48 Hours Limited Offer" %}</span>
+        </div>
+        <h1>{% tm "main_title" "components/subscription_plans" "Elevate Your Success" %}</h1>
+        <p class="subtitle">{% tm "subtitle" "components/subscription_plans" "Join the top 1% of successful professionals" %}</p>
+        
+        <div class="billing-toggle-container">
+            <div class="toggle-group">
+                <label class="toggle-label" data-period="monthly">{% tm "monthly" "components/subscription_plans" "Monthly" %}</label>
+                <label class="toggle-label active" data-period="yearly">{% tm "yearly" "components/subscription_plans" "Yearly" %}</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="plans-grid">
+        <div class="plan-card basic">
+                <div class="plan-header">
+                <div class="plan-name">
+                    <h2>{% tm "basic_plan_name" "components/subscription_plans" "Basic" %}</h2>
+                    <span class="plan-emoji">💎</span>
+                </div>
+                <p class="plan-subtitle">{% tm "basic_plan_subtitle" "components/subscription_plans" "Essential visibility boost" %}</p>
+                </div>
+
+            <div class="price-section">
+                <div class="price-container">
+                    <div class="price-monthly">
+                        <span class="currency">$</span>
+                        <span class="amount">{{ basic_plan.monthly_price|floatformat:0 }}</span>
+                        <span class="cents">.{{ basic_plan.monthly_price|floatformat:2|slice:"-2:" }}</span>
+                        <span class="period">/{% tm "month" "components/subscription_plans" "month" %}</span>
+                    </div>
+                    <div class="price-yearly">
+                        <span class="currency">$</span>
+                        <span class="amount">{{ basic_plan.yearly_price|floatformat:0 }}</span>
+                        <span class="cents">.{{ basic_plan.yearly_price|floatformat:2|slice:"-2:" }}</span>
+                        <span class="period">/{% tm "year" "components/subscription_plans" "year" %}</span>
+                    </div>
+                </div>
+                </div>
+
+                <ul class="plan-features">
+                    <li>
+                    <span class="check">✓</span>
+                    {% tm "basic_feature_1" "components/subscription_plans" "Featured Profile Boost" %}
+                    </li>
+                    <li>
+                    <span class="check">✓</span>
+                    {% tm "basic_feature_2" "components/subscription_plans" "Priority Messages" %}
+                    </li>
+                    <li>
+                    <span class="check">✓</span>
+                    {% tm "basic_feature_3" "components/subscription_plans" "Premium Badge" %}
+                </li>
+                <li class="highlight">
+                    <span class="check">💫</span>
+                    <strong>{% tm "basic_feature_highlight" "components/subscription_plans" "2x More Profile Views" %}</strong>
+                    </li>
+                </ul>
+
+            <button class="plan-button">{% tm "get_started_button" "components/subscription_plans" "Get Started" %}</button>
+                </div>
+
+        <div class="plan-card premium">
+            <div class="popular-tag">{% tm "most_popular" "components/subscription_plans" "Most Popular" %}</div>
+            <div class="plan-header">
+                <div class="plan-name">
+                    <h2>{% tm "premium_plan_name" "components/subscription_plans" "Premium" %}</h2>
+                    <span class="plan-emoji">👑</span>
+                </div>
+                <p class="plan-subtitle">{% tm "premium_plan_subtitle" "components/subscription_plans" "Proven success formula" %}</p>
+            </div>
+
+            <div class="price-section">
+                <div class="price-container premium">
+                    <div class="price-monthly">
+                        <span class="currency">$</span>
+                        <span class="amount">{{ premium_plan.monthly_price|floatformat:0 }}</span>
+                        <span class="cents">.{{ premium_plan.monthly_price|floatformat:2|slice:"-2:" }}</span>
+                        <span class="period">/{% tm "month" "components/subscription_plans" "month" %}</span>
+                    </div>
+                    <div class="price-yearly">
+                        <span class="currency">$</span>
+                        <span class="amount">{{ premium_plan.yearly_price|floatformat:0 }}</span>
+                        <span class="cents">.{{ premium_plan.yearly_price|floatformat:2|slice:"-2:" }}</span>
+                        <span class="period">/{% tm "year" "components/subscription_plans" "year" %}</span>
+                    </div>
+                </div>
+                </div>
+
+                <ul class="plan-features">
+                <li>
+                    <span class="check">✓</span>
+                    {% tm "premium_feature_1" "components/subscription_plans" "All BASIC Features" %}
+                    </li>
+                <li>
+                    <span class="check">✓</span>
+                    {% tm "premium_feature_2" "components/subscription_plans" "Guaranteed Premium Position" %}
+                    </li>
+                <li>
+                    <span class="check">✓</span>
+                    {% tm "premium_feature_3" "components/subscription_plans" "High-End Client Access" %}
+                    </li>
+                <li class="highlight premium-highlight">
+                    <span class="check">💫</span>
+                    <strong>{% tm "premium_feature_highlight" "components/subscription_plans" "5x More Engagement" %}</strong>
+                    </li>
+                </ul>
+
+            <button class="plan-button primary">
+                {% tm "choose_premium_button" "components/subscription_plans" "Choose Premium" %}
+                <span class="button-shine"></span>
+            </button>
+                </div>
+
+        <div class="plan-card vip">
+            <div class="elite-tag">{% tm "elite_status" "components/subscription_plans" "Elite Status" %}</div>
+            <div class="plan-header">
+                <div class="plan-name">
+                    <h2>{% tm "vip_plan_name" "components/subscription_plans" "VIP" %}</h2>
+                    <span class="plan-emoji">⭐</span>
+                </div>
+                <p class="plan-subtitle">{% tm "vip_plan_subtitle" "components/subscription_plans" "Exclusive luxury experience" %}</p>
+            </div>
+
+            <div class="price-section">
+                <div class="price-container vip">
+                    <div class="price-monthly">
+                        <span class="currency">$</span>
+                        <span class="amount">{{ vip_plan.monthly_price|floatformat:0 }}</span>
+                        <span class="cents">.{{ vip_plan.monthly_price|floatformat:2|slice:"-2:" }}</span>
+                        <span class="period">/{% tm "month" "components/subscription_plans" "month" %}</span>
+                    </div>
+                    <div class="price-yearly">
+                        <span class="currency">$</span>
+                        <span class="amount">{{ vip_plan.yearly_price|floatformat:0 }}</span>
+                        <span class="cents">.{{ vip_plan.yearly_price|floatformat:2|slice:"-2:" }}</span>
+                        <span class="period">/{% tm "year" "components/subscription_plans" "year" %}</span>
+                    </div>
+                </div>
+                </div>
+
+                <ul class="plan-features">
+                <li>
+                    <span class="check">✓</span>
+                    {% tm "vip_feature_1" "components/subscription_plans" "All PREMIUM Features" %}
+                    </li>
+                <li>
+                    <span class="check">✓</span>
+                    {% tm "vip_feature_2" "components/subscription_plans" "#1 Position Guaranteed" %}
+                    </li>
+                <li>
+                    <span class="check">✓</span>
+                    {% tm "vip_feature_3" "components/subscription_plans" "Exclusive VIP Badge" %}
+                    </li>
+                <li class="highlight vip-highlight">
+                    <span class="check">💫</span>
+                    <strong>{% tm "vip_feature_highlight" "components/subscription_plans" "10x More Elite Clients" %}</strong>
+                    </li>
+                </ul>
+
+            <button class="plan-button vip">{% tm "upgrade_to_vip_button" "components/subscription_plans" "Upgrade to VIP" %}</button>
+        </div>
+    </div>
+
+    <div class="trust-section">
+    <div class="trust-badges">
+            <div class="badge">
+                <span class="icon">🔒</span>
+            {% tm "secure_payment" "components/subscription_plans" "Secure Payment" %}
+        </div>
+            <div class="badge">
+                <span class="icon">⚡</span>
+                {% tm "instant_access" "components/subscription_plans" "Instant Access" %}
+        </div>
+            <div class="badge">
+                <span class="icon">💎</span>
+                {% tm "premium_support" "components/subscription_plans" "Premium Support" %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="noCreditsModal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <div class="modal-icon">💎</div>
+        <h2 class="modal-title">{% tm "modal_title" "components/subscription_plans" "Add Funds to Your Wallet" %}</h2>
+        <p class="modal-message">{% tm "modal_message" "components/subscription_plans" "To activate your subscription, you'll need to add funds to your wallet first. It's quick and easy!" %}</p>
+        <a href="{% url 'payments:my_wallet' %}" class="modal-button">
+            {% tm "go_to_wallet_button" "components/subscription_plans" "Go to My Wallet" %}
+            <span>→</span>
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.plans-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 20px 60px;
+    font-family: 'Helvetica Neue', sans-serif;
+    position: relative;
+}
+
+.plans-header {
+    text-align: center;
+    margin-bottom: 80px;
+    position: relative;
+    padding-top: 20px;
+}
+
+.offer-badge {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.2), rgba(140, 30, 214, 0.2));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(254, 148, 211, 0.3);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(254, 148, 211, 0.15);
+}
+
+.offer-pulse {
+    width: 10px;
+    height: 10px;
+    background-color: #FF0000;
+    border-radius: 50%;
+    margin-right: 10px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(255, 0, 0, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
+    }
+}
+
+.plans-header h1 {
+    font-size: 56px;
+    font-weight: 800;
+    background: linear-gradient(to right, #FE94D3, #8C1ED6, #4eaaff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+.billing-toggle-container {
+    background: linear-gradient(135deg, 
+        rgba(20, 20, 20, 0.98) 0%,
+        rgba(30, 25, 35, 0.95) 50%,
+        rgba(15, 15, 25, 0.98) 100%);
+    backdrop-filter: blur(20px) saturate(1.2);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 60px;
+    padding: 6px;
+    max-width: 320px;
+    margin: 0 auto 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.billing-toggle-container:hover {
+    border-color: rgba(254, 148, 211, 0.5);
+    box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.15),
+        0 0 20px rgba(254, 148, 211, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.toggle-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    width: 100%;
+    position: relative;
+}
+
+.toggle-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 12px 24px;
+    border-radius: 50px;
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.toggle-label:hover {
+    color: rgba(255, 255, 255, 0.9);
+    transform: translateY(-1px);
+}
+
+.toggle-label.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, 
+        rgba(254, 148, 211, 0.9) 0%,
+        rgba(140, 30, 214, 0.8) 50%,
+        rgba(254, 148, 211, 0.9) 100%);
+    box-shadow: 
+        0 8px 25px rgba(254, 148, 211, 0.4),
+        0 4px 15px rgba(140, 30, 214, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+/* 📱 RESPONSIVE MOBILE OPTIMIZATIONS */
+@media (max-width: 768px) {
+    .billing-toggle-container {
+        max-width: 280px;
+        padding: 4px;
+        margin: 0 auto 40px;
+        border-radius: 50px;
+    }
+    
+    .toggle-label {
+        font-size: 13px;
+        padding: 10px 18px;
+        letter-spacing: 0.3px;
+    }
+    
+    .toggle-label.active {
+        box-shadow: 
+            0 6px 20px rgba(254, 148, 211, 0.4),
+            0 3px 12px rgba(140, 30, 214, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        transform: translateY(-1px);
+    }
+    
+    .toggle-label:hover {
+        transform: translateY(-0.5px);
+    }
+}
+
+@media (max-width: 480px) {
+    .billing-toggle-container {
+        max-width: 260px;
+        padding: 3px;
+        margin: 0 auto 30px;
+    }
+    
+    .toggle-label {
+        font-size: 12px;
+    padding: 8px 16px;
+        letter-spacing: 0.2px;
+}
+
+.toggle-label.active {
+        box-shadow: 
+            0 4px 15px rgba(254, 148, 211, 0.4),
+            0 2px 8px rgba(140, 30, 214, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        transform: translateY(-1px);
+    }
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+    margin: 0 5px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(254, 148, 211, 0.2);
+    transition: .4s;
+    border-radius: 34px;
+    border: 2px solid rgba(254, 148, 211, 0.3);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    bottom: 2px;
+    background: #FFD700;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background: rgba(254, 148, 211, 0.3);
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+.smart-choice-badge {
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    border-radius: 20px;
+    padding: 8px 20px;
+    color: #FFD700;
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sparkle {
+    color: #FFD700;
+    font-size: 14px;
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 0 auto;
+    max-width: 1100px;
+    padding: 20px;
+    position: relative;
+}
+
+.plan-card {
+    margin-top: 20px;
+    background: linear-gradient(180deg, rgba(20, 20, 20, 0.95), rgba(10, 10, 10, 0.98));
+    border: 1px solid rgba(254, 148, 211, 0.1);
+    border-radius: 24px;
+    padding: 40px;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    height: 100%;
+}
+
+.plan-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.1), rgba(140, 30, 214, 0.1));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.plan-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(254, 148, 211, 0.4);
+    box-shadow: 0 20px 40px rgba(254, 148, 211, 0.1);
+}
+
+.plan-card:hover::before {
+    opacity: 1;
+}
+
+.popular-tag, .elite-tag {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 30px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    backdrop-filter: blur(10px);
+    z-index: 2;
+}
+
+.popular-tag {
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.9), rgba(140, 30, 214, 0.9));
+    color: white;
+    box-shadow: 
+        0 4px 15px rgba(254, 148, 211, 0.3),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.elite-tag {
+    background: linear-gradient(135deg, rgba(140, 30, 214, 0.9), rgba(78, 170, 255, 0.9));
+    color: white;
+    box-shadow: 
+        0 4px 15px rgba(78, 170, 255, 0.3),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.plan-card.premium {
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.15), rgba(140, 30, 214, 0.15));
+    border: 2px solid rgba(254, 148, 211, 0.4);
+    transform: scale(1.05);
+    box-shadow: 
+        0 20px 40px rgba(254, 148, 211, 0.15),
+        inset 0 0 30px rgba(254, 148, 211, 0.1);
+}
+
+.plan-card.vip {
+    background: linear-gradient(135deg, rgba(140, 30, 214, 0.15), rgba(78, 170, 255, 0.15));
+    border: 2px solid rgba(78, 170, 255, 0.4);
+    box-shadow: 
+        0 20px 40px rgba(78, 170, 255, 0.15),
+        inset 0 0 30px rgba(78, 170, 255, 0.1);
+}
+
+.plan-name {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.plan-name h2 {
+    font-size: 32px;
+    color: white;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.plan-emoji {
+    font-size: 28px;
+}
+
+.plan-subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.plan-price {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.price-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.price-container {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.price-monthly, .price-yearly {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 5px;
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.price-monthly {
+    display: none;
+}
+
+.monthly-mode .price-yearly {
+    display: none;
+}
+
+.monthly-mode .price-monthly {
+    display: flex;
+}
+
+.price-yearly {
+    display: flex;
+}
+
+.currency {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.amount {
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cents {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.period {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-left: 5px;
+}
+
+.savings {
+    display: block;
+    font-size: 1.1rem;
+    color: #FE94D3;
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+.premium .savings {
+    color: #FF69B4;
+}
+
+.vip .savings {
+    color: #4eaaff;
+}
+
+.plan-card.premium .price-amount .currency,
+.plan-card.premium .price-amount .amount,
+.plan-card.premium .price-amount .cents {
+    color: #FE94D3;
+}
+
+.plan-card.vip .price-amount .currency,
+.plan-card.vip .price-amount .amount,
+.plan-card.vip .price-amount .cents {
+    color: #4eaaff;
+}
+
+.plan-features {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.plan-features li {
+    color: rgba(255, 255, 255, 0.9);
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+}
+
+.plan-features li.highlight {
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.1), rgba(140, 30, 214, 0.1));
+    margin: 15px -40px;
+    padding: 20px 40px;
+    border-left: 3px solid #FE94D3;
+}
+
+.premium-highlight {
+    background: linear-gradient(90deg, rgba(254, 148, 211, 0.1), rgba(140, 30, 214, 0.05)) !important;
+}
+
+.vip-highlight {
+    background: linear-gradient(90deg, rgba(140, 30, 214, 0.1), rgba(78, 170, 255, 0.05)) !important;
+}
+
+.check {
+    color: #FE94D3;
+    font-size: 18px;
+}
+
+.plan-button {
+    width: 100%;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.plan-button.primary {
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.2);
+}
+
+.plan-button.vip {
+    background: linear-gradient(135deg, #8C1ED6, #4eaaff);
+    box-shadow: 0 8px 25px rgba(78, 170, 255, 0.2);
+}
+
+.plan-button:hover {
+    transform: translateY(-2px);
+}
+
+.plan-button.primary:hover {
+    box-shadow: 0 12px 30px rgba(254, 148, 211, 0.3);
+}
+
+.plan-button.vip:hover {
+    box-shadow: 0 12px 30px rgba(78, 170, 255, 0.3);
+}
+
+.trust-section {
+    margin-top: 80px;
+    padding: 0 20px;
+}
+
+.trust-badges {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.badge {
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.1), rgba(140, 30, 214, 0.1));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    padding: 30px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    min-width: 200px;
+    transition: all 0.3s ease;
+}
+
+.badge:hover {
+    transform: translateY(-5px);
+    border-color: rgba(254, 148, 211, 0.4);
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.15), rgba(140, 30, 214, 0.15));
+}
+
+.icon {
+    font-size: 32px;
+    background: linear-gradient(to right, #FE94D3, #8C1ED6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.badge span:not(.icon) {
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.satisfaction-guarantee {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 16px;
+    margin: 0;
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: linear-gradient(180deg, rgba(30, 30, 30, 0.95), rgba(20, 20, 20, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    animation: modalAppear 0.3s ease-out;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 2px 8px rgba(0, 191, 255, 0.3));
+}
+
+.modal-title {
+    font-size: 22px;
+    color: white;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.modal-message {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.modal-button {
+    background: linear-gradient(135deg, #FF69B4, #DA70D6);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 16px;
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.modal-button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #FF1493, #9370DB);
+}
+
+.modal-button span:last-child {
+    font-size: 20px;
+    margin-top: -2px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 32px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 8px;
+    line-height: 0.6;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.modal-close:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    transform: rotate(90deg);
+}
+
+@media (max-width: 900px) {
+    .plans-container {
+        padding: 10px 10px 40px;
+    }
+
+    .plans-header {
+        margin-bottom: 40px;
+        padding-top: 10px;
+    }
+
+    .offer-badge {
+        font-size: 14px;
+        padding: 10px 20px;
+        margin-bottom: 20px;
+    }
+    
+    .plans-header h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+        padding: 0 10px;
+    }
+    
+    .subtitle {
+        font-size: 16px;
+        margin-bottom: 25px;
+        padding: 0 15px;
+    }
+
+    .billing-toggle-container {
+        margin-bottom: 30px;
+        max-width: 280px;
+    }
+
+    .plans-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 0 10px;
+        margin-top: 0;
+    }
+    
+    .plan-card {
+        margin-top: 30px;
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+    
+    .plan-card.premium {
+        transform: none;
+        margin-top: 40px;
+    }
+    
+    .plan-name h2 {
+        font-size: 28px;
+    }
+    
+    .plan-subtitle {
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .price-monthly, .price-yearly {
+        font-size: 2.8rem;
+    }
+    
+    .currency {
+        font-size: 1.5rem;
+    }
+    
+    .cents {
+        font-size: 1.5rem;
+    }
+    
+    .period {
+        font-size: 0.9rem;
+    }
+    
+    .plan-features {
+        margin-bottom: 25px;
+    }
+    
+    .plan-features li {
+        font-size: 15px;
+        padding: 10px 0;
+    }
+    
+    .plan-features li.highlight {
+        margin: 15px -20px;
+        padding: 15px 20px;
+    }
+    
+    .plan-button {
+        padding: 14px;
+        font-size: 16px;
+        border-radius: 14px;
+    }
+
+    .trust-section {
+        margin-top: 50px;
+        padding: 0 15px;
+    }
+
+    .trust-badges {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .badge {
+        padding: 20px;
+        min-width: unset;
+        width: 100%;
+        flex-direction: row;
+        justify-content: flex-start;
+        border-radius: 16px;
+    }
+    
+    .badge .icon {
+        font-size: 24px;
+        margin-right: 15px;
+    }
+    
+    .badge span:not(.icon) {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .plans-header h1 {
+        font-size: 28px;
+    }
+    
+    .subtitle {
+        font-size: 15px;
+    }
+    
+    .plan-card {
+        padding: 25px 15px;
+    }
+    
+    .price-monthly, .price-yearly {
+        font-size: 2.5rem;
+    }
+    
+    .plan-features li {
+        font-size: 14px;
+    }
+    
+    .plan-button {
+        padding: 12px;
+        font-size: 15px;
+    }
+    
+    .badge {
+        padding: 15px;
+    }
+}
+
+/* Ajout d'animations fluides pour mobile */
+@media (max-width: 900px) {
+    .plan-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .plan-card:active {
+        transform: scale(0.98);
+    }
+    
+    .plan-button:active {
+        transform: scale(0.95);
+    }
+    
+    .badge:active {
+        transform: scale(0.98);
+    }
+}
+
+/* Optimisations pour le scroll sur mobile */
+@media (max-width: 900px) {
+    .plans-container {
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .plan-card {
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    .plan-button {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+/* Amélioration de la lisibilité sur petits écrans */
+@media (max-width: 900px) {
+    .plan-features li {
+        line-height: 1.4;
+    }
+    
+    .plan-subtitle {
+        line-height: 1.4;
+    }
+    
+    .badge span:not(.icon) {
+        line-height: 1.3;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const toggleLabels = document.querySelectorAll('.toggle-label');
+    const container = document.querySelector('.billing-toggle-container');
+
+    // Initialiser en mode yearly par défaut
+    document.body.classList.remove('monthly-mode');
+
+    toggleLabels.forEach(label => {
+        label.addEventListener('click', function() {
+            // Remove active class from all labels
+            toggleLabels.forEach(l => l.classList.remove('active'));
+            
+            // Add active class to clicked label
+            this.classList.add('active');
+            
+            // Toggle mode class on body
+            if (this.dataset.period === 'monthly') {
+                document.body.classList.add('monthly-mode');
+            } else {
+                document.body.classList.remove('monthly-mode');
+            }
+        });
+    });
+
+    // Ajouter les event listeners pour tous les boutons de plan
+    const planButtons = document.querySelectorAll('.plan-button');
+    planButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Récupérer l'ID du plan depuis l'attribut data-plan-id
+            const planId = this.getAttribute('data-plan-id');
+            
+            // Vérifier si l'utilisateur a des crédits (on va faire une requête AJAX)
+            checkUserCredits(planId);
+        });
+    });
+    
+    function checkUserCredits(planId) {
+        // Faire une requête AJAX pour vérifier les crédits
+        fetch('/private-area/check-credits/')
+            .then(response => response.json())
+            .then(data => {
+                if (data.has_credits) {
+                    // L'utilisateur a des crédits, rediriger vers la page d'achat
+                    window.location.href = `/private-area/buy-subscription/${planId}/`;
+                } else {
+                    // L'utilisateur n'a pas de crédits, afficher la modal
+                    showNoCreditsModal();
+                }
+            })
+            .catch(error => {
+                console.error('Error checking credits:', error);
+                // En cas d'erreur, afficher la modal par défaut
+                showNoCreditsModal();
+            });
+    }
+});
+
+function showNoCreditsModal() {
+    const modal = document.getElementById('noCreditsModal');
+    modal.style.display = 'flex';
+    // Empêcher le scroll du body
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    const modal = document.getElementById('noCreditsModal');
+    modal.style.display = 'none';
+    // Réactiver le scroll
+    document.body.style.overflow = '';
+}
+
+// Fermer la modal si on clique en dehors
+document.addEventListener('click', function(e) {
+    const modal = document.getElementById('noCreditsModal');
+    if (e.target === modal) {
+        closeModal();
+    }
+});
+
+// Fermer la modal avec la touche Escape
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeModal();
+    }
+});
+</script>
+{% endblock %} 

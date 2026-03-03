@@ -1,0 +1,106 @@
+{
+  "tel_aviv": {
+    "center": "מרכז",
+    "florentin": "פלורנטין",
+    "neve_tzedek": "נווה צדק",
+    "ramat_aviv": "רמת אביב",
+    "old_north": "צפון הישן",
+    "north": "צפון",
+    "south": "דרום",
+    "jaffa": "יפו",
+    "port": "נמל",
+    "azrieli": "אזריאלי",
+    "dizengoff": "דיזנגוף",
+    "rothschild": "רוטשילד"
+  },
+  "jerusalem": {
+    "old_city": "העיר העתיקה",
+    "west_jerusalem": "ירושלים המערבית",
+    "east_jerusalem": "ירושלים המזרחית",
+    "german_colony": "המושבה הגרמנית",
+    "rehavia": "רחביה",
+    "mea_shearim": "מאה שערים",
+    "machane_yehuda": "מחנה יהודה",
+    "talpiot": "תלפיות",
+    "arnona": "ארנונה",
+    "baka": "בקעה"
+  },
+  "haifa": {
+    "downtown": "מרכז העיר",
+    "carmel_center": "מרכז הכרמל",
+    "bat_galim": "בת גלים",
+    "hadar": "הדר",
+    "neve_sha_anan": "נווה שאנן",
+    "khalisa": "חליסה",
+    "wadi_nisnas": "ואדי ניסנס",
+    "german_colony": "המושבה הגרמנית",
+    "merkaz_hacarmel": "מרכז הכרמל"
+  },
+  "beer_sheva": {
+    "old_city": "העיר העתיקה",
+    "north": "צפון",
+    "south": "דרום",
+    "university": "אוניברסיטה",
+    "ramot": "רמות",
+    "neve_ze_ev": "נווה זאב",
+    "dalet": "דלת",
+    "bet": "בית",
+    "gimel": "גימל"
+  },
+  "netanya": {
+    "center": "מרכז",
+    "north": "צפון",
+    "south": "דרום",
+    "beach": "חוף",
+    "ir_yamim": "עיר ימים",
+    "ramat_poleg": "רמת פולג",
+    "gan_hasharon": "גן השרון",
+    "kiryat_sanzer": "קרית סנזר"
+  },
+  "rishon_lezion": {
+    "center": "מרכז",
+    "north": "צפון",
+    "south": "דרום",
+    "west": "מערב",
+    "ramat_eliyahu": "רמת אליהו",
+    "kiryat_hariel": "קרית הראל",
+    "neve_moshe": "נווה משה"
+  },
+  "petah_tikva": {
+    "center": "מרכז",
+    "north": "צפון",
+    "south": "דרום",
+    "east": "מזרח",
+    "ramat_gan": "רמת גן",
+    "kiryat_matalon": "קרית מטלון",
+    "neve_oz": "נווה אוז"
+  },
+  "ashdod": {
+    "center": "מרכז",
+    "north": "צפון",
+    "south": "דרום",
+    "port": "נמל",
+    "ad_halom": "עד הלום",
+    "ramat_gan": "רמת גן",
+    "yud_alef": "יוד אלף",
+    "yud_bet": "יוד בית"
+  },
+  "holon": {
+    "center": "מרכז",
+    "north": "צפון",
+    "south": "דרום",
+    "east": "מזרח",
+    "kiryat_ben_gurion": "קרית בן גוריון",
+    "azor": "אזור",
+    "wolfson": "וולפסון"
+  },
+  "ramat_gan": {
+    "center": "מרכז",
+    "north": "צפון",
+    "south": "דרום",
+    "diamond_exchange": "בורסת היהלומים",
+    "ramat_hen": "רמת חן",
+    "neve_ganim": "נווה גנים",
+    "ramat_ivrit": "רמת עברית"
+  }
+}

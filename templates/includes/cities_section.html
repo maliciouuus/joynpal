@@ -1,0 +1,592 @@
+{% load static %}
+{% load modular_json_translation %}
+{% load escort_filters %}
+{% load category_urls %}
+
+<!-- 🏙️ CITIES SECTION (appears when a country is selected) -->
+{% if selected_country %}
+<div class="cities-section">
+    <div class="cities-header">
+        <h3 class="cities-title">
+            {% if city_has_districts %}
+                <i class="fas fa-map-marker-alt"></i>
+                <span>{% tm "districts_in" "components/escorts_grid" "Districts in" %} {{ selected_city }}</span>
+            {% else %}
+                <i class="fas fa-city"></i>
+                <span>{% tm "cities_in" "components/escorts_grid" "Cities in" %} {% country_name selected_country_obj %}</span>
+            {% endif %}
+        </h3>
+    </div>
+    
+    <!-- Cities/Districts Grid -->
+    <div class="cities-grid" id="citiesGrid">
+        {% if city_has_districts %}
+            <!-- Districts -->
+            <!-- DEBUG: {{ districts|length }} districts, first code: {{ districts.0.code }}, first count: {{ districts.0.escort_count }} -->
+            {% for district in districts %}
+            <a href="{% category_url 'district' category=current_category country_name=selected_country_obj.get_slug city_name=selected_city_obj.get_slug district_slug=district.code %}" 
+               class="city-card">
+                <div class="city-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="city-info">
+                    <div class="city-name">{{ district.get_name }}</div>
+                    <div class="city-count">{{ district.escort_count|default:"0" }} {% tm "escorts_count" "components/escorts_grid" "escorts" %}</div>
+                </div>
+                <i class="fas fa-chevron-right city-arrow"></i>
+            </a>
+            {% endfor %}
+        {% else %}
+            <!-- Cities -->
+            {% for city in cities %}
+            <a href="{% category_url 'city' category=current_category country_name=selected_country_obj.get_slug city_name=city.get_slug %}" 
+               class="city-card {% if selected_city == city.get_slug %}active{% endif %}" data-city-item>
+                <div class="city-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="city-info">
+                    <div class="city-name">{% city_name city %}</div>
+                    <div class="city-count">{{ city.escort_count|default:0 }} {% tm "escorts_count" "components/escorts_grid" "escorts" %}</div>
+                </div>
+                <i class="fas fa-chevron-right city-arrow"></i>
+            </a>
+            {% endfor %}
+        {% endif %}
+    </div>
+    
+    <!-- See All Button (Mobile Only) -->
+    <button class="cities-toggle-btn" id="citiesToggleBtn" style="display: none;">
+        <span class="toggle-text">{% tm "see_all_cities" "components/escorts_grid" "See All Cities" %} ({{ cities|length }})</span>
+        <i class="fas fa-chevron-down toggle-icon"></i>
+    </button>
+</div>
+
+<style>
+/* 🏙️ CITIES SECTION - MODERN DESIGN */
+.cities-section {
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.08) 0%, rgba(140, 30, 214, 0.08) 100%);
+    border: 2px solid rgba(254, 148, 211, 0.25);
+    border-radius: 20px;
+    padding: 1.8rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+}
+
+.cities-header {
+    margin-bottom: 1.5rem;
+}
+
+.cities-title {
+    color: #FE94D3;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cities-title i {
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.cities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+/* City Card - Modern Design */
+.city-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid rgba(254, 148, 211, 0.15);
+    border-radius: 14px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.city-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, #FE94D3, #8C1ED6);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.city-card:hover::before,
+.city-card.active::before {
+    transform: scaleY(1);
+}
+
+.city-card:hover {
+    background: rgba(254, 148, 211, 0.08);
+    border-color: rgba(254, 148, 211, 0.4);
+    transform: translateX(8px);
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.15);
+}
+
+.city-card.active {
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.15), rgba(140, 30, 214, 0.15));
+    border-color: #FE94D3;
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.25);
+}
+
+.city-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+}
+
+.city-icon i {
+    color: white;
+    font-size: 1.2rem;
+}
+
+.city-info {
+    flex: 1;
+}
+
+.city-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.2px;
+}
+
+.city-count {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.city-arrow {
+    color: rgba(254, 148, 211, 0.5);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.city-card:hover .city-arrow,
+.city-card.active .city-arrow {
+    color: #FE94D3;
+    transform: translateX(5px);
+}
+
+/* See All Cities Button */
+.cities-toggle-btn {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 1.1rem;
+    background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 100%);
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(254, 148, 211, 0.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.cities-toggle-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.6);
+}
+
+.cities-toggle-btn:active {
+    transform: translateY(-1px);
+}
+
+.cities-toggle-btn .toggle-icon {
+    transition: transform 0.3s ease;
+    font-size: 1rem;
+}
+
+.cities-toggle-btn.expanded .toggle-icon {
+    transform: rotate(180deg);
+}
+
+/* Initially hide cities after the 8th one on desktop */
+.cities-grid.collapsed .city-card[data-city-item]:nth-child(n+9) {
+    display: none;
+}
+
+/* === RESPONSIVE - MOBILE OPTIMIZED === */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .cities-section {
+        padding: 1.5rem;
+        border-radius: 16px;
+    }
+
+    .cities-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+
+    .city-card {
+        padding: 1rem 1.2rem;
+    }
+
+    .city-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .city-icon i {
+        font-size: 1.1rem;
+    }
+
+    .city-name {
+        font-size: 0.98rem;
+    }
+
+    .city-count {
+        font-size: 0.7rem;
+    }
+}
+
+/* Mobile Landscape */
+@media (max-width: 768px) {
+    .cities-section {
+        padding: 1.2rem;
+        border-radius: 14px;
+        margin-bottom: 1.5rem;
+    }
+
+    .cities-header {
+        margin-bottom: 1.2rem;
+    }
+
+    .cities-title {
+        font-size: 1.3rem;
+        gap: 0.6rem;
+    }
+
+    .cities-title i {
+        font-size: 1.5rem;
+    }
+
+    .cities-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
+        max-height: none;
+        overflow: visible;
+    }
+
+    /* On mobile, hide cities after the 6th one instead of 8th */
+    .cities-grid.collapsed .city-card[data-city-item]:nth-child(n+9) {
+        display: block;
+    }
+    
+    .cities-grid.collapsed .city-card[data-city-item]:nth-child(n+7) {
+        display: none;
+    }
+
+    .city-card {
+        padding: 0.9rem 1rem;
+        border-radius: 12px;
+    }
+
+    .city-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .city-icon i {
+        font-size: 1rem;
+    }
+
+    .city-name {
+        font-size: 0.92rem;
+    }
+
+    .city-count {
+        font-size: 0.7rem;
+    }
+
+    .city-arrow {
+        font-size: 0.9rem;
+    }
+}
+
+/* Mobile Portrait */
+@media (max-width: 480px) {
+    .cities-section {
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 1rem;
+    }
+
+    .cities-header {
+        margin-bottom: 1rem;
+    }
+
+    .cities-title {
+        font-size: 1.1rem;
+        gap: 0.5rem;
+        letter-spacing: 0.5px;
+    }
+
+    .cities-title i {
+        font-size: 1.3rem;
+    }
+
+    .cities-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+    }
+
+    .city-card {
+        padding: 0.75rem 0.85rem;
+        border-radius: 10px;
+        gap: 0.7rem;
+    }
+
+    .city-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .city-icon i {
+        font-size: 0.95rem;
+    }
+
+    .city-name {
+        font-size: 0.88rem;
+        line-height: 1.25;
+    }
+
+    .city-count {
+        font-size: 0.65rem;
+    }
+
+    .city-arrow {
+        font-size: 0.85rem;
+    }
+}
+
+/* Extra Small */
+@media (max-width: 360px) {
+    .cities-section {
+        padding: 0.85rem;
+        border-radius: 10px;
+    }
+
+    .cities-title {
+        font-size: 1rem;
+    }
+
+    .cities-title i {
+        font-size: 1.2rem;
+    }
+
+    .cities-grid {
+        gap: 0.5rem;
+    }
+
+    .city-card {
+        padding: 0.65rem 0.75rem;
+        gap: 0.6rem;
+    }
+
+    .city-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .city-icon i {
+        font-size: 0.85rem;
+    }
+
+    .city-name {
+        font-size: 0.75rem;
+    }
+
+    .city-count {
+        font-size: 0.6rem;
+    }
+
+    .city-arrow {
+        font-size: 0.8rem;
+    }
+}
+</style>
+
+<script>
+// Cities Toggle System (Mobile Only)
+(function() {
+    const citiesGrid = document.getElementById('citiesGrid');
+    const toggleBtn = document.getElementById('citiesToggleBtn');
+    const toggleText = toggleBtn?.querySelector('.toggle-text');
+    const toggleIcon = toggleBtn?.querySelector('.toggle-icon');
+    
+    // Sauvegarder l'état (expanded/collapsed) pour éviter la réinitialisation lors du scroll
+    let isExpanded = false;
+    let lastWindowWidth = window.innerWidth;
+    
+    // Activate on all screens (Desktop + Mobile)
+    function initCitiesToggle(preserveState = false) {
+        if (citiesGrid && toggleBtn) {
+            const cityItems = citiesGrid.querySelectorAll('[data-city-item]');
+            const totalCities = cityItems.length;
+            
+            // Determine initial display count based on screen size
+            const isMobile = window.innerWidth <= 768;
+            const initialCount = isMobile ? 6 : 8;
+            
+            // Only show toggle if there are more cities than the initial count
+            if (totalCities > initialCount) {
+                toggleBtn.style.display = 'flex';
+                
+                // Si on préserve l'état, ne pas réinitialiser la classe collapsed
+                if (!preserveState) {
+                    citiesGrid.classList.add('collapsed');
+                    isExpanded = false;
+                    toggleBtn.classList.remove('expanded');
+                } else {
+                    // Préserver l'état actuel
+                    if (isExpanded) {
+                        citiesGrid.classList.remove('collapsed');
+                        toggleBtn.classList.add('expanded');
+                    } else {
+                        citiesGrid.classList.add('collapsed');
+                        toggleBtn.classList.remove('expanded');
+                    }
+                }
+                
+                // Remove previous event listeners to avoid duplicates
+                const newToggleBtn = toggleBtn.cloneNode(true);
+                const newToggleText = newToggleBtn.querySelector('.toggle-text');
+                
+                // Préserver l'état de la classe expanded
+                if (isExpanded) {
+                    newToggleBtn.classList.add('expanded');
+                } else {
+                    newToggleBtn.classList.remove('expanded');
+                }
+                
+                // Update button text selon l'état
+                if (newToggleText) {
+                    if (isExpanded) {
+                        newToggleText.textContent = `{% tm "show_less" "components/escorts_grid" "Show Less" %}`;
+                    } else {
+                        newToggleText.textContent = `{% tm "see_all_cities" "components/escorts_grid" "See All Cities" %} (${totalCities})`;
+                    }
+                }
+                
+                toggleBtn.parentNode.replaceChild(newToggleBtn, toggleBtn);
+                
+                // Mettre à jour la référence au bouton
+                const currentToggleBtn = document.getElementById('citiesToggleBtn');
+                
+                // Add click handler to the new button
+                currentToggleBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const isCollapsed = citiesGrid.classList.contains('collapsed');
+                    const currentToggleText = this.querySelector('.toggle-text');
+                    
+                    if (isCollapsed) {
+                        // Expand - show all
+                        citiesGrid.classList.remove('collapsed');
+                        isExpanded = true;
+                        if (currentToggleText) {
+                            currentToggleText.textContent = `{% tm "show_less" "components/escorts_grid" "Show Less" %}`;
+                        }
+                        this.classList.add('expanded');
+                    } else {
+                        // Collapse - show only initial count
+                        citiesGrid.classList.add('collapsed');
+                        isExpanded = false;
+                        if (currentToggleText) {
+                            currentToggleText.textContent = `{% tm "see_all_cities" "components/escorts_grid" "See All Cities" %} (${totalCities})`;
+                        }
+                        this.classList.remove('expanded');
+                        
+                        // Scroll to top of cities section
+                        const citiesSection = document.querySelector('.cities-section');
+                        if (citiesSection) {
+                            citiesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                });
+            } else {
+                // Not enough cities - no need for toggle
+                toggleBtn.style.display = 'none';
+                citiesGrid.classList.remove('collapsed');
+                isExpanded = false;
+            }
+        }
+    }
+    
+    // Initialize on load
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+            initCitiesToggle(false);
+            lastWindowWidth = window.innerWidth;
+        });
+    } else {
+        initCitiesToggle(false);
+        lastWindowWidth = window.innerWidth;
+    }
+    
+    // Reinitialize on window resize - mais seulement si la largeur change significativement
+    let resizeTimer;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+            const currentWidth = window.innerWidth;
+            // Seulement réinitialiser si changement significatif de largeur (plus de 50px)
+            // ou changement de catégorie mobile/desktop
+            const wasMobile = lastWindowWidth <= 768;
+            const isMobile = currentWidth <= 768;
+            
+            if (Math.abs(currentWidth - lastWindowWidth) > 50 || wasMobile !== isMobile) {
+                // Changement significatif - réinitialiser mais préserver l'état si possible
+                initCitiesToggle(true);
+                lastWindowWidth = currentWidth;
+            }
+            // Sinon, ne rien faire pour éviter de réinitialiser lors du scroll mobile
+        }, 250);
+    });
+    
+    // Empêcher la réinitialisation lors du scroll
+    let scrollTimer;
+    window.addEventListener('scroll', function() {
+        // Ne rien faire lors du scroll - l'état doit être préservé
+        clearTimeout(scrollTimer);
+    });
+})();
+</script>
+{% endif %}

@@ -1,0 +1,19 @@
+{
+  "reset_your_password": "Сбросить Пароль",
+  "enter_email_verification_code": "Введите ваш email адрес для получения кода подтверждения",
+  "email_address": "Адрес Email",
+  "enter_email_placeholder": "Введите ваш email адрес",
+  "verification_code_help": "Мы отправим 6-значный код подтверждения на ваш email",
+  "send_verification_code": "Отправить Код Подтверждения",
+  "back_to_login": "Вернуться к Входу",
+  "create_account": "Создать Аккаунт",
+  "back_to_home": "Вернуться на Главную",
+  "reset_password": "Сбросить Пароль",
+  "enter_email_to_reset": "Введите ваш email для сброса пароля",
+  "enter_registered_email": "Введите ваш зарегистрированный email",
+  "send_reset_link": "Отправить Ссылку Сброса",
+  "what_happens_next": "Что происходит дальше?",
+  "email_with_reset_link": "Мы отправим вам email со ссылкой для сброса пароля",
+  "click_link_to_set_password": "Нажмите на ссылку в email для установки нового пароля",
+  "use_new_password_to_login": "Используйте ваш новый пароль для входа"
+}

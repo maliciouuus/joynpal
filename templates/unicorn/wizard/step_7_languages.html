@@ -1,0 +1,92 @@
+{% extends 'unicorn/wizard/base.html' %}
+{% load modular_json_translation %}
+
+{% block step_content %}
+<div class="form-group">
+    <label class="form-label">🗣️ {% tm "language_1" "components/unicorn" "First Language" %}</label>
+    <div class="language-row">
+        <select name="language_1" class="form-input">
+            <option value="">{% tm "select_language" "components/unicorn" "Select Language" %}</option>
+            <option value="english" {% if languages.language_1 == 'english' %}selected{% endif %}>{% tm "language_english" "components/unicorn" "English" %}</option>
+            <option value="hebrew" {% if languages.language_1 == 'hebrew' %}selected{% endif %}>{% tm "language_hebrew" "components/unicorn" "Hebrew" %}</option>
+            <option value="russian" {% if languages.language_1 == 'russian' %}selected{% endif %}>{% tm "language_russian" "components/unicorn" "Russian" %}</option>
+            <option value="arabic" {% if languages.language_1 == 'arabic' %}selected{% endif %}>{% tm "language_arabic" "components/unicorn" "Arabic" %}</option>
+            <option value="french" {% if languages.language_1 == 'french' %}selected{% endif %}>{% tm "language_french" "components/unicorn" "French" %}</option>
+            <option value="spanish" {% if languages.language_1 == 'spanish' %}selected{% endif %}>{% tm "language_spanish" "components/unicorn" "Spanish" %}</option>
+        </select>
+        <select name="language_1_level" class="form-input-small">
+            <option value="">Level</option>
+            <option value="native" {% if languages.language_1_level == 'native' %}selected{% endif %}>{% tm "native" "components/unicorn" "Native" %}</option>
+            <option value="fluent" {% if languages.language_1_level == 'fluent' %}selected{% endif %}>{% tm "fluent" "components/unicorn" "Fluent" %}</option>
+            <option value="intermediate" {% if languages.language_1_level == 'intermediate' %}selected{% endif %}>{% tm "intermediate" "components/unicorn" "Intermediate" %}</option>
+            <option value="basic" {% if languages.language_1_level == 'basic' %}selected{% endif %}>{% tm "basic" "components/unicorn" "Basic" %}</option>
+        </select>
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="form-label">🗣️ {% tm "language_2" "components/unicorn" "Second Language" %}</label>
+    <div class="language-row">
+        <select name="language_2" class="form-input">
+            <option value="">{% tm "select_language" "components/unicorn" "Select Language" %}</option>
+            <option value="english" {% if languages.language_2 == 'english' %}selected{% endif %}>{% tm "language_english" "components/unicorn" "English" %}</option>
+            <option value="hebrew" {% if languages.language_2 == 'hebrew' %}selected{% endif %}>{% tm "language_hebrew" "components/unicorn" "Hebrew" %}</option>
+            <option value="russian" {% if languages.language_2 == 'russian' %}selected{% endif %}>{% tm "language_russian" "components/unicorn" "Russian" %}</option>
+            <option value="arabic" {% if languages.language_2 == 'arabic' %}selected{% endif %}>{% tm "language_arabic" "components/unicorn" "Arabic" %}</option>
+        </select>
+        <select name="language_2_level" class="form-input-small">
+            <option value="">Level</option>
+            <option value="native" {% if languages.language_2_level == 'native' %}selected{% endif %}>Native</option>
+            <option value="fluent" {% if languages.language_2_level == 'fluent' %}selected{% endif %}>Fluent</option>
+            <option value="intermediate" {% if languages.language_2_level == 'intermediate' %}selected{% endif %}>Intermediate</option>
+            <option value="basic" {% if languages.language_2_level == 'basic' %}selected{% endif %}>Basic</option>
+        </select>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const language1Select = document.querySelector('select[name="language_1"]');
+    const language2Select = document.querySelector('select[name="language_2"]');
+    
+    // Prevent selecting the same language twice
+    language1Select.addEventListener('change', function() {
+        updateLanguageOptions();
+    });
+    
+    language2Select.addEventListener('change', function() {
+        updateLanguageOptions();
+    });
+    
+    function updateLanguageOptions() {
+        const language1Value = language1Select.value;
+        const language2Value = language2Select.value;
+        
+        // Disable selected language in the other select
+        Array.from(language1Select.options).forEach(option => {
+            if (option.value && option.value === language2Value) {
+                option.disabled = true;
+                option.style.color = '#999';
+            } else {
+                option.disabled = false;
+                option.style.color = '';
+            }
+        });
+        
+        Array.from(language2Select.options).forEach(option => {
+            if (option.value && option.value === language1Value) {
+                option.disabled = true;
+                option.style.color = '#999';
+            } else {
+                option.disabled = false;
+                option.style.color = '';
+            }
+        });
+    }
+    
+    // Initialize on page load
+    updateLanguageOptions();
+});
+</script>
+{% endblock %}
+

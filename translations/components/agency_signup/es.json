@@ -1,0 +1,23 @@
+{
+    "register_as_agency": "Registrarse como Agencia",
+    "create_agency_profile": "Crea tu perfil de agencia y gestiona tus escorts",
+    "username": "Nombre de usuario",
+    "email": "Email",
+    "password": "Contraseña",
+    "confirm_password": "Confirmar contraseña",
+    "create_agency_account": "CREAR CUENTA DE AGENCIA",
+    "already_have_account": "¿Ya tienes una cuenta?",
+    "sign_in": "Iniciar sesión",
+    "registration_successful": "¡Registro exitoso!",
+    "welcome_agency": "¡Bienvenido a FuckNRoses!",
+    "check_email_verification": "Por favor revisa tu email para el enlace de verificación.",
+    "click_link_activate": "Haz clic en el enlace para activar tu cuenta.",
+    "email_not_received": "¿No recibiste el email?",
+    "check_spam_folder": "Revisa tu carpeta de spam o",
+    "reset_password": "restablece tu contraseña",
+    "to_resend_verification": "para reenviar la verificación.",
+    "username_placeholder": "Nombre de usuario",
+    "email_placeholder": "Email",
+    "password_placeholder": "Contraseña",
+    "confirm_password_placeholder": "Confirmar contraseña"
+}

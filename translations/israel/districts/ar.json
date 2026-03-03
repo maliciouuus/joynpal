@@ -1,0 +1,106 @@
+{
+  "tel_aviv": {
+    "center": "المركز",
+    "florentin": "فلورنتين",
+    "neve_tzedek": "نيفي تسيديك",
+    "ramat_aviv": "رامات أفيب",
+    "old_north": "الشمال القديم",
+    "north": "الشمال",
+    "south": "الجنوب",
+    "jaffa": "يافا",
+    "port": "الميناء",
+    "azrieli": "أزريئيلي",
+    "dizengoff": "ديزينغوف",
+    "rothschild": "روتشيلد"
+  },
+  "jerusalem": {
+    "old_city": "البلدة القديمة",
+    "west_jerusalem": "القدس الغربية",
+    "east_jerusalem": "القدس الشرقية",
+    "german_colony": "المستعمرة الألمانية",
+    "rehavia": "رحافيا",
+    "mea_shearim": "مئا شعاريم",
+    "machane_yehuda": "محاني يهودا",
+    "talpiot": "تلبوت",
+    "arnona": "أرنونا",
+    "baka": "باقة"
+  },
+  "haifa": {
+    "downtown": "وسط المدينة",
+    "carmel_center": "مركز الكرمل",
+    "bat_galim": "بات جاليم",
+    "hadar": "هادار",
+    "neve_sha_anan": "نيفي شأنان",
+    "khalisa": "خليصة",
+    "wadi_nisnas": "وادي النسناس",
+    "german_colony": "المستعمرة الألمانية",
+    "merkaz_hacarmel": "مركز الكرمل"
+  },
+  "beer_sheva": {
+    "old_city": "البلدة القديمة",
+    "north": "الشمال",
+    "south": "الجنوب",
+    "university": "الجامعة",
+    "ramot": "راموت",
+    "neve_ze_ev": "نيفي زئيف",
+    "dalet": "داليت",
+    "bet": "بيت",
+    "gimel": "جيمل"
+  },
+  "netanya": {
+    "center": "المركز",
+    "north": "الشمال",
+    "south": "الجنوب",
+    "beach": "الشاطئ",
+    "ir_yamim": "إير ياميم",
+    "ramat_poleg": "رامات بوليج",
+    "gan_hasharon": "جان هشارون",
+    "kiryat_sanzer": "كريات سانزر"
+  },
+  "rishon_lezion": {
+    "center": "المركز",
+    "north": "الشمال",
+    "south": "الجنوب",
+    "west": "الغرب",
+    "ramat_eliyahu": "رامات إلياهو",
+    "kiryat_hariel": "كريات هاريل",
+    "neve_moshe": "نيفي موشيه"
+  },
+  "petah_tikva": {
+    "center": "المركز",
+    "north": "الشمال",
+    "south": "الجنوب",
+    "east": "الشرق",
+    "ramat_gan": "رامات جان",
+    "kiryat_matalon": "كريات ميتالون",
+    "neve_oz": "نيفي أوز"
+  },
+  "ashdod": {
+    "center": "المركز",
+    "north": "الشمال",
+    "south": "الجنوب",
+    "port": "الميناء",
+    "ad_halom": "آد حالوم",
+    "ramat_gan": "رامات جان",
+    "yud_alef": "يود أليف",
+    "yud_bet": "يود بيت"
+  },
+  "holon": {
+    "center": "المركز",
+    "north": "الشمال",
+    "south": "الجنوب",
+    "east": "الشرق",
+    "kiryat_ben_gurion": "كريات بن غوريون",
+    "azor": "آزور",
+    "wolfson": "ولفسون"
+  },
+  "ramat_gan": {
+    "center": "المركز",
+    "north": "الشمال",
+    "south": "الجنوب",
+    "diamond_exchange": "بورصة الألماس",
+    "ramat_hen": "رامات هين",
+    "neve_ganim": "نيفي جانيم",
+    "ramat_ivrit": "رامات إيفريت"
+  }
+}

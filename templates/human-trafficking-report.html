@@ -1,0 +1,1178 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Report Human Trafficking - FucknRoses{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/legal-pages.css' %}">
+<style>
+/* 🦄 TRAFFICKING TITLE UNICORN DESIGN - ENHANCED */
+.hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FF1493 0%, #FF69B4 15%, #FF4500 30%, #FFD700 45%, #00FF7F 60%, #FF1493 75%, #FF69B4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+    text-shadow: 0 8px 32px rgba(255, 20, 147, 0.6);
+    text-align: center;
+    animation: title-glow 3s ease-in-out infinite;
+}
+
+.hero-title::before {
+    content: '🛡️';
+    position: absolute;
+    left: -5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    animation: shield-protect 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px #00FF7F);
+}
+
+.hero-title::after {
+    content: '🚨';
+    position: absolute;
+    right: -5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    animation: emergency-alert 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #FF4500);
+}
+
+@keyframes title-glow {
+    0%, 100% { 
+        text-shadow: 0 8px 32px rgba(255, 20, 147, 0.6);
+        filter: brightness(1);
+    }
+    50% { 
+        text-shadow: 0 12px 40px rgba(255, 20, 147, 0.8), 0 0 60px rgba(255, 69, 0, 0.4);
+        filter: brightness(1.1);
+    }
+}
+
+@keyframes shield-protect {
+    0%, 100% { 
+        transform: translateY(-50%) scale(1) rotate(0deg);
+        filter: brightness(1) drop-shadow(0 0 15px #00FF7F);
+    }
+    25% { 
+        transform: translateY(-50%) scale(1.1) rotate(5deg);
+        filter: brightness(1.3) drop-shadow(0 0 20px #00FF7F);
+    }
+    50% { 
+        transform: translateY(-50%) scale(1.2) rotate(10deg);
+        filter: brightness(1.6) drop-shadow(0 0 25px #00FF7F);
+    }
+    75% { 
+        transform: translateY(-50%) scale(1.1) rotate(5deg);
+        filter: brightness(1.3) drop-shadow(0 0 20px #00FF7F);
+    }
+}
+
+@keyframes emergency-alert {
+    0%, 100% { 
+        transform: translateY(-50%) scale(1) rotate(0deg);
+        filter: brightness(1) drop-shadow(0 0 20px #FF4500);
+    }
+    25% { 
+        transform: translateY(-50%) scale(1.2) rotate(3deg);
+        filter: brightness(1.5) drop-shadow(0 0 25px #FF4500);
+    }
+    50% { 
+        transform: translateY(-50%) scale(1.3) rotate(5deg);
+        filter: brightness(2) drop-shadow(0 0 30px #FF4500);
+    }
+    75% { 
+        transform: translateY(-50%) scale(1.2) rotate(3deg);
+        filter: brightness(1.5) drop-shadow(0 0 25px #FF4500);
+    }
+}
+
+.hero-subtitle {
+    font-family: 'Sofia Sans Condensed', sans-serif;
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, #FF1493 0%, #FFD700 50%, #00FF7F 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+    font-style: italic;
+    margin: 0;
+    text-align: center;
+    animation: subtitle-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes subtitle-pulse {
+    0%, 100% { 
+        opacity: 0.9;
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 1;
+        transform: scale(1.02);
+    }
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+    }
+    
+    .hero-title::before,
+    .hero-title::after {
+        display: none;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+        padding: 0 1rem;
+    }
+}
+
+/* 🎯 HERO STATS - DESIGN MODERNE ENHANCED */
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255, 20, 147, 0.1) 0%, rgba(255, 69, 0, 0.1) 50%, rgba(0, 255, 127, 0.1) 100%);
+    border: 2px solid rgba(255, 20, 147, 0.4);
+    border-radius: 20px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    min-width: 140px;
+    overflow: hidden;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px) scale(1.05);
+    border-color: rgba(255, 20, 147, 0.8);
+    box-shadow: 0 15px 35px rgba(255, 20, 147, 0.4);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    display: block;
+    animation: icon-pulse 2s ease-in-out infinite;
+}
+
+.stat-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FF1493 0%, #FF4500 50%, #00FF7F 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+}
+
+.stat-label {
+    font-family: 'Sofia Sans Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 20, 147, 0.1) 50%, transparent 70%);
+    animation: glow-sweep 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes icon-pulse {
+    0%, 100% { 
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% { 
+        transform: scale(1.1);
+        filter: brightness(1.3) drop-shadow(0 0 10px rgba(255, 20, 147, 0.5));
+    }
+}
+
+@keyframes glow-sweep {
+    0% { 
+        transform: translateX(-100%) skewX(-15deg);
+        opacity: 0;
+    }
+    50% { 
+        opacity: 1;
+    }
+    100% { 
+        transform: translateX(100%) skewX(-15deg);
+        opacity: 0;
+    }
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+    .hero-stats {
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+    
+    .stat-item {
+        padding: 1rem 1.5rem;
+        min-width: 120px;
+    }
+    
+    .stat-icon {
+        font-size: 2rem;
+    }
+    
+    .stat-number {
+        font-size: 1.5rem;
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<main>
+<div class="trafficking-page">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-icon">🛡️</span>
+        <span class="badge-text">Zero Tolerance</span>
+      </div>
+      <h1 class="hero-title">Report Human Trafficking</h1>
+      <p class="hero-subtitle">Protection & Collaboration • Secure & Decentralized</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-icon">⏰</div>
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Monitoring</div>
+          <div class="stat-glow"></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🔒</div>
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Privacy</div>
+          <div class="stat-glow"></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🚫</div>
+          <div class="stat-number">0</div>
+          <div class="stat-label">Tolerance</div>
+          <div class="stat-glow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content-wrapper">
+    <!-- Commitment Section -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2>Our Commitment</h2>
+        <p>Revolutionizing industry safety through innovation</p>
+      </div>
+      <div class="commitment-grid">
+        <div class="commitment-card">
+          <div class="card-header">
+            <div class="card-icon">🛡️</div>
+            <h3>Data Protection</h3>
+          </div>
+          <p>We will NEVER share all user data with any authority. Only specific data related to illegal activities.</p>
+        </div>
+        <div class="commitment-card">
+          <div class="card-header">
+            <div class="card-icon">🌐</div>
+            <h3>Decentralized</h3>
+          </div>
+          <p>User data remains protected and distributed across secure networks.</p>
+        </div>
+        <div class="commitment-card">
+          <div class="card-header">
+            <div class="card-icon">⚖️</div>
+            <h3>Legal Compliance</h3>
+          </div>
+          <p>We cooperate only when required by law with proper legal authority.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reporting Process -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2>How to Report</h2>
+        <p>Simple steps to make a difference</p>
+      </div>
+      <div class="process-timeline">
+        <div class="timeline-item">
+          <div class="timeline-number">1</div>
+          <div class="timeline-content">
+            <h3>Document Everything</h3>
+            <ul>
+              <li>Take screenshots of suspicious content</li>
+              <li>Record URLs and timestamps</li>
+              <li>Note any identifying information</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-number">2</div>
+          <div class="timeline-content">
+            <h3>Contact Authorities</h3>
+            <ul>
+              <li>Call your local police department</li>
+              <li>Contact national hotlines</li>
+              <li>Use official government portals</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-number">3</div>
+          <div class="timeline-content">
+            <h3>International Reporting</h3>
+            <ul>
+              <li>Contact international organizations directly</li>
+              <li>Use specialized hotlines</li>
+              <li>Follow up with documentation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- International Organizations -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2>International Organizations</h2>
+        <p>Direct contact recommended for immediate response</p>
+      </div>
+      <div class="organizations-grid">
+        <div class="org-card">
+          <div class="org-header">
+            <div class="org-icon">🌍</div>
+            <div class="org-info">
+              <h3>UNODC</h3>
+              <p>United Nations Office on Drugs and Crime</p>
+            </div>
+          </div>
+          <div class="org-content">
+            <a href="https://www.unodc.org" target="_blank" rel="noopener" class="org-link">Visit UNODC Website</a>
+            <ul>
+              <li>Resources on human trafficking</li>
+              <li>Supports member states</li>
+              <li>Local contacts by country</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="org-card">
+          <div class="org-header">
+            <div class="org-icon">📞</div>
+            <div class="org-info">
+              <h3>Polaris Project</h3>
+              <p>Global Human Trafficking Hotline Directory</p>
+            </div>
+          </div>
+          <div class="org-content">
+            <a href="https://polarisproject.org/global-human-trafficking-hotline-directory/" target="_blank" rel="noopener" class="org-link">Visit Directory</a>
+            <ul>
+              <li>Worldwide emergency hotlines</li>
+              <li>Anonymous reporting options</li>
+              <li>US National Hotline</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="org-card">
+          <div class="org-header">
+            <div class="org-icon">🕊️</div>
+            <div class="org-info">
+              <h3>INTERPOL</h3>
+              <p>International Police Cooperation</p>
+            </div>
+          </div>
+          <div class="org-content">
+            <a href="https://www.interpol.int" target="_blank" rel="noopener" class="org-link">Visit Interpol Website</a>
+            <ul>
+              <li>195 countries collaboration</li>
+              <li>Report through local police</li>
+              <li>Specialized units</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="org-card">
+          <div class="org-header">
+            <div class="org-icon">🔐</div>
+            <div class="org-info">
+              <h3>Stop The Traffik</h3>
+              <p>Global Reporting Platform</p>
+            </div>
+          </div>
+          <div class="org-content">
+            <a href="https://www.stopthetraffik.org" target="_blank" rel="noopener" class="org-link">Visit Platform</a>
+            <ul>
+              <li>Anonymous reporting</li>
+              <li>Mobile app available</li>
+              <li>Direct law enforcement connection</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="org-card">
+          <div class="org-header">
+            <div class="org-icon">👮‍♀️</div>
+            <div class="org-info">
+              <h3>Crimestoppers</h3>
+              <p>Anonymous Crime Reporting</p>
+            </div>
+          </div>
+          <div class="org-content">
+            <a href="https://www.crimestoppersinternational.org" target="_blank" rel="noopener" class="org-link">Visit Crime Stoppers Website</a>
+            <ul>
+              <li>Independent global organization</li>
+              <li>Multiple countries presence</li>
+              <li>Specialized in trafficking cases</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Policy -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2>Our Data Policy</h2>
+        <p>Transparent and selective information sharing</p>
+      </div>
+      <div class="policy-grid">
+        <div class="policy-card positive">
+          <div class="policy-header">
+            <div class="policy-icon">✅</div>
+            <h3>What We Share</h3>
+          </div>
+          <ul>
+            <li>Illegal activities only</li>
+            <li>Specific relevant data</li>
+            <li>With proper legal authority</li>
+            <li>For public safety threats</li>
+          </ul>
+        </div>
+        
+        <div class="policy-card negative">
+          <div class="policy-header">
+            <div class="policy-icon">❌</div>
+            <h3>What We Never Share</h3>
+          </div>
+          <ul>
+            <li>Complete user databases</li>
+            <li>Unrelated personal information</li>
+            <li>Financial data without requirement</li>
+            <li>Non-criminal communications</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2>What to Report</h2>
+        <p>Categories requiring immediate attention</p>
+      </div>
+      <div class="categories-grid">
+        <div class="category-card">
+          <div class="category-icon">🚫</div>
+          <h3>Human Trafficking</h3>
+          <ul>
+            <li>Forced labor or sexual exploitation</li>
+            <li>Coercion or threats</li>
+            <li>Transportation of victims</li>
+          </ul>
+        </div>
+        
+        <div class="category-card">
+          <div class="category-icon">👶</div>
+          <h3>Minor Exploitation</h3>
+          <ul>
+            <li>Underage individuals</li>
+            <li>Age misrepresentation</li>
+            <li>Child trafficking activities</li>
+          </ul>
+        </div>
+        
+        <div class="category-card">
+          <div class="category-icon">⛓️</div>
+          <h3>Forced Activities</h3>
+          <ul>
+            <li>Coerced participation</li>
+            <li>Threats or blackmail</li>
+            <li>Document confiscation</li>
+          </ul>
+        </div>
+        
+        <div class="category-card">
+          <div class="category-icon">💰</div>
+          <h3>Financial Crimes</h3>
+          <ul>
+            <li>Money laundering</li>
+            <li>Fraudulent activities</li>
+            <li>Financial coercion</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Response Protocol -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2>Our Response Protocol</h2>
+        <p>Efficient and secure processing</p>
+      </div>
+      <div class="protocol-grid">
+        <div class="protocol-step">
+          <div class="step-number">1</div>
+          <h4>Immediate Assessment</h4>
+          <p>Review within 30 minutes</p>
+        </div>
+        <div class="protocol-step">
+          <div class="step-number">2</div>
+          <h4>Selective Data Review</h4>
+          <p>Identify relevant information only</p>
+        </div>
+        <div class="protocol-step">
+          <div class="step-number">3</div>
+          <h4>Law Enforcement Contact</h4>
+          <p>Notify authorities with specific data</p>
+        </div>
+        <div class="protocol-step">
+          <div class="step-number">4</div>
+          <h4>Investigation Support</h4>
+          <p>Cooperate while protecting privacy</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="page-footer">
+      <div class="footer-content">
+        <div class="footer-badge">
+          <span class="badge-icon">🔒</span>
+          <span class="badge-text">Secure & Private</span>
+        </div>
+        <p class="footer-disclaimer">
+          <strong>Important:</strong> This reporting system is for legitimate concerns only. False reports may result in legal action. 
+          For immediate emergencies, contact local law enforcement directly. We reserve the right to share specific data with authorities only when required by law for the investigation of illegal activities.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .trafficking-page {
+    background: #0A080B;
+    color: #ffffff;
+    font-family: 'Sofia Sans Condensed', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    position: relative;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #0A080B 0%, #1a1a2e 50%, #0A080B 100%);
+    overflow: hidden;
+  }
+
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(254, 148, 211, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 31, 122, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 40% 80%, rgba(254, 148, 211, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(254, 148, 211, 0.2);
+    border: 2px solid #FE94D3;
+    border-radius: 50px;
+    padding: 8px 20px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+  }
+
+  .badge-icon {
+    font-size: 20px;
+  }
+
+  .badge-text {
+    font-weight: 600;
+    color: #FE94D3;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+  }
+
+  .hero-title {
+    font-size: 64px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FF1F7A, #FE94D3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 20px 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .hero-subtitle {
+    font-size: 20px;
+    color: #cccccc;
+    margin: 0 0 50px 0;
+    font-weight: 400;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 50px;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+    color: #FE94D3;
+  }
+
+  .stat-number {
+    font-size: 48px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FF1F7A, #FE94D3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 16px;
+    color: #cccccc;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .stat-glow {
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(135deg, #FF1F7A, #FE94D3);
+    border-radius: 5px;
+    margin-top: 10px;
+    opacity: 0.7;
+    animation: stat-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes stat-glow {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+
+  .card-icon {
+    font-size: 24px;
+    margin-bottom: 5px;
+  }
+
+  .card-text {
+    font-size: 12px;
+    color: #FE94D3;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  /* Content Wrapper */
+  .content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Content Sections */
+  .content-section {
+    margin: 80px 0;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-header h2 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #FF1F7A, #FE94D3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 15px 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .section-header p {
+    font-size: 18px;
+    color: #cccccc;
+    margin: 0;
+  }
+
+  /* Commitment Grid */
+  .commitment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+  }
+
+  .commitment-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .commitment-card:hover {
+    transform: translateY(-5px);
+    border-color: #FE94D3;
+    box-shadow: 0 20px 40px rgba(254, 148, 211, 0.2);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .card-icon {
+    font-size: 32px;
+  }
+
+  .commitment-card h3 {
+    color: #FE94D3;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .commitment-card p {
+    color: #cccccc;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Process Timeline */
+  .process-timeline {
+    display: grid;
+    gap: 40px;
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  .timeline-item:hover {
+    transform: translateX(10px);
+    background: rgba(254, 148, 211, 0.1);
+  }
+
+  .timeline-number {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #FF1F7A, #FE94D3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #0A080B;
+    flex-shrink: 0;
+  }
+
+  .timeline-content h3 {
+    color: #FE94D3;
+    font-size: 24px;
+    margin: 0 0 15px 0;
+  }
+
+  .timeline-content ul {
+    color: #cccccc;
+    line-height: 1.6;
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  /* Organizations Grid */
+  .organizations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+  }
+
+  .org-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .org-card:hover {
+    transform: translateY(-5px);
+    border-color: #FE94D3;
+    box-shadow: 0 20px 40px rgba(254, 148, 211, 0.2);
+  }
+
+  .org-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .org-icon {
+    font-size: 32px;
+  }
+
+  .org-info h3 {
+    color: #FE94D3;
+    font-size: 20px;
+    margin: 0 0 5px 0;
+  }
+
+  .org-info p {
+    color: #cccccc;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .org-link {
+    display: inline-block;
+    background: linear-gradient(135deg, #FF1F7A, #FE94D3);
+    color: #0A080B;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+  }
+
+  .org-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(254, 148, 211, 0.3);
+  }
+
+  .org-content ul {
+    color: #cccccc;
+    line-height: 1.6;
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  /* Policy Grid */
+  .policy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+  }
+
+  .policy-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid;
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+  }
+
+  .policy-card.positive {
+    border-color: rgba(76, 175, 80, 0.5);
+  }
+
+  .policy-card.negative {
+    border-color: rgba(244, 67, 54, 0.5);
+  }
+
+  .policy-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .policy-icon {
+    font-size: 32px;
+  }
+
+  .policy-card h3 {
+    color: #FE94D3;
+    font-size: 24px;
+    margin: 0;
+  }
+
+  .policy-card ul {
+    color: #cccccc;
+    line-height: 1.6;
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  /* Categories Grid */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+
+  .category-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .category-card:hover {
+    transform: translateY(-5px);
+    border-color: #FE94D3;
+    box-shadow: 0 20px 40px rgba(254, 148, 211, 0.2);
+  }
+
+  .category-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+  }
+
+  .category-card h3 {
+    color: #FE94D3;
+    font-size: 20px;
+    margin: 0 0 15px 0;
+  }
+
+  .category-card ul {
+    color: #cccccc;
+    line-height: 1.6;
+    margin: 0;
+    padding-left: 20px;
+    text-align: left;
+  }
+
+  /* Protocol Grid */
+  .protocol-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .protocol-step {
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 4px solid #FE94D3;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  .protocol-step:hover {
+    transform: translateY(-5px);
+    background: rgba(254, 148, 211, 0.1);
+  }
+
+  .step-number {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #FF1F7A, #FE94D3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0A080B;
+    margin: 0 auto 20px auto;
+  }
+
+  .protocol-step h4 {
+    color: #FE94D3;
+    font-size: 18px;
+    margin: 0 0 10px 0;
+  }
+
+  .protocol-step p {
+    color: #cccccc;
+    margin: 0;
+  }
+
+  /* Page Footer */
+  .page-footer {
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.1), rgba(255, 31, 122, 0.05));
+    border-top: 2px solid rgba(254, 148, 211, 0.3);
+    padding: 60px 20px;
+    margin-top: 80px;
+    text-align: center;
+  }
+
+  .footer-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .footer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(254, 148, 211, 0.2);
+    border: 2px solid #FE94D3;
+    border-radius: 50px;
+    padding: 8px 20px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+  }
+
+  .footer-disclaimer {
+    color: #cccccc;
+    line-height: 1.6;
+    margin: 0;
+    font-size: 16px;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 40px;
+    }
+    
+    .hero-stats {
+      flex-direction: column;
+      gap: 30px;
+    }
+    
+    .section-header h2 {
+      font-size: 32px;
+    }
+    
+    .timeline-item {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .timeline-number {
+      margin: 0 auto 20px auto;
+    }
+    
+    .commitment-grid,
+    .organizations-grid,
+    .policy-grid,
+    .categories-grid,
+    .protocol-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-section {
+      padding: 60px 15px;
+    }
+    
+    .content-wrapper {
+      padding: 0 15px;
+    }
+    
+    .content-section {
+      margin: 60px 0;
+    }
+    
+    .hero-title {
+      font-size: 32px;
+    }
+    
+    .section-header h2 {
+      font-size: 28px;
+    }
+  }
+</style>
+{% endblock %} 

@@ -1,0 +1,587 @@
+{% extends "private_area/dashboard_base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block dashboard_content %}
+<div class="profile-manager">
+    <!-- En-tête -->
+    <div class="section-header">
+        <div class="header-content">
+            <h1 class="section-title">
+                <i class="fas fa-id-card me-2"></i>{% trans "Mes profils" %}
+            </h1>
+            {% if can_create_profile %}
+            <button class="btn btn-primary" onclick="location.href='{% url 'main:create_profile' %}'">
+                <i class="fas fa-plus me-2"></i>{% trans "Créer un profil" %}
+            </button>
+            {% endif %}
+        </div>
+        
+        <!-- Statistiques -->
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.total_profiles }}</span>
+                    <span class="stat-label">{% trans "Total" %}</span>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon active">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.active_profiles }}</span>
+                    <span class="stat-label">{% trans "Actifs" %}</span>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon pending">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.pending_profiles }}</span>
+                    <span class="stat-label">{% trans "En attente" %}</span>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon draft">
+                    <i class="fas fa-pencil-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value">{{ stats.draft_profiles }}</span>
+                    <span class="stat-label">{% trans "Brouillons" %}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Liste des profils -->
+    <div class="profiles-grid">
+        {% for profile_data in profiles_data %}
+        {% with profile=profile_data.profile %}
+        <div class="profile-card">
+            <!-- En-tête du profil -->
+            <div class="profile-header">
+                <div class="profile-image">
+                    {% if profile.primary_photo %}
+                    <img src="{{ profile.primary_photo.url }}" alt="{{ profile.escort_name }}">
+                    {% else %}
+                    <div class="no-photo">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="profile-status {{ profile.status }}">
+                        {{ profile.get_status_display }}
+                    </div>
+                </div>
+                
+                <div class="profile-info">
+                    <h3 class="profile-name">
+                        {{ profile.escort_name|default:"Sans nom" }}
+                    </h3>
+                    <div class="profile-meta">
+                        {% if profile.city %}
+                        <span class="location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            {{ profile.city.name }}
+                        </span>
+                        {% endif %}
+                        <span class="modified">
+                            <i class="fas fa-clock"></i>
+                            {{ profile.last_modified|date:"d/m/Y H:i" }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progression -->
+            <div class="profile-progress">
+                <div class="progress">
+                    <div class="progress-bar {% if profile_data.completion >= 100 %}bg-success{% elif profile_data.completion >= 50 %}bg-warning{% else %}bg-danger{% endif %}"
+                         role="progressbar"
+                         style="width: {{ profile_data.completion }}%"
+                         aria-valuenow="{{ profile_data.completion }}"
+                         aria-valuemin="0"
+                         aria-valuemax="100">
+                        {{ profile_data.completion|floatformat:0 }}%
+                    </div>
+                </div>
+                
+                <div class="section-stats">
+                    <span class="stat-item completed">
+                        <i class="fas fa-check-circle"></i>
+                        {{ profile_data.section_stats.completed }}
+                    </span>
+                    <span class="stat-item in-progress">
+                        <i class="fas fa-clock"></i>
+                        {{ profile_data.section_stats.in_progress }}
+                    </span>
+                    <span class="stat-item not-started">
+                        <i class="fas fa-circle"></i>
+                        {{ profile_data.section_stats.not_started }}
+                    </span>
+                </div>
+                
+                <div class="next-step">
+                    {% if profile_data.next_section %}
+                    <a href="{% url 'main:edit_escort_section' profile.id profile_data.next_section %}" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-arrow-right me-1"></i>
+                        {{ profile.SECTIONS|get:profile_data.next_section|get:"name" }}
+                    </a>
+                    {% else %}
+                    <span class="text-success">
+                        <i class="fas fa-check-circle"></i>
+                        {% trans "Profil complet" %}
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="profile-actions">
+                <!-- Bouton d'édition -->
+                <a href="{% url 'main:edit_profile' profile.id %}" class="btn btn-primary">
+                    <i class="fas fa-edit me-2"></i>{% trans "Éditer" %}
+                </a>
+                
+                <!-- Bouton de visibilité -->
+                <button class="btn {% if profile.is_active %}btn-success{% else %}btn-outline-success{% endif %} toggle-visibility"
+                        data-profile-id="{{ profile.id }}"
+                        {% if not profile_data.can_be_visible %}disabled{% endif %}
+                        title="{% if not profile_data.can_be_visible %}{% trans 'Le profil doit être complet et validé' %}{% endif %}">
+                    <i class="fas {% if profile.is_active %}fa-eye{% else %}fa-eye-slash{% endif %}"></i>
+                </button>
+                
+                <!-- Menu d'actions -->
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                    <ul class="dropdown-menu">
+                        {% if profile.is_active %}
+                        <li>
+                            <a class="dropdown-item" href="{{ profile.get_absolute_url }}" target="_blank">
+                                <i class="fas fa-external-link-alt me-2"></i>{% trans "Voir le profil" %}
+                            </a>
+                        </li>
+                        {% endif %}
+                        {% if profile.status == 'draft' and profile_data.completion >= 100 %}
+                        <li>
+                            <button class="dropdown-item publish-profile" data-profile-id="{{ profile.id }}">
+                                <i class="fas fa-paper-plane me-2"></i>{% trans "Publier" %}
+                            </button>
+                        </li>
+                        {% endif %}
+                        <li>
+                            <a class="dropdown-item text-danger" href="{% url 'main:delete_profile' profile.id %}">
+                                <i class="fas fa-trash me-2"></i>{% trans "Supprimer" %}
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="profile-badges">
+                {% for badge in profile_data.badges %}
+                <span class="badge {% if badge.type == 'photos' %}bg-success{% elif badge.type == 'id' %}bg-primary{% else %}bg-warning{% endif %}">
+                    <i class="fas fa-{{ badge.icon }} me-1"></i>{{ badge.text }}
+                </span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endwith %}
+        {% empty %}
+        <div class="no-profiles">
+            <div class="empty-state">
+                <i class="fas fa-user-plus"></i>
+                <h3>{% trans "Aucun profil" %}</h3>
+                <p>{% trans "Commencez par créer votre premier profil" %}</p>
+                {% if can_create_profile %}
+                <button class="btn btn-primary" onclick="location.href='{% url 'main:create_profile' %}'">
+                    <i class="fas fa-plus me-2"></i>{% trans "Créer un profil" %}
+                </button>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Toast container -->
+<div id="toast-container" class="position-fixed bottom-0 end-0 p-3"></div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Styles pour la gestion des profils */
+.profile-manager {
+    padding: 2rem;
+}
+
+.section-header {
+    margin-bottom: 2rem;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Cartes de statistiques */
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    font-size: 1.5rem;
+}
+
+.stat-icon.active { color: #28a745; }
+.stat-icon.pending { color: #ffc107; }
+.stat-icon.draft { color: #6c757d; }
+
+.stat-info {
+    flex-grow: 1;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.stat-label {
+    display: block;
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+/* Grille de profils */
+.profiles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.profile-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.profile-card:hover {
+    transform: translateY(-2px);
+}
+
+.profile-header {
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.profile-image {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin-right: 1rem;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.no-photo {
+    width: 100%;
+    height: 100%;
+    background: #f8f9fa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #dee2e6;
+}
+
+.profile-status {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    padding: 0.25rem 0.5rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.profile-status.active { background: #28a745; color: white; }
+.profile-status.pending { background: #ffc107; color: black; }
+.profile-status.draft { background: #6c757d; color: white; }
+
+.profile-info {
+    flex-grow: 1;
+}
+
+.profile-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+}
+
+.profile-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.profile-meta i {
+    margin-right: 0.25rem;
+}
+
+.profile-progress {
+    padding: 0 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.progress {
+    height: 8px;
+    margin-bottom: 0.75rem;
+}
+
+.section-stats {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.stat-item.completed { color: #28a745; }
+.stat-item.in-progress { color: #ffc107; }
+.stat-item.not-started { color: #6c757d; }
+
+.next-step {
+    text-align: right;
+}
+
+.profile-actions {
+    padding: 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+    border-top: 1px solid #eee;
+}
+
+.profile-actions .btn {
+    padding: 0.5rem 1rem;
+}
+
+.profile-actions .btn-primary {
+    flex-grow: 1;
+}
+
+.profile-badges {
+    padding: 0 1.5rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.profile-badges .badge {
+    padding: 0.5rem 0.75rem;
+    font-weight: 500;
+}
+
+/* État vide */
+.no-profiles {
+    grid-column: 1 / -1;
+    padding: 4rem;
+}
+
+.empty-state {
+    text-align: center;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: #dee2e6;
+    margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    color: #6c757d;
+    margin-bottom: 1.5rem;
+}
+
+/* Toast */
+.toast {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.toast-body {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.toast-body i {
+    margin-right: 0.75rem;
+    font-size: 1.2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profile-manager {
+        padding: 1rem;
+    }
+
+    .stats-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profiles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-actions {
+        flex-wrap: wrap;
+    }
+
+    .profile-actions .btn {
+        flex: 1 1 auto;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Gestion de la visibilité des profils
+    $('.toggle-visibility').click(function() {
+        var btn = $(this);
+        if (btn.prop('disabled')) return;
+        
+        var profileId = btn.data('profile-id');
+        
+        $.post("{% url 'main:toggle_profile_visibility' 0 %}".replace('0', profileId))
+            .done(function(response) {
+                // Mettre à jour l'icône et la classe du bouton
+                btn.toggleClass('btn-success btn-outline-success')
+                    .find('i').toggleClass('fa-eye fa-eye-slash');
+                
+                // Afficher un message de succès
+                showToast(response.message, 'success');
+            })
+            .fail(function(xhr) {
+                // Afficher un message d'erreur
+                showToast(xhr.responseJSON?.error || "{% trans 'Une erreur est survenue' %}", 'error');
+            });
+    });
+
+    // Publication d'un profil
+    $('.publish-profile').click(function() {
+        var btn = $(this);
+        var profileId = btn.data('profile-id');
+        
+        if (!confirm("{% trans 'Voulez-vous vraiment publier ce profil ? Il sera examiné par notre équipe.' %}")) {
+            return;
+        }
+        
+        $.post("{% url 'main:publish_profile' 0 %}".replace('0', profileId))
+            .done(function(response) {
+                location.reload();  // Recharger la page pour mettre à jour le statut
+            })
+            .fail(function(xhr) {
+                showToast(xhr.responseJSON?.error || "{% trans 'Une erreur est survenue' %}", 'error');
+            });
+    });
+});
+
+function showToast(message, type) {
+    // Créer le toast
+    var toast = $(`
+        <div class="toast" role="alert">
+            <div class="toast-body">
+                <i class="fas fa-${type === 'success' ? 'check' : 'exclamation'}-circle me-2"></i>
+                ${message}
+            </div>
+        </div>
+    `);
+    
+    // Ajouter le toast au conteneur
+    $('#toast-container').append(toast);
+    
+    // Initialiser et afficher le toast
+    var bsToast = new bootstrap.Toast(toast[0], {
+        delay: 3000,
+        autohide: true
+    });
+    bsToast.show();
+    
+    // Supprimer le toast après qu'il soit caché
+    toast.on('hidden.bs.toast', function() {
+        toast.remove();
+    });
+}
+</script>
+{% endblock %} 

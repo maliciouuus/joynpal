@@ -1,0 +1,105 @@
+# 🤖 ROBOTS.TXT - FUCKNROSES.COM
+# Optimisé pour SEO Adult Directory
+
+# === ROBOTS AUTORISÉS ===
+User-agent: *
+Allow: /
+
+# === SITEMAPS ===
+Sitemap: https://fucknroses.com/sitemap.xml
+Sitemap: https://fucknroses.com/en/sitemap.xml
+Sitemap: https://fucknroses.com/ru/sitemap.xml
+Sitemap: https://fucknroses.com/he/sitemap.xml
+Sitemap: https://fucknroses.com/ar/sitemap.xml
+Sitemap: https://fucknroses.com/fr/sitemap.xml
+
+# === PAGES À NE PAS INDEXER ===
+
+# Admin & Dashboard
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /private-area/
+Disallow: /settings/
+Disallow: /wallet/
+
+# API endpoints
+Disallow: /api/
+
+# Auth pages
+Disallow: /login/
+Disallow: /register/
+Disallow: /logout/
+Disallow: /password-reset/
+Disallow: /activate/
+
+# Wizard (work in progress)
+Disallow: /wizard/
+
+# Media upload
+Disallow: /media/upload/
+Disallow: /media/delete/
+
+# Search parameters (éviter duplicate content)
+Disallow: /*?*sort=
+Disallow: /*?*page=
+Disallow: /*?*filter=
+
+# Temp files
+Disallow: /media/wizard_temp/
+Disallow: /staticfiles/
+
+# === GOOGLEBOT SPÉCIFIQUE ===
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /dashboard/
+
+# === BINGBOT ===
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /dashboard/
+
+# === YANDEX (important pour Russie) ===
+User-agent: Yandex
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /dashboard/
+Crawl-delay: 2
+
+# === BAIDU (Chine) ===
+User-agent: Baiduspider
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Crawl-delay: 2
+
+# === ROBOTS MALVEILLANTS À BLOQUER ===
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+# === CRAWL RATE ===
+# Pour éviter surcharge serveur
+Crawl-delay: 1
+
+# === INFORMATIONS ===
+# Site: https://fucknroses.com
+# Contact: admin@fucknroses.com
+# Last updated: 2025-11-07
+# Adult content: Yes (18+)
+

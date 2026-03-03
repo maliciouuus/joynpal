@@ -1,0 +1,81 @@
+{% load modular_json_translation %}
+{% load escort_filters %}
+
+<!-- 🍞 BREADCRUMBS WITH SCHEMA.ORG -->
+{% if breadcrumbs %}
+<nav aria-label="breadcrumb" class="breadcrumbs-container">
+    <ol class="breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+        {% for crumb in breadcrumbs %}
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="breadcrumb-item {% if forloop.last %}active{% endif %}">
+            {% if crumb.url and not forloop.last %}
+            <a itemprop="item" href="{{ crumb.url }}" class="breadcrumb-link">
+                <span itemprop="name">{{ crumb.name }}</span>
+            </a>
+            {% else %}
+            <span itemprop="name">{{ crumb.name }}</span>
+            {% endif %}
+            <meta itemprop="position" content="{{ forloop.counter }}" />
+        </li>
+        {% if not forloop.last %}
+        <li class="breadcrumb-separator">/</li>
+        {% endif %}
+        {% endfor %}
+    </ol>
+</nav>
+
+<style>
+/* 🍞 BREADCRUMBS STYLING */
+.breadcrumbs-container {
+    margin: 1.5rem 0;
+    padding: 0 1rem;
+}
+
+.breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+}
+
+.breadcrumb-link {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.breadcrumb-link:hover {
+    color: #FE94D3;
+}
+
+.breadcrumb-item.active {
+    color: #FE94D3;
+    font-weight: 600;
+}
+
+.breadcrumb-separator {
+    color: rgba(255, 255, 255, 0.4);
+    user-select: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .breadcrumbs-container {
+        padding: 0 0.5rem;
+    }
+    
+    .breadcrumbs {
+        font-size: 0.85rem;
+    }
+}
+</style>
+{% endif %}
+

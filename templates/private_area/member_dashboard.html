@@ -1,0 +1,539 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}{% tm "page_title" "components/member_dashboard" "Member Dashboard" %}{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* 👤 MEMBER DASHBOARD - STYLE FUCKNROSES */
+* {
+    box-sizing: border-box;
+}
+
+.member-dashboard {
+        max-width: 1400px;
+        margin: 0 auto;
+    padding: 2rem 1rem;
+        position: relative;
+    }
+
+/* 💕 EN-TÊTE MEMBER */
+.member-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+
+.member-emoji {
+    font-size: 4rem;
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(78, 170, 255, 0.6));
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.member-title {
+        font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 20%, #8C1ED6 40%, #4eaaff 60%, #FF00FF 80%, #FE94D3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    margin: 1rem 0 0.5rem 0;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        text-shadow: 0 8px 32px rgba(254, 148, 211, 0.4);
+    }
+
+.member-subtitle {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: rgba(254, 148, 211, 0.8);
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* 📦 SECTIONS */
+.dashboard-section {
+    margin-bottom: 3rem;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(254, 148, 211, 0.2);
+}
+
+.section-icon {
+    font-size: 2.5rem;
+    filter: drop-shadow(0 0 15px rgba(78, 170, 255, 0.5));
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: 700;
+    background: linear-gradient(135deg, #4eaaff, #00BFFF, #8C1ED6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* 🎯 GRILLE */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 🔥 BOUTON GLASSMORPHISM - ULTRA ÉVIDENT */
+.action-button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2.5rem 2rem;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(15px);
+        border-radius: 20px;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    overflow: hidden;
+    border: 2px solid rgba(254, 148, 211, 0.4);
+    min-height: 200px;
+    box-shadow: 
+        0 8px 32px rgba(78, 170, 255, 0.25),
+        0 0 0 0 rgba(78, 170, 255, 0.4);
+    animation: button-breathe-blue 2.5s ease-in-out infinite;
+}
+
+@keyframes button-breathe-blue {
+    0%, 100% { 
+        box-shadow: 
+            0 8px 32px rgba(78, 170, 255, 0.25),
+            0 0 0 0 rgba(78, 170, 255, 0.4);
+        transform: scale(1);
+    }
+    50% { 
+        box-shadow: 
+            0 12px 40px rgba(78, 170, 255, 0.35),
+            0 0 0 4px rgba(78, 170, 255, 0.2);
+        transform: scale(1.02);
+    }
+}
+
+.action-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.action-button:hover::before {
+    opacity: 1;
+}
+
+.action-button:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: rgba(78, 170, 255, 0.8);
+    box-shadow: 
+        0 0 60px rgba(78, 170, 255, 0.6),
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 0 6px rgba(78, 170, 255, 0.3);
+    animation: none;
+    cursor: pointer !important;
+}
+
+.action-button:active {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 
+        0 0 40px rgba(78, 170, 255, 0.5),
+        0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* 🎯 Icône */
+.button-icon-large {
+    font-size: 5rem;
+        flex-shrink: 0;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    z-index: 2;
+}
+
+.action-button:hover .button-icon-large {
+    transform: scale(1.2) rotate(-10deg);
+}
+
+/* 📝 Contenu */
+.button-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.button-main-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+    font-weight: 800;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    line-height: 1.2;
+}
+
+.button-helper-text {
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    color: rgba(254, 148, 211, 0.8);
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+}
+
+/* 🎨 Effets de glow par bouton */
+.button-love {
+    border-color: rgba(254, 148, 211, 0.3);
+}
+
+.button-love:hover {
+    box-shadow: 
+        0 0 60px rgba(254, 148, 211, 0.5),
+        0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.button-love .button-icon-large {
+    filter: drop-shadow(0 0 20px rgba(254, 148, 211, 0.6));
+}
+
+.button-star {
+    border-color: rgba(255, 215, 0, 0.3);
+}
+
+.button-star:hover {
+    box-shadow: 
+        0 0 60px rgba(255, 215, 0, 0.4),
+        0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.button-star .button-icon-large {
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+}
+
+.button-support {
+    border-color: rgba(50, 205, 50, 0.3);
+}
+
+.button-support:hover {
+            box-shadow: 
+        0 0 60px rgba(50, 205, 50, 0.4),
+        0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.button-support .button-icon-large {
+    filter: drop-shadow(0 0 20px rgba(50, 205, 50, 0.6));
+}
+
+.button-settings {
+    border-color: rgba(159, 47, 255, 0.3);
+}
+
+.button-settings:hover {
+    box-shadow: 
+        0 0 60px rgba(159, 47, 255, 0.4),
+        0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.button-settings .button-icon-large {
+    filter: drop-shadow(0 0 20px rgba(159, 47, 255, 0.6));
+}
+
+/* 💡 CONSEILS SECTION */
+.quick-tips {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(78, 170, 255, 0.2);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-top: 3rem;
+}
+
+.tips-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.tips-icon {
+    font-size: 2.5rem;
+    filter: drop-shadow(0 0 15px rgba(78, 170, 255, 0.6));
+}
+
+.tips-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, #4eaaff, #8C1ED6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tips-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.tip-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(254, 148, 211, 0.15);
+    transition: all 0.3s ease;
+}
+
+.tip-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(78, 170, 255, 0.4);
+    box-shadow: 0 0 30px rgba(78, 170, 255, 0.2);
+}
+
+.tip-emoji {
+    font-size: 2rem;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+}
+
+.tip-text {
+    font-size: clamp(0.9rem, 2.5vw, 0.95rem);
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 768px) {
+    .member-dashboard {
+        padding: 1.5rem 1rem;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .action-button {
+        padding: 2rem 1.5rem;
+        min-height: 180px;
+    }
+
+    .button-icon-large {
+        font-size: 4rem;
+    }
+
+    .member-header {
+        margin-bottom: 2rem;
+    }
+
+    .member-emoji {
+        font-size: 3rem;
+    }
+
+    .section-header {
+        padding: 1rem;
+    }
+
+    .section-icon {
+            font-size: 2rem;
+    }
+
+    .dashboard-section {
+        margin-bottom: 2.5rem;
+    }
+
+    .tips-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .member-dashboard {
+        padding: 1rem 0.5rem;
+    }
+
+    .action-button {
+        padding: 1.75rem 1.25rem;
+        min-height: 160px;
+    }
+
+    .button-icon-large {
+        font-size: 3.5rem;
+    }
+
+    .tips-list {
+        gap: 0.875rem;
+    }
+
+    .tip-item {
+        padding: 1rem;
+    }
+}
+
+/* ✨ Animations d'entrée */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dashboard-section {
+    animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.dashboard-section:nth-child(1) { animation-delay: 0.1s; }
+.dashboard-section:nth-child(2) { animation-delay: 0.2s; }
+.dashboard-section:nth-child(3) { animation-delay: 0.3s; }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="member-dashboard">
+    
+    <!-- 💕 EN-TÊTE MEMBER -->
+    <div class="member-header">
+        <div class="member-emoji">👋</div>
+        <h1 class="member-title">{% tm "welcome_title" "components/member_dashboard" "Bienvenue dans ton espace !" %}</h1>
+        <p class="member-subtitle">{% tm "welcome_subtitle" "components/member_dashboard" "Découvre, aime, et profite" %}</p>
+    </div>
+
+    <!-- 📦 SECTION 1 : MON ACTIVITÉ -->
+    <div class="dashboard-section">
+        <div class="section-header">
+            <span class="section-icon">💕</span>
+            <h2 class="section-title">{% tm "section_activity" "components/member_dashboard" "Mon Activité" %}</h2>
+        </div>
+
+        <div class="category-grid">
+            <!-- 💖 MES FAVORIS -->
+            <a href="{% url 'main:member_favorites' %}" class="action-button button-love">
+                <div class="button-icon-large">💖</div>
+                <div class="button-content">
+                    <div class="button-main-text">{% tm "my_favorites" "components/member_dashboard" "Mes Favoris" %}</div>
+                    <div class="button-helper-text">{% tm "favorites_help" "components/member_dashboard" "Retrouve tes profils préférés" %}</div>
+                </div>
+            </a>
+
+            <!-- ⭐ MES AVIS -->
+            <a href="{% url 'main:member_reviews' %}" class="action-button button-star">
+                <div class="button-icon-large">⭐</div>
+                <div class="button-content">
+                    <div class="button-main-text">{% tm "my_reviews" "components/member_dashboard" "Mes Avis" %}</div>
+                    <div class="button-helper-text">{% tm "reviews_help" "components/member_dashboard" "Tes avis et expériences" %}</div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 📦 SECTION 2 : AIDE & PARAMÈTRES -->
+    <div class="dashboard-section">
+        <div class="section-header">
+            <span class="section-icon">🛠️</span>
+            <h2 class="section-title">{% tm "section_settings" "components/member_dashboard" "Aide & Réglages" %}</h2>
+            </div>
+            
+        <div class="category-grid">
+            <!-- 🎧 SUPPORT -->
+            <a href="{% url 'main:support' %}" class="action-button button-support">
+                <div class="button-icon-large">🎧</div>
+                <div class="button-content">
+                    <div class="button-main-text">{% tm "support" "components/member_dashboard" "Support" %}</div>
+                    <div class="button-helper-text">{% tm "support_help" "components/member_dashboard" "Besoin d'aide ? On est là !" %}</div>
+                </div>
+            </a>
+
+            <!-- ⚙️ PARAMÈTRES -->
+            <a href="{% url 'main:settings' %}" class="action-button button-settings">
+                <div class="button-icon-large">⚙️</div>
+                <div class="button-content">
+                    <div class="button-main-text">{% tm "settings" "components/member_dashboard" "Paramètres" %}</div>
+                    <div class="button-helper-text">{% tm "settings_help" "components/member_dashboard" "Modifier ton compte" %}</div>
+                </div>
+            </a>
+        </div>
+            </div>
+            
+    <!-- 💡 CONSEILS POUR PROFITER -->
+    <div class="quick-tips">
+        <div class="tips-header">
+            <span class="tips-icon">💡</span>
+            <h3 class="tips-title">{% tm "tips_title" "components/member_dashboard" "Conseils pour profiter au maximum" %}</h3>
+                </div>
+        <div class="tips-list">
+            <div class="tip-item">
+                <span class="tip-emoji">💖</span>
+                <span class="tip-text">{% tm "tip_1" "components/member_dashboard" "Ajoute tes profils favoris pour les retrouver facilement" %}</span>
+            </div>
+            <div class="tip-item">
+                <span class="tip-emoji">⭐</span>
+                <span class="tip-text">{% tm "tip_2" "components/member_dashboard" "Laisse des avis honnêtes après tes rencontres" %}</span>
+            </div>
+            <div class="tip-item">
+                <span class="tip-emoji">🔒</span>
+                <span class="tip-text">{% tm "tip_3" "components/member_dashboard" "Ton compte est privé et sécurisé à 100%" %}</span>
+                </div>
+            <div class="tip-item">
+                <span class="tip-emoji">🎯</span>
+                <span class="tip-text">{% tm "tip_4" "components/member_dashboard" "Utilise les filtres pour trouver ton match parfait" %}</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %} 

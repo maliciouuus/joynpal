@@ -1,0 +1,641 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}Manage Profiles - Create & Edit | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* 🦄 PROFILES UNICORN DESIGN */
+    .profiles-unicorn {
+        overflow-x: hidden;
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* 💎 Hero Section */
+    .profiles-hero {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .profiles-hero h1 {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        hyphens: auto;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 3rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 25%, #8C1ED6 50%, #4eaaff 75%, #FE94D3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        position: relative;
+    }
+
+    .profiles-hero h1::after {
+        content: '👥';
+        position: absolute;
+        right: -3rem;
+        top: 50%;
+        transform: translateY(-50%);
+        animation: teamPulse 2s ease-in-out infinite;
+    }
+
+    .profiles-hero p {
+        color: rgba(254, 148, 211, 0.8);
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    /* 🎯 Action Header */
+    .profiles-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3rem;
+        padding: 2rem;
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.15) 0%,
+            rgba(140, 30, 214, 0.25) 35%,
+            rgba(78, 170, 255, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(254, 148, 211, 0.15), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FE94D3, #8C1ED6, #4eaaff);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 24px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .profiles-header:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 25px 50px rgba(254, 148, 211, 0.3);
+    }
+
+    .header-info h2 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .header-info p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1rem;
+        margin: 0;
+    }
+
+    /* 🚀 Unicorn Button */
+    .unicorn-btn {
+        background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 50%, #4eaaff 100%);
+        border: none;
+        border-radius: 16px;
+        padding: 1rem 2rem;
+        color: white;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(254, 148, 211, 0.4);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .unicorn-btn:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(254, 148, 211, 0.6);
+        background: linear-gradient(135deg, #4eaaff 0%, #8C1ED6 25%, #FF69B4 75%, #FE94D3 100%);
+        color: white;
+        text-decoration: none;
+    }
+
+    .unicorn-btn::after {
+        content: '✨';
+        position: absolute;
+        right: 1.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.2rem;
+        animation: sparkle 2s ease-in-out infinite;
+    }
+
+    /* 🌟 Profiles Grid */
+    .profiles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .profile-card {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.15) 0%,
+            rgba(140, 30, 214, 0.25) 35%,
+            rgba(78, 170, 255, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(254, 148, 211, 0.15), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FE94D3, #8C1ED6, #4eaaff);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 20px;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .profile-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 25px 50px rgba(254, 148, 211, 0.3);
+    }
+
+    .profile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1.5rem;
+    }
+
+    .profile-name {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #fff;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        line-height: 1.2;
+    }
+
+    .status-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .status-active { 
+        background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(22, 163, 74, 0.3)); 
+        color: #10b981; 
+        border-color: rgba(16, 185, 129, 0.3);
+    }
+    .status-draft { 
+        background: linear-gradient(135deg, rgba(107, 114, 128, 0.2), rgba(75, 85, 99, 0.3)); 
+        color: #9ca3af; 
+        border-color: rgba(156, 163, 175, 0.3);
+    }
+    .status-pending_review { 
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.3)); 
+        color: #f59e0b; 
+        border-color: rgba(245, 158, 11, 0.3);
+    }
+    .status-paused { 
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.3)); 
+        color: #3b82f6; 
+        border-color: rgba(59, 130, 246, 0.3);
+    }
+    .status-rejected { 
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.3)); 
+        color: #ef4444; 
+        border-color: rgba(239, 68, 68, 0.3);
+    }
+    .status-suspended { 
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.3)); 
+        color: #ef4444; 
+        border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    /* 🎨 Profile Actions */
+    .profile-actions {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .action-btn {
+        flex: 1;
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .action-btn.edit {
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.3));
+        color: #3b82f6;
+        border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .action-btn.edit:hover {
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(37, 99, 235, 0.4));
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        color: #3b82f6;
+        text-decoration: none;
+    }
+
+    .action-btn.delete {
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.3));
+        color: #ef4444;
+        border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .action-btn.delete:hover {
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(220, 38, 38, 0.4));
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+        color: #ef4444;
+        text-decoration: none;
+    }
+
+    /* 📊 Profile Stats */
+    .profile-stats {
+        display: flex;
+        justify-content: space-around;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .stat-icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .stat-value {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.6);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* 🎨 Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.1) 0%,
+            rgba(140, 30, 214, 0.15) 35%,
+            rgba(78, 170, 255, 0.05) 65%,
+            rgba(10, 8, 11, 0.9) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid rgba(254, 148, 211, 0.2);
+        border-radius: 24px;
+        margin: 2rem 0;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        animation: teamPulse 2s ease-in-out infinite;
+    }
+
+    .empty-state h3 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .empty-state p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1.1rem;
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto 1.5rem;
+    }
+
+    .empty-state .alert-link {
+        background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 50%, #4eaaff 100%);
+        color: white;
+        text-decoration: none;
+        padding: 1rem 2rem;
+        border-radius: 16px;
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 10px 30px rgba(254, 148, 211, 0.4);
+    }
+
+    .empty-state .alert-link:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(254, 148, 211, 0.6);
+        background: linear-gradient(135deg, #4eaaff 0%, #8C1ED6 25%, #FF69B4 75%, #FE94D3 100%);
+        color: white;
+        text-decoration: none;
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 768px) {
+        .profiles-unicorn {
+            padding: 1rem;
+        }
+        
+        .profiles-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .profiles-hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .profiles-hero p {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .profiles-header {
+            flex-direction: column;
+            gap: 1.5rem;
+            text-align: center;
+        }
+        
+        .profile-card {
+            padding: 1.5rem;
+        }
+        
+        .profile-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .profile-actions {
+            flex-direction: column;
+        }
+        
+        .empty-state {
+            padding: 2rem 1rem;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.5rem;
+        }
+        
+        .empty-state p {
+            font-size: 1rem;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .profiles-unicorn {
+            padding: 0.5rem;
+        }
+        
+        .profiles-hero h1 {
+            font-size: 1.8rem;
+            line-height: 1.1;
+        }
+        
+        .profiles-hero p {
+            font-size: 0.9rem;
+        }
+        
+        .profile-card {
+            padding: 1rem;
+        }
+        
+        .empty-state {
+            padding: 1.5rem 1rem;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.3rem;
+        }
+        
+        .empty-state p {
+            font-size: 0.9rem;
+        }
+    }
+
+    @keyframes teamPulse {
+        0%, 100% { transform: translateY(-50%) scale(1); }
+        50% { transform: translateY(-50%) scale(1.2); }
+    }
+
+    @keyframes sparkle {
+        0%, 100% { transform: translateY(-50%) scale(1); opacity: 1; }
+        50% { transform: translateY(-50%) scale(1.2); opacity: 0.8; }
+    }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="profiles-unicorn" id="profiles-container">
+    <!-- 🦄 Hero Section -->
+    <div class="profiles-hero">
+        <h1>{% trans "Manage Profiles" %}</h1>
+        <p>{% trans "Control your escort profiles with unicorn-level precision" %}</p>
+            </div>
+
+    <!-- 🎯 Action Header -->
+    <div class="profiles-header">
+        <div class="header-info">
+            <h2>{% trans "Profile Management" %}</h2>
+            <p>{% trans "Create, edit, and monitor your escort profiles" %}</p>
+        </div>
+        {% if user_profile.account_type == 'escort' and not profiles %}
+            <a href="{% url 'main:unicorn_manage_profiles' %}" class="unicorn-btn">
+                🦄 {% trans "Create Perfect Profile" %}
+            </a>
+        {% elif user_profile.account_type == 'agency' %}
+            <a href="{% url 'main:unicorn_manage_profiles' %}" class="unicorn-btn">
+                🦄 {% trans "Add Perfect Escort" %}
+            </a>
+            {% endif %}
+        </div>
+
+    <!-- 🌟 Profiles Grid -->
+    {% if profiles %}
+        <div class="profiles-grid">
+            {% for profile in profiles %}
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <h3 class="profile-name">{{ profile.escort_name_display }}</h3>
+                        <span class="status-badge status-{{ profile.status }}">
+                            {{ profile.get_status_display }}
+                                    </span>
+                            </div>
+                    
+                    <div class="profile-actions">
+                        <a href="{% url 'main:unicorn_manage_profiles' %}" class="action-btn edit">
+                            🦄 {% trans "Edit Perfect" %}
+                        </a>
+                        <a href="{% url 'main:delete_profile' profile.id %}" class="action-btn delete">
+                            <i class="fas fa-trash"></i> {% trans "Delete" %}
+                        </a>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-icon">👁️</div>
+                            <div class="stat-value">{{ profile.views_count|default:"0" }}</div>
+                            <div class="stat-label">{% trans "Views" %}</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-icon">❤️</div>
+                            <div class="stat-value">{{ profile.favorites_count|default:"0" }}</div>
+                            <div class="stat-label">{% trans "Favorites" %}</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-value">{{ profile.reviews_count|default:"0" }}</div>
+                            <div class="stat-label">{% trans "Reviews" %}</div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">👥</div>
+            {% if user_profile.account_type == 'escort' %}
+                <h3>🦄 {% trans "Welcome to Perfection!" %}</h3>
+                <p>{% trans "You haven't created your perfect escort profile yet. Humanity depends on it!" %}</p>
+                <a href="{% url 'main:unicorn_manage_profiles' %}" class="alert-link">
+                    🚀 {% trans "Create Perfect Profile!" %}
+                </a>
+            {% elif user_profile.account_type == 'agency' %}
+                <h3>🦄 {% trans "Welcome to Perfection!" %}</h3>
+                <p>{% trans "You haven't added any perfect escorts to your agency yet. Let's save humanity!" %}</p>
+                <a href="{% url 'main:unicorn_manage_profiles' %}" class="alert-link">
+                    🚀 {% trans "Add Perfect Escort!" %}
+                </a>
+            {% endif %}
+        </div>
+    {% endif %}
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Observer les changements de classe sur body
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.attributeName === 'class') {
+                const body = document.body;
+                const profilesContainer = document.getElementById('profiles-container');
+                
+                if (body.classList.contains('fnr-menu-open')) {
+                    // Menu ouvert - ajuster l'affichage
+                    if (profilesContainer) {
+                        profilesContainer.style.transform = 'translateX(0)';
+                        profilesContainer.style.width = '100%';
+                    }
+                } else {
+                    // Menu fermé - réinitialiser
+                    if (profilesContainer) {
+                        profilesContainer.style.transform = '';
+                        profilesContainer.style.width = '';
+                    }
+                }
+            }
+        });
+    });
+    
+    // Observer les changements sur body
+    observer.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class']
+    });
+    
+    // Forcer la fermeture du menu quand on interagit avec les profils
+    const profilesContainer = document.getElementById('profiles-container');
+    if (profilesContainer) {
+        profilesContainer.addEventListener('click', function() {
+            // Fermer le menu mobile si ouvert
+            document.body.classList.remove('fnr-menu-open');
+        });
+    }
+
+    // Animation des cartes au chargement
+    const cards = document.querySelectorAll('.profile-card');
+    cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        setTimeout(() => {
+            card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, index * 150);
+    });
+
+    // Animation du header
+    const header = document.querySelector('.profiles-header');
+    if (header) {
+        header.style.opacity = '0';
+        header.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+            header.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            header.style.opacity = '1';
+            header.style.transform = 'translateY(0)';
+        }, 300);
+    }
+});
+    </script>
+{% endblock %} 

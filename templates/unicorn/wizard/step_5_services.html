@@ -1,0 +1,434 @@
+{% extends 'unicorn/wizard/base.html' %}
+{% load modular_json_translation %}
+
+{% block step_content %}
+<div class="services-container">
+    <!-- Flirt Type Selection -->
+    <div class="service-section">
+        <h3 class="section-title">💬 {% tm "flirt_type" "components/unicorn" "What type of services do you offer?" %}</h3>
+        <div class="radio-group-horizontal">
+            <label class="radio-card">
+                <input type="radio" name="flirt_type" value="virtual" {% if services.flirt_type == 'virtual' %}checked{% endif %}>
+                <span>💻 {% tm "flirt_virtual" "components/unicorn" "Virtual / Online" %}</span>
+            </label>
+            <label class="radio-card">
+                <input type="radio" name="flirt_type" value="real" {% if services.flirt_type == 'real' %}checked{% endif %}>
+                <span>👥 {% tm "flirt_real" "components/unicorn" "Real / In-Person" %}</span>
+            </label>
+            <label class="radio-card">
+                <input type="radio" name="flirt_type" value="ai" {% if services.flirt_type == 'ai' %}checked{% endif %}>
+                <span>🤖 {% tm "flirt_ai" "components/unicorn" "AI / Artificial Intelligence" %}</span>
+            </label>
+            <label class="radio-card">
+                <input type="radio" name="flirt_type" value="mixed" {% if services.flirt_type == 'mixed' %}checked{% endif %}>
+                <span>🌐 {% tm "flirt_mixed" "components/unicorn" "Mixed (Virtual + Real)" %}</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Orientation -->
+    <div class="service-section">
+        <h3 class="section-title">🎯 {% tm "orientation" "components/unicorn" "Orientation" %}</h3>
+        <div class="radio-group-horizontal">
+            <label class="radio-card">
+                <input type="radio" name="orientation" value="heterosexual" {% if services.orientation == 'heterosexual' %}checked{% endif %}>
+                <span>{% tm "orientation_heterosexual" "components/unicorn" "Heterosexual" %}</span>
+            </label>
+            <label class="radio-card">
+                <input type="radio" name="orientation" value="bisexual" {% if services.orientation == 'bisexual' %}checked{% endif %}>
+                <span>{% tm "orientation_bisexual" "components/unicorn" "Bisexual" %}</span>
+            </label>
+            <label class="radio-card">
+                <input type="radio" name="orientation" value="gay" {% if services.orientation == 'gay' %}checked{% endif %}>
+                <span>{% tm "orientation_gay" "components/unicorn" "Gay" %}</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Target Clients -->
+    <div class="service-section">
+        <h3 class="section-title">👥 {% tm "target_clients" "components/unicorn" "I offer services for" %}</h3>
+        <div class="checkbox-grid-3">
+            <label class="checkbox-card">
+                <input type="checkbox" name="service_for_men" {% if services.service_for_men %}checked{% endif %}>
+                <span>👨 {% tm "men" "components/unicorn" "Men" %}</span>
+            </label>
+            <label class="checkbox-card">
+                <input type="checkbox" name="service_for_women" {% if services.service_for_women %}checked{% endif %}>
+                <span>👩 {% tm "women" "components/unicorn" "Women" %}</span>
+            </label>
+            <label class="checkbox-card">
+                <input type="checkbox" name="service_for_couples" {% if services.service_for_couples %}checked{% endif %}>
+                <span>💑 {% tm "couples" "components/unicorn" "Couples" %}</span>
+            </label>
+            <label class="checkbox-card">
+                <input type="checkbox" name="service_for_trans" {% if services.service_for_trans %}checked{% endif %}>
+                <span>⚧️ {% tm "trans" "components/unicorn" "Trans/TV" %}</span>
+            </label>
+            <label class="checkbox-card">
+                <input type="checkbox" name="service_for_gays" {% if services.service_for_gays %}checked{% endif %}>
+                <span>🏳️‍🌈 {% tm "gays" "components/unicorn" "Gays" %}</span>
+            </label>
+            <label class="checkbox-card">
+                <input type="checkbox" name="service_for_groups" {% if services.service_for_groups %}checked{% endif %}>
+                <span>👥 {% tm "groups" "components/unicorn" "Groups (2+)" %}</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Virtual Services -->
+    <div class="service-section virtual-section">
+        <h3 class="section-title">💻 {% tm "virtual_services" "components/unicorn" "Virtual / Online Services" %}</h3>
+        <p class="section-description">{% tm "virtual_services_desc" "components/unicorn" "Perfect for cam girls, chat models, and online flirt services" %}</p>
+        <div class="checkbox-grid-2">
+            <label class="checkbox-item">
+                <input type="checkbox" name="service_virtual_cam" {% if services.service_virtual_cam %}checked{% endif %}>
+                <span>📹 {% tm "virtual_cam" "components/unicorn" "Cam / Webcam Shows" %}</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="service_virtual_chat" {% if services.service_virtual_chat %}checked{% endif %}>
+                <span>💬 {% tm "virtual_chat" "components/unicorn" "Live Chat" %}</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="service_virtual_sexting" {% if services.service_virtual_sexting %}checked{% endif %}>
+                <span>🔥 {% tm "virtual_sexting" "components/unicorn" "Sexting / Hot Messages" %}</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="service_virtual_video_call" {% if services.service_virtual_video_call %}checked{% endif %}>
+                <span>📞 {% tm "virtual_video_call" "components/unicorn" "Video Calls" %}</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="service_virtual_phone_call" {% if services.service_virtual_phone_call %}checked{% endif %}>
+                <span>☎️ {% tm "virtual_phone_call" "components/unicorn" "Phone Calls" %}</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="service_virtual_photo_requests" {% if services.service_virtual_photo_requests %}checked{% endif %}>
+                <span>📸 {% tm "virtual_photo_requests" "components/unicorn" "Custom Photo Requests" %}</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="service_virtual_video_requests" {% if services.service_virtual_video_requests %}checked{% endif %}>
+                <span>🎥 {% tm "virtual_video_requests" "components/unicorn" "Custom Video Requests" %}</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="service_virtual_roleplay_virtual" {% if services.service_virtual_roleplay_virtual %}checked{% endif %}>
+                <span>🎭 {% tm "virtual_roleplay" "components/unicorn" "Virtual Roleplay" %}</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="service_virtual_gfe_virtual" {% if services.service_virtual_gfe_virtual %}checked{% endif %}>
+                <span>💕 {% tm "virtual_gfe" "components/unicorn" "Virtual GFE (Girlfriend Experience)" %}</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- AI Services -->
+    <div class="service-section ai-section">
+        <h3 class="section-title">🤖 {% tm "ai_services" "components/unicorn" "AI / Artificial Intelligence Services" %}</h3>
+        <p class="section-description">{% tm "ai_services_desc" "components/unicorn" "For AI models, chatbots, and virtual companions" %}</p>
+        <div class="checkbox-grid-2">
+            <label class="checkbox-item">
+                <input type="checkbox" name="service_ai_chatbot" {% if services.service_ai_chatbot %}checked{% endif %}>
+                <span>💬 {% tm "ai_chatbot" "components/unicorn" "AI Chatbot - AI Conversation" %}</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="service_ai_companion" {% if services.service_ai_companion %}checked{% endif %}>
+                <span>🤝 {% tm "ai_companion" "components/unicorn" "AI Companion" %}</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="service_ai_personality" {% if services.service_ai_personality %}checked{% endif %}>
+                <span>✨ {% tm "ai_personality" "components/unicorn" "Custom AI Personality" %}</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="service_ai_roleplay" {% if services.service_ai_roleplay %}checked{% endif %}>
+                <span>🎭 {% tm "ai_roleplay" "components/unicorn" "AI Roleplay" %}</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="service_ai_voice" {% if services.service_ai_voice %}checked{% endif %}>
+                <span>🎤 {% tm "ai_voice" "components/unicorn" "AI Voice" %}</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="service_ai_image_generation" {% if services.service_ai_image_generation %}checked{% endif %}>
+                <span>🎨 {% tm "ai_image_generation" "components/unicorn" "AI Image Generation" %}</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Real Services - Flirt Oriented -->
+    <div class="service-section real-section">
+        <h3 class="section-title">💋 {% tm "real_services" "components/unicorn" "Real / In-Person Flirt Services" %}</h3>
+        <p class="section-description">{% tm "real_services_desc" "components/unicorn" "Premium companionship, travel, and relaxation services" %}</p>
+        
+        <!-- Travel & Adventure -->
+        <div class="service-category-group">
+            <h4 class="category-title">✈️ {% tm "travel_category" "components/unicorn" "Travel & Adventure" %}</h4>
+            <div class="checkbox-grid-2">
+                <label class="checkbox-item">
+                    <input type="checkbox" name="service_real_travel" {% if services.service_real_travel %}checked{% endif %}>
+                    <span>🌍 {% tm "travel_girls" "components/unicorn" "Travel Girls" %}</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" name="service_real_companion" {% if services.service_real_companion %}checked{% endif %}>
+                    <span>🎯 {% tm "travel_companion" "components/unicorn" "Travel Companion" %}</span>
+                </label>
+            </div>
+        </div>
+        
+        <!-- Massage & Relaxation -->
+        <div class="service-category-group">
+            <h4 class="category-title">💆 {% tm "massage_category" "components/unicorn" "Massage & Relaxation" %}</h4>
+            <div class="checkbox-grid-2">
+                <label class="checkbox-item">
+                    <input type="checkbox" name="service_sensual_massage" {% if services.service_sensual_massage %}checked{% endif %}>
+                    <span>✨ {% tm "relaxing_massage" "components/unicorn" "Relaxing Massage" %}</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" name="service_erotic_massage" {% if services.service_erotic_massage %}checked{% endif %}>
+                    <span>🔥 {% tm "sensual_massage" "components/unicorn" "Sensual Massage" %}</span>
+                </label>
+            </div>
+        </div>
+        
+        <!-- Detente & Wellness -->
+        <div class="service-category-group">
+            <h4 class="category-title">🧘 {% tm "detente_category" "components/unicorn" "Détente & Wellness" %}</h4>
+            <div class="checkbox-grid-2">
+                <label class="checkbox-item">
+                    <input type="checkbox" name="service_real_dating" {% if services.service_real_dating %}checked{% endif %}>
+                    <span>🌴 {% tm "relaxation_time" "components/unicorn" "Relaxation Time" %}</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" name="service_real_gfe_real" {% if services.service_real_gfe_real %}checked{% endif %}>
+                    <span>💆‍♀️ {% tm "wellness_companion" "components/unicorn" "Wellness Companion" %}</span>
+                </label>
+            </div>
+        </div>
+        
+        <!-- Accompagnement & Social -->
+        <div class="service-category-group">
+            <h4 class="category-title">🍽️ {% tm "accompaniment_category" "components/unicorn" "Accompagnement & Social" %}</h4>
+            <div class="checkbox-grid-2">
+                <label class="checkbox-item">
+                    <input type="checkbox" name="service_real_dinner" {% if services.service_real_dinner %}checked{% endif %}>
+                    <span>🍷 {% tm "dinner_companion" "components/unicorn" "Dinner Companion" %}</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" name="service_real_companion" {% if services.service_real_companion %}checked{% endif %}>
+                    <span>🎭 {% tm "event_companion" "components/unicorn" "Event Companion" %}</span>
+                </label>
+            </div>
+        </div>
+        
+        <!-- Premium Experiences -->
+        <div class="service-category-group">
+            <h4 class="category-title">💎 {% tm "premium_category" "components/unicorn" "Premium Experiences" %}</h4>
+            <div class="checkbox-grid-2">
+                <label class="checkbox-item">
+                    <input type="checkbox" name="service_real_gfe_real" {% if services.service_real_gfe_real %}checked{% endif %}>
+                    <span>💕 {% tm "girlfriend_experience" "components/unicorn" "Girlfriend Experience" %}</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" name="service_real_dating" {% if services.service_real_dating %}checked{% endif %}>
+                    <span>💑 {% tm "dating_experience" "components/unicorn" "Dating Experience" %}</span>
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.services-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.service-section {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 20, 147, 0.2);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.virtual-section {
+    border-color: rgba(59, 130, 246, 0.3);
+    background: rgba(59, 130, 246, 0.05);
+}
+
+.ai-section {
+    border-color: rgba(168, 85, 247, 0.3);
+    background: rgba(168, 85, 247, 0.05);
+}
+
+.real-section {
+    border-color: rgba(34, 197, 94, 0.3);
+    background: rgba(34, 197, 94, 0.05);
+}
+
+.section-title {
+    color: #ff1493;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.virtual-section .section-title {
+    color: #3b82f6;
+}
+
+.ai-section .section-title {
+    color: #a855f7;
+}
+
+.real-section .section-title {
+    color: #22c55e;
+}
+
+.section-description {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.radio-group-horizontal {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.radio-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 20, 147, 0.3);
+    border-radius: 10px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.radio-card:hover {
+    border-color: #ff1493;
+    background: rgba(255, 20, 147, 0.1);
+    transform: translateY(-2px);
+}
+
+.radio-card input[type="radio"] {
+    display: none;
+}
+
+.radio-card input[type="radio"]:checked + span {
+    color: #ff1493;
+    font-weight: 700;
+}
+
+.radio-card:has(input[type="radio"]:checked) {
+    border-color: #ff1493;
+    background: rgba(255, 20, 147, 0.15);
+    box-shadow: 0 0 15px rgba(255, 20, 147, 0.3);
+}
+
+.checkbox-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.checkbox-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.checkbox-item, .checkbox-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 20, 147, 0.2);
+    border-radius: 10px;
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-item:hover, .checkbox-card:hover {
+    border-color: #ff1493;
+    background: rgba(255, 20, 147, 0.05);
+    transform: translateY(-2px);
+}
+
+.checkbox-item input[type="checkbox"],
+.checkbox-card input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #ff1493;
+    flex-shrink: 0;
+}
+
+.checkbox-item span,
+.checkbox-card span {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+}
+
+.checkbox-item:has(input[type="checkbox"]:checked),
+.checkbox-card:has(input[type="checkbox"]:checked) {
+    border-color: #ff1493;
+    background: rgba(255, 20, 147, 0.1);
+}
+
+.checkbox-item input[type="checkbox"]:checked ~ span,
+.checkbox-card input[type="checkbox"]:checked ~ span {
+    color: #ff1493;
+    font-weight: 600;
+}
+
+.service-category-group {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.service-category-group:last-child {
+    margin-bottom: 0;
+}
+
+.category-title {
+    color: #22c55e;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid rgba(34, 197, 94, 0.3);
+}
+
+@media (max-width: 768px) {
+    .checkbox-grid-2,
+    .checkbox-grid-3,
+    .radio-group-horizontal {
+        grid-template-columns: 1fr;
+    }
+    
+    .service-section {
+        padding: 20px 15px;
+    }
+    
+    .section-title {
+        font-size: 1.1rem;
+    }
+    
+    .section-description {
+        font-size: 0.85rem;
+    }
+}
+</style>
+{% endblock %}
+

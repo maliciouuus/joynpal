@@ -1,0 +1,1492 @@
+{% extends 'unicorn/wizard/base.html' %}
+{% load modular_json_translation %}
+{% load static %}
+
+{% block step_content %}
+<!-- Validation Script pour bloquer le bouton Next -->
+<script>
+// Traductions pour les messages JavaScript
+const translations = {
+    uploading: '{% tm "uploading" "components/unicorn" "Uploading..." %}',
+    savePhoto: '{% tm "save_photo" "components/unicorn" "Save Photo" %}',
+    photoUploadedSuccessfully: '{% tm "photo_uploaded_successfully" "components/unicorn" "Photo uploaded successfully!" %}',
+    errorUploadingPhoto: '{% tm "error_uploading_photo" "components/unicorn" "Error uploading photo" %}',
+    errorDeletingPhoto: '{% tm "error_deleting_photo" "components/unicorn" "Error deleting photo" %}',
+    errorDeletingPhotoTryAgain: '{% tm "error_deleting_photo_try_again" "components/unicorn" "Error deleting photo. Please try again." %}',
+    unknownError: '{% tm "unknown_error" "components/unicorn" "Unknown error" %}',
+    readyToContinue: '{% tm "ready_to_continue" "components/unicorn" "Ready to continue" %}',
+    needMorePhotos: '{% tm "need_more_photos_title" "components/unicorn" "You need more photos to continue" %}',
+    noValidImagesFound: '{% tm "no_valid_images_found" "components/unicorn" "No valid images found!" %}',
+    maximumPhotosReached: '{% tm "maximum_photos_reached" "components/unicorn" "Maximum 20 photos! You can add {remaining} more." %}'
+};
+
+const currentProfileId = {% if profile %}{{ profile.id }}{% else %}null{% endif %};
+
+function withProfileParam(url) {
+    if (!currentProfileId) {
+        return url;
+    }
+    const separator = url.includes('?') ? '&' : '?';
+    return `${url}${separator}profile_id=${currentProfileId}`;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Trouver le bouton Next dans le template de base
+    const nextButton = document.querySelector('.wizard-navigation .btn-primary');
+    const submitButton = document.querySelector('form.wizard-form button[type="submit"]');
+    
+    if (nextButton) {
+        // Désactiver le bouton par défaut
+        nextButton.disabled = true;
+        nextButton.style.opacity = '0.5';
+        nextButton.style.cursor = 'not-allowed';
+        nextButton.title = translations.needMorePhotos;
+    }
+    
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.style.opacity = '0.5';
+        submitButton.style.cursor = 'not-allowed';
+        submitButton.title = translations.needMorePhotos;
+    }
+    
+    // Fonction pour vérifier si on peut passer à l'étape suivante
+    window.checkMediaValidation = function() {
+        const photoCount = photos.length;
+        const minPhotos = 3;
+        const warningBanner = document.getElementById('validation-warning');
+        const warningText = document.getElementById('warning-text');
+        
+        if (nextButton && submitButton) {
+            if (photoCount >= minPhotos) {
+                // Activer le bouton
+                nextButton.disabled = false;
+                nextButton.style.opacity = '1';
+                nextButton.style.cursor = 'pointer';
+                nextButton.title = translations.readyToContinue;
+                
+                submitButton.disabled = false;
+                submitButton.style.opacity = '1';
+                submitButton.style.cursor = 'pointer';
+                submitButton.title = translations.readyToContinue;
+                
+                // Masquer le bandeau d'avertissement
+                if (warningBanner) {
+                    warningBanner.style.display = 'none';
+                }
+            } else {
+                // Désactiver le bouton
+                nextButton.disabled = true;
+                nextButton.style.opacity = '0.5';
+                nextButton.style.cursor = 'not-allowed';
+                nextButton.title = translations.needMorePhotos;
+                
+                submitButton.disabled = true;
+                submitButton.style.opacity = '0.5';
+                submitButton.style.cursor = 'not-allowed';
+                submitButton.title = translations.needMorePhotos;
+                
+                // Afficher le bandeau d'avertissement
+                if (warningBanner && warningText) {
+                    warningBanner.style.display = 'block';
+                    const remaining = minPhotos - photoCount;
+                    // Utiliser les clés de traduction pour les messages dynamiques
+                    const needMorePhotosKey = remaining === 1 ? 'need_1_more_photo' : 'need_more_photos';
+                    warningText.textContent = remaining === 1 ? 
+                        '{% tm "need_1_more_photo" "components/unicorn" "You need 1 more photo to proceed." %}' :
+                        `{% tm "need_more_photos" "components/unicorn" "You need ${remaining} more photos to proceed." %}`.replace('${remaining}', remaining);
+                }
+            }
+        }
+    };
+    
+    // Empêcher la soumission du formulaire si pas assez de photos
+    const form = document.querySelector('form.wizard-form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            if (photos.length < 3) {
+                e.preventDefault();
+                showNotification('{% tm "need_3_photos_to_continue" "components/unicorn" "You need at least 3 photos to continue to the next step!" %}', 'error');
+                return false;
+            }
+        });
+    }
+});
+</script>
+
+<div class="media-gallery-wrapper">
+    <!-- Upload Info -->
+    <div class="upload-info-card">
+        <h3>📸 {% tm "photo_requirements" "components/unicorn" "Photo Requirements" %}</h3>
+        <ul>
+            <li>✓ {% tm "minimum_3_photos" "components/unicorn" "Minimum 3 photos required" %}</li>
+            <li>✓ {% tm "square_format" "components/unicorn" "Square format (automatic cropping)" %}</li>
+            <li>✓ {% tm "high_quality_images" "components/unicorn" "High quality images recommended" %}</li>
+            <li>✓ {% tm "maximum_20_photos" "components/unicorn" "Maximum 20 photos" %}</li>
+        </ul>
+    </div>
+
+    <!-- Warning Banner -->
+    <div class="validation-warning" id="validation-warning" style="display: none; background: linear-gradient(135deg, #ff6b6b, #ff8e8e); color: white; padding: 15px 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 1.5em;">⚠️</span>
+            <div>
+                <strong>{% tm "cannot_continue" "components/unicorn" "Cannot continue to next step!" %}</strong><br>
+                <span id="warning-text">{% tm "need_3_photos_default" "components/unicorn" "You need at least 3 photos to proceed." %}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Button -->
+    <div class="upload-section">
+        <button type="button" class="btn-add-photos" id="btn-add-photos">
+            <span class="icon">📸</span>
+            <span class="text">{% tm "add_photos" "components/unicorn" "Add Photos" %}</span>
+            <span class="hint">({% tm "click_to_select" "components/unicorn" "Click to select photos" %})</span>
+        </button>
+        <input type="file" id="file-input" accept="image/*" multiple style="display: none;">
+    </div>
+
+    <!-- Photos Grid -->
+    <div class="photos-container">
+        <div class="photos-header">
+            <h4>{% tm "your_photos" "components/unicorn" "Your Photos" %} (<span id="photo-count">0</span>/20)</h4>
+            <div class="validation-badge" id="validation-badge">
+                <span class="badge-error">⚠️ {% tm "need_at_least_3_photos" "components/unicorn" "Need at least 3 photos" %}</span>
+            </div>
+        </div>
+        <div class="photos-info" id="photos-info" style="display: none; background: #f0f8ff; padding: 12px 15px; margin-bottom: 20px; border-radius: 8px; border-left: 4px solid #667eea;">
+            <p style="margin: 0; color: #555; font-size: 0.9em;">💡 <strong>{% tm "info" "components/unicorn" "Info" %}:</strong> <span style="color: #4CAF50;">■</span> {% tm "green_border_saved" "components/unicorn" "Green border = saved photos" %} | <span style="color: #FFA500;">■</span> {% tm "orange_border_new" "components/unicorn" "Orange border = new photos (not saved yet)" %}</p>
+        </div>
+        <div class="photos-grid" id="photos-grid">
+            <div class="loading-state" id="loading-state">
+                <p>⏳</p>
+                <p>{% tm "loading_photos" "components/unicorn" "Loading your photos..." %}</p>
+            </div>
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <p>📷</p>
+                <p>{% tm "no_photos_yet" "components/unicorn" "No photos yet. Click \"Add Photos\" to start." %}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Crop Modal -->
+<div class="crop-modal" id="crop-modal" style="display: none;">
+    <div class="crop-modal-content">
+        <div class="crop-modal-header">
+            <h3>✂️ {% tm "crop_photo" "components/unicorn" "Crop Photo" %}</h3>
+            <button type="button" class="btn-close-modal" onclick="closeCropModal()">&times;</button>
+        </div>
+        <div class="crop-modal-body">
+            <p class="crop-instructions">{% tm "crop_instructions" "components/unicorn" "Adjust the photo to fit in the square. You can zoom and pan." %}</p>
+            <div id="croppie-container"></div>
+            <div class="crop-controls">
+                <button type="button" class="btn-rotate" onclick="rotateCroppie(-90)">↶ {% tm "rotate_left" "components/unicorn" "Rotate Left" %}</button>
+                <button type="button" class="btn-rotate" onclick="rotateCroppie(90)">{% tm "rotate_right" "components/unicorn" "Rotate Right" %} ↷</button>
+            </div>
+        </div>
+        <div class="crop-modal-footer">
+            <button type="button" class="btn-cancel" onclick="closeCropModal()">{% tm "cancel" "components/unicorn" "Cancel" %}</button>
+            <button type="button" class="btn-save" onclick="saveCroppedPhoto()">✓ {% tm "save_photo" "components/unicorn" "Save Photo" %}</button>
+        </div>
+    </div>
+</div>
+
+<!-- Croppie CSS & JS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/croppie/2.6.5/croppie.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/croppie/2.6.5/croppie.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+.media-gallery-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    .media-gallery-wrapper {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .media-gallery-wrapper {
+        padding: 10px;
+    }
+}
+
+/* Upload Info Card */
+.upload-info-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.upload-info-card h3 {
+    margin: 0 0 15px 0;
+    font-size: 1.3em;
+}
+
+.upload-info-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.upload-info-card li {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 0.95em;
+}
+
+@media (max-width: 768px) {
+    .upload-info-card {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .upload-info-card h3 {
+        font-size: 1.1em;
+        margin-bottom: 12px;
+    }
+    
+    .upload-info-card ul {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    
+    .upload-info-card li {
+        padding: 12px 15px;
+        font-size: 0.9em;
+    }
+}
+
+/* Upload Section */
+.upload-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.btn-add-photos {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    border-radius: 12px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    min-height: 80px;
+    justify-content: center;
+}
+
+.btn-add-photos:hover {
+    background: #5a6fd8;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-add-photos:active {
+    transform: translateY(0);
+}
+
+.btn-add-photos .icon {
+    font-size: 2em;
+}
+
+.btn-add-photos .text {
+    font-size: 1.1em;
+}
+
+.btn-add-photos .hint {
+    font-size: 0.85em;
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+@media (max-width: 768px) {
+    .btn-add-photos {
+        width: 100%;
+        padding: 18px 30px;
+        min-height: 70px;
+    }
+    
+    .btn-add-photos .icon {
+        font-size: 1.8em;
+    }
+    
+    .btn-add-photos .text {
+        font-size: 1em;
+    }
+    
+    .btn-add-photos .hint {
+        font-size: 0.8em;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-add-photos {
+        padding: 16px 20px;
+        min-height: 65px;
+        border-radius: 10px;
+    }
+    
+    .btn-add-photos .icon {
+        font-size: 1.6em;
+    }
+    
+    .btn-add-photos .text {
+        font-size: 0.95em;
+    }
+    
+    .btn-add-photos .hint {
+        font-size: 0.75em;
+    }
+}
+
+/* Photos Container */
+.photos-container {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.photos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.photos-header h4 {
+    margin: 0;
+    color: #333;
+    font-size: 1.2em;
+}
+
+.validation-badge .badge-error {
+    background: #fee;
+    color: #c33;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.validation-badge .badge-success {
+    background: #efe;
+    color: #363;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* Photos Grid */
+.photos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    min-height: 200px;
+}
+
+.empty-state, .loading-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+}
+
+.empty-state p:first-child, .loading-state p:first-child {
+    font-size: 4em;
+    margin: 0 0 10px 0;
+    opacity: 0.3;
+}
+
+.empty-state p:last-child, .loading-state p:last-child {
+    margin: 0;
+    font-size: 1.1em;
+}
+
+.loading-state p:first-child {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* Photo Item */
+.photo-item {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: move;
+}
+
+.photo-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.photo-item.existing-photo {
+    border: 3px solid #4CAF50;
+}
+
+.photo-item.existing-photo::after {
+    content: '✓ Saved';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #4CAF50;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75em;
+    font-weight: 600;
+    z-index: 5;
+}
+
+.photo-item.new-photo {
+    border: 3px solid #FFA500;
+}
+
+.photo-item.new-photo::after {
+    content: '⚠ Not saved yet';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #FFA500;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75em;
+    font-weight: 600;
+    z-index: 5;
+}
+
+.photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-item-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.photo-item:hover .photo-item-overlay {
+    opacity: 1;
+}
+
+.photo-item-number {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.photo-item-delete {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 0, 0, 0.8);
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.photo-item:hover .photo-item-delete {
+    opacity: 1;
+}
+
+.photo-item-delete:hover {
+    background: rgba(255, 0, 0, 1);
+    transform: scale(1.1);
+}
+
+/* Crop Modal */
+.crop-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.crop-modal-content {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 20px;
+    max-width: 900px;
+    width: 100%;
+    max-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.crop-modal-header {
+    padding: 25px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+}
+
+.crop-modal-header h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.5em;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.crop-modal-header h3::before {
+    content: '✂️';
+    font-size: 1.2em;
+}
+
+.btn-close-modal {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    font-size: 1.8em;
+    color: #fff;
+    cursor: pointer;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.btn-close-modal:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+}
+
+.crop-modal-body {
+    padding: 30px;
+    flex: 1;
+    overflow: auto;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.crop-instructions {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+    border-left: 4px solid #667eea;
+    padding: 16px 20px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1em;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+}
+
+#croppie-container {
+    margin-bottom: 25px;
+    min-height: 400px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.crop-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.crop-zoom-control {
+    flex: 1;
+    min-width: 200px;
+    max-width: 400px;
+}
+
+.crop-zoom-control input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.2);
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.crop-zoom-control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #667eea;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.5);
+    transition: all 0.3s ease;
+}
+
+.crop-zoom-control input[type="range"]::-webkit-slider-thumb:hover {
+    background: #5a6fd8;
+    transform: scale(1.2);
+}
+
+.crop-zoom-control input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #667eea;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.5);
+}
+
+.btn-rotate {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    padding: 14px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1em;
+    color: #fff;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    min-width: 140px;
+    justify-content: center;
+}
+
+.btn-rotate:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-rotate:active {
+    transform: translateY(0);
+}
+
+.crop-modal-footer {
+    padding: 25px 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    flex-wrap: wrap;
+}
+
+.btn-cancel, .btn-save {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.05em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+.btn-cancel {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-cancel:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-save {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.btn-save:hover {
+    background: linear-gradient(135deg, #45a049 0%, #4CAF50 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(76, 175, 80, 0.5);
+}
+
+.btn-save:active {
+    transform: translateY(0);
+}
+
+/* Responsive Crop Modal */
+@media (max-width: 768px) {
+    .crop-modal {
+        padding: 10px;
+    }
+    
+    .crop-modal-content {
+        max-width: 100%;
+        max-height: 100vh;
+        border-radius: 15px;
+    }
+    
+    .crop-modal-header {
+        padding: 20px;
+    }
+    
+    .crop-modal-header h3 {
+        font-size: 1.2em;
+    }
+    
+    .crop-modal-body {
+        padding: 20px;
+    }
+    
+    #croppie-container {
+        min-height: 300px;
+        padding: 15px;
+    }
+    
+    .crop-controls {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .crop-zoom-control {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .btn-rotate {
+        width: 100%;
+    }
+    
+    .crop-modal-footer {
+        padding: 20px;
+        flex-direction: column-reverse;
+    }
+    
+    .btn-cancel, .btn-save {
+        width: 100%;
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .crop-modal {
+        padding: 0;
+    }
+    
+    .crop-modal-content {
+        border-radius: 0;
+        max-height: 100vh;
+    }
+    
+    .crop-modal-header {
+        padding: 15px;
+    }
+    
+    .crop-modal-header h3 {
+        font-size: 1.1em;
+    }
+    
+    .crop-modal-body {
+        padding: 15px;
+    }
+    
+    #croppie-container {
+        min-height: 250px;
+        padding: 10px;
+    }
+    
+    .crop-instructions {
+        padding: 12px 15px;
+        font-size: 0.9em;
+    }
+    
+    .crop-modal-footer {
+        padding: 15px;
+    }
+}
+
+/* Responsive Photos Grid */
+@media (max-width: 768px) {
+    .photos-container {
+        padding: 20px;
+    }
+    
+    .photos-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 12px;
+    }
+    
+    .photos-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .photos-header h4 {
+        font-size: 1.1em;
+    }
+    
+    .validation-badge .badge-error,
+    .validation-badge .badge-success {
+        padding: 6px 12px;
+        font-size: 0.85em;
+    }
+    
+    .photo-item-number {
+        font-size: 0.8em;
+        padding: 4px 10px;
+    }
+    
+    .photo-item-delete {
+        width: 32px;
+        height: 32px;
+        font-size: 1.1em;
+    }
+    
+    .photo-item.existing-photo::after,
+    .photo-item.new-photo::after {
+        font-size: 0.7em;
+        padding: 3px 8px;
+        top: 8px;
+        left: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .photos-container {
+        padding: 15px;
+        border-radius: 10px;
+    }
+    
+    .photos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .photos-header {
+        margin-bottom: 15px;
+        padding-bottom: 12px;
+    }
+    
+    .photos-header h4 {
+        font-size: 1em;
+    }
+    
+    .photo-item {
+        border-radius: 10px;
+    }
+    
+    .photo-item-number {
+        bottom: 8px;
+        left: 8px;
+        font-size: 0.75em;
+        padding: 4px 8px;
+    }
+    
+    .photo-item-delete {
+        width: 30px;
+        height: 30px;
+        top: 8px;
+        right: 8px;
+        font-size: 1em;
+        opacity: 1; /* Toujours visible sur mobile */
+    }
+    
+    .photo-item.existing-photo::after,
+    .photo-item.new-photo::after {
+        font-size: 0.65em;
+        padding: 2px 6px;
+        top: 6px;
+        left: 6px;
+    }
+    
+    .empty-state, .loading-state {
+        padding: 40px 15px;
+    }
+    
+    .empty-state p:first-child, .loading-state p:first-child {
+        font-size: 3em;
+    }
+    
+    .empty-state p:last-child, .loading-state p:last-child {
+        font-size: 1em;
+    }
+}
+</style>
+
+<script>
+// Prevent form submission
+document.addEventListener('DOMContentLoaded', function() {
+    // Block Enter key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+            e.preventDefault();
+            return false;
+        }
+    });
+    
+    // Initialize
+    initMediaGallery();
+});
+
+// Global variables
+let photos = [];
+let croppieInstance = null;
+let currentFile = null;
+let filesToProcess = [];
+let currentFileIndex = 0;
+let existingPhotos = []; // Photos already in database
+
+function initMediaGallery() {
+    const btnAddPhotos = document.getElementById('btn-add-photos');
+    const fileInput = document.getElementById('file-input');
+    
+    btnAddPhotos.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        fileInput.click();
+    });
+    
+    fileInput.addEventListener('change', function(e) {
+        const files = Array.from(e.target.files);
+        handleFiles(files);
+        e.target.value = '';
+    });
+    
+    // Make grid sortable (simple drag & drop)
+    enableDragAndDrop();
+    
+    // Load existing photos from server
+    loadExistingPhotos();
+}
+
+function loadExistingPhotos() {
+    console.log('📸 Loading existing photos...');
+    
+    const loadingState = document.getElementById('loading-state');
+    const emptyState = document.getElementById('empty-state');
+    
+    loadingState.style.display = 'block';
+    emptyState.style.display = 'none';
+    
+    fetch(withProfileParam('/api/unicorn/media/'), {
+        method: 'GET',
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log('📸 API Response:', data);
+        
+        loadingState.style.display = 'none';
+        
+        if (data.success && data.media && data.media.gallery_photos) {
+            existingPhotos = data.media.gallery_photos;
+            console.log(`📸 Found ${existingPhotos.length} existing photos`);
+            
+            // Add existing photos to the photos array
+            existingPhotos.forEach((photo, index) => {
+                photos.push({
+                    id: 'existing-' + photo.id,
+                    dbId: photo.id, // Database ID
+                    data: photo.supabase_url,
+                    order: photo.display_order || (index + 1),
+                    isExisting: true
+                });
+            });
+            
+            // Sort by order
+            photos.sort((a, b) => a.order - b.order);
+            
+            renderPhotos();
+            updateValidation();
+        } else {
+            console.log('📸 No existing photos found');
+            emptyState.style.display = 'block';
+        }
+    })
+    .catch(error => {
+        console.error('❌ Error loading photos:', error);
+        loadingState.style.display = 'none';
+        emptyState.style.display = 'block';
+    });
+}
+
+function handleFiles(files) {
+    // Filter images only
+    const imageFiles = files.filter(f => f.type.startsWith('image/'));
+    
+    if (imageFiles.length === 0) {
+        alert(translations.noValidImagesFound);
+        return;
+    }
+    
+    // Check limit
+    if (photos.length + imageFiles.length > 20) {
+        const remaining = 20 - photos.length;
+        alert(translations.maximumPhotosReached.replace('{remaining}', remaining));
+        return;
+    }
+    
+    // Process files
+    filesToProcess = imageFiles;
+    currentFileIndex = 0;
+    processNextFile();
+}
+
+function processNextFile() {
+    if (currentFileIndex >= filesToProcess.length) {
+        filesToProcess = [];
+        currentFileIndex = 0;
+        return;
+    }
+    
+    currentFile = filesToProcess[currentFileIndex];
+    openCropModal(currentFile);
+}
+
+function openCropModal(file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const modal = document.getElementById('crop-modal');
+        modal.style.display = 'flex';
+        
+        // Destroy existing instance
+        if (croppieInstance) {
+            croppieInstance.destroy();
+        }
+        
+        // Create new Croppie instance
+        const container = document.getElementById('croppie-container');
+        container.innerHTML = '';
+        
+        croppieInstance = new Croppie(container, {
+            viewport: { width: 300, height: 300, type: 'square' },
+            boundary: { width: 400, height: 400 },
+            enableOrientation: true,
+            enableResize: false,
+            enableZoom: true,
+            showZoomer: true,
+            mouseWheelZoom: 'ctrl'
+        });
+        
+        croppieInstance.bind({
+            url: e.target.result
+        });
+    };
+    reader.readAsDataURL(file);
+}
+
+function closeCropModal() {
+    const modal = document.getElementById('crop-modal');
+    modal.style.display = 'none';
+    
+    if (croppieInstance) {
+        croppieInstance.destroy();
+        croppieInstance = null;
+    }
+    
+    currentFile = null;
+    filesToProcess = [];
+    currentFileIndex = 0;
+}
+
+function rotateCroppie(degrees) {
+    if (croppieInstance) {
+        croppieInstance.rotate(degrees);
+    }
+}
+
+function saveCroppedPhoto() {
+    if (!croppieInstance) return;
+    
+    // Show loading state
+    const btnSave = document.querySelector('.btn-save');
+    const originalText = btnSave.textContent;
+    btnSave.textContent = '⏳ ' + translations.uploading;
+    btnSave.disabled = true;
+    
+    croppieInstance.result({
+        type: 'blob',
+        size: { width: 800, height: 800 },
+        format: 'jpeg',
+        quality: 0.9
+    }).then(function(blob) {
+        // Upload to server
+        uploadPhotoToServer(blob);
+    });
+}
+
+function uploadPhotoToServer(blob) {
+    const formData = new FormData();
+    formData.append('file', blob, currentFile.name);
+    formData.append('media_type', 'gallery_photo');
+    
+    const uploadUrl = withProfileParam('/api/unicorn/media/');
+    if (currentProfileId) {
+        formData.append('profile_id', currentProfileId);
+    }
+    
+    fetch(uploadUrl, {
+        method: 'POST',
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log('📸 Upload response:', data);
+        
+        if (data.success && data.media) {
+            // Add uploaded photo to gallery
+            addPhotoToGallery(data.media.supabase_url, data.media.id, true);
+            
+            // Reset button
+            const btnSave = document.querySelector('.btn-save');
+            btnSave.textContent = '✓ ' + translations.savePhoto;
+            btnSave.disabled = false;
+            
+            // Show success message
+            showNotification(translations.photoUploadedSuccessfully, 'success');
+            
+            // Process next file
+            currentFileIndex++;
+            if (currentFileIndex < filesToProcess.length) {
+                processNextFile();
+            } else {
+                closeCropModal();
+            }
+        } else {
+            throw new Error(data.error || 'Upload failed');
+        }
+    })
+    .catch(error => {
+        console.error('❌ Upload error:', error);
+        alert(translations.errorUploadingPhoto + ': ' + error.message);
+        
+        // Reset button
+        const btnSave = document.querySelector('.btn-save');
+        btnSave.textContent = '✓ ' + translations.savePhoto;
+        btnSave.disabled = false;
+    });
+}
+
+function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#2196F3'};
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        z-index: 10001;
+        font-weight: 600;
+        animation: slideIn 0.3s ease;
+    `;
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+function addPhotoToGallery(imageUrl, dbId = null, isExisting = false) {
+    const photoId = dbId ? 'existing-' + dbId : 'photo-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+    
+    photos.push({
+        id: photoId,
+        dbId: dbId,
+        data: imageUrl,
+        order: photos.length + 1,
+        isExisting: isExisting
+    });
+    
+    renderPhotos();
+    updateValidation();
+}
+
+function renderPhotos() {
+    const grid = document.getElementById('photos-grid');
+    const emptyState = document.getElementById('empty-state');
+    const photosInfo = document.getElementById('photos-info');
+    
+    if (photos.length === 0) {
+        emptyState.style.display = 'block';
+        photosInfo.style.display = 'none';
+        return;
+    }
+    
+    emptyState.style.display = 'none';
+    
+    // Show info banner if there are both existing and new photos
+    const hasExisting = photos.some(p => p.isExisting);
+    const hasNew = photos.some(p => !p.isExisting);
+    if (hasExisting || hasNew) {
+        photosInfo.style.display = 'block';
+    }
+    
+    // Clear grid except empty state
+    Array.from(grid.children).forEach(child => {
+        if (child.id !== 'empty-state') {
+            child.remove();
+        }
+    });
+    
+    // Add photos
+    photos.forEach((photo, index) => {
+        const div = document.createElement('div');
+        div.className = 'photo-item ' + (photo.isExisting ? 'existing-photo' : 'new-photo');
+        div.id = photo.id;
+        div.draggable = true;
+        div.dataset.index = index;
+        
+        div.innerHTML = `
+            <img src="${photo.data}" alt="Photo ${index + 1}" width="400" height="300">
+            <div class="photo-item-overlay"></div>
+            <div class="photo-item-number">#${index + 1}</div>
+            <button type="button" class="photo-item-delete" onclick="deletePhoto('${photo.id}')">×</button>
+        `;
+        
+        // Drag events
+        div.addEventListener('dragstart', handleDragStart);
+        div.addEventListener('dragover', handleDragOver);
+        div.addEventListener('drop', handleDrop);
+        div.addEventListener('dragend', handleDragEnd);
+        
+        grid.appendChild(div);
+    });
+    
+    updatePhotoCount();
+}
+
+function deletePhoto(photoId) {
+    if (!confirm('Delete this photo?')) return;
+    
+    const photo = photos.find(p => p.id === photoId);
+    
+    // If it's an existing photo from database, delete it via API
+    if (photo && photo.isExisting && photo.dbId) {
+        console.log(`🗑️ Deleting photo from database: ${photo.dbId}`);
+        
+        fetch(withProfileParam(`/api/unicorn/media/${photo.dbId}/`), {
+            method: 'DELETE',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                console.log('✅ Photo deleted from database');
+                // Remove from local array
+                photos = photos.filter(p => p.id !== photoId);
+                renderPhotos();
+                updateValidation();
+            } else {
+                alert(translations.errorDeletingPhoto + ': ' + (data.error || translations.unknownError));
+            }
+        })
+        .catch(error => {
+            console.error('❌ Error deleting photo:', error);
+            alert(translations.errorDeletingPhotoTryAgain);
+        });
+    } else {
+        // Just a new photo not yet saved, remove from array
+        photos = photos.filter(p => p.id !== photoId);
+        renderPhotos();
+        updateValidation();
+    }
+}
+
+function updatePhotoCount() {
+    document.getElementById('photo-count').textContent = photos.length;
+}
+
+function updateValidation() {
+    const badge = document.getElementById('validation-badge');
+    
+    if (photos.length >= 3) {
+        badge.innerHTML = '<span class="badge-success">✓ {% tm "ready_to_continue" "components/unicorn" "Ready to continue" %}</span>';
+    } else {
+        badge.innerHTML = '<span class="badge-error">⚠️ {% tm "need_at_least_3_photos" "components/unicorn" "Need at least 3 photos" %}</span>';
+    }
+    
+    // Vérifier si on peut passer à l'étape suivante
+    if (window.checkMediaValidation) {
+        window.checkMediaValidation();
+    }
+}
+
+// Drag and Drop for reordering
+let draggedElement = null;
+
+function enableDragAndDrop() {
+    // Already enabled in renderPhotos
+}
+
+function handleDragStart(e) {
+    draggedElement = e.target.closest('.photo-item');
+    e.dataTransfer.effectAllowed = 'move';
+    draggedElement.style.opacity = '0.4';
+}
+
+function handleDragOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    
+    const target = e.target.closest('.photo-item');
+    if (!target || target === draggedElement) return;
+    
+    const grid = document.getElementById('photos-grid');
+    const rect = target.getBoundingClientRect();
+    const midpoint = rect.left + rect.width / 2;
+    
+    if (e.clientX < midpoint) {
+        grid.insertBefore(draggedElement, target);
+    } else {
+        grid.insertBefore(draggedElement, target.nextSibling);
+    }
+}
+
+function handleDrop(e) {
+    e.preventDefault();
+}
+
+function handleDragEnd(e) {
+    draggedElement.style.opacity = '1';
+    
+    // Update photos array order
+    const items = document.querySelectorAll('.photo-item');
+    const newOrder = [];
+    
+    items.forEach(item => {
+        const photo = photos.find(p => p.id === item.id);
+        if (photo) {
+            newOrder.push(photo);
+        }
+    });
+    
+    photos = newOrder;
+    renderPhotos();
+}
+
+// Make photos array available globally for form submission
+window.galleryPhotos = photos;
+</script>
+{% endblock %}

@@ -1,0 +1,1597 @@
+{% extends "base.html" %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}Banner Advertising - Promote Escorts | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<style>
+/* 🦄 BANNER TITLE UNICORN DESIGN */
+.hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 20%, #8C1ED6 40%, #4eaaff 60%, #FF00FF 80%, #FE94D3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+    text-shadow: 0 8px 32px rgba(254, 148, 211, 0.4);
+    text-align: center;
+}
+
+.hero-title::before {
+    content: '📢';
+    position: absolute;
+    left: -5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    animation: megaphone-blast 2s ease-in-out infinite;
+}
+
+.hero-title::after {
+    content: '💰';
+    position: absolute;
+    right: -5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    animation: money-spin 1.8s ease-in-out infinite;
+}
+
+@keyframes megaphone-blast {
+    0%, 100% { 
+        transform: translateY(-50%) scale(1) rotate(0deg);
+        filter: brightness(1);
+    }
+    50% { 
+        transform: translateY(-50%) scale(1.2) rotate(5deg);
+        filter: brightness(1.6) drop-shadow(0 0 20px #FFD700);
+    }
+}
+
+@keyframes money-spin {
+    0%, 100% { 
+        transform: translateY(-50%) scale(1) rotate(0deg);
+        filter: brightness(1);
+    }
+    50% { 
+        transform: translateY(-50%) scale(1.3) rotate(180deg);
+        filter: brightness(1.5) drop-shadow(0 0 15px #FFD700);
+    }
+}
+
+.hero-subtitle {
+    font-family: 'Sofia Sans Condensed', sans-serif;
+    font-size: 1.5rem;
+    color: rgba(254, 148, 211, 0.9);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+    font-style: italic;
+    margin: 0;
+    text-align: center;
+}
+
+/* 🎨 BANNER PAGE STYLES */
+.banner-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #0a080b;
+    min-height: 100vh;
+}
+
+.hero-section {
+    text-align: center;
+    padding: 60px 0;
+    margin-bottom: 60px;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.1) 0%, rgba(10, 8, 11, 0.8) 100%);
+    border-radius: 20px;
+    border: 2px solid rgba(254, 148, 211, 0.2);
+    backdrop-filter: blur(15px);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(254, 148, 211, 0.05) 50%, transparent 70%);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { transform: translateX(-100%); }
+    50% { transform: translateX(100%); }
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.2), rgba(140, 30, 214, 0.2));
+    padding: 12px 24px;
+    border-radius: 25px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(254, 148, 211, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.badge-text {
+    color: #FE94D3;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    text-align: center;
+    background: rgba(254, 148, 211, 0.1);
+    padding: 25px;
+    border-radius: 20px;
+    min-width: 150px;
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+    border-color: rgba(254, 148, 211, 0.4);
+    box-shadow: 0 10px 30px rgba(254, 148, 211, 0.2);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #FE94D3;
+    margin-bottom: 8px;
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+}
+
+.stat-label {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    color: #FE94D3;
+    margin-bottom: 15px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+}
+
+.section-header p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.2rem;
+    font-family: 'Sofia Sans Condensed', sans-serif;
+}
+
+.banner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.banner-card {
+    background: rgba(254, 148, 211, 0.05);
+    border-radius: 20px;
+    padding: 25px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(254, 148, 211, 0.15);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(254, 148, 211, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.banner-card:hover::before {
+    left: 100%;
+}
+
+.banner-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(254, 148, 211, 0.3);
+    box-shadow: 0 15px 40px rgba(254, 148, 211, 0.2);
+}
+
+.banner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.banner-size {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #FE94D3;
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 2px 10px rgba(254, 148, 211, 0.3);
+}
+
+.banner-type {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+}
+
+.banner-preview {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    border: 1px solid rgba(254, 148, 211, 0.1);
+}
+
+.banner-preview img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.banner-code-container {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(254, 148, 211, 0.2);
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(254, 148, 211, 0.1);
+    border-bottom: 1px solid rgba(254, 148, 211, 0.2);
+}
+
+.code-label {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+}
+
+.copy-btn {
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.copy-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(254, 148, 211, 0.3);
+}
+
+.code-block {
+    padding: 20px;
+    overflow-x: auto;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+code {
+    color: #FE94D3;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-shadow: 0 1px 3px rgba(254, 148, 211, 0.2);
+}
+
+/* 📱 MOBILE RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 40px 20px;
+        margin: 20px;
+        border-radius: 15px;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+    }
+    
+    .hero-title::before,
+    .hero-title::after {
+        display: none;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+        padding: 0 1rem;
+    }
+
+    .hero-stats {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .stat-item {
+        width: 100%;
+        padding: 20px;
+        min-width: auto;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .banner-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin: 20px;
+    }
+
+    .banner-card {
+        padding: 20px;
+        margin: 0;
+    }
+
+    .banner-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .banner-size {
+        font-size: 1.1rem;
+    }
+
+    .banner-preview {
+        padding: 15px;
+    }
+
+    .code-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .copy-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 12px;
+    }
+
+    .code-block {
+        padding: 15px;
+        font-size: 0.8rem;
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+        padding: 0 1rem;
+    }
+
+    .section-header p {
+        font-size: 1rem;
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .banner-page {
+        padding: 10px;
+    }
+
+    .hero-section {
+        padding: 30px 15px;
+        margin: 10px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .stat-number {
+        font-size: 1.8rem;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+    }
+
+    .banner-card {
+        padding: 15px;
+    }
+
+    .banner-size {
+        font-size: 1rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+
+    .section-header p {
+        font-size: 0.9rem;
+    }
+
+    .code-block {
+        padding: 10px;
+        font-size: 0.75rem;
+    }
+}
+
+/* 🎯 MOBILE OPTIMIZATIONS */
+.mobile-recommended {
+    background: linear-gradient(135deg, #4CAF50, #45a049) !important;
+    color: white !important;
+    padding: 6px 12px !important;
+    border-radius: 12px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    margin-top: 8px !important;
+    display: inline-block !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    box-shadow: 0 3px 10px rgba(76, 175, 80, 0.3) !important;
+}
+
+.mobile-view .banner-card {
+    margin-bottom: 20px;
+}
+
+.mobile-view .code-block {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #FE94D3 rgba(254, 148, 211, 0.2);
+}
+
+.mobile-view .code-block::-webkit-scrollbar {
+    height: 6px;
+}
+
+.mobile-view .code-block::-webkit-scrollbar-track {
+    background: rgba(254, 148, 211, 0.1);
+    border-radius: 3px;
+}
+
+.mobile-view .code-block::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    border-radius: 3px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<main>
+<div class="banner-page">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge">
+          <span class="badge-text">{% tm "advertising" "components/banner" %}</span>
+      </div>
+        <h1 class="hero-title">{% tm "banner_advertising" "components/banner" %}</h1>
+      <p class="hero-subtitle">{% tm "promote_business_drive_traffic" "components/banner" %}</p>
+    </div>
+  </div>
+
+    <!-- Available {% tm "banner" "components/banner" %}s Section -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2>{% tm "available_banners" "components/banner" %}</h2>
+        <p>{% tm "professional_advertising_materials" "components/banner" %}</p>
+      </div>
+      
+      <div class="banner-grid">
+        <!-- 728x90 {% tm "banner" "components/banner" %} -->
+        <div class="banner-card">
+          <div class="banner-header">
+            <div class="banner-size">728x90</div>
+            <div class="banner-type">{% tm "leaderboard" "components/banner" %}</div>
+          </div>
+          <div class="banner-preview">
+            <img src="{% static 'images/banner/728X90.jpg' %}" alt="728x90 {% tm "banner" "components/banner" %}" width="400" height="300">
+          </div>
+          <div class="banner-code-container">
+            <div class="code-header">
+              <span class="code-label">{% tm "html_code" "components/banner" %}</span>
+              <button class="copy-btn" onclick="copyCode('code-728x90')">
+                <span class="copy-icon">📋</span>
+                <span class="copy-text">{% tm "copy" "components/banner" %}</span>
+              </button>
+            </div>
+            <div class="code-block">
+              <code id="code-728x90">&lt;a href="https://fucknroses.com" target="_blank" title="FuckNRoses.com" rel="noopener"&gt;
+  &lt;img decoding="async" src="https://fucknroses.com/static/images/banner/728X90.jpg" alt="FuckNRoses.com" title="FuckNRoses.com" /&gt;
+&lt;/a&gt;</code>
+            </div>
+            </div>
+        </div>
+
+        <!-- 468x60 {% tm "banner" "components/banner" %} -->
+        <div class="banner-card">
+          <div class="banner-header">
+            <div class="banner-size">468x60</div>
+            <div class="banner-type">{% tm "banner" "components/banner" %}</div>
+          </div>
+          <div class="banner-preview">
+            <img src="{% static 'images/banner/468X60.jpg' %}" alt="468x60 {% tm "banner" "components/banner" %}" width="400" height="300">
+          </div>
+          <div class="banner-code-container">
+            <div class="code-header">
+              <span class="code-label">{% tm "html_code" "components/banner" %}</span>
+              <button class="copy-btn" onclick="copyCode('code-468x60')">
+                <span class="copy-icon">📋</span>
+                <span class="copy-text">{% tm "copy" "components/banner" %}</span>
+              </button>
+            </div>
+            <div class="code-block">
+              <code id="code-468x60">&lt;a href="https://fucknroses.com" target="_blank" title="FuckNRoses.com" rel="noopener"&gt;
+  &lt;img decoding="async" src="https://fucknroses.com/static/images/banner/468X60.jpg" alt="FuckNRoses.com" title="FuckNRoses.com" /&gt;
+&lt;/a&gt;</code>
+            </div>
+            </div>
+        </div>
+
+        <!-- 300x100 {% tm "banner" "components/banner" %} -->
+        <div class="banner-card">
+          <div class="banner-header">
+            <div class="banner-size">300x100</div>
+            <div class="banner-type">{% tm "medium_rectangle" "components/banner" %}</div>
+          </div>
+          <div class="banner-preview">
+            <img src="{% static 'images/banner/300X100.jpg' %}" alt="300x100 {% tm "banner" "components/banner" %}" width="400" height="300">
+          </div>
+          <div class="banner-code-container">
+            <div class="code-header">
+              <span class="code-label">{% tm "html_code" "components/banner" %}</span>
+              <button class="copy-btn" onclick="copyCode('code-300x100')">
+                <span class="copy-icon">📋</span>
+                <span class="copy-text">{% tm "copy" "components/banner" %}</span>
+              </button>
+            </div>
+            <div class="code-block">
+              <code id="code-300x100">&lt;a href="https://fucknroses.com" target="_blank" title="FuckNRoses.com" rel="noopener"&gt;
+  &lt;img decoding="async" src="https://fucknroses.com/static/images/banner/300X100.jpg" alt="FuckNRoses.com" title="FuckNRoses.com" /&gt;
+&lt;/a&gt;</code>
+            </div>
+            </div>
+        </div>
+
+        <!-- 240x60 {% tm "banner" "components/banner" %} -->
+        <div class="banner-card">
+          <div class="banner-header">
+            <div class="banner-size">240x60</div>
+            <div class="banner-type">Small {% tm "banner" "components/banner" %}</div>
+          </div>
+          <div class="banner-preview">
+            <img src="{% static 'images/banner/240X60.jpg' %}" alt="240x60 {% tm "banner" "components/banner" %}" width="400" height="300">
+          </div>
+          <div class="banner-code-container">
+            <div class="code-header">
+              <span class="code-label">{% tm "html_code" "components/banner" %}</span>
+              <button class="copy-btn" onclick="copyCode('code-240x60')">
+                <span class="copy-icon">📋</span>
+                <span class="copy-text">{% tm "copy" "components/banner" %}</span>
+              </button>
+            </div>
+            <div class="code-block">
+              <code id="code-240x60">&lt;a href="https://fucknroses.com" target="_blank" title="FuckNRoses.com" rel="noopener"&gt;
+  &lt;img decoding="async" src="https://fucknroses.com/static/images/banner/240X60.jpg" alt="FuckNRoses.com" title="FuckNRoses.com" /&gt;
+&lt;/a&gt;</code>
+            </div>
+            </div>
+        </div>
+
+        <!-- 120x200 {% tm "banner" "components/banner" %} -->
+        <div class="banner-card">
+          <div class="banner-header">
+            <div class="banner-size">120x200</div>
+            <div class="banner-type">{% tm "skyscraper" "components/banner" %}</div>
+          </div>
+          <div class="banner-preview">
+            <img src="{% static 'images/banner/120X200.jpg' %}" alt="120x200 {% tm "banner" "components/banner" %}" width="400" height="300">
+          </div>
+          <div class="banner-code-container">
+            <div class="code-header">
+              <span class="code-label">{% tm "html_code" "components/banner" %}</span>
+              <button class="copy-btn" onclick="copyCode('code-120x200')">
+                <span class="copy-icon">📋</span>
+                <span class="copy-text">{% tm "copy" "components/banner" %}</span>
+              </button>
+            </div>
+            <div class="code-block">
+              <code id="code-120x200">&lt;a href="https://fucknroses.com" target="_blank" title="FuckNRoses.com" rel="noopener"&gt;
+  &lt;img decoding="async" src="https://fucknroses.com/static/images/banner/120X200.jpg" alt="FuckNRoses.com" title="FuckNRoses.com" /&gt;
+&lt;/a&gt;</code>
+            </div>
+            </div>
+        </div>
+
+        <!-- 120x60 {% tm "banner" "components/banner" %} -->
+        <div class="banner-card">
+          <div class="banner-header">
+            <div class="banner-size">120x60</div>
+            <div class="banner-type">{% tm "button" "components/banner" %}</div>
+          </div>
+          <div class="banner-preview">
+            <img src="{% static 'images/banner/120X60.jpg' %}" alt="120x60 {% tm "banner" "components/banner" %}" width="400" height="300">
+          </div>
+          <div class="banner-code-container">
+            <div class="code-header">
+              <span class="code-label">{% tm "html_code" "components/banner" %}</span>
+              <button class="copy-btn" onclick="copyCode('code-120x60')">
+                <span class="copy-icon">📋</span>
+                <span class="copy-text">{% tm "copy" "components/banner" %}</span>
+              </button>
+            </div>
+            <div class="code-block">
+              <code id="code-120x60">&lt;a href="https://fucknroses.com" target="_blank" title="FuckNRoses.com" rel="noopener"&gt;
+  &lt;img decoding="async" src="https://fucknroses.com/static/images/banner/120X60.jpg" alt="FuckNRoses.com" title="FuckNRoses.com" /&gt;
+&lt;/a&gt;</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+      </div>
+</main>
+<style>
+
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(254, 148, 211, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 31, 122, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 40% 80%, rgba(254, 148, 211, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+  .hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(254, 148, 211, 0.2);
+    border: 2px solid #FE94D3;
+    border-radius: 50px;
+    padding: 8px 20px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+  }
+
+  .badge-icon {
+    font-size: 20px;
+  }
+
+  .badge-text {
+    font-weight: 600;
+    color: #FE94D3;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+  }
+
+  .hero-title {
+    font-size: 64px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FF1F7A, #FE94D3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 20px 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .hero-subtitle {
+    font-size: 20px;
+    color: #cccccc;
+    margin: 0 0 50px 0;
+    font-weight: 400;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 50px;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-size: 48px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FF1F7A, #FE94D3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 16px;
+    color: #cccccc;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .hero-visual {
+    position: absolute;
+    top: 50%;
+    right: 5%;
+    transform: translateY(-50%);
+    z-index: 1;
+  }
+
+  .floating-card {
+    position: absolute;
+    background: rgba(254, 148, 211, 0.1);
+    border: 2px solid #FE94D3;
+    border-radius: 15px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .floating-card:nth-child(1) {
+    top: -50px;
+    left: 0;
+    animation-delay: 0s;
+  }
+
+  .floating-card:nth-child(2) {
+    top: 50px;
+    right: 0;
+    animation-delay: 2s;
+  }
+
+  .floating-card:nth-child(3) {
+    bottom: -50px;
+    left: 50%;
+    animation-delay: 4s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .card-icon {
+    font-size: 24px;
+    margin-bottom: 5px;
+  }
+
+  .card-text {
+    font-size: 12px;
+    color: #FE94D3;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  /* Content Wrapper */
+  .content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Content Sections */
+  .content-section {
+    margin: 80px 0;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-header h2 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #FF1F7A, #FE94D3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 15px 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .section-header p {
+    font-size: 18px;
+    color: #cccccc;
+    margin: 0;
+  }
+
+  /* {% tm "banner" "components/banner" %} Grid */
+  .banner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+  }
+
+  .banner-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .banner-card:hover {
+    transform: translateY(-5px);
+    border-color: #FE94D3;
+    box-shadow: 0 20px 40px rgba(254, 148, 211, 0.2);
+  }
+
+  .banner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .banner-size {
+    font-size: 24px;
+    font-weight: 700;
+    color: #FE94D3;
+  }
+
+  .banner-type {
+    background: rgba(254, 148, 211, 0.2);
+    color: #FE94D3;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .banner-preview {
+    margin-bottom: 25px;
+    text-align: center;
+  }
+
+  .banner-preview img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .banner-code-container {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    overflow: hidden;
+  }
+
+  .code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(254, 148, 211, 0.1);
+    border-bottom: 1px solid rgba(254, 148, 211, 0.2);
+  }
+
+  .code-label {
+    color: #FE94D3;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #FF1F7A, #FE94D3);
+    color: #0A080B;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.copy-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(254, 148, 211, 0.3);
+  }
+
+  .copy-icon {
+    font-size: 14px;
+  }
+
+  .code-block {
+    padding: 20px;
+    background: #1a1a1a;
+  }
+
+  .code-block code {
+    color: #cccccc;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    display: block;
+  }
+
+  /* Usage Steps */
+  .usage-steps {
+    display: grid;
+    gap: 30px;
+  }
+
+  .step-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  .step-card:hover {
+    transform: translateX(10px);
+    background: rgba(254, 148, 211, 0.1);
+  }
+
+  .step-number {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #FF1F7A, #FE94D3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #0A080B;
+    flex-shrink: 0;
+  }
+
+  .step-content h3 {
+    color: #FE94D3;
+    font-size: 24px;
+    margin: 0 0 10px 0;
+  }
+
+  .step-content p {
+    color: #cccccc;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Features Grid */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+
+  .feature-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #FE94D3;
+    box-shadow: 0 20px 40px rgba(254, 148, 211, 0.2);
+  }
+
+  .feature-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+  }
+
+  .feature-card h3 {
+    color: #FE94D3;
+    font-size: 20px;
+    margin: 0 0 15px 0;
+  }
+
+  .feature-card p {
+    color: #cccccc;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Page Footer */
+  .page-footer {
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.1), rgba(255, 31, 122, 0.05));
+    border-top: 2px solid rgba(254, 148, 211, 0.3);
+    padding: 60px 20px;
+    margin-top: 80px;
+    text-align: center;
+  }
+
+  .footer-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .footer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(254, 148, 211, 0.2);
+    border: 2px solid #FE94D3;
+    border-radius: 50px;
+    padding: 8px 20px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+}
+
+  .footer-disclaimer {
+    color: #cccccc;
+    line-height: 1.6;
+    margin: 0;
+    font-size: 16px;
+  }
+
+  /* Responsive Design - Optimisé pour mobile */
+  @media (max-width: 1024px) {
+    .banner-grid {
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+    }
+  }
+
+@media (max-width: 768px) {
+    .banner-page {
+      padding: 10px;
+    }
+    
+    .hero-section {
+      padding: 50px 15px;
+      margin-bottom: 40px;
+    }
+    
+    .hero-title {
+      font-size: 36px;
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+    
+    .hero-subtitle {
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+    
+    .hero-stats {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+    
+    .stat-item {
+      flex: 1 1 150px;
+      min-width: 120px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+    }
+    
+    .stat-number {
+      font-size: 32px;
+      margin-bottom: 5px;
+    }
+    
+    .stat-label {
+      font-size: 12px;
+    }
+    
+    .hero-visual {
+      display: none;
+    }
+    
+    .section-header {
+      margin-bottom: 30px;
+    }
+    
+    .section-header h2 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    
+    .section-header p {
+      font-size: 14px;
+    }
+    
+    .banner-grid {
+        grid-template-columns: 1fr;
+      gap: 25px;
+    }
+    
+    .banner-card {
+      padding: 20px;
+      border-radius: 15px;
+    }
+    
+    .banner-header {
+      margin-bottom: 15px;
+    }
+    
+    .banner-size {
+      font-size: 20px;
+    }
+    
+    .banner-type {
+      font-size: 11px;
+      padding: 3px 10px;
+    }
+    
+    .banner-preview {
+      margin-bottom: 20px;
+    }
+    
+    .code-header {
+      padding: 12px 15px;
+    }
+    
+    .code-label {
+      font-size: 12px;
+    }
+    
+    .copy-btn {
+      padding: 6px 12px;
+      font-size: 11px;
+    }
+    
+    .code-block {
+      padding: 15px;
+    }
+    
+    .code-block code {
+      font-size: 10px;
+      line-height: 1.4;
+      word-break: break-all;
+    }
+    
+    .step-card {
+      flex-direction: column;
+      text-align: center;
+      padding: 25px;
+    }
+    
+    .step-number {
+      margin: 0 auto 15px auto;
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+    }
+    
+    .step-content h3 {
+      font-size: 20px;
+    }
+    
+    .features-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    
+    .feature-card {
+      padding: 25px;
+    }
+    
+    .feature-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+    
+    .content-section {
+      margin: 50px 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .banner-page {
+      padding: 5px;
+    }
+    
+    .hero-section {
+      padding: 40px 10px;
+      margin-bottom: 30px;
+    }
+    
+    .hero-title {
+      font-size: 28px;
+      line-height: 1.1;
+    }
+    
+    .hero-subtitle {
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+    
+    .hero-badge {
+      padding: 6px 15px;
+      margin-bottom: 20px;
+    }
+    
+    .badge-text {
+      font-size: 12px;
+    }
+    
+    .hero-stats {
+      gap: 10px;
+    }
+    
+    .stat-item {
+      min-width: 100px;
+      padding: 12px;
+    }
+    
+    .stat-number {
+      font-size: 24px;
+    }
+    
+    .stat-label {
+      font-size: 10px;
+    }
+    
+    .section-header h2 {
+      font-size: 24px;
+    }
+    
+    .section-header p {
+      font-size: 13px;
+    }
+    
+    .banner-card {
+      padding: 15px;
+      border-radius: 12px;
+    }
+    
+    .banner-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    
+    .banner-size {
+      font-size: 18px;
+    }
+    
+    .banner-preview {
+      margin-bottom: 15px;
+    }
+    
+    .code-header {
+      padding: 10px 12px;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+    }
+    
+    .copy-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 8px 12px;
+    }
+    
+    .code-block {
+      padding: 12px;
+    }
+    
+    .code-block code {
+      font-size: 9px;
+      line-height: 1.3;
+    }
+    
+    .step-card {
+      padding: 20px;
+    }
+    
+    .step-number {
+      width: 45px;
+      height: 45px;
+      font-size: 18px;
+    }
+    
+    .step-content h3 {
+      font-size: 18px;
+    }
+    
+    .step-content p {
+      font-size: 14px;
+    }
+    
+    .feature-card {
+      padding: 20px;
+    }
+    
+    .feature-icon {
+      font-size: 36px;
+    }
+    
+    .feature-card h3 {
+      font-size: 18px;
+    }
+    
+    .feature-card p {
+      font-size: 14px;
+    }
+    
+    .content-section {
+      margin: 40px 0;
+    }
+    
+    .page-footer {
+      padding: 40px 10px;
+      margin-top: 50px;
+    }
+    
+    .footer-disclaimer {
+      font-size: 14px;
+    }
+  }
+
+  /* Amélioration pour très petits écrans */
+  @media (max-width: 320px) {
+    .hero-title {
+      font-size: 24px;
+    }
+    
+    .hero-stats {
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .stat-item {
+      min-width: auto;
+      width: 100%;
+    }
+    
+    .section-header h2 {
+      font-size: 20px;
+    }
+    
+    .banner-card {
+      padding: 12px;
+    }
+    
+    .code-block code {
+      font-size: 8px;
+    }
+  }
+
+  /* Amélioration du scroll horizontal pour le code */
+  @media (max-width: 768px) {
+    .code-block {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .code-block code {
+      white-space: nowrap;
+      display: block;
+      min-width: 300px;
+    }
+  }
+
+  /* Touch-friendly boutons */
+  @media (max-width: 768px) {
+    .copy-btn {
+      min-height: 44px;
+      touch-action: manipulation;
+    }
+    
+    .banner-card {
+      touch-action: manipulation;
+    }
+}
+</style>
+
+<script>
+function copyCode(elementId) {
+    const codeElement = document.getElementById(elementId);
+    const text = codeElement.textContent;
+    
+    // Create a temporary textarea to copy the text
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    
+    // Show feedback
+    const button = event.target.closest('.copy-btn');
+    const copyText = button.querySelector('.copy-text');
+    const copyIcon = button.querySelector('.copy-icon');
+    
+    const originalText = copyText.textContent;
+    const originalIcon = copyIcon.textContent;
+    
+    copyText.textContent = 'Copied!';
+    copyIcon.textContent = '✅';
+    button.style.background = 'linear-gradient(135deg, #4CAF50, #45a049)';
+    
+    setTimeout(() => {
+        copyText.textContent = originalText;
+        copyIcon.textContent = originalIcon;
+        button.style.background = 'linear-gradient(135deg, #FF1F7A, #FE94D3)';
+    }, 2000);
+}
+
+// Amélioration mobile : détection automatique et ajustements
+document.addEventListener('DOMContentLoaded', function() {
+    // Détection mobile
+    const isMobile = window.innerWidth <= 768;
+    
+    if (isMobile) {
+        // Ajouter classe mobile pour styles spécifiques
+        document.body.classList.add('mobile-view');
+        
+        // Améliorer l'expérience des bannières sur mobile
+        const bannerCards = document.querySelectorAll('.banner-card');
+        bannerCards.forEach(card => {
+            // Ajouter un indicateur de taille recommandée
+            const bannerSize = card.querySelector('.banner-size').textContent;
+            const sizeInfo = getMobileSizeInfo(bannerSize);
+            
+            if (sizeInfo.recommended) {
+                const recommendedBadge = document.createElement('div');
+                recommendedBadge.className = 'mobile-recommended';
+                recommendedBadge.innerHTML = '📱 Recommandé Mobile';
+                recommendedBadge.style.cssText = `
+                    background: linear-gradient(135deg, #4CAF50, #45a049);
+                    color: white;
+                    padding: 4px 8px;
+                    border-radius: 10px;
+                    font-size: 10px;
+                    font-weight: 600;
+                    margin-left: 10px;
+                    display: inline-block;
+                `;
+                card.querySelector('.banner-header').appendChild(recommendedBadge);
+            }
+        });
+        
+        // Améliorer le scroll horizontal sur les codes
+        const codeBlocks = document.querySelectorAll('.code-block');
+        codeBlocks.forEach(block => {
+            block.addEventListener('touchstart', function() {
+                this.style.overflowX = 'scroll';
+            });
+        });
+    }
+    
+    // Responsive text pour les statistiques
+    adjustStatsForScreen();
+    window.addEventListener('resize', adjustStatsForScreen);
+});
+
+function getMobileSizeInfo(size) {
+    const mobileFriendlySizes = {
+        '300x100': { recommended: true, reason: 'Parfait pour mobile' },
+        '240x60': { recommended: true, reason: 'Compact et efficace' },
+        '120x60': { recommended: true, reason: 'Idéal pour sidebar mobile' },
+        '728x90': { recommended: false, reason: 'Trop large pour mobile' },
+        '468x60': { recommended: false, reason: 'Peut déborder sur petit écran' },
+        '120x200': { recommended: false, reason: 'Trop haut pour mobile' }
+    };
+    
+    return mobileFriendlySizes[size] || { recommended: false, reason: '' };
+}
+
+function adjustStatsForScreen() {
+    const statNumbers = document.querySelectorAll('.stat-number');
+    const isMobile = window.innerWidth <= 480;
+    
+    statNumbers.forEach(stat => {
+        if (isMobile) {
+            stat.style.fontSize = '24px';
+        } else if (window.innerWidth <= 768) {
+            stat.style.fontSize = '32px';
+        } else {
+            stat.style.fontSize = '48px';
+        }
+    });
+}
+
+// Amélioration du copy avec feedback tactile sur mobile
+function vibrateFeedback() {
+    if ('vibrate' in navigator) {
+        navigator.vibrate(50); // Vibration courte
+    }
+}
+
+// Override de la fonction copyCode pour mobile
+const originalCopyCode = copyCode;
+copyCode = function(elementId) {
+    originalCopyCode(elementId);
+    vibrateFeedback(); // Feedback tactile
+}
+</script>
+{% endblock %} 
+{% translation_script "components/banner" %}

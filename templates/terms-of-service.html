@@ -1,0 +1,401 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Terms and Conditions - FucknRoses{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/legal-pages.css' %}">
+<style>
+/* 🦄 TERMS TITLE UNICORN DESIGN */
+.hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 20%, #8C1ED6 40%, #4eaaff 60%, #FF00FF 80%, #FE94D3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+    text-shadow: 0 8px 32px rgba(254, 148, 211, 0.4);
+    text-align: center;
+}
+
+.hero-title::before {
+    content: '⚖️';
+    position: absolute;
+    left: -5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    animation: scale-balance 2s ease-in-out infinite;
+}
+
+.hero-title::after {
+    content: '📜';
+    position: absolute;
+    right: -5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    animation: document-wave 1.8s ease-in-out infinite;
+}
+
+@keyframes scale-balance {
+    0%, 100% { 
+        transform: translateY(-50%) scale(1) rotate(0deg);
+        filter: brightness(1);
+    }
+    50% { 
+        transform: translateY(-50%) scale(1.3) rotate(15deg);
+        filter: brightness(1.5) drop-shadow(0 0 20px #FFD700);
+    }
+}
+
+@keyframes document-wave {
+    0%, 100% { 
+        transform: translateY(-50%) scale(1) rotate(0deg);
+        filter: brightness(1);
+    }
+    50% { 
+        transform: translateY(-50%) scale(1.2) rotate(-10deg);
+        filter: brightness(1.4) drop-shadow(0 0 15px #FE94D3);
+    }
+}
+
+.hero-subtitle {
+    font-family: 'Sofia Sans Condensed', sans-serif;
+    font-size: 1.5rem;
+    color: rgba(254, 148, 211, 0.9);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+    font-style: italic;
+    margin: 0;
+    text-align: center;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+    }
+    
+    .hero-title::before,
+    .hero-title::after {
+        display: none;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<main>
+  <div class="unicorn-legal-page">
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-text">LEGAL FRAMEWORK</span>
+        </div>
+        <h1 class="hero-title">Terms of Service - Legal Terms & Conditions</h1>
+        <p class="hero-subtitle">Transparency • Trust • Innovation</p>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="legal-content">
+      <div class="last-updated-banner">
+        <span>Last updated: January 2025</span>
+      </div>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">✅</div>
+      <h2>1. Acceptance of Terms</h2>
+        </div>
+        <div class="section-content">
+      <p>By accessing and using FucknRoses ("the Website"), you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.</p>
+        </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">🚀</div>
+      <h3>2. Service Description</h3>
+        </div>
+        <div class="section-content">
+      <p>FucknRoses is an advertising and information resource directory for adult entertainment services. We provide advertising space and directory listings for adult entertainment providers. We are NOT an escort agency, and we do not provide escort services directly.</p>
+      
+      <div class="important-notice">
+            <div class="notice-header">
+              <span class="notice-icon">⚠️</span>
+              <h3>Important Notice</h3>
+            </div>
+        <p>This website is an advertising platform only. We sell advertisement space and have no connection or liability with any of the sites or individuals mentioned here. We are not involved in escorting or prostitution business.</p>
+          </div>
+      </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">🔞</div>
+      <h3>3. Age Verification</h3>
+        </div>
+        <div class="section-content">
+      <p>You must be at least 18 years old to access this website. By accessing this site, you represent and warrant that you are at least 18 years of age and have the legal capacity to enter into this agreement.</p>
+      
+      <div class="age-verification">
+            <div class="verification-header">
+              <span class="verification-icon">🔞</span>
+              <h3>Age Verification Required</h3>
+            </div>
+        <p>All content on this website is intended for adults only. All escorts and adult entertainment providers listed are 18 years of age or older at the time of depiction.</p>
+          </div>
+      </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">👤</div>
+      <h3>4. User Responsibilities</h3>
+        </div>
+        <div class="section-content">
+          <div class="responsibilities-grid">
+            <div class="responsibility-item">
+              <span class="item-icon">✅</span>
+              <span>Use the website only for lawful purposes</span>
+            </div>
+            <div class="responsibility-item">
+              <span class="item-icon">✅</span>
+              <span>No defamatory or offensive content</span>
+            </div>
+            <div class="responsibility-item">
+              <span class="item-icon">✅</span>
+              <span>No unauthorized access attempts</span>
+            </div>
+            <div class="responsibility-item">
+              <span class="item-icon">✅</span>
+              <span>No interference with website operations</span>
+            </div>
+            <div class="responsibility-item">
+              <span class="item-icon">✅</span>
+              <span>No solicitation of illegal activities</span>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">🚫</div>
+      <h3>5. Prohibited Activities</h3>
+        </div>
+        <div class="section-content">
+      <p>The following activities are strictly prohibited:</p>
+          <div class="prohibited-grid">
+            <div class="prohibited-item">
+              <span class="prohibited-icon">🚫</span>
+              <span>Human trafficking or exploitation of minors</span>
+            </div>
+            <div class="prohibited-item">
+              <span class="prohibited-icon">🚫</span>
+              <span>Any form of slavery or forced labor</span>
+            </div>
+            <div class="prohibited-item">
+              <span class="prohibited-icon">🚫</span>
+              <span>Illegal prostitution or unlicensed adult services</span>
+            </div>
+            <div class="prohibited-item">
+              <span class="prohibited-icon">🚫</span>
+              <span>Harassment or abuse of other users</span>
+            </div>
+            <div class="prohibited-item">
+              <span class="prohibited-icon">🚫</span>
+              <span>Spam or unsolicited commercial communications</span>
+            </div>
+            <div class="prohibited-item">
+              <span class="prohibited-icon">🚫</span>
+              <span>Attempting to circumvent age verification systems</span>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">⚖️</div>
+      <h3>6. Legal Compliance</h3>
+        </div>
+        <div class="section-content">
+      <p>This website operates in compliance with international laws and regulations, including but not limited to:</p>
+          <div class="compliance-grid">
+            <div class="compliance-item">
+              <div class="compliance-icon">🌍</div>
+              <div class="compliance-text">
+                <h4>UN Protocol</h4>
+                <p>Prevent, Suppress and Punish Trafficking in Persons</p>
+              </div>
+            </div>
+            <div class="compliance-item">
+              <div class="compliance-icon">🇪🇺</div>
+              <div class="compliance-text">
+                <h4>EU Directive</h4>
+                <p>2011/36/EU on preventing and combating trafficking</p>
+              </div>
+            </div>
+            <div class="compliance-item">
+              <div class="compliance-icon">🇺🇸</div>
+              <div class="compliance-text">
+                <h4>US Law</h4>
+                <p>Trafficking Victims Protection Act & 18 USC 2257</p>
+              </div>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">💎</div>
+      <h3>7. Intellectual Property</h3>
+        </div>
+        <div class="section-content">
+      <p>All content on this website, including but not limited to text, graphics, logos, and software, is the property of FucknRoses and is protected by copyright laws. You may not reproduce, distribute, or create derivative works without express written permission.</p>
+        </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">🔒</div>
+      <h3>8. Privacy and Data Protection</h3>
+        </div>
+        <div class="section-content">
+          <p>Your privacy is important to us. Please review our <a href="/privacy-policy/" class="policy-link">Privacy Policy</a> to understand how we collect, use, and protect your information.</p>
+        </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">📋</div>
+      <h3>9. Disclaimers</h3>
+        </div>
+        <div class="section-content">
+      <div class="disclaimer-box">
+            <div class="disclaimer-header">
+              <span class="disclaimer-icon">📋</span>
+        <h3>Service Disclaimer</h3>
+            </div>
+        <p>FucknRoses provides advertising space only. We do not:</p>
+            <div class="disclaimer-list">
+              <div class="disclaimer-item">
+                <span class="item-icon">❌</span>
+                <span>Provide escort services directly</span>
+              </div>
+              <div class="disclaimer-item">
+                <span class="item-icon">❌</span>
+                <span>Guarantee the accuracy of listings</span>
+              </div>
+              <div class="disclaimer-item">
+                <span class="item-icon">❌</span>
+                <span>Endorse any specific service providers</span>
+              </div>
+              <div class="disclaimer-item">
+                <span class="item-icon">❌</span>
+                <span>Assume responsibility for user interactions</span>
+              </div>
+              <div class="disclaimer-item">
+                <span class="item-icon">❌</span>
+                <span>Verify the legal status of services in all jurisdictions</span>
+              </div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">🛡️</div>
+      <h3>10. Limitation of Liability</h3>
+        </div>
+        <div class="section-content">
+      <p>FucknRoses shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, or use, arising out of or relating to your use of the website.</p>
+        </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">🤝</div>
+      <h3>11. Indemnification</h3>
+        </div>
+        <div class="section-content">
+      <p>You agree to indemnify and hold harmless FucknRoses from any claims, damages, or expenses arising from your use of the website or violation of these terms.</p>
+        </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">🔄</div>
+      <h3>12. Modifications to Terms</h3>
+        </div>
+        <div class="section-content">
+      <p>We reserve the right to modify these terms at any time. Changes will be effective immediately upon posting. Your continued use of the website constitutes acceptance of any modifications.</p>
+        </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">⏹️</div>
+      <h3>13. Termination</h3>
+        </div>
+        <div class="section-content">
+      <p>We may terminate or suspend your access to the website immediately, without prior notice, for any reason, including breach of these terms.</p>
+        </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">⚖️</div>
+      <h3>14. Governing Law</h3>
+        </div>
+        <div class="section-content">
+      <p>These terms shall be governed by and construed in accordance with the laws of the jurisdiction in which FucknRoses operates, without regard to conflict of law principles.</p>
+        </div>
+    </section>
+
+
+
+    <div class="legal-footer">
+        <div class="footer-content">
+          <span class="footer-icon">✅</span>
+      <p><strong>By using FucknRoses, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+var hide_footer = true;
+</script>
+{% endblock %} 

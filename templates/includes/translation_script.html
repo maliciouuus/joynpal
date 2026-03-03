@@ -1,0 +1,10 @@
+<script>
+// 🌍 Traductions JavaScript pour {{ language }}
+window.translations = {{ translations|safe }};
+window.currentLanguage = '{{ language }}';
+ 
+// Fonction utilitaire pour JavaScript
+function t(key, fallback = '') {
+    return window.translations[key] || fallback || key;
+}
+</script> 

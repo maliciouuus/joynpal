@@ -1,0 +1,359 @@
+{% extends "base.html" %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}{% tm "page_title" "components/verification_sent" "Email Verification Sent | FuckNRoses.com" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background-color: #0a080b !important;
+    }
+    main {
+        background-color: #0a080b !important;
+    }
+    
+    .verification-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        text-align: center;
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .verification-card {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 25px;
+        padding: 60px 40px;
+        backdrop-filter: blur(15px);
+        border: 2px solid rgba(241, 78, 231, 0.3);
+        box-shadow: 0 8px 32px rgba(241, 78, 231, 0.2);
+        animation: emailGlow 3s ease-in-out infinite alternate;
+        width: 100%;
+    }
+    
+    @keyframes emailGlow {
+        0% {
+            box-shadow: 0 8px 32px rgba(241, 78, 231, 0.2);
+            border-color: rgba(241, 78, 231, 0.3);
+        }
+        100% {
+            box-shadow: 0 15px 50px rgba(241, 78, 231, 0.4);
+            border-color: rgba(241, 78, 231, 0.6);
+        }
+    }
+    
+    .email-icon {
+        font-size: 120px;
+        color: #f14ee7;
+        margin-bottom: 30px;
+        animation: emailPulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes emailPulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.1);
+        }
+    }
+    
+    .verification-title {
+        color: #f14ee7;
+        font-size: 48px;
+        font-family: 'Audiowide', sans-serif;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-shadow: 0 0 20px rgba(241, 78, 231, 0.5);
+    }
+    
+    .verification-subtitle {
+        color: #ffffff;
+        font-size: 24px;
+        font-family: 'Sofia Sans', sans-serif;
+        margin-bottom: 40px;
+        line-height: 1.6;
+        opacity: 0.9;
+    }
+    
+    .email-details {
+        background: linear-gradient(135deg, #f14ee7 0%, #ff00ff 100%);
+        color: #ffffff;
+        padding: 25px;
+        border-radius: 15px;
+        margin: 40px 0;
+        font-family: "Roboto Mono", sans-serif;
+        font-weight: 500;
+        font-size: 18px;
+        box-shadow: 0 4px 15px rgba(241, 78, 231, 0.3);
+    }
+    
+    .instructions {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 30px;
+        margin: 30px 0;
+        border-left: 5px solid #f14ee7;
+    }
+    
+    .instructions h3 {
+        color: #f14ee7;
+        font-family: 'Audiowide', sans-serif;
+        font-size: 24px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+    
+    .instructions ul {
+        text-align: left;
+        color: #ffffff;
+        font-family: 'Sofia Sans', sans-serif;
+        font-size: 18px;
+        line-height: 1.8;
+        list-style: none;
+        padding: 0;
+    }
+    
+    .instructions li {
+        margin-bottom: 15px;
+        padding-left: 30px;
+        position: relative;
+    }
+    
+    .instructions li:before {
+        content: "✉️";
+        position: absolute;
+        left: 0;
+        font-size: 20px;
+    }
+    
+    .action-buttons {
+        margin-top: 40px;
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .btn-primary {
+        display: inline-block;
+        padding: 18px 35px;
+        background: linear-gradient(135deg, #f14ee7 0%, #ff00ff 100%);
+        color: #ffffff;
+        text-decoration: none;
+        border-radius: 15px;
+        font-size: 18px;
+        font-weight: 700;
+        font-family: 'Audiowide', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(241, 78, 231, 0.3);
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(241, 78, 231, 0.5);
+        background: linear-gradient(135deg, #ff00ff 0%, #f14ee7 100%);
+    }
+    
+    .btn-secondary {
+        display: inline-block;
+        padding: 18px 35px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        text-decoration: none;
+        border-radius: 15px;
+        font-size: 18px;
+        font-weight: 700;
+        font-family: 'Audiowide', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: translateY(-3px);
+    }
+    
+    .help-section {
+        margin-top: 50px;
+        padding: 30px;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .help-section h4 {
+        color: #00ff88;
+        font-family: 'Audiowide', sans-serif;
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+    
+    .help-section p {
+        color: #ffffff;
+        font-family: 'Sofia Sans', sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        opacity: 0.8;
+    }
+    
+    .help-section a {
+        color: #f14ee7;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    
+    .help-section a:hover {
+        text-decoration: underline;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .verification-container {
+            padding: 20px 15px;
+        }
+        
+        .verification-card {
+            padding: 40px 25px;
+        }
+        
+        .verification-title {
+            font-size: 36px;
+        }
+        
+        .verification-subtitle {
+            font-size: 20px;
+        }
+        
+        .email-details {
+            font-size: 16px;
+            padding: 20px;
+        }
+        
+        .action-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .btn-primary, .btn-secondary {
+            width: 100%;
+            max-width: 300px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="verification-container">
+    <div class="verification-card">
+        <div class="email-icon">📧</div>
+        
+        <h1 class="verification-title">
+            {% tm "title" "components/verification_sent" "Email Sent!" %}
+        </h1>
+        
+        <p class="verification-subtitle">
+            {% tm "subtitle" "components/verification_sent" "We've sent a verification email to confirm your account" %}
+        </p>
+        
+        {% if email %}
+        <div class="email-details">
+            <strong>📬 {% tm "sent_to" "components/verification_sent" "Sent to:" %}</strong><br>
+            {{ email }}
+        </div>
+        {% endif %}
+        
+        <div class="instructions">
+            <h3>{% tm "next_steps" "components/verification_sent" "Next Steps" %}</h3>
+            <ul>
+                <li>{% tm "step1" "components/verification_sent" "Check your email inbox (including spam/junk folder)" %}</li>
+                <li>{% tm "step2" "components/verification_sent" "Click the verification link in the email" %}</li>
+                <li>{% tm "step3" "components/verification_sent" "Complete your account setup" %}</li>
+                <li>{% tm "step4" "components/verification_sent" "Start exploring FuckNRoses.com!" %}</li>
+            </ul>
+        </div>
+        
+        <div class="action-buttons">
+            <a href="{% url 'account_login' %}" class="btn-primary">
+                🔑 {% tm "login_button" "components/verification_sent" "Login Now" %}
+            </a>
+            <a href="{% url 'main:index' %}" class="btn-secondary">
+                🏠 {% tm "home_button" "components/verification_sent" "Back to Home" %}
+            </a>
+        </div>
+        
+        <div class="help-section">
+            <h4>{% tm "help_title" "components/verification_sent" "Need Help?" %}</h4>
+            <p>
+                {% tm "help_text" "components/verification_sent" "If you don't receive the email within 5 minutes, check your spam folder or" %}
+                <a href="{% url 'main:support' %}">{% tm "contact_us" "components/verification_sent" "contact our support team" %}</a>.
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Animation d'entrée
+document.addEventListener('DOMContentLoaded', function() {
+    const card = document.querySelector('.verification-card');
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(50px)';
+    
+    setTimeout(() => {
+        card.style.transition = 'all 0.8s ease-out';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+    }, 100);
+});
+
+// Effet de particules d'email
+function createEmailParticles() {
+    const container = document.querySelector('.verification-container');
+    const particles = ['📧', '✉️', '📬', '📮'];
+    
+    setInterval(() => {
+        const particle = document.createElement('div');
+        particle.textContent = particles[Math.floor(Math.random() * particles.length)];
+        particle.style.position = 'absolute';
+        particle.style.fontSize = '20px';
+        particle.style.opacity = '0.3';
+        particle.style.pointerEvents = 'none';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = '100%';
+        particle.style.animation = 'floatUp 4s linear forwards';
+        
+        container.appendChild(particle);
+        
+        setTimeout(() => {
+            particle.remove();
+        }, 4000);
+    }, 2000);
+}
+
+// CSS pour l'animation des particules
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes floatUp {
+        to {
+            transform: translateY(-100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+
+createEmailParticles();
+</script>
+{% endblock %} 

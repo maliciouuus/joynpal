@@ -1,0 +1,652 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}{% tm "page_title" "components/agency_dashboard" "Agency Dashboard" %}{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* 🏢 AGENCY DASHBOARD - STYLE FUCKNROSES */
+* {
+    box-sizing: border-box;
+}
+
+.agency-dashboard {
+        max-width: 1400px;
+        margin: 0 auto;
+    padding: 2rem 1rem;
+        position: relative;
+    }
+
+/* 💕 EN-TÊTE STYLE FUCKNROSES */
+.agency-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+
+.agency-emoji {
+    font-size: 4rem;
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(254, 148, 211, 0.6));
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.agency-title {
+        font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 20%, #8C1ED6 40%, #4eaaff 60%, #FF00FF 80%, #FE94D3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    margin: 1rem 0 0.5rem 0;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        text-shadow: 0 8px 32px rgba(254, 148, 211, 0.4);
+    }
+
+.agency-subtitle {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: rgba(254, 148, 211, 0.8);
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* 📦 SECTIONS */
+.dashboard-section {
+    margin-bottom: 3rem;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(254, 148, 211, 0.2);
+}
+
+.section-icon {
+    font-size: 2.5rem;
+    filter: drop-shadow(0 0 15px rgba(254, 148, 211, 0.5));
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, #FE94D3, #FF69B4, #8C1ED6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* 🎯 GRILLE */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 🔥 BOUTON GLASSMORPHISM - ULTRA ÉVIDENT */
+.action-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    overflow: hidden;
+    border: 2px solid rgba(254, 148, 211, 0.4);
+    min-height: 130px;
+    box-shadow: 
+        0 8px 32px rgba(254, 148, 211, 0.25),
+        0 0 0 0 rgba(254, 148, 211, 0.4);
+    animation: button-breathe 2.5s ease-in-out infinite;
+}
+
+@keyframes button-breathe {
+    0%, 100% { 
+        box-shadow: 
+            0 8px 32px rgba(254, 148, 211, 0.25),
+            0 0 0 0 rgba(254, 148, 211, 0.4);
+        transform: scale(1);
+    }
+    50% { 
+        box-shadow: 
+            0 12px 40px rgba(254, 148, 211, 0.35),
+            0 0 0 4px rgba(254, 148, 211, 0.2);
+        transform: scale(1.02);
+    }
+}
+
+.action-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.action-button:hover::before {
+    opacity: 1;
+}
+
+.action-button:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: rgba(254, 148, 211, 0.8);
+    box-shadow: 
+        0 0 60px rgba(254, 148, 211, 0.6),
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 0 6px rgba(254, 148, 211, 0.3);
+    animation: none;
+    cursor: pointer !important;
+}
+
+.action-button:active {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 
+        0 0 40px rgba(254, 148, 211, 0.5),
+        0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* 🎯 Icône */
+.button-icon-large {
+    font-size: 4rem;
+    flex-shrink: 0;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative;
+    z-index: 2;
+}
+
+.action-button:hover .button-icon-large {
+    transform: scale(1.2) rotate(-10deg);
+}
+
+/* 📝 Contenu */
+.button-content {
+    flex: 1;
+    text-align: left;
+    position: relative;
+    z-index: 2;
+}
+
+.button-main-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+    font-weight: 800;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    line-height: 1.2;
+}
+
+.button-helper-text {
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    color: rgba(254, 148, 211, 0.8);
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+}
+
+/* ➡️ Flèche - ANIMÉE EN PERMANENCE */
+.button-arrow {
+    font-size: 2.5rem;
+    color: white;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    z-index: 2;
+    animation: arrow-bounce 1.5s ease-in-out infinite;
+}
+
+@keyframes arrow-bounce {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(8px); }
+}
+
+.action-button:hover .button-arrow {
+    transform: translateX(15px) scale(1.2);
+    animation: none;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
+}
+
+/* 🌟 BOUTON PRIORITAIRE - IMPOSSIBLE À RATER */
+.priority-button {
+    grid-column: 1 / -1;
+    padding: 3rem;
+    background: rgba(254, 148, 211, 0.2);
+    backdrop-filter: blur(20px);
+    border: 3px solid rgba(254, 148, 211, 0.6);
+    box-shadow: 
+        0 20px 60px rgba(254, 148, 211, 0.6),
+        0 10px 30px rgba(140, 30, 214, 0.5),
+        0 0 0 0 rgba(254, 148, 211, 0.5);
+    animation: glow-pulse-strong 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse-strong {
+    0%, 100% {
+        box-shadow: 
+            0 20px 60px rgba(254, 148, 211, 0.6),
+            0 10px 30px rgba(140, 30, 214, 0.5),
+            0 0 0 0 rgba(254, 148, 211, 0.5);
+        border-color: rgba(254, 148, 211, 0.6);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 
+            0 25px 80px rgba(254, 148, 211, 0.8),
+            0 15px 45px rgba(140, 30, 214, 0.7),
+            0 0 0 8px rgba(254, 148, 211, 0.3);
+        border-color: rgba(254, 148, 211, 0.9);
+        transform: scale(1.03);
+    }
+}
+
+.priority-button::before {
+    content: '';
+        position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 70%
+    );
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.priority-button:hover {
+    box-shadow: 
+        0 30px 90px rgba(254, 148, 211, 0.8),
+        0 18px 55px rgba(140, 30, 214, 0.7),
+        0 0 0 10px rgba(254, 148, 211, 0.4);
+    animation: none;
+    transform: translateY(-15px) scale(1.05);
+    border-color: #FE94D3;
+}
+
+.priority-button:active {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.priority-button .button-icon-large {
+    font-size: 5rem;
+    animation: float-icon 3s ease-in-out infinite;
+}
+
+@keyframes float-icon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.priority-button:hover .button-icon-large {
+    animation: none;
+    transform: scale(1.25) rotate(-10deg);
+}
+
+.priority-button .button-main-text {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.priority-button .button-helper-text {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+}
+
+/* 🎨 Effets par type de bouton */
+.button-primary {
+    border-color: rgba(254, 148, 211, 0.3);
+}
+
+.button-primary:hover {
+    box-shadow: 0 0 60px rgba(254, 148, 211, 0.5), 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.button-primary .button-icon-large {
+    filter: drop-shadow(0 0 20px rgba(254, 148, 211, 0.6));
+}
+
+.button-success {
+    border-color: rgba(50, 205, 50, 0.3);
+}
+
+.button-success:hover {
+    box-shadow: 0 0 60px rgba(50, 205, 50, 0.4), 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.button-success .button-icon-large {
+    filter: drop-shadow(0 0 20px rgba(50, 205, 50, 0.6));
+}
+
+.button-warning {
+    border-color: rgba(255, 215, 0, 0.3);
+}
+
+.button-warning:hover {
+    box-shadow: 0 0 60px rgba(255, 215, 0, 0.4), 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.button-warning .button-icon-large {
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+}
+
+.button-info {
+    border-color: rgba(78, 170, 255, 0.3);
+}
+
+.button-info:hover {
+    box-shadow: 0 0 60px rgba(78, 170, 255, 0.5), 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.button-info .button-icon-large {
+    filter: drop-shadow(0 0 20px rgba(78, 170, 255, 0.6));
+}
+
+.button-purple {
+    border-color: rgba(159, 47, 255, 0.3);
+}
+
+.button-purple:hover {
+    box-shadow: 0 0 60px rgba(159, 47, 255, 0.4), 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.button-purple .button-icon-large {
+    filter: drop-shadow(0 0 20px rgba(159, 47, 255, 0.6));
+}
+
+.button-danger {
+    border-color: rgba(255, 69, 69, 0.3);
+}
+
+.button-danger:hover {
+    box-shadow: 0 0 60px rgba(255, 69, 69, 0.5), 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.button-danger .button-icon-large {
+    filter: drop-shadow(0 0 20px rgba(255, 69, 69, 0.6));
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 768px) {
+    .agency-dashboard {
+        padding: 1.5rem 1rem;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .action-button {
+        padding: 2rem 1.5rem;
+        min-height: 120px;
+    }
+
+    .button-icon-large {
+        font-size: 3.5rem;
+    }
+
+    .agency-header {
+        margin-bottom: 2rem;
+    }
+
+    .agency-emoji {
+        font-size: 3rem;
+    }
+
+    .section-header {
+            padding: 1rem;
+    }
+    
+    .section-icon {
+            font-size: 2rem;
+        }
+        
+    .dashboard-section {
+        margin-bottom: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .agency-dashboard {
+        padding: 1rem 0.5rem;
+    }
+
+    .action-button {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 2rem 1.5rem;
+            gap: 1rem;
+        }
+        
+    .button-content {
+        text-align: center;
+        width: 100%;
+    }
+
+    .button-icon-large {
+        font-size: 4rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .button-arrow {
+        display: none;
+    }
+
+    .priority-button {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .priority-button .button-icon-large {
+        font-size: 5rem;
+    }
+}
+
+/* ✨ Animations d'entrée */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dashboard-section {
+    animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.dashboard-section:nth-child(1) { animation-delay: 0.1s; }
+.dashboard-section:nth-child(2) { animation-delay: 0.2s; }
+.dashboard-section:nth-child(3) { animation-delay: 0.3s; }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="agency-dashboard">
+    
+    <!-- 💕 EN-TÊTE AGENCE -->
+    <div class="agency-header">
+        <div class="agency-emoji">🏢</div>
+        <h1 class="agency-title">{% tm "welcome_title" "components/agency_dashboard" "Bienvenue dans votre agence !" %}</h1>
+        <p class="agency-subtitle">{% tm "welcome_subtitle" "components/agency_dashboard" "Gérez votre équipe et développez votre business" %}</p>
+    </div>
+
+    <!-- 📦 SECTION 1 : GESTION PRINCIPALE -->
+    <div class="dashboard-section">
+        <div class="section-header">
+            <span class="section-icon">👑</span>
+            <h2 class="section-title">{% tm "section_management" "components/agency_dashboard" "Gestion" %}</h2>
+        </div>
+
+        <div class="category-grid">
+            <!-- 👯 GESTION DES PROFILS - PRIORITAIRE -->
+            <a href="{% url 'main:manage_profiles' %}" class="action-button priority-button">
+                <div class="button-icon-large">👯</div>
+                <div class="button-content">
+                    <div class="button-main-text">{% tm "manage_profiles" "components/agency_dashboard" "Gestion des Profils" %}</div>
+                    <div class="button-helper-text">{% tm "manage_profiles_help" "components/agency_dashboard" "Gérer tous les profils de ton équipe" %}</div>
+                </div>
+                <div class="button-arrow">→</div>
+            </a>
+
+            <!-- 🏢 PROFIL DE L'AGENCE -->
+            <a href="{% url 'main:agency_profile' %}" class="action-button button-purple">
+                <div class="button-icon-large">🏢</div>
+                <div class="button-content">
+                    <div class="button-main-text">{% tm "agency_profile" "components/agency_dashboard" "Profil Agence" %}</div>
+                    <div class="button-helper-text">{% tm "agency_profile_help" "components/agency_dashboard" "Modifier les infos de ton agence" %}</div>
+                </div>
+                <div class="button-arrow">→</div>
+            </a>
+
+            <!-- ➕ AJOUTER ESCORT -->
+            <a href="{% url 'main:manage_profiles' %}" class="action-button button-success">
+                <div class="button-icon-large">➕</div>
+                <div class="button-content">
+                    <div class="button-main-text">{% tm "add_escort" "components/agency_dashboard" "Ajouter Escort" %}</div>
+                    <div class="button-helper-text">{% tm "add_escort_help" "components/agency_dashboard" "Créer un nouveau profil d'escort" %}</div>
+                </div>
+                <div class="button-arrow">→</div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 📦 SECTION 2 : SOCIAL & BUSINESS -->
+    <div class="dashboard-section">
+        <div class="section-header">
+            <span class="section-icon">💼</span>
+            <h2 class="section-title">{% tm "section_business" "components/agency_dashboard" "Business" %}</h2>
+        </div>
+
+        <div class="category-grid">
+            <!-- 💰 MON WALLET -->
+            <a href="{% url 'payments:my_wallet' %}" class="action-button button-warning">
+                <div class="button-icon-large">💰</div>
+                <div class="button-content">
+                    <div class="button-main-text">{% tm "my_wallet" "components/agency_dashboard" "Mon Wallet" %}</div>
+                    <div class="button-helper-text">{% tm "wallet_help" "components/agency_dashboard" "Paiements, abonnements et factures" %}</div>
+                </div>
+                <div class="button-arrow">→</div>
+            </a>
+
+            <!-- 📊 MES STATS -->
+            <a href="{% url 'main:my_stats' %}" class="action-button button-info">
+                <div class="button-icon-large">📊</div>
+                <div class="button-content">
+                    <div class="button-main-text">{% tm "my_stats" "components/agency_dashboard" "Statistiques" %}</div>
+                    <div class="button-helper-text">{% tm "stats_help" "components/agency_dashboard" "Performance globale de l'agence" %}</div>
+            </div>
+                <div class="button-arrow">→</div>
+            </a>
+
+            <!-- 💖 MES FANS -->
+            <a href="{% url 'main:my_fans' %}" class="action-button button-primary">
+                <div class="button-icon-large">💖</div>
+                <div class="button-content">
+                    <div class="button-main-text">{% tm "my_fans" "components/agency_dashboard" "Mes Fans" %}</div>
+                    <div class="button-helper-text">{% tm "fans_help" "components/agency_dashboard" "Qui suit votre agence" %}</div>
+                </div>
+                <div class="button-arrow">→</div>
+            </a>
+
+            <!-- ⭐ AVIS -->
+            <a href="{% url 'main:member_reviews' %}" class="action-button button-info">
+                <div class="button-icon-large">⭐</div>
+                <div class="button-content">
+                    <div class="button-main-text">{% tm "reviews" "components/agency_dashboard" "Avis" %}</div>
+                    <div class="button-helper-text">{% tm "reviews_help" "components/agency_dashboard" "Tous les avis de vos escorts" %}</div>
+                </div>
+                <div class="button-arrow">→</div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 📦 SECTION 3 : OUTILS & SUPPORT -->
+    <div class="dashboard-section">
+        <div class="section-header">
+            <span class="section-icon">🛠️</span>
+            <h2 class="section-title">{% tm "section_tools" "components/agency_dashboard" "Outils" %}</h2>
+            </div>
+            
+        <div class="category-grid">
+            <!-- 🚫 LISTE NOIRE -->
+            <a href="{% url 'main:client_blacklist' %}" class="action-button button-danger">
+                <div class="button-icon-large">🚫</div>
+                <div class="button-content">
+                    <div class="button-main-text">{% tm "blacklist" "components/agency_dashboard" "Liste Noire" %}</div>
+                    <div class="button-helper-text">{% tm "blacklist_help" "components/agency_dashboard" "Clients bloqués et indésirables" %}</div>
+                </div>
+                <div class="button-arrow">→</div>
+            </a>
+
+            <!-- 🎧 SUPPORT -->
+            <a href="{% url 'main:support' %}" class="action-button button-success">
+                <div class="button-icon-large">🎧</div>
+                <div class="button-content">
+                    <div class="button-main-text">{% tm "support" "components/agency_dashboard" "Support" %}</div>
+                    <div class="button-helper-text">{% tm "support_help" "components/agency_dashboard" "Besoin d'aide ? Contactez-nous" %}</div>
+            </div>
+                <div class="button-arrow">→</div>
+            </a>
+
+            <!-- ⚙️ PARAMÈTRES -->
+            <a href="{% url 'main:settings' %}" class="action-button button-purple">
+                <div class="button-icon-large">⚙️</div>
+                <div class="button-content">
+                    <div class="button-main-text">{% tm "settings" "components/agency_dashboard" "Paramètres" %}</div>
+                    <div class="button-helper-text">{% tm "settings_help" "components/agency_dashboard" "Configurer votre compte" %}</div>
+                </div>
+                <div class="button-arrow">→</div>
+            </a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

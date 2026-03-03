@@ -1,0 +1,32 @@
+Switzerland
+-----------
+Basel
+Bern
+Biel
+Chur
+Dietikon
+Emmen
+Fribourg
+Geneva
+Koniz
+Kriens
+La Chaux-de-Fonds
+Lancy
+Lausanne
+Lucerne
+Lugano
+Montreux
+Neuchatel
+Rapperswil-Jona
+Riehen
+Schaffhausen
+Sion
+St. Gallen
+Thun
+Uster
+Vernier
+Wetzikon
+Winterthur
+Yverdon-les-Bains
+Zug
+Zurich

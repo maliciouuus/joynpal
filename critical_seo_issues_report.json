@@ -1,0 +1,53 @@
+{
+  "broken_links": [
+    {
+      "type": "template_404",
+      "file": "templates/password_reset_confirm.html",
+      "url": "/password-reset/",
+      "fix": "Vérifier l'URL dans /home/sacha/Public/test/fucknroses16/templates/password_reset_confirm.html"
+    },
+    {
+      "type": "template_404",
+      "file": "templates/password_reset_confirm.html",
+      "url": "/login/",
+      "fix": "Vérifier l'URL dans /home/sacha/Public/test/fucknroses16/templates/password_reset_confirm.html"
+    },
+    {
+      "type": "template_404",
+      "file": "templates/password_reset.html",
+      "url": "/login/",
+      "fix": "Vérifier l'URL dans /home/sacha/Public/test/fucknroses16/templates/password_reset.html"
+    },
+    {
+      "type": "template_404",
+      "file": "templates/password_reset.html",
+      "url": "/signup/",
+      "fix": "Vérifier l'URL dans /home/sacha/Public/test/fucknroses16/templates/password_reset.html"
+    },
+    {
+      "type": "template_404",
+      "file": "templates/private_area/member_favorites.html",
+      "url": "/girls/",
+      "fix": "Vérifier l'URL dans /home/sacha/Public/test/fucknroses16/templates/private_area/member_favorites.html"
+    },
+    {
+      "type": "template_404",
+      "file": "templates/account/email_confirm.html",
+      "url": "/contact/",
+      "fix": "Vérifier l'URL dans /home/sacha/Public/test/fucknroses16/templates/account/email_confirm.html"
+    },
+    {
+      "type": "template_404",
+      "file": "templates/account/email.html",
+      "url": "/contact/",
+      "fix": "Vérifier l'URL dans /home/sacha/Public/test/fucknroses16/templates/account/email.html"
+    },
+    {
+      "type": "template_404",
+      "file": "templates/unicorn/wizard/step_3_contact.html",
+      "url": "/banner",
+      "fix": "Vérifier l'URL dans /home/sacha/Public/test/fucknroses16/templates/unicorn/wizard/step_3_contact.html"
+    }
+  ],
+  "canonical_issues": []
+}

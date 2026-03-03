@@ -1,0 +1,253 @@
+/* Video Cards Styling */
+.video-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: flex-start;
+    animation: fadeInUp 1s 1.2s both;
+    padding: 1.5rem;
+}
+
+.video-card {
+    background: rgba(30, 10, 40, 0.8);
+    border-radius: 16px;
+    width: 279px;  /* 186 * 1.5 */
+    min-width: 279px;
+    max-width: 279px;
+    height: 412px;  /* 275 * 1.5 */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Thumbnail Container */
+.video-thumbnail-container {
+    position: relative;
+    width: 100%;
+    height: 412px;  /* Même hauteur que la carte */
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+    background-color: rgba(30, 10, 40, 0.8);
+}
+
+.video-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.video-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    object-fit: cover;
+}
+
+.video-card:hover .video-thumbnail {
+    transform: scale(1.1);
+}
+
+.video-card:hover .video-preview {
+    opacity: 1;
+}
+
+/* Duration Badge */
+.video-duration {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.85);  /* More opaque background */
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;  /* Slightly bolder */
+    z-index: 2;
+}
+
+/* Play Button Overlay */
+.play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.play-button i {
+    color: white;
+    font-size: 1.2rem;
+}
+
+.video-card:hover .play-button {
+    opacity: 1;
+}
+
+/* Video Info */
+.video-info {
+    padding: 0.75rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.7));
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+}
+
+.video-title {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.1rem;  /* Taille de police augmentée */
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.video-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;  /* Taille de police augmentée */
+}
+
+/* Escort Info */
+.escort-info {
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.escort-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.escort-name {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.escort-location {
+    display: none;  /* On cache la localisation pour gagner de l'espace */
+}
+
+/* Status Badges */
+.video-badges {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 2;
+}
+
+.video-badge {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.video-badge.vip {
+    background: linear-gradient(90deg, #FFD700 0%, #FFA500 100%);
+    color: black;
+}
+
+.video-badge.verified {
+    background: linear-gradient(90deg, #2CD3FE 0%, #229ED9 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .video-cards {
+        justify-content: center;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .video-cards {
+        gap: 1.5rem;
+    }
+    
+    .video-card {
+        width: 240px;  /* Taille réduite pour mobile */
+        min-width: 240px;
+        max-width: 240px;
+        height: 354px;  /* Garde le ratio */
+    }
+    
+    .video-thumbnail-container {
+        height: 354px;
+    }
+    
+    .video-title {
+        font-size: 1rem;
+    }
+    
+    .video-meta {
+        font-size: 0.9rem;
+    }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+} 

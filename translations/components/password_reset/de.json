@@ -1,0 +1,19 @@
+{
+  "reset_your_password": "Passwort Zurücksetzen",
+  "enter_email_verification_code": "Geben Sie Ihre E-Mail-Adresse ein, um einen Bestätigungscode zu erhalten",
+  "email_address": "E-Mail-Adresse",
+  "enter_email_placeholder": "Geben Sie Ihre E-Mail-Adresse ein",
+  "verification_code_help": "Wir senden einen 6-stelligen Bestätigungscode an Ihre E-Mail",
+  "send_verification_code": "Bestätigungscode Senden",
+  "back_to_login": "Zurück zur Anmeldung",
+  "create_account": "Konto Erstellen",
+  "back_to_home": "Zurück zur Startseite",
+  "reset_password": "Passwort Zurücksetzen",
+  "enter_email_to_reset": "Geben Sie Ihre E-Mail ein, um Ihr Passwort zurückzusetzen",
+  "enter_registered_email": "Geben Sie Ihre registrierte E-Mail ein",
+  "send_reset_link": "Zurücksetzungslink Senden",
+  "what_happens_next": "Was passiert als nächstes?",
+  "email_with_reset_link": "Wir senden Ihnen eine E-Mail mit einem Passwort-Zurücksetzungslink",
+  "click_link_to_set_password": "Klicken Sie auf den Link in der E-Mail, um ein neues Passwort festzulegen",
+  "use_new_password_to_login": "Verwenden Sie Ihr neues Passwort, um sich anzumelden"
+}

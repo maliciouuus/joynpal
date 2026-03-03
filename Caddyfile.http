@@ -1,0 +1,42 @@
+# Configuration Caddy HTTP ONLY - Temporaire pour contourner le rate limit SSL
+:80 {
+    # Fichiers statiques - servis directement par Caddy (plus rapide)
+    handle_path /static/* {
+        root * /app/staticfiles
+        file_server
+    }
+    
+    # Fichiers media - servis directement par Caddy
+    handle_path /media/* {
+        root * /app/media
+        file_server
+    }
+    
+    # Tout le reste vers Django/Gunicorn
+    handle {
+        reverse_proxy 127.0.0.1:8000 {
+            header_up Host {host}
+            header_up X-Real-IP {remote}
+            header_up X-Forwarded-For {remote}
+            header_up X-Forwarded-Proto http
+        }
+    }
+    
+    # Compression pour optimiser les performances
+    encode gzip
+    
+    # Headers de sécurité (sans HSTS pour HTTP)
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        X-XSS-Protection "1; mode=block"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.hcaptcha.com https://cdnjs.cloudflare.com https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; connect-src 'self' https://api.supabase.co https://*.supabase.co https://hcaptcha.com; frame-src 'self' https://js.hcaptcha.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;"
+    }
+    
+    # Logs
+    log {
+        output stdout
+        format console
+    }
+}

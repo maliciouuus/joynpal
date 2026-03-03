@@ -1,0 +1,852 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+{% load location_tags %}
+{% load media_filters %}
+{% block title %}Escort Reviews ｜ FuckNRoses.com{% endblock %}
+{% block extra_css %}
+<style>
+/* 🦄 ALL REVIEWS STARTUP UNICORN DESIGN */
+body {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0036 50%, #0a0a0a 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animated Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(254, 148, 211, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(140, 30, 214, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 105, 180, 0.05) 0%, transparent 50%);
+    animation: float 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    33% { transform: translate(30px, -30px) rotate(120deg); }
+    66% { transform: translate(-20px, 20px) rotate(240deg); }
+}
+
+.reviews-unicorn {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    padding: 2rem 1rem;
+}
+
+/* 📄 Pagination Styles */
+.pagination-container {
+    margin-top: 3rem;
+    display: flex;
+    justify-content: center;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(10, 8, 11, 0.8);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 20px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 10px 30px rgba(254, 148, 211, 0.2);
+}
+
+.pagination-btn {
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.2rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 45px;
+}
+
+.pagination-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(254, 148, 211, 0.4);
+    color: white;
+    text-decoration: none;
+}
+
+.pagination-info {
+    color: #FE94D3;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0 1rem;
+    text-align: center;
+    min-width: 200px;
+}
+
+/* 🎯 Hero Section */
+.reviews-hero {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.reviews-hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 20%, #8C1ED6 40%, #4eaaff 60%, #FF00FF 80%, #FE94D3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+    text-shadow: 0 8px 32px rgba(254, 148, 211, 0.4);
+}
+
+.reviews-hero h1::before {
+    content: '⭐';
+    position: absolute;
+    left: -5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    animation: star-shine 2s ease-in-out infinite;
+}
+
+.reviews-hero h1::after {
+    content: '💬';
+    position: absolute;
+    right: -5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    animation: chat-bounce 1.8s ease-in-out infinite;
+}
+
+@keyframes star-shine {
+    0%, 100% { 
+        transform: translateY(-50%) scale(1) rotate(0deg);
+        filter: brightness(1) hue-rotate(0deg);
+    }
+    50% { 
+        transform: translateY(-50%) scale(1.4) rotate(180deg);
+        filter: brightness(2) hue-rotate(30deg) drop-shadow(0 0 20px #FFD700);
+    }
+}
+
+@keyframes chat-bounce {
+    0%, 100% { 
+        transform: translateY(-50%) scale(1) rotate(0deg);
+        filter: brightness(1);
+    }
+    50% { 
+        transform: translateY(-50%) scale(1.2) rotate(-15deg);
+        filter: brightness(1.5) drop-shadow(0 0 25px #FE94D3);
+    }
+}
+
+.reviews-slogan {
+    font-family: 'Sofia Sans Condensed', sans-serif;
+    font-size: 1.5rem;
+    color: rgba(254, 148, 211, 0.9);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+    font-style: italic;
+    margin: 0;
+}
+
+/* 💎 Glassmorphism Filters */
+.reviews-filters {
+    background: linear-gradient(160deg, 
+        rgba(254, 148, 211, 0.15) 0%,
+        rgba(255, 105, 180, 0.18) 20%,
+        rgba(140, 30, 214, 0.25) 40%,
+        rgba(78, 170, 255, 0.12) 70%,
+        rgba(10, 8, 11, 0.95) 100%);
+    backdrop-filter: blur(25px) saturate(1.3);
+    border: 3px solid transparent;
+    background-image: 
+        linear-gradient(160deg, rgba(254, 148, 211, 0.15), rgba(10, 8, 11, 0.95)),
+        linear-gradient(45deg, #FE94D3, #FF69B4, #8C1ED6, #4eaaff, #FE94D3);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border-radius: 30px;
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 25px 50px rgba(254, 148, 211, 0.2),
+        0 15px 35px rgba(140, 30, 214, 0.15),
+        inset 0 2px 0 rgba(255, 255, 255, 0.1);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reviews-filters:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 35px 70px rgba(254, 148, 211, 0.3),
+        0 25px 50px rgba(140, 30, 214, 0.2),
+        inset 0 2px 0 rgba(255, 255, 255, 0.15);
+}
+
+.filters-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    align-items: end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.filter-label {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-left: 0.5rem;
+}
+
+select {
+    padding: 1rem 1.2rem;
+    border-radius: 16px;
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    background: rgba(20, 5, 30, 0.9);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    font-family: 'Sofia Sans Condensed', sans-serif;
+}
+
+select:hover {
+    border-color: rgba(254, 148, 211, 0.6);
+    background: rgba(30, 10, 40, 0.95);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.2);
+}
+
+select:focus {
+    border-color: #FE94D3;
+    box-shadow: 
+        0 0 0 4px rgba(254, 148, 211, 0.2),
+        0 8px 25px rgba(254, 148, 211, 0.3);
+    transform: translateY(-2px);
+}
+
+/* 🌟 Reviews Grid Unicorn */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* PC: Exactement 2 colonnes */
+    gap: 2rem;
+    position: relative;
+}
+
+.review-card-link {
+    text-decoration: none !important;
+    color: inherit !important;
+    display: block;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.review-card {
+    background: linear-gradient(160deg, 
+        rgba(254, 148, 211, 0.12) 0%,
+        rgba(255, 105, 180, 0.15) 20%,
+        rgba(140, 30, 214, 0.20) 40%,
+        rgba(78, 170, 255, 0.10) 70%,
+        rgba(10, 8, 11, 0.95) 100%);
+    backdrop-filter: blur(20px) saturate(1.2);
+    border: 2px solid transparent;
+    background-image: 
+        linear-gradient(160deg, rgba(254, 148, 211, 0.12), rgba(10, 8, 11, 0.95)),
+        linear-gradient(45deg, #FE94D3, #FF69B4, #8C1ED6, #4eaaff, #FE94D3);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: row; /* PC: Layout horizontal */
+    overflow: hidden;
+    min-height: 220px;
+    position: relative;
+    box-shadow: 
+        0 20px 40px rgba(254, 148, 211, 0.15),
+        0 10px 25px rgba(140, 30, 214, 0.10),
+        inset 0 2px 0 rgba(255, 255, 255, 0.08);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.review-card-link:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.review-card-link:hover .review-card {
+    box-shadow: 
+        0 35px 70px rgba(254, 148, 211, 0.25),
+        0 20px 40px rgba(140, 30, 214, 0.15),
+        inset 0 2px 0 rgba(255, 255, 255, 0.12);
+    border: 2px solid rgba(254, 148, 211, 0.6);
+}
+
+.review-card-img {
+    width: 200px; /* PC: Largeur fixe à gauche */
+    height: 220px;
+    object-fit: cover;
+    background: #fff;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.review-card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.8rem 2rem;
+    justify-content: space-between;
+}
+
+.review-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.review-card-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #FE94D3;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 8px rgba(254, 148, 211, 0.3);
+}
+
+.review-card-stars {
+    color: #FFD700;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+    filter: drop-shadow(0 0 8px #FFD700);
+}
+
+.review-card-infos {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0.8rem;
+    font-family: 'Sofia Sans Condensed', sans-serif;
+    font-weight: 600;
+}
+
+.review-card-infos strong { 
+    color: #FE94D3; 
+    font-weight: 700;
+}
+
+.review-card-pseudo {
+    color: rgba(254, 148, 211, 0.8);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+    font-family: 'Sofia Sans Condensed', sans-serif;
+}
+
+.review-card-comment {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    font-family: 'Sofia Sans', sans-serif;
+    font-weight: 500;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* 💫 Floating Elements */
+.reviews-unicorn::before {
+    content: '';
+    position: absolute;
+    top: 15%;
+    right: 8%;
+    width: 8px;
+    height: 8px;
+    background: #FE94D3;
+    border-radius: 50%;
+    box-shadow: 
+        0 0 20px #FE94D3,
+        30px 40px 0 #FF69B4,
+        60px 20px 0 #8C1ED6,
+        90px 60px 0 #4eaaff,
+        120px 30px 0 #32CD32,
+        150px 50px 0 #FFD700;
+    animation: constellation 8s ease-in-out infinite;
+}
+
+@keyframes constellation {
+    0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+    33% { transform: translateY(-30px) rotate(120deg); opacity: 1; }
+    66% { transform: translateY(-20px) rotate(240deg); opacity: 0.9; }
+}
+
+.reviews-unicorn::after {
+    content: '✨';
+    position: absolute;
+    top: 25%;
+    left: 5%;
+    font-size: 2.5rem;
+    animation: twinkle-left 4s ease-in-out infinite;
+}
+
+@keyframes twinkle-left {
+    0%, 100% { opacity: 0.6; transform: scale(1) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.8) rotate(180deg); }
+}
+
+/* 💻 TABLET OPTIMIZATIONS */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .reviews-grid {
+        grid-template-columns: repeat(2, 1fr); /* Tablette: Garde 2 colonnes */
+        gap: 1.5rem;
+    }
+    
+    .review-card-content {
+        padding: 1.5rem 1.8rem;
+    }
+}
+
+/* 📱 MOBILE OPTIMIZATIONS */
+@media (max-width: 768px) {
+    .reviews-unicorn {
+        padding: 1rem 0.5rem;
+    }
+    
+    .reviews-hero h1 {
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+    }
+    
+    .reviews-hero h1::before,
+    .reviews-hero h1::after {
+        font-size: 2rem;
+        left: -3rem;
+        right: -3rem;
+    }
+    
+    .reviews-slogan {
+        font-size: 1.2rem;
+        padding: 0 1rem;
+    }
+    
+    .reviews-filters {
+        padding: 1.5rem 1rem;
+        margin-bottom: 2rem;
+        border-radius: 20px;
+    }
+    
+    .filters-content {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .filter-group {
+        gap: 0.5rem;
+    }
+    
+    select {
+        padding: 0.8rem 1rem;
+        font-size: 0.95rem;
+        border-radius: 12px;
+    }
+    
+    .reviews-grid {
+        grid-template-columns: 1fr; /* Mobile: 1 seule colonne */
+        gap: 1.2rem; /* Réduction de l'espacement */
+    }
+    
+    .review-card {
+        flex-direction: column; /* Mobile: Layout vertical */
+        min-height: auto;
+        border-radius: 16px; /* Bordures plus petites */
+        max-height: 280px; /* Hauteur maximale pour plus de compacité */
+    }
+    
+    .review-card-img {
+        width: 100%; /* Mobile: Image prend toute la largeur en haut */
+        height: 140px; /* Hauteur réduite pour plus rectangulaire */
+        object-fit: cover;
+    }
+    
+    .review-card-content {
+        padding: 1rem 1.2rem; /* Mobile: Contenu en bas avec padding réduit */
+        min-height: 140px; /* Hauteur fixe pour uniformité */
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    
+    .review-card-header {
+        margin-bottom: 0.6rem;
+    }
+    
+    .review-card-name {
+        font-size: 1.1rem; /* Taille réduite */
+        line-height: 1.2;
+    }
+    
+    .review-card-stars {
+        font-size: 1rem; /* Taille réduite */
+        letter-spacing: 1px;
+    }
+    
+    .review-card-infos {
+        font-size: 0.9rem; /* Taille réduite */
+        margin-bottom: 0.5rem;
+        line-height: 1.3;
+    }
+    
+    .review-card-pseudo {
+        font-size: 0.85rem; /* Taille réduite */
+        margin-bottom: 0.5rem;
+        line-height: 1.2;
+    }
+    
+    .review-card-comment {
+        font-size: 0.95rem; /* Taille réduite */
+        line-height: 1.4;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 3; /* Limite à 3 lignes */
+        -webkit-box-orient: vertical;
+    }
+    
+    /* Hide floating elements on mobile */
+    .reviews-unicorn::before,
+    .reviews-unicorn::after {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .reviews-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .reviews-hero h1::before,
+    .reviews-hero h1::after {
+        font-size: 1.5rem;
+        left: -2.5rem;
+        right: -2.5rem;
+    }
+    
+    .reviews-slogan {
+        font-size: 1rem;
+    }
+    
+    .reviews-grid {
+        gap: 1rem; /* Espacement encore plus réduit */
+    }
+    
+    .review-card {
+        max-height: 260px; /* Encore plus compact */
+        border-radius: 14px;
+    }
+    
+    .review-card-img {
+        height: 120px; /* Image encore plus petite */
+    }
+    
+    .review-card-content {
+        padding: 0.8rem 1rem; /* Padding minimal */
+        min-height: 120px;
+    }
+    
+    .review-card-name {
+        font-size: 1rem;
+    }
+    
+    .review-card-stars {
+        font-size: 0.9rem;
+    }
+    
+    .review-card-infos {
+        font-size: 0.85rem;
+    }
+    
+    .review-card-pseudo {
+        font-size: 0.8rem;
+    }
+    
+    .review-card-comment {
+        font-size: 0.9rem;
+        -webkit-line-clamp: 2; /* Limite à 2 lignes sur très petit écran */
+    }
+}
+
+/* 🎭 Empty State */
+.reviews-empty {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(160deg, 
+        rgba(254, 148, 211, 0.08) 0%,
+        rgba(140, 30, 214, 0.12) 50%,
+        rgba(10, 8, 11, 0.95) 100%);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    border: 2px solid rgba(254, 148, 211, 0.2);
+}
+
+.reviews-empty h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    color: #FE94D3;
+    margin-bottom: 1rem;
+}
+
+.reviews-empty p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    font-family: 'Sofia Sans Condensed', sans-serif;
+}
+</style>
+<!-- Traductions JavaScript pour la page reviews -->
+{% translation_script "components/reviews" %}
+<!-- Traductions JavaScript pour la page reviews -->
+{% translation_script "components/reviews" %}
+{% endblock %}
+
+{% block content %}
+<div class="reviews-unicorn">
+    <!-- 🎯 Hero Section -->
+    <div class="reviews-hero">
+        <h1>{% tm "escort_reviews" "components/reviews" "Escort Reviews" %}</h1>
+        <div class="reviews-slogan">{% tm "discover_authentic" "components/reviews" "Discover authentic experiences from our community" %}</div>
+    </div>
+
+    <!-- 💎 Glassmorphism Filters -->
+    <div class="reviews-filters">
+        <form method="get" class="filters-content">
+            <div class="filter-group">
+                <label class="filter-label">{% tm "country" "components/reviews" "🌍 Country" %}</label>
+                <select name="country" onchange="this.form.submit()">
+                    <option value="">{% tm "all_countries" "components/reviews" "All Countries" %}</option>
+                    {% for country in countries %}
+                        <option value="{{ country.id }}" {% if selected_country == country.id|stringformat:"s" %}selected{% endif %}>
+                            {% country_name country %}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">{% tm "city" "components/reviews" "🏙️ City" %}</label>
+                <select name="city" onchange="this.form.submit()">
+                    <option value="">{% tm "all_cities" "components/reviews" "All Cities" %}</option>
+                    {% for city in cities %}
+                        <option value="{{ city.id }}" {% if selected_city == city.id|stringformat:"s" %}selected{% endif %}>
+                            {% city_name city %}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">{% tm "rating" "components/reviews" "⭐ Rating" %}</label>
+                <select name="rating" onchange="this.form.submit()">
+                    <option value="">{% tm "all_ratings" "components/reviews" "All Ratings" %}</option>
+                    {% for value, label in rating_choices %}
+                        <option value="{{ value }}" {% if selected_rating == value|stringformat:"s" %}selected{% endif %}>
+                            {{ value }} {% tm "stars" "components/reviews" "Stars" %}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">{% tm "period" "components/reviews" "📅 Period" %}</label>
+                <select name="date" onchange="this.form.submit()">
+                    <option value="">{% tm "all_time" "components/reviews" "All Time" %}</option>
+                    <option value="24h" {% if selected_date == "24h" %}selected{% endif %}>{% tm "last_24_hours" "components/reviews" "Last 24 hours" %}</option>
+                    <option value="week" {% if selected_date == "week" %}selected{% endif %}>{% tm "last_7_days" "components/reviews" "Last 7 days" %}</option>
+                    <option value="month" {% if selected_date == "month" %}selected{% endif %}>{% tm "last_30_days" "components/reviews" "Last 30 days" %}</option>
+                    <option value="3months" {% if selected_date == "3months" %}selected{% endif %}>{% tm "last_3_months" "components/reviews" "Last 3 months" %}</option>
+                    <option value="6months" {% if selected_date == "6months" %}selected{% endif %}>{% tm "last_6_months" "components/reviews" "Last 6 months" %}</option>
+                    <option value="year" {% if selected_date == "year" %}selected{% endif %}>{% tm "last_year" "components/reviews" "Last year" %}</option>
+                </select>
+            </div>
+        </form>
+    </div>
+
+    <!-- 🌟 Reviews Grid -->
+    <div class="reviews-grid">
+        {% for review in reviews %}
+        <a href="{% url 'main:unicorn_escort_detail' review.profile.slug %}" class="review-card-link">
+            <div class="review-card">
+                {% with first_photo=review.profile.media_files.all|first_photo %}
+                {% if first_photo and first_photo.supabase_url %}
+                    <img src="{{ first_photo.supabase_url }}" alt="{{ review.profile.escort_name }}" class="review-card-img" width="400" height="600">
+                {% else %}
+                    <img src="{% static 'images/default-profile.jpg' %}" alt="Default" class="review-card-img" width="400" height="600">
+                {% endif %}
+                {% endwith %}
+                
+                <div class="review-card-content">
+                    <div>
+                        <div class="review-card-header">
+                            <div class="review-card-name">
+                                {{ review.profile.escort_name }}
+                            </div>
+                            <div class="review-card-stars">
+                                {% for i in ""|ljust:review.rating %}★{% endfor %}
+                            </div>
+                        </div>
+                        
+                        <div class="review-card-infos">
+                            <strong>📍 Location:</strong> 
+                            {% if review.profile.location and review.profile.location.city %}
+                                {% city_name review.profile.location.city %}, {% country_name review.profile.location.city.country %}
+                            {% else %}
+                                Location not specified
+                            {% endif %}
+                        </div>
+                        
+                        <div class="review-card-pseudo">
+                            👤 Review by {{ review.reviewer.username }} • {{ review.created_at|date:"d/m/Y" }}
+                        </div>
+                        
+                        <div class="review-card-comment">
+                            {{ review.comment }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+        {% empty %}
+            <div class="reviews-empty">
+                <h3>🔍 {% tm "no_reviews_found" "components/reviews" "No Reviews Found" %}</h3>
+                <p>{% tm "no_reviews_match" "components/reviews" "No reviews match your current criteria. Try adjusting your filters to see more results." %}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- 📄 Pagination -->
+    {% if page_obj.has_other_pages %}
+    <div class="pagination-container">
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page=1{% if selected_country %}&country={{ selected_country }}{% endif %}{% if selected_city %}&city={{ selected_city }}{% endif %}{% if selected_rating %}&rating={{ selected_rating }}{% endif %}{% if selected_date %}&date={{ selected_date }}{% endif %}" class="pagination-btn">
+                    <i class="fas fa-angle-double-left"></i>
+                </a>
+                <a href="?page={{ page_obj.previous_page_number }}{% if selected_country %}&country={{ selected_country }}{% endif %}{% if selected_city %}&city={{ selected_city }}{% endif %}{% if selected_rating %}&rating={{ selected_rating }}{% endif %}{% if selected_date %}&date={{ selected_date }}{% endif %}" class="pagination-btn">
+                    <i class="fas fa-angle-left"></i>
+                </a>
+            {% endif %}
+
+            <span class="pagination-info">
+                {% tm "page" "components/reviews" "Page" %} {{ page_obj.number }} {% tm "of" "components/reviews" "of" %} {{ page_obj.paginator.num_pages }}
+                ({{ page_obj.paginator.count }} {% tm "total_reviews" "components/reviews" "total reviews" %})
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{% if selected_country %}&country={{ selected_country }}{% endif %}{% if selected_city %}&city={{ selected_city }}{% endif %}{% if selected_rating %}&rating={{ selected_rating }}{% endif %}{% if selected_date %}&date={{ selected_date }}{% endif %}" class="pagination-btn">
+                    <i class="fas fa-angle-right"></i>
+                </a>
+                <a href="?page={{ page_obj.paginator.num_pages }}{% if selected_country %}&country={{ selected_country }}{% endif %}{% if selected_city %}&city={{ selected_city }}{% endif %}{% if selected_rating %}&rating={{ selected_rating }}{% endif %}{% if selected_date %}&date={{ selected_date }}{% endif %}" class="pagination-btn">
+                    <i class="fas fa-angle-double-right"></i>
+                </a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- 🎯 SEO CONTENT SECTION - Contenu riche pour Google -->
+    <section class="seo-content-section" style="max-width: 1200px; margin: 60px auto; padding: 40px; background: rgba(26, 0, 54, 0.3); border-radius: 15px;">
+        <article>
+            <h2 style="color: #FE94D3; margin-bottom: 20px; font-size: 2rem;">Escort Reviews - Verified Client Reviews & Testimonials</h2>
+            
+            <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                Browse authentic escort reviews from verified clients on FuckNRoses. Our escort review platform features real testimonials, verified ratings, and honest feedback from clients who have booked escorts through our premium escort directory. Read verified escort reviews from major cities including Tel Aviv, Paris, Moscow, and worldwide destinations.
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Verified Escort Reviews</h3>
+            <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                All escort reviews on FuckNRoses are from verified clients who have booked escorts through our platform. Each review undergoes verification to ensure authenticity and prevent fake reviews. Our escort review system helps clients make informed decisions when choosing escorts from our verified escort directory. Read detailed reviews covering service quality, professionalism, and overall experience.
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Authentic Escort Testimonials</h3>
+            <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                Discover authentic escort testimonials from clients who have experienced premium escort services. Our review platform showcases detailed feedback on escort profiles, service quality, and booking experience. Each escort review includes ratings, detailed comments, and location information to help you find the perfect escort match. Browse reviews for escorts in Israel, France, Russia, and worldwide.
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Escort Directory Reviews</h3>
+            <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 30px;">
+                FuckNRoses is the world's leading premium escort directory with verified reviews from real clients. Our escort review system helps you discover premium escorts with proven track records. Read verified reviews, check ratings, and make informed decisions when booking escorts. Our escort directory offers secure booking, verified reviews, and authentic escort profiles with client feedback.
+            </p>
+            
+            <!-- Contenu français -->
+            <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(254, 148, 211, 0.2);">
+                <h3 style="color: #FE94D3; margin-bottom: 20px; font-size: 1.8rem;">Avis Escorts - Avis Clients Vérifiés et Témoignages</h3>
+                
+                <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                    Parcourez les avis authentiques d'escorts de clients vérifiés sur FuckNRoses. Notre plateforme d'avis d'escorts propose des témoignages réels, des notes vérifiées et des retours honnêtes de clients qui ont réservé des escorts via notre annuaire d'escorts premium. Lisez les avis vérifiés d'escorts des grandes villes incluant Tel Aviv, Paris, Moscou et des destinations mondiales.
+                </p>
+                
+                <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Avis Escorts Vérifiés</h3>
+                <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                    Tous les avis d'escorts sur FuckNRoses proviennent de clients vérifiés qui ont réservé des escorts via notre plateforme. Chaque avis est vérifié pour garantir l'authenticité et prévenir les faux avis. Notre système d'avis d'escorts aide les clients à prendre des décisions éclairées lors du choix d'escorts dans notre annuaire d'escorts vérifiées. Lisez des avis détaillés couvrant la qualité du service, le professionnalisme et l'expérience globale.
+                </p>
+                
+                <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Témoignages Authentiques d'Escorts</h3>
+                <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                    Découvrez des témoignages authentiques d'escorts de clients qui ont vécu des services d'escorts premium. Notre plateforme d'avis présente des retours détaillés sur les profils d'escorts, la qualité du service et l'expérience de réservation. Chaque avis d'escort inclut des notes, des commentaires détaillés et des informations de localisation pour vous aider à trouver l'escort parfaite. Parcourez les avis pour des escorts en Israël, France, Russie et dans le monde entier.
+                </p>
+                
+                <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Avis Annuaire Escorts</h3>
+                <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                    FuckNRoses est l'annuaire d'escorts premium leader mondial avec des avis vérifiés de vrais clients. Notre système d'avis d'escorts vous aide à découvrir des escorts premium avec des antécédents prouvés. Lisez les avis vérifiés, consultez les notes et prenez des décisions éclairées lors de la réservation d'escorts. Notre annuaire d'escorts offre une réservation sécurisée, des avis vérifiés et des profils d'escorts authentiques avec les retours des clients.
+                </p>
+                
+                <p style="color: #E0E0E0; line-height: 1.8; font-size: 0.95rem; color: rgba(255, 255, 255, 0.7);">
+                    Tous les avis sont à votre portée sur notre site d'exception. Nous sommes une plateforme de qualité qui garantit l'authenticité de chaque avis. Les clients vérifiés partagent leurs expériences réelles pour vous aider à faire le meilleur choix. Consultez les avis détaillés, les notes et les témoignages pour trouver l'escort idéale qui correspond à vos attentes. FuckNRoses vous offre une transparence totale avec des avis authentiques et vérifiés.
+                </p>
+            </div>
+        </article>
+    </section>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const countrySelect = document.querySelector('select[name="country"]');
+    const citySelect = document.querySelector('select[name="city"]');
+    
+    countrySelect.addEventListener('change', function() {
+        citySelect.value = '';  // Reset city selection when country changes
+        this.form.submit();
+    });
+});
+</script>
+<!-- Traductions JavaScript pour la page reviews -->
+{% translation_script "components/reviews" %}
+{% endblock %} 

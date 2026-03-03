@@ -1,0 +1,19 @@
+{
+  "reset_your_password": "Reimposta la Tua Password",
+  "enter_email_verification_code": "Inserisci il tuo indirizzo email per ricevere un codice di verifica",
+  "email_address": "Indirizzo Email",
+  "enter_email_placeholder": "Inserisci il tuo indirizzo email",
+  "verification_code_help": "Invieremo un codice di verifica a 6 cifre alla tua email",
+  "send_verification_code": "Invia Codice di Verifica",
+  "back_to_login": "Torna al Login",
+  "create_account": "Crea Account",
+  "back_to_home": "Torna alla Home",
+  "reset_password": "Reimposta Password",
+  "enter_email_to_reset": "Inserisci la tua email per reimpostare la password",
+  "enter_registered_email": "Inserisci la tua email registrata",
+  "send_reset_link": "Invia Link di Reimpostazione",
+  "what_happens_next": "Cosa succede dopo?",
+  "email_with_reset_link": "Ti invieremo un'email con un link di reimpostazione password",
+  "click_link_to_set_password": "Clicca sul link nell'email per impostare una nuova password",
+  "use_new_password_to_login": "Usa la tua nuova password per accedere"
+}

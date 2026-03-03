@@ -1,0 +1,12 @@
+{
+  "site_name": "FuckNRoses",
+  "title": "Age Verification Required",
+  "description": "This website contains adult content. You must be 18 years or older to continue.",
+  "confirm_age": "I am at least 18 years old",
+  "confirm_terms": "I agree to the Terms of Service",
+  "confirm_content": "I understand this site contains adult content",
+  "enter_site": "Enter Site",
+  "under_18": "I'm Under 18",
+  "disclaimer": "By entering, you agree to our terms and confirm you are of legal age.",
+  "verifying": "Verifying..."
+}

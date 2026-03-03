@@ -1,0 +1,106 @@
+{
+  "tel_aviv": {
+    "center": "Центр",
+    "florentin": "Флорентин",
+    "neve_tzedek": "Неве Цедек",
+    "ramat_aviv": "Рамат Авив",
+    "old_north": "Старый Север",
+    "north": "Север",
+    "south": "Юг",
+    "jaffa": "Яффо",
+    "port": "Порт",
+    "azrieli": "Азриэли",
+    "dizengoff": "Дизенгоф",
+    "rothschild": "Ротшильд"
+  },
+  "jerusalem": {
+    "old_city": "Старый город",
+    "west_jerusalem": "Западный Иерусалим",
+    "east_jerusalem": "Восточный Иерусалим",
+    "german_colony": "Немецкая колония",
+    "rehavia": "Рехавия",
+    "mea_shearim": "Меа Шеарим",
+    "machane_yehuda": "Махане Йегуда",
+    "talpiot": "Талпиот",
+    "arnona": "Арнона",
+    "baka": "Бака"
+  },
+  "haifa": {
+    "downtown": "Центр города",
+    "carmel_center": "Центр Кармель",
+    "bat_galim": "Бат Галим",
+    "hadar": "Хадар",
+    "neve_sha_anan": "Неве Ша'анан",
+    "khalisa": "Халиса",
+    "wadi_nisnas": "Вади Ниснас",
+    "german_colony": "Немецкая колония",
+    "merkaz_hacarmel": "Мерказ ХаКармель"
+  },
+  "beer_sheva": {
+    "old_city": "Старый город",
+    "north": "Север",
+    "south": "Юг",
+    "university": "Университет",
+    "ramot": "Рамот",
+    "neve_ze_ev": "Неве Зе'ев",
+    "dalet": "Далет",
+    "bet": "Бет",
+    "gimel": "Гимель"
+  },
+  "netanya": {
+    "center": "Центр",
+    "north": "Север",
+    "south": "Юг",
+    "beach": "Пляж",
+    "ir_yamim": "Ир Ямим",
+    "ramat_poleg": "Рамат Полег",
+    "gan_hasharon": "Ган ХаШарон",
+    "kiryat_sanzer": "Кирьят Санзер"
+  },
+  "rishon_lezion": {
+    "center": "Центр",
+    "north": "Север",
+    "south": "Юг",
+    "west": "Запад",
+    "ramat_eliyahu": "Рамат Элиягу",
+    "kiryat_hariel": "Кирьят Харел",
+    "neve_moshe": "Неве Моше"
+  },
+  "petah_tikva": {
+    "center": "Центр",
+    "north": "Север",
+    "south": "Юг",
+    "east": "Восток",
+    "ramat_gan": "Рамат Ган",
+    "kiryat_matalon": "Кирьят Маталон",
+    "neve_oz": "Неве Оз"
+  },
+  "ashdod": {
+    "center": "Центр",
+    "north": "Север",
+    "south": "Юг",
+    "port": "Порт",
+    "ad_halom": "Ад Халом",
+    "ramat_gan": "Рамат Ган",
+    "yud_alef": "Юд Алеф",
+    "yud_bet": "Юд Бет"
+  },
+  "holon": {
+    "center": "Центр",
+    "north": "Север",
+    "south": "Юг",
+    "east": "Восток",
+    "kiryat_ben_gurion": "Кирьят Бен Гурион",
+    "azor": "Азор",
+    "wolfson": "Вольфсон"
+  },
+  "ramat_gan": {
+    "center": "Центр",
+    "north": "Север",
+    "south": "Юг",
+    "diamond_exchange": "Биржа алмазов",
+    "ramat_hen": "Рамат Хен",
+    "neve_ganim": "Неве Ганим",
+    "ramat_ivrit": "Рамат Иврит"
+  }
+}

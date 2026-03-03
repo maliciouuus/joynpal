@@ -1,0 +1,201 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/crypto-payment.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="fnr-crypto-payment">
+    <div class="header-container">
+        <h2>Payment Expired</h2>
+        <a href="{% url 'my_wallet' %}" class="back-btn">
+            <i class="fas fa-wallet"></i>
+            Back to Wallet
+        </a>
+    </div>
+
+    <div class="payment-card expired-card">
+        <div class="expired-icon">
+            <i class="fas fa-clock"></i>
+        </div>
+
+        <div class="amount-container">
+            <div>Amount requested:</div>
+            <div class="amount-value">{{ payment.pay_amount }} {{ payment.pay_currency|upper }}</div>
+            <div>({{ payment.price_amount }} USD)</div>
+        </div>
+
+        <div class="status-container">
+            <div class="status-label">Status:</div>
+            <div class="status-value expired">
+                <i class="fas fa-exclamation-circle"></i>
+                Payment Expired
+            </div>
+        </div>
+
+        <div class="transaction-details">
+            <div class="detail-row">
+                <div class="detail-label">Transaction ID:</div>
+                <div class="detail-value">{{ payment.payment_id }}</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Payment Method:</div>
+                <div class="detail-value">{{ payment.pay_currency|upper }}</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Created:</div>
+                <div class="detail-value">{{ payment.created_at|date:"M d, Y H:i" }}</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Expired:</div>
+                <div class="detail-value">{{ payment.expiration_estimate|date:"M d, Y H:i" }}</div>
+            </div>
+        </div>
+
+        <div class="expired-message">
+            <p>This payment session has expired. The payment window is only valid for 30 minutes.</p>
+            <p>Please create a new payment to continue.</p>
+        </div>
+    </div>
+</div>
+
+<style>
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(254, 148, 211, 0.4);
+    background: linear-gradient(135deg, #FE94D3, #4eaaff);
+    color: white;
+    text-decoration: none;
+}
+
+.expired-card {
+    text-align: center;
+    padding: 3rem !important;
+}
+
+.expired-icon {
+    font-size: 5rem;
+    color: var(--cp-danger-color);
+    margin-bottom: 2rem;
+    animation: pulse 2s infinite;
+}
+
+.status-container {
+    margin: 2rem 0;
+    padding: 1rem;
+    background: rgba(255, 69, 0, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.status-value.expired {
+    color: var(--cp-danger-color);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.transaction-details {
+    margin: 2rem 0;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.detail-value {
+    font-weight: 600;
+    color: var(--cp-text);
+}
+
+.expired-message {
+    margin: 2rem 0;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+}
+
+.expired-message p {
+    margin: 0.5rem 0;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .expired-card {
+        padding: 1.5rem !important;
+    }
+    
+    .expired-icon {
+        font-size: 4rem;
+    }
+    
+    .transaction-details {
+        padding: 1rem;
+    }
+    
+    .header-container {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .back-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+{% endblock %} 

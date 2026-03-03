@@ -1,0 +1,865 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Privacy Policy - Data Protection & Privacy | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/legal-pages.css' %}">
+<style>
+/* 🦄 PRIVACY TITLE UNICORN DESIGN - ENHANCED */
+.hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 20%, #8C1ED6 40%, #4eaaff 60%, #FF00FF 80%, #FE94D3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+    text-shadow: 0 8px 32px rgba(254, 148, 211, 0.4);
+    text-align: center;
+    animation: title-glow 3s ease-in-out infinite;
+}
+
+.hero-title::before {
+    content: '🔒';
+    position: absolute;
+    left: -5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    animation: lock-bounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px #4eaaff);
+}
+
+.hero-title::after {
+    content: '🛡️';
+    position: absolute;
+    right: -5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    animation: shield-protect 1.8s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px #25D366);
+}
+
+@keyframes title-glow {
+    0%, 100% { 
+        text-shadow: 0 8px 32px rgba(254, 148, 211, 0.4);
+        filter: brightness(1);
+    }
+    50% { 
+        text-shadow: 0 12px 40px rgba(254, 148, 211, 0.6), 0 0 60px rgba(140, 30, 214, 0.3);
+        filter: brightness(1.1);
+    }
+}
+
+@keyframes lock-bounce {
+    0%, 100% { 
+        transform: translateY(-50%) scale(1) rotate(0deg);
+        filter: brightness(1) drop-shadow(0 0 15px #4eaaff);
+    }
+    50% { 
+        transform: translateY(-50%) scale(1.3) rotate(10deg);
+        filter: brightness(1.5) drop-shadow(0 0 20px #4eaaff);
+    }
+}
+
+@keyframes shield-protect {
+    0%, 100% { 
+        transform: translateY(-50%) scale(1) rotate(0deg);
+        filter: brightness(1) drop-shadow(0 0 15px #25D366);
+    }
+    50% { 
+        transform: translateY(-50%) scale(1.2) rotate(-15deg);
+        filter: brightness(1.4) drop-shadow(0 0 15px #25D366);
+    }
+}
+
+.hero-subtitle {
+    font-family: 'Sofia Sans Condensed', sans-serif;
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+    font-style: italic;
+    margin: 0;
+    text-align: center;
+    animation: subtitle-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes subtitle-pulse {
+    0%, 100% { 
+        opacity: 0.9;
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 1;
+        transform: scale(1.02);
+    }
+}
+
+/* 🎯 HERO STATS - DESIGN MODERNE */
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    position: relative;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.1) 0%, rgba(140, 30, 214, 0.1) 100%);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 20px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    min-width: 140px;
+    overflow: hidden;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px) scale(1.05);
+    border-color: rgba(254, 148, 211, 0.6);
+    box-shadow: 0 15px 35px rgba(254, 148, 211, 0.3);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    display: block;
+    animation: icon-pulse 2s ease-in-out infinite;
+}
+
+.stat-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FE94D3 0%, #4eaaff 50%, #8C1ED6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+}
+
+.stat-label {
+    font-family: 'Sofia Sans Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(254, 148, 211, 0.1) 50%, transparent 70%);
+    animation: glow-sweep 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes icon-pulse {
+    0%, 100% { 
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% { 
+        transform: scale(1.1);
+        filter: brightness(1.3) drop-shadow(0 0 10px rgba(254, 148, 211, 0.5));
+    }
+}
+
+@keyframes glow-sweep {
+    0% { 
+        transform: translateX(-100%) skewX(-15deg);
+        opacity: 0;
+    }
+    50% { 
+        opacity: 1;
+    }
+    100% { 
+        transform: translateX(100%) skewX(-15deg);
+        opacity: 0;
+    }
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+    }
+    
+    .hero-title::before,
+    .hero-title::after {
+        display: none;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+        padding: 0 1rem;
+    }
+}
+
+/* 🎯 HERO STATS - DESIGN MODERNE */
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    position: relative;
+    background: linear-gradient(135deg, rgba(254, 148, 211, 0.1) 0%, rgba(140, 30, 214, 0.1) 100%);
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    border-radius: 20px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    min-width: 140px;
+    overflow: hidden;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px) scale(1.05);
+    border-color: rgba(254, 148, 211, 0.6);
+    box-shadow: 0 15px 35px rgba(254, 148, 211, 0.3);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    display: block;
+    animation: icon-pulse 2s ease-in-out infinite;
+}
+
+.stat-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FE94D3 0%, #4eaaff 50%, #8C1ED6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+}
+
+.stat-label {
+    font-family: 'Sofia Sans Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(254, 148, 211, 0.1) 50%, transparent 70%);
+    animation: glow-sweep 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes icon-pulse {
+    0%, 100% { 
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% { 
+        transform: scale(1.1);
+        filter: brightness(1.3) drop-shadow(0 0 10px rgba(254, 148, 211, 0.5));
+    }
+}
+
+@keyframes glow-sweep {
+    0% { 
+        transform: translateX(-100%) skewX(-15deg);
+        opacity: 0;
+    }
+    50% { 
+        opacity: 1;
+    }
+    100% { 
+        transform: translateX(100%) skewX(-15deg);
+        opacity: 0;
+    }
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+    .hero-stats {
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+    
+    .stat-item {
+        padding: 1rem 1.5rem;
+        min-width: 120px;
+    }
+    
+    .stat-icon {
+        font-size: 2rem;
+    }
+    
+    .stat-number {
+        font-size: 1.5rem;
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<main>
+<div class="unicorn-legal-page">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-background">
+      <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-icon">🔒</span>
+          <span class="badge-text">DATA PROTECTION</span>
+      </div>
+        <h1 class="hero-title">Privacy Policy - Data Protection & Privacy Rights</h1>
+      <p class="hero-subtitle">Transparency • Trust • Innovation</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-icon">🛡️</div>
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Secure</div>
+          <div class="stat-glow"></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🚫</div>
+          <div class="stat-number">0</div>
+          <div class="stat-label">Data Sales</div>
+          <div class="stat-glow"></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🔐</div>
+          <div class="stat-number">256-bit</div>
+          <div class="stat-label">Encrypted</div>
+          <div class="stat-glow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content-wrapper">
+  <div class="legal-content">
+      <div class="last-updated-banner">
+        <span class="update-icon">🔄</span>
+        <span>Last updated: January 2025</span>
+      </div>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">📋</div>
+      <h2>1. Introduction</h2>
+        </div>
+        <div class="section-content">
+      <p>FucknRoses ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.</p>
+      
+      <div class="important-notice">
+            <div class="notice-header">
+              <span class="notice-icon">🔒</span>
+              <h3>Your Privacy Matters</h3>
+            </div>
+        <p>We are committed to protecting your personal information and ensuring transparency in how we handle your data. This policy complies with GDPR, CCPA, and other applicable privacy laws.</p>
+          </div>
+      </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">📊</div>
+      <h3>2. Information We Collect</h3>
+        </div>
+        <div class="section-content">
+          <div class="info-collection-grid">
+            <div class="collection-category">
+              <div class="category-header">
+                <span class="category-icon">👤</span>
+                <h3>Personal Information</h3>
+              </div>
+              <div class="category-items">
+                <div class="info-item">
+                  <span class="item-icon">📝</span>
+                  <span>Name and contact information</span>
+                </div>
+                <div class="info-item">
+                  <span class="item-icon">🎂</span>
+                  <span>Age verification information</span>
+                </div>
+                <div class="info-item">
+                  <span class="item-icon">💳</span>
+                  <span>Payment information (secure processing)</span>
+                </div>
+                <div class="info-item">
+                  <span class="item-icon">⚙️</span>
+                  <span>Communication preferences</span>
+                </div>
+                <div class="info-item">
+                  <span class="item-icon">🔑</span>
+                  <span>Account credentials</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="collection-category">
+              <div class="category-header">
+                <span class="category-icon">🌐</span>
+                <h3>Automatically Collected</h3>
+              </div>
+              <div class="category-items">
+                <div class="info-item">
+                  <span class="item-icon">📍</span>
+                  <span>IP address and location data</span>
+                </div>
+                <div class="info-item">
+                  <span class="item-icon">🌍</span>
+                  <span>Browser type and version</span>
+                </div>
+                <div class="info-item">
+                  <span class="item-icon">💻</span>
+                  <span>Operating system</span>
+                </div>
+                <div class="info-item">
+                  <span class="item-icon">📊</span>
+                  <span>Pages visited and time spent</span>
+                </div>
+                <div class="info-item">
+                  <span class="item-icon">🔗</span>
+                  <span>Referring website</span>
+                </div>
+                <div class="info-item">
+                  <span class="item-icon">📱</span>
+                  <span>Device information</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="collection-category">
+              <div class="category-header">
+                <span class="category-icon">🍪</span>
+                <h3>Cookies & Tracking</h3>
+              </div>
+              <div class="category-items">
+                <div class="info-item">
+                  <span class="item-icon">💾</span>
+                  <span>Remember your preferences</span>
+                </div>
+                <div class="info-item">
+                  <span class="item-icon">📈</span>
+                  <span>Analyze website traffic</span>
+                </div>
+                <div class="info-item">
+                  <span class="item-icon">✨</span>
+                  <span>Improve user experience</span>
+                </div>
+                <div class="info-item">
+                  <span class="item-icon">🎯</span>
+                  <span>Provide personalized content</span>
+                </div>
+                <div class="info-item">
+                  <span class="item-icon">🛡️</span>
+                  <span>Ensure security</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">🎯</div>
+      <h3>3. How We Use Your Information</h3>
+        </div>
+        <div class="section-content">
+          <div class="usage-grid">
+            <div class="usage-item">
+              <span class="usage-icon">🚀</span>
+              <span>Provide and maintain our services</span>
+            </div>
+            <div class="usage-item">
+              <span class="usage-icon">💳</span>
+              <span>Process payments and transactions</span>
+            </div>
+            <div class="usage-item">
+              <span class="usage-icon">✅</span>
+              <span>Verify age and identity</span>
+            </div>
+            <div class="usage-item">
+              <span class="usage-icon">📢</span>
+              <span>Send important updates and notifications</span>
+            </div>
+            <div class="usage-item">
+              <span class="usage-icon">💬</span>
+              <span>Respond to your inquiries and support requests</span>
+            </div>
+            <div class="usage-item">
+              <span class="usage-icon">🔧</span>
+              <span>Improve our website and services</span>
+            </div>
+            <div class="usage-item">
+              <span class="usage-icon">⚖️</span>
+              <span>Ensure compliance with legal obligations</span>
+            </div>
+            <div class="usage-item">
+              <span class="usage-icon">🛡️</span>
+              <span>Prevent fraud and abuse</span>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">⚖️</div>
+      <h3>4. Legal Basis for Processing (GDPR)</h3>
+        </div>
+        <div class="section-content">
+      <p>Under GDPR, we process your personal data based on the following legal grounds:</p>
+      
+          <div class="gdpr-grid">
+            <div class="gdpr-item">
+              <div class="gdpr-icon">✅</div>
+              <div class="gdpr-content">
+                <h4>Consent</h4>
+        <p>When you explicitly agree to our processing of your personal data for specific purposes.</p>
+              </div>
+            </div>
+        
+            <div class="gdpr-item">
+              <div class="gdpr-icon">📋</div>
+              <div class="gdpr-content">
+                <h4>Contract Performance</h4>
+        <p>To fulfill our contractual obligations when you use our services.</p>
+              </div>
+            </div>
+        
+            <div class="gdpr-item">
+              <div class="gdpr-icon">🎯</div>
+              <div class="gdpr-content">
+                <h4>Legitimate Interest</h4>
+        <p>To improve our services, prevent fraud, and ensure security.</p>
+              </div>
+            </div>
+        
+            <div class="gdpr-item">
+              <div class="gdpr-icon">⚖️</div>
+              <div class="gdpr-content">
+                <h4>Legal Obligation</h4>
+        <p>To comply with applicable laws and regulations.</p>
+              </div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">🤝</div>
+      <h3>5. Information Sharing and Disclosure</h3>
+        </div>
+        <div class="section-content">
+      <p>We do not sell, trade, or rent your personal information to third parties. We may share your information in the following circumstances:</p>
+      
+          <div class="sharing-categories">
+            <div class="sharing-category">
+              <div class="category-header">
+                <span class="category-icon">🔧</span>
+                <h3>Service Providers</h3>
+              </div>
+      <p>We may share information with trusted third-party service providers who assist us in:</p>
+              <div class="provider-grid">
+                <div class="provider-item">
+                  <span class="provider-icon">💳</span>
+                  <span>Payment processing</span>
+                </div>
+                <div class="provider-item">
+                  <span class="provider-icon">🌐</span>
+                  <span>Website hosting and maintenance</span>
+                </div>
+                <div class="provider-item">
+                  <span class="provider-icon">📊</span>
+                  <span>Analytics and marketing</span>
+                </div>
+                <div class="provider-item">
+                  <span class="provider-icon">💬</span>
+                  <span>Customer support</span>
+                </div>
+                <div class="provider-item">
+                  <span class="provider-icon">🛡️</span>
+                  <span>Security services</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sharing-category">
+              <div class="category-header">
+                <span class="category-icon">⚖️</span>
+                <h3>Legal Requirements</h3>
+              </div>
+      <p>We may disclose your information when required by law, including:</p>
+              <div class="legal-grid">
+                <div class="legal-item">
+                  <span class="legal-icon">📜</span>
+                  <span>Compliance with court orders</span>
+                </div>
+                <div class="legal-item">
+                  <span class="legal-icon">👮</span>
+                  <span>Response to law enforcement requests</span>
+                </div>
+                <div class="legal-item">
+                  <span class="legal-icon">🛡️</span>
+                  <span>Protection of our rights and safety</span>
+                </div>
+                <div class="legal-item">
+                  <span class="legal-icon">🔍</span>
+                  <span>Investigation of potential violations</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sharing-category">
+              <div class="category-header">
+                <span class="category-icon">🏢</span>
+                <h3>Business Transfers</h3>
+              </div>
+      <p>In the event of a merger, acquisition, or sale of assets, your information may be transferred as part of the business transaction.</p>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">🛡️</div>
+      <h3>6. Data Security</h3>
+        </div>
+        <div class="section-content">
+      <div class="security-box">
+            <div class="security-header">
+              <span class="security-icon">🛡️</span>
+              <h3>Security Measures</h3>
+            </div>
+        <p>We implement appropriate technical and organizational measures to protect your personal information:</p>
+            <div class="security-grid">
+              <div class="security-item">
+                <span class="security-item-icon">🔐</span>
+                <span>SSL encryption for data transmission</span>
+              </div>
+              <div class="security-item">
+                <span class="security-item-icon">🏰</span>
+                <span>Secure data storage and access controls</span>
+              </div>
+              <div class="security-item">
+                <span class="security-item-icon">🔍</span>
+                <span>Regular security audits and updates</span>
+              </div>
+              <div class="security-item">
+                <span class="security-item-icon">👥</span>
+                <span>Employee training on data protection</span>
+              </div>
+              <div class="security-item">
+                <span class="security-item-icon">🚨</span>
+                <span>Incident response procedures</span>
+              </div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">⏰</div>
+      <h3>7. Data Retention</h3>
+        </div>
+        <div class="section-content">
+      <p>We retain your personal information only for as long as necessary to:</p>
+          <div class="retention-grid">
+            <div class="retention-item">
+              <span class="retention-icon">🚀</span>
+              <span>Provide our services</span>
+            </div>
+            <div class="retention-item">
+              <span class="retention-icon">⚖️</span>
+              <span>Comply with legal obligations</span>
+            </div>
+            <div class="retention-item">
+              <span class="retention-icon">🤝</span>
+              <span>Resolve disputes</span>
+            </div>
+            <div class="retention-item">
+              <span class="retention-icon">📋</span>
+              <span>Enforce our agreements</span>
+            </div>
+          </div>
+      <p>When we no longer need your information, we will securely delete or anonymize it.</p>
+        </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">🎯</div>
+      <h3>8. Your Rights (GDPR/CCPA)</h3>
+        </div>
+        <div class="section-content">
+      <p>Depending on your location, you may have the following rights:</p>
+      
+      <div class="rights-grid">
+        <div class="right-item">
+              <div class="right-icon">👁️</div>
+          <h4>Access</h4>
+          <p>Request a copy of your personal data</p>
+        </div>
+        <div class="right-item">
+              <div class="right-icon">✏️</div>
+          <h4>Rectification</h4>
+          <p>Correct inaccurate personal data</p>
+        </div>
+        <div class="right-item">
+              <div class="right-icon">🗑️</div>
+          <h4>Erasure</h4>
+          <p>Request deletion of your personal data</p>
+        </div>
+        <div class="right-item">
+              <div class="right-icon">📦</div>
+          <h4>Portability</h4>
+          <p>Receive your data in a portable format</p>
+        </div>
+        <div class="right-item">
+              <div class="right-icon">⏸️</div>
+          <h4>Restriction</h4>
+          <p>Limit how we process your data</p>
+        </div>
+        <div class="right-item">
+              <div class="right-icon">🚫</div>
+          <h4>Objection</h4>
+          <p>Object to certain processing activities</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">🔞</div>
+      <h3>9. Age Verification and Protection</h3>
+        </div>
+        <div class="section-content">
+      <div class="age-protection">
+            <div class="protection-header">
+              <span class="protection-icon">🔞</span>
+              <h3>Age Verification</h3>
+            </div>
+        <p>We strictly enforce age verification to ensure all users are 18 years or older:</p>
+            <div class="protection-grid">
+              <div class="protection-item">
+                <span class="protection-item-icon">✅</span>
+                <span>Age verification during registration</span>
+              </div>
+              <div class="protection-item">
+                <span class="protection-item-icon">🔄</span>
+                <span>Regular verification checks</span>
+              </div>
+              <div class="protection-item">
+                <span class="protection-item-icon">🚨</span>
+                <span>Reporting mechanisms for underage users</span>
+              </div>
+              <div class="protection-item">
+                <span class="protection-item-icon">👮</span>
+                <span>Cooperation with law enforcement</span>
+              </div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="legal-section">
+        <div class="section-header">
+          <div class="section-icon">🌍</div>
+      <h3>10. International Data Transfers</h3>
+        </div>
+        <div class="section-content">
+      <p>Your information may be transferred to and processed in countries other than your own. We ensure appropriate safeguards are in place for such transfers, including:</p>
+          <div class="transfer-grid">
+            <div class="transfer-item">
+              <span class="transfer-icon">📋</span>
+              <span>Standard contractual clauses</span>
+      </div>
+            <div class="transfer-item">
+              <span class="transfer-icon">✅</span>
+              <span>Adequacy decisions</span>
+      </div>
+            <div class="transfer-item">
+              <span class="transfer-icon">🛡️</span>
+              <span>Other appropriate safeguards</span>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <div class="legal-footer">
+        <div class="footer-content">
+          <span class="footer-icon">🔒</span>
+          <p><strong>Your privacy is our priority. We are committed to protecting your personal information and ensuring transparency in all our data practices.</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+var hide_footer = true;
+</script>
+{% endblock %} 

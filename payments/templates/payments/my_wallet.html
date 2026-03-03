@@ -1,0 +1,491 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}{% tm "page_title" "components/my_wallet" "My Wallet | FuckNRoses.com" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Style pour le bouton Pay Now */
+    .pay-now-btn {
+        font-size: 0.9rem;
+        padding: 0.4rem 1rem;
+        margin-left: 0.8rem;
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        border: none;
+        color: white;
+        text-decoration: none;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        box-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+        transition: all 0.3s ease;
+    }
+    
+    .pay-now-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(254, 148, 211, 0.4);
+        background: linear-gradient(135deg, #FE94D3, #4eaaff);
+        color: white;
+        text-decoration: none;
+    }
+    
+    /* 🦄 WALLET STARTUP UNICORN DESIGN */
+    .wallet-unicorn {
+        overflow-x: hidden;
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* 💎 Titre Principal */
+    .wallet-hero {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .wallet-hero h1 {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        hyphens: auto;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 3rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 25%, #8C1ED6 50%, #4eaaff 75%, #FE94D3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        position: relative;
+    }
+
+    .wallet-hero h1::after {
+        content: '💎';
+        position: absolute;
+        right: -3rem;
+        top: 50%;
+        transform: translateY(-50%);
+        animation: sparkle 2s ease-in-out infinite;
+    }
+
+    .wallet-hero p {
+        color: rgba(254, 148, 211, 0.8);
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    /* 🎯 Layout Grid */
+    .wallet-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    /*  Cartes Glassmorphism */
+    .wallet-card {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.15) 0%,
+            rgba(140, 30, 214, 0.25) 35%,
+            rgba(78, 170, 255, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(254, 148, 211, 0.15), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FE94D3, #8C1ED6, #4eaaff);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 24px;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .wallet-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 25px 50px rgba(254, 148, 211, 0.3);
+    }
+
+    .wallet-card h2 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* 🎨 Form Elements */
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+    }
+
+    .wallet-input, .wallet-select {
+        width: 100%;
+        padding: 1rem 1.5rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(254, 148, 211, 0.3);
+        border-radius: 16px;
+        color: #fff;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+    }
+
+    .wallet-select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1em;
+        padding-right: 2.5rem;
+    }
+
+    .wallet-select option {
+        color: #000;
+        background: #fff;
+        padding: 10px;
+        font-size: 1rem;
+    }
+
+    .wallet-input:focus, .wallet-select:focus {
+        outline: none;
+        border-color: #FE94D3;
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 0 20px rgba(254, 148, 211, 0.3);
+    }
+
+    .wallet-input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* 🚀 Bouton Unicorn */
+    .unicorn-btn {
+        background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 50%, #4eaaff 100%);
+        border: none;
+        border-radius: 16px;
+        padding: 1rem 2rem;
+        color: white;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(254, 148, 211, 0.4);
+        width: 100%;
+    }
+
+    .unicorn-btn:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(254, 148, 211, 0.6);
+        background: linear-gradient(135deg, #4eaaff 0%, #8C1ED6 25%, #FF69B4 75%, #FE94D3 100%);
+    }
+
+    .unicorn-btn::after {
+        content: '✨';
+        position: absolute;
+        right: 1.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.2rem;
+        animation: sparkle 2s ease-in-out infinite;
+    }
+
+    /* 💰 Balance Display */
+    .balance-display {
+        text-align: center;
+        padding: 2rem 0;
+    }
+
+    .balance-label {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+    }
+
+    .balance-amount {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 3.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3, #4eaaff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 4px 20px rgba(254, 148, 211, 0.3);
+    }
+
+    /*  Alert Message */
+    .wallet-alert {
+        background: linear-gradient(135deg, rgba(255, 165, 0, 0.2), rgba(255, 69, 0, 0.1));
+        border: 2px solid rgba(255, 165, 0, 0.4);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        backdrop-filter: blur(10px);
+    }
+
+    .wallet-alert-title {
+        font-weight: 700;
+        color: #FFA500;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .wallet-alert-message {
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.6;
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 768px) {
+        .wallet-unicorn {
+            padding: 1rem;
+        }
+        
+        .wallet-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .wallet-hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .wallet-hero p {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .wallet-card {
+            padding: 1.5rem;
+        }
+        
+        .balance-amount {
+            font-size: 2.8rem;
+        }
+        
+        .wallet-input, .wallet-select {
+            padding: 0.8rem 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .unicorn-btn {
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+        }
+        
+        .wallet-alert {
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .wallet-alert-title {
+            font-size: 1rem;
+        }
+        
+        .wallet-alert-message {
+            font-size: 0.85rem;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .wallet-unicorn {
+            padding: 0.5rem;
+        }
+        
+        .wallet-hero h1 {
+            font-size: 1.8rem;
+            line-height: 1.1;
+        }
+        
+        .wallet-hero p {
+            font-size: 0.9rem;
+        }
+        
+        .wallet-card {
+            padding: 1rem;
+        }
+        
+        .balance-amount {
+            font-size: 2.2rem;
+        }
+        
+        .wallet-input, .wallet-select {
+            padding: 0.7rem 0.8rem;
+            font-size: 0.85rem;
+        }
+        
+        .unicorn-btn {
+            padding: 0.7rem 1.2rem;
+            font-size: 0.9rem;
+        }
+        
+        .wallet-alert {
+            padding: 0.8rem;
+        }
+        
+        .wallet-alert-title {
+            font-size: 0.9rem;
+        }
+        
+        .wallet-alert-message {
+            font-size: 0.8rem;
+        }
+    }
+    
+    @media (max-width: 360px) {
+        .wallet-hero h1 {
+            font-size: 1.6rem;
+        }
+        
+        .balance-amount {
+            font-size: 2rem;
+        }
+        
+        .wallet-input, .wallet-select {
+            padding: 0.6rem 0.7rem;
+            font-size: 0.8rem;
+        }
+        
+        .unicorn-btn {
+            padding: 0.6rem 1rem;
+            font-size: 0.85rem;
+        }
+    }
+
+    @keyframes sparkle {
+        0%, 100% { transform: translateY(-50%) scale(1); opacity: 1; }
+        50% { transform: translateY(-50%) scale(1.2); opacity: 0.8; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="wallet-unicorn" id="wallet-container">
+    <!-- 🚨 Alert Message -->
+    <div class="wallet-alert">
+        <div class="wallet-alert-title">
+            <span>⚠️</span>
+            <span>{% tm "alert_title" "components/my_wallet" "Important Notice" %}</span>
+        </div>
+        <div class="wallet-alert-message">
+            {% tm "alert_message" "components/my_wallet" "To purchase any subscription plan, you must first add funds to your wallet. Please recharge your wallet with the desired amount before proceeding with your purchase." %}
+        </div>
+    </div>
+
+    <!-- 🦄 Hero Section -->
+    <div class="wallet-hero">
+        <h1>{% tm "title" "components/my_wallet" "My Wallet" %}</h1>
+        <p>{% tm "subtitle" "components/my_wallet" "Manage your funds with unicorn-level security" %}</p>
+    </div>
+
+    <!-- 💎 Main Wallet Grid -->
+    <div class="wallet-grid">
+        <!-- 💰 Add Funds Card -->
+        <div class="wallet-card">
+            <h2>💸 {% tm "add_funds_title" "components/my_wallet" "Add Funds" %}</h2>
+            <form id="add-funds-form" method="post" action="{% url 'my_wallet' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="amount">💸 {% tm "amount_label" "components/my_wallet" "Amount" %}</label>
+                    <input type="number" min="10" step="0.01" name="amount" id="amount" 
+                           placeholder="{% tm "amount_placeholder" "components/my_wallet" "Enter amount (min $10)..." %}" required class="wallet-input" />
+                </div>
+                <div class="form-group">
+                    <label for="provider">🚀 {% tm "payment_method_label" "components/my_wallet" "Payment Method" %}</label>
+                    <select name="provider" id="provider" required class="wallet-select">
+                        <option value="card">💳 Credit Card / Apple Pay / Google Pay</option>
+                        <option value="btc">₿ Bitcoin (BTCPay)</option>
+                    </select>
+                </div>
+                <button type="submit" class="unicorn-btn">{% tm "add_funds_button" "components/my_wallet" "Add Funds" %}</button>
+            </form>
+        </div>
+
+        <!-- 💰 Balance Card -->
+        <div class="wallet-card">
+            <h2>💸 {% tm "balance_title" "components/my_wallet" "Balance" %}</h2>
+            <div class="balance-display">
+                <div class="balance-label">{% tm "current_balance" "components/my_wallet" "Current Balance" %}</div>
+                <div class="balance-amount">${{ wallet.balance }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Observer les changements de classe sur body
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.attributeName === 'class') {
+                const body = document.body;
+                const walletContainer = document.getElementById('wallet-container');
+                
+                if (body.classList.contains('fnr-menu-open')) {
+                    // Menu ouvert - ajuster l'affichage
+                    if (walletContainer) {
+                        walletContainer.style.transform = 'translateX(0)';
+                        walletContainer.style.width = '100%';
+                    }
+                } else {
+                    // Menu fermé - réinitialiser
+                    if (walletContainer) {
+                        walletContainer.style.transform = '';
+                        walletContainer.style.width = '';
+                    }
+                }
+            }
+        });
+    });
+    
+    // Observer les changements sur body
+    observer.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class']
+    });
+    
+    // Forcer la fermeture du menu quand on interagit avec le wallet
+    const walletContainer = document.getElementById('wallet-container');
+    if (walletContainer) {
+        walletContainer.addEventListener('click', function() {
+            // Fermer le menu mobile si ouvert
+            document.body.classList.remove('fnr-menu-open');
+        });
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,577 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}{% tm "page_title" "components/russian_payment" "Russian Payment Instructions | FuckNRoses.com" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* 🇷🇺 ULTRA SIMPLE RUSSIAN PAYMENT DESIGN */
+    .russian-payment-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 1.5rem;
+    }
+
+    .russian-hero {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        padding: 2.5rem 1.5rem;
+        background: linear-gradient(135deg, #0039A6 0%, #D52B1E 100%);
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(0, 57, 166, 0.5);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .russian-hero::before {
+        content: '🇷🇺';
+        position: absolute;
+        font-size: 15rem;
+        opacity: 0.1;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .russian-hero h1 {
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        position: relative;
+        z-index: 1;
+    }
+
+    .russian-hero p {
+        color: rgba(255, 255, 255, 0.95);
+        font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+        font-weight: 700;
+        margin-bottom: 0;
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 📋 ÉTAPES ULTRA SIMPLES */
+    .instructions-grid {
+        display: grid;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .instruction-step {
+        background: rgba(255, 255, 255, 0.05);
+        border: 3px solid rgba(0, 136, 204, 0.4);
+        border-radius: 25px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .instruction-step:hover {
+        transform: scale(1.02);
+        border-color: #0088cc;
+        box-shadow: 0 15px 40px rgba(0, 136, 204, 0.4);
+        background: rgba(0, 136, 204, 0.1);
+    }
+
+    .instruction-step::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 8px;
+        height: 100%;
+        background: linear-gradient(180deg, #0039A6, #D52B1E);
+    }
+
+    .step-number {
+        position: absolute;
+        top: -15px;
+        right: 20px;
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #0039A6, #D52B1E);
+        border-radius: 50%;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 3rem;
+        font-weight: 900;
+        color: white;
+        box-shadow: 0 8px 25px rgba(0, 57, 166, 0.6);
+        border: 5px solid rgba(10, 8, 11, 0.9);
+    }
+
+    .step-content {
+        padding-right: 100px;
+    }
+
+    .step-content h3 {
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .step-content p {
+        color: rgba(255, 255, 255, 0.95);
+        line-height: 1.8;
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        font-weight: 500;
+        margin-bottom: 0;
+    }
+
+    /* 💳 TELEGRAM CONTACT MEGA BOX */
+    .bank-details {
+        background: linear-gradient(135deg, #0088cc 0%, #0039A6 100%);
+        border: 5px solid #00a0e9;
+        border-radius: 30px;
+        padding: 3rem 2rem;
+        margin-top: 2rem;
+        box-shadow: 0 20px 60px rgba(0, 136, 204, 0.5);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .bank-details::before {
+        content: '📱';
+        position: absolute;
+        font-size: 20rem;
+        opacity: 0.05;
+        top: 50%;
+        right: -50px;
+        transform: translateY(-50%);
+    }
+
+    .bank-details h3 {
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 2rem;
+        text-align: center;
+        text-transform: uppercase;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        position: relative;
+        z-index: 1;
+    }
+
+    .bank-info-row {
+        background: rgba(255, 255, 255, 0.15);
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 1;
+    }
+
+    .bank-info-row:hover {
+        background: rgba(255, 255, 255, 0.25);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: scale(1.02);
+    }
+
+    .bank-info-label {
+        font-weight: 900;
+        color: #fff;
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        margin-bottom: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .bank-info-value {
+        color: #fff;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: clamp(1.5rem, 3vw, 2.5rem);
+        font-weight: 900;
+        word-break: break-all;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        margin-bottom: 1rem;
+    }
+
+    .copy-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-radius: 15px;
+        padding: 1rem 2rem;
+        color: white;
+        font-weight: 900;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        white-space: nowrap;
+        text-transform: uppercase;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .copy-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: rgba(255, 255, 255, 0.6);
+        transform: scale(1.05);
+    }
+
+    .copy-btn.copied {
+        background: linear-gradient(135deg, #10b981, #059669);
+        border-color: #10b981;
+    }
+
+    /* ⚠️ AVERTISSEMENT MEGA IMPORTANT */
+    .important-note {
+        background: linear-gradient(135deg, #f59e0b 0%, #dc2626 100%);
+        border: 5px solid #fbbf24;
+        border-radius: 30px;
+        padding: 3rem 2rem;
+        margin-top: 2rem;
+        box-shadow: 0 20px 60px rgba(245, 158, 11, 0.5);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .important-note::before {
+        content: '⚠️';
+        position: absolute;
+        font-size: 20rem;
+        opacity: 0.05;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .important-note h3 {
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        text-transform: uppercase;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        position: relative;
+        z-index: 1;
+    }
+
+    .important-note ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .important-note li {
+        color: #fff;
+        line-height: 2;
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        font-weight: 700;
+        margin-bottom: 1.2rem;
+        padding: 1.5rem;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 15px;
+        border-left: 5px solid #fbbf24;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .important-note li::before {
+        content: '⚠️';
+        margin-right: 1rem;
+        font-size: 1.5rem;
+    }
+
+    /* 🔙 BOUTON RETOUR SIMPLE */
+    .back-to-wallet {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 20px;
+        padding: 1rem 2rem;
+        color: white;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        margin-bottom: 2rem;
+    }
+
+    .back-to-wallet:hover {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: translateX(-5px);
+        color: white;
+        text-decoration: none;
+    }
+
+    /* 💎 BOUTON TELEGRAM GÉANT */
+    .telegram-mega-btn {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 1.5rem !important;
+        background: linear-gradient(135deg, #00ff88, #00d9ff) !important;
+        border: 5px solid #00ff88 !important;
+        border-radius: 25px !important;
+        padding: 2rem 3rem !important;
+        color: #000 !important;
+        font-family: system-ui, -apple-system, sans-serif !important;
+        font-size: clamp(1.5rem, 3vw, 2rem) !important;
+        font-weight: 900 !important;
+        text-decoration: none !important;
+        text-transform: uppercase !important;
+        transition: all 0.3s ease !important;
+        box-shadow: 0 15px 50px rgba(0, 255, 136, 0.5) !important;
+        position: relative !important;
+        z-index: 1 !important;
+        animation: pulse-telegram 2s ease-in-out infinite !important;
+    }
+
+    .telegram-mega-btn:hover {
+        transform: scale(1.05) !important;
+        box-shadow: 0 20px 60px rgba(0, 255, 136, 0.7) !important;
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+
+    .telegram-mega-btn i {
+        font-size: clamp(2.5rem, 5vw, 4rem) !important;
+        animation: bounce-telegram 1s ease-in-out infinite !important;
+    }
+
+    @keyframes pulse-telegram {
+        0%, 100% {
+            box-shadow: 0 15px 50px rgba(0, 255, 136, 0.5);
+        }
+        50% {
+            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.8);
+        }
+    }
+
+    @keyframes bounce-telegram {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 768px) {
+        .russian-payment-container {
+            padding: 1rem;
+        }
+
+        .russian-hero {
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .russian-hero h1 {
+            font-size: 1.8rem;
+        }
+
+        .russian-hero p {
+            font-size: 1rem;
+        }
+
+        .instruction-step {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .step-number {
+            min-width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+        }
+
+        .step-content h3 {
+            font-size: 1.2rem;
+        }
+
+        .step-content p {
+            font-size: 1rem;
+        }
+
+        .bank-info-row {
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+        }
+
+        .bank-info-label {
+            font-size: 1rem;
+        }
+
+        .bank-info-value {
+            font-size: 0.95rem;
+        }
+
+        .copy-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .important-note li {
+            font-size: 1rem;
+        }
+
+        .back-to-wallet {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="russian-payment-container">
+    <!-- 🔙 Back Button -->
+    <a href="{% url 'payments:my_wallet' %}" class="back-to-wallet">
+        <i class="fas fa-arrow-left"></i>
+        {% tm "back_to_wallet" "components/russian_payment" "Back to Wallet" %}
+    </a>
+
+    <!-- 🇷🇺 Hero Section -->
+    <div class="russian-hero">
+        <h1>🇷🇺 {% tm "title" "components/russian_payment" "Payment in Rubles" %}</h1>
+        <p>{% tm "subtitle" "components/russian_payment" "Instructions for Russian payments" %}</p>
+    </div>
+
+    <!-- 📋 Instructions ULTRA SIMPLES -->
+    <div class="instructions-grid">
+        <div class="instruction-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>{% tm "step1_title" "components/russian_payment" "Contact on Telegram" %}</h3>
+                <p>{% tm "step1_description" "components/russian_payment" "Contact our partner payment provider on Telegram. They are based in Russia and accept Russian bank transfers." %}</p>
+            </div>
+        </div>
+
+        <div class="instruction-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>{% tm "step2_title" "components/russian_payment" "Provide Identity" %}</h3>
+                <p>{% tm "step2_description" "components/russian_payment" "You will need to provide proof of identity to our partner exchange office. This is a standard security procedure." %}</p>
+            </div>
+        </div>
+
+        <div class="instruction-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>{% tm "step3_title" "components/russian_payment" "Make Payment" %}</h3>
+                <p>{% tm "step3_description" "components/russian_payment" "Transfer the amount in Rubles via Russian bank transfer through our partner. Minimum amount: 100,000 RUB." %}</p>
+            </div>
+        </div>
+
+        <div class="instruction-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h3>{% tm "step4_title" "components/russian_payment" "Receive Funds" %}</h3>
+                <p>{% tm "step4_description" "components/russian_payment" "Once your payment is confirmed by our partner, the funds will be automatically added to your FuckNRoses wallet." %}</p>
+            </div>
+        </div>
+
+    <!-- 📱 CONTACT TELEGRAM MÉGA BOX -->
+    <div class="bank-details">
+        <h3>📱 {% tm "telegram_contact_title" "components/russian_payment" "Telegram Contact" %}</h3>
+        
+        <div class="bank-info-row" style="text-align: center;">
+            <div class="bank-info-value" id="telegram-contact" style="margin-bottom: 0;">@IPayments_Support</div>
+        </div>
+
+        <!-- 💬 MESSAGE PREVIEW -->
+        <div style="margin-top: 2rem; padding: 2rem; background: rgba(0, 136, 204, 0.2); border-radius: 20px; border: 3px solid #0088cc; position: relative; z-index: 1;">
+            <p style="color: #00ff88; font-size: clamp(1.2rem, 2.5vw, 1.5rem); font-weight: 900; text-align: center; margin-bottom: 1.5rem; text-transform: uppercase;">
+                {% tm "message_will_send" "components/russian_payment" "Message you will send:" %}
+            </p>
+            <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 15px; border-left: 5px solid #00ff88;">
+                <p style="color: #fff; font-size: clamp(1.1rem, 2.2vw, 1.4rem); font-weight: 700; line-height: 1.8; margin: 0; font-family: 'Courier New', monospace;">
+                    Здравствуйте! Я {{ user.username }}, я от @meyerlansky_france и хочу пополнить счет
+                </p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="https://t.me/IPayments_Support?text=Здравствуйте!%20Я%20{{ user.username|urlencode }},%20я%20от%20@meyerlansky_france%20и%20хочу%20пополнить%20счет" 
+               target="_blank" rel="noopener" 
+               class="telegram-mega-btn">
+                <i class="fab fa-telegram"></i>
+                <span>{% tm "open_telegram" "components/russian_payment" "Open Telegram" %}</span>
+            </a>
+        </div>
+
+        <div style="margin-top: 2rem; padding: 2rem; background: rgba(0, 0, 0, 0.3); border-radius: 20px; border: 2px solid rgba(255, 255, 255, 0.2); position: relative; z-index: 1;">
+            <p style="color: #fff; line-height: 2; margin: 0; font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 600; text-align: center;">
+                <strong style="color: #00ff88; font-size: clamp(1.2rem, 2.5vw, 1.5rem); display: block; margin-bottom: 1rem;">{% tm "partner_info" "components/russian_payment" "About our partner:" %}</strong>
+                {% tm "partner_description" "components/russian_payment" "Our partner is a licensed exchange office based in Russia that specializes in secure cryptocurrency and fiat transfers. They accept Russian bank transfers and handle all compliance and verification procedures." %}
+            </p>
+        </div>
+    </div>
+
+            <!-- ⚠️ Important Note -->
+            <div class="important-note">
+                <h3>
+                    <i class="fas fa-exclamation-triangle"></i>
+                    {% tm "important_title" "components/russian_payment" "Important Information" %}
+                </h3>
+                <ul>
+                    <li>{% tm "important_1" "components/russian_payment" "Minimum deposit: 100,000 RUB" %}</li>
+                    <li>{% tm "important_2" "components/russian_payment" "Identity verification is mandatory for security reasons" %}</li>
+                    <li>{% tm "important_3" "components/russian_payment" "Only contact @IPayments_Support on Telegram for Russian payments" %}</li>
+                    <li>{% tm "important_4" "components/russian_payment" "Processing time depends on bank transfer confirmation" %}</li>
+                    <li>{% tm "important_5" "components/russian_payment" "Keep all transaction receipts and confirmation messages" %}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function copyText(elementId, button) {
+    const element = document.getElementById(elementId);
+    const text = element.textContent;
+    
+    // Copier dans le presse-papier
+    navigator.clipboard.writeText(text).then(function() {
+        // Changer l'apparence du bouton
+        const originalHTML = button.innerHTML;
+        button.classList.add('copied');
+        button.innerHTML = '<i class="fas fa-check"></i> <span>{% tm "copied" "components/russian_payment" "Copied!" %}</span>';
+        
+        // Réinitialiser après 2 secondes
+        setTimeout(function() {
+            button.classList.remove('copied');
+            button.innerHTML = originalHTML;
+        }, 2000);
+    }).catch(function(err) {
+        console.error('Erreur lors de la copie:', err);
+        alert('{% tm "copy_error" "components/russian_payment" "Error copying text. Please copy manually." %}');
+    });
+}
+</script>
+{% endblock %}
+

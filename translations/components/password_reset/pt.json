@@ -1,0 +1,19 @@
+{
+  "reset_your_password": "Redefinir Sua Senha",
+  "enter_email_verification_code": "Digite seu endereço de email para receber um código de verificação",
+  "email_address": "Endereço de Email",
+  "enter_email_placeholder": "Digite seu endereço de email",
+  "verification_code_help": "Enviaremos um código de verificação de 6 dígitos para seu email",
+  "send_verification_code": "Enviar Código de Verificação",
+  "back_to_login": "Voltar ao Login",
+  "create_account": "Criar Conta",
+  "back_to_home": "Voltar ao Início",
+  "reset_password": "Redefinir Senha",
+  "enter_email_to_reset": "Digite seu email para redefinir sua senha",
+  "enter_registered_email": "Digite o email registrado",
+  "send_reset_link": "Enviar Link de Redefinição",
+  "what_happens_next": "O que acontece a seguir?",
+  "email_with_reset_link": "Enviaremos um email com um link de redefinição de senha",
+  "click_link_to_set_password": "Clique no link no email para definir uma nova senha",
+  "use_new_password_to_login": "Use sua nova senha para fazer login"
+}

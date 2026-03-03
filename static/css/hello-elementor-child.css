@@ -1,0 +1,330 @@
+/* 
+Theme Name: Hello Elementor Child
+Theme URI: https://github.com/elementor/hello-theme-child/
+Description: Hello Elementor Child is a child theme of Hello Elementor, created by Elementor team
+Author: Elementor Team
+Author URI: https://elementor.com/
+Template: hello-elementor
+Version: 2.0.0
+Text Domain: hello-elementor-child
+License: GNU General Public License v3 or later.
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
+Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, featured-images, rtl-language-support, threaded-comments, translation-ready
+*/
+
+/* Add your custom styles here */
+.agency-card {
+    border-radius: 20px;
+    overflow: hidden;
+}
+.agency-card img {
+    max-height: 300px;
+    min-height: 300px;
+    object-fit: cover;
+}
+.agency-term-list ul.elementor-icon-list-items.elementor-inline-items li:nth-child(2) {
+    margin-left: 0;
+}
+.agency-term-list ul.elementor-icon-list-items.elementor-inline-items li:nth-child(1) {
+    margin-right: 0;
+}
+.filter-form form.escort-rating-filter {
+    flex-wrap: wrap !important; 
+}
+ul.child-terms {
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+li#show-more-terms {
+    color: #fff !important;
+    cursor: pointer;
+    background: #FF00FF;
+}
+.pornstar-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+}
+.most-rated-escort .escort-review-post .pornstar-badge img {
+    object-fit: contain;
+    max-width: 50px;
+    min-height: unset;
+}
+
+.membership-plan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 200px;
+    margin: auto;
+    background: #ff002c;
+    padding: 10px;
+    border-radius: 8px;
+    font-family: "Orbitron", sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: #fff;
+    text-transform: uppercase;
+}
+.membership-plan > * {
+    color: #fff;
+    fill: #fff;
+}
+div#escort-comment-form h2 {
+    color: #fff;
+}
+.membership-plan.vip {
+    background-image: linear-gradient(90deg, #de3250 0%, #ff002c 100%);
+}
+.membership-plan.premium {
+    background-image: linear-gradient(90deg, rgb(255, 215, 138) 0%, rgb(244, 118, 45) 100%);
+}
+.membership-plan.basic {
+    background-image: linear-gradient(90deg, rgb(64, 9, 0) 0%, rgba(64, 9, 0, 0.675) 0%);
+}
+
+.pornstar-badge img {
+    max-width: 60px;
+}
+ul.child-terms li.child-term {
+    padding: 5px;
+    color: #fe94d3;
+    font-family: "Roboto Mono", sans-sarif;
+    text-decoration: unset;
+    font-size: 14px;
+}
+.badge {
+    width: 150px;
+    height: 150px;
+    overflow: hidden;
+    position: absolute;
+    top: -10px;
+    left: -10px;
+}
+li.parent-term.active a {
+    color: #7200ac;
+}
+.badge:before {
+    top: 0;
+    right: 0;
+}
+
+.badge:before { 
+    bottom: 0;
+    left: 0;
+}
+
+.badge:before,
+.badge:after {
+    position: absolute;
+    z-index: -1;
+    content: '';
+    display: block;
+    border-top-color: transparent;
+    border-left-color: transparent;
+}
+
+.badge span {
+    position: absolute;
+    display: block;
+    width: 225px;
+    padding: 8px 0;
+    background-color: #f4762d;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, .1);
+    color: #fff;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, .2);
+    text-transform: uppercase;
+    text-align: center;
+    right: 0;
+    top: 20px;
+    transform: rotate(-45deg);
+    font-family: "Orbitron", Sans-serif;
+    font-size: 10px;
+    z-index: 11;
+}
+
+.vip-member .badge span {
+    background-image: linear-gradient(90deg, #de3250 0%, #ff002c 100%);
+}
+
+.premium .badge span {
+    background-image: linear-gradient(90deg, rgb(255, 215, 138) 0%, rgb(244, 118, 45) 100%);
+}
+
+.basic .badge span {
+    background-image: linear-gradient(90deg, rgb(64, 9, 0) 0%, rgba(64, 9, 0, 0.675) 0%);
+}
+
+.escort-custom-fields ul.social-icons-listing li span {
+    width: 46px !important;
+}
+
+.escort-status .green {
+    background: #66FF99;
+}
+.escort-status .pause {
+    background: #4e0039;
+}
+.row.add_agency span.fieldset {
+    color: #fff;
+    font-weight: bold;
+}
+.escort-status .circle {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    box-shadow: 0px 0px 1px 1px #0000001a;
+}
+.escort-info-header .escort-review-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.escort-status .pulse {
+    animation: pulse-animation 2s infinite;
+}
+.escort-review-post .escort-status {
+    background: transparent !important; 
+}
+@keyframes pulse-animation {
+    0% {
+        box-shadow: 0 0 0 0px rgb(102 255 153);
+    }
+
+    100% {
+        box-shadow: 0 0 0 20px rgba(0, 0, 0, 0);
+    }
+}
+.verifired-status {
+    position: absolute;
+    bottom: 85px;
+    left: 0;
+    right: 0;
+    background: #f1e6e6e6;
+    padding: 5px 10px;
+    color: #000;
+    font-family: "Orbitron", Sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    z-index: 1;
+}
+.verifired-status.verified {
+    background: #ff00ff;
+    color: #fff;
+}
+.escort-review-post .verifired-status.unverified,
+.escort-review-post .verifired-status.verified {
+    bottom: 0;
+}
+table.service-table th {
+    text-align: left;
+    background: #ff00ff !important;
+    border: unset !important;
+    font-family: "Orbitron", Sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+}
+table.service-table td {
+    padding: 0 15px;
+    background: transparent !important;
+    border: unset;
+    color: #000000;
+    font-family: "Roboto Mono", Sans-serif;
+    font-weight: 400;
+    text-transform: capitalize;
+}
+table.service-table > tbody tr:nth-child(2) td {
+    padding-top: 20px !important;
+}
+table.service-table tbody > tr {
+    border-left: 1px solid #ff00ff;
+    border-right: 1px solid #ff00ff;
+}
+table.service-table tbody > tr:last-child {
+    border-bottom: 1px solid #ff00ff;
+}
+.pornstar-single-badge img {
+    max-width: 100px;
+}
+.radio-filter {
+    padding: 0 10px;
+}
+.radio-filter label {
+    font-family: "Roboto Mono", Sans-serif;
+    font-size: 15px;
+}
+.radio-btn-filter {
+    display: flex;
+    gap: 5px;
+	align-items: center;
+	padding-top: 5px;
+}
+.radio-btn-filter label {
+    font-size: 13px;
+    display: flex;
+    gap: 5px;
+}
+.single-escort .pornstar-badge {
+    top: 109px;
+}
+@media (min-width: 200px) and (max-width: 600px){
+    .escort-pagination a.next.page-numbers {
+        min-width: 80px;
+    }
+    .escort-pagination {
+        transform: scale(0.66);
+    }
+    .escort-pagination a.prev.page-numbers {
+        min-width: 120px;
+    }
+}
+@media screen and  (max-width: 768px){
+
+.image-review img {
+        min-height: 177px;
+        min-width: 50px !important;
+    }
+	.elementor-1451 .elementor-element.elementor-element-cfab32c, .elementor-566 .elementor-element.elementor-element-22a9db98, .elementor-10411 .elementor-element.elementor-element-6b76c61c, .elementor-13358 .elementor-element.elementor-element-74d08d65, .elementor-278 .elementor-element.elementor-element-3a3d6b6a, .elementor-13573 .elementor-element.elementor-element-7da86c77, .elementor-9298 .elementor-element.elementor-element-6dea3dc3, .elementor-13481 .elementor-element.elementor-element-2adaa37b, .elementor-9426 .elementor-element.elementor-element-43ab0a1d, .elementor-18927 .elementor-element.elementor-element-6d99ca78, .elementor-18799 .elementor-element.elementor-element-672927a0, .elementor-13363 .elementor-element.elementor-element-2299751 {
+        width: 100% !important;
+        justify-content: center !important;
+}
+.elementor-18799 .elementor-element.elementor-element-66129f2b, .elementor-9426 .elementor-element.elementor-element-35533e89 {
+    padding: 0px !important;
+}
+ul.wpt-form-set {
+    display: block !important;
+}
+.card-header .btn-link {
+    font-size: 16px !important;
+    text-wrap: auto;
+}
+.single-escort .pornstar-badge {
+    bottom: 9px !important;
+    position: relative;
+    margin-top: 57px;
+    margin-left: 8px;
+    margin-bottom: -15px;
+}
+.single-escort h1 {
+    font-size: 21px;
+}
+.membership-plan.vip {
+    padding: 0 11px;
+    width: fit-content;
+    font-size: 15px;
+}
+.membership-plan.vip svg {
+    width: 25px;
+}
+.pornstar-badge img {
+    width: 46px;
+    margin-left: 8px;
+}
+}
+

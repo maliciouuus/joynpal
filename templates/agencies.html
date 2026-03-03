@@ -1,0 +1,682 @@
+{% extends 'base.html' %}
+{% load modular_json_translation %}
+{% load static %}
+
+<!-- Traductions JavaScript pour la page agencies -->
+{% translation_script "components/agencies" %}
+{% block title %}Elite Escort Agencies - Verified Worldwide | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<style>
+/* 🌟 Base & Background */
+body {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0036 50%, #0a0a0a 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(254, 148, 211, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(140, 30, 214, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 105, 180, 0.05) 0%, transparent 50%);
+    animation: float 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    33% { transform: translate(30px, -30px) rotate(120deg); }
+    66% { transform: translate(-20px, 20px) rotate(240deg); }
+}
+
+.agencies-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* 🎯 Hero Section */
+.agencies-hero {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.agencies-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 20%, #8C1ED6 40%, #4eaaff 60%, #FF00FF 80%, #FE94D3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+    text-shadow: 0 8px 32px rgba(254, 148, 211, 0.4);
+}
+
+.agencies-title::before {
+    content: '🏢';
+    position: absolute;
+    left: -5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    animation: star-shine 2s ease-in-out infinite;
+}
+
+.agencies-title::after {
+    content: '💎';
+    position: absolute;
+    right: -5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    animation: chat-bounce 1.8s ease-in-out infinite;
+}
+
+@keyframes star-shine {
+    0%, 100% { 
+        transform: translateY(-50%) scale(1) rotate(0deg);
+        filter: brightness(1) hue-rotate(0deg);
+    }
+    50% { 
+        transform: translateY(-50%) scale(1.4) rotate(180deg);
+        filter: brightness(2) hue-rotate(30deg) drop-shadow(0 0 20px #FFD700);
+    }
+}
+
+@keyframes chat-bounce {
+    0%, 100% { 
+        transform: translateY(-50%) scale(1) rotate(0deg);
+        filter: brightness(1);
+    }
+    50% { 
+        transform: translateY(-50%) scale(1.2) rotate(-15deg);
+        filter: brightness(1.5) drop-shadow(0 0 25px #FE94D3);
+    }
+}
+
+.agencies-subtitle {
+    font-family: 'Sofia Sans Condensed', sans-serif;
+    font-size: 1.5rem;
+    color: rgba(254, 148, 211, 0.9);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 15px rgba(254, 148, 211, 0.3);
+    font-style: italic;
+    margin: 0 0 2rem 0;
+}
+
+/* 🔍 Filters Section */
+.agencies-filters {
+    background: linear-gradient(160deg, 
+        rgba(254, 148, 211, 0.15) 0%,
+        rgba(140, 30, 214, 0.25) 35%,
+        rgba(78, 170, 255, 0.08) 65%,
+        rgba(10, 8, 11, 0.98) 100%);
+    backdrop-filter: blur(25px) saturate(1.2);
+    border: 3px solid transparent;
+    background-image: 
+        linear-gradient(160deg, rgba(254, 148, 211, 0.15), rgba(10, 8, 11, 0.98)),
+        linear-gradient(90deg, #FE94D3, #8C1ED6, #4eaaff);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border-radius: 30px;
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.filter-label {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-left: 0.5rem;
+}
+
+.filter-select {
+    padding: 1rem 1.2rem;
+    border-radius: 16px;
+    border: 2px solid rgba(254, 148, 211, 0.3);
+    background: rgba(20, 5, 30, 0.9);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    font-family: 'Sofia Sans Condensed', sans-serif;
+    min-width: 200px;
+}
+
+.filter-select:hover {
+    border-color: rgba(254, 148, 211, 0.6);
+    background: rgba(30, 10, 40, 0.95);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.2);
+}
+
+.filter-select:focus {
+    border-color: #FE94D3;
+    box-shadow: 
+        0 0 0 4px rgba(254, 148, 211, 0.2),
+        0 8px 25px rgba(254, 148, 211, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Keeping existing agencies grid styles with some enhancements */
+.agencies-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 20px 0;
+    animation: slideInUp 0.8s ease-out;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Enhancing existing agency card styles */
+.agency-card {
+    position: relative;
+    background: rgba(10, 8, 11, 0.92);
+    border-radius: 20px;
+    border: 2px solid rgba(254, 148, 211, 0.15);
+    overflow: hidden;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    backdrop-filter: blur(25px);
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.agency-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #FE94D3;
+    box-shadow: 0 20px 60px rgba(254, 148, 211, 0.25);
+}
+
+.agency-photo-wrapper {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.agency-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.agency-card:hover .agency-photo {
+    transform: scale(1.05);
+}
+
+.no-image-placeholder {
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(45deg, rgba(140, 30, 214, 0.2), rgba(254, 148, 211, 0.2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.no-image-placeholder i {
+    font-size: 4rem;
+    color: #FE94D3;
+    text-shadow: 0 0 10px rgba(254, 148, 211, 0.5);
+}
+
+.agency-content {
+    padding: 20px;
+}
+
+.agency-header {
+    margin-bottom: 15px;
+}
+
+.agency-name {
+    color: #FE94D3;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0;
+    text-shadow: 0 0 5px rgba(254, 148, 211, 0.3);
+}
+
+.agency-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.agency-info span {
+    color: #fff;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(140, 30, 214, 0.2);
+    padding: 5px 10px;
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+.agency-info i {
+    color: #FE94D3;
+}
+
+.agency-description {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    max-height: 4.5em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.agency-more {
+    display: inline-block;
+    color: #FE94D3;
+    font-size: 0.9rem;
+    text-decoration: none;
+    padding: 8px 15px;
+    background: rgba(254, 148, 211, 0.1);
+    border-radius: 8px;
+    transition: background 0.3s ease;
+}
+
+.agency-more:hover {
+    background: rgba(254, 148, 211, 0.2);
+}
+
+.agency-stats {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(10, 8, 11, 0.8);
+    padding: 8px 12px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+    display: flex;
+    gap: 15px;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.stat i {
+    color: #FE94D3;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+    .agencies-title {
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+    }
+    
+    .agencies-title::before,
+    .agencies-title::after {
+        font-size: 2rem;
+        left: -3rem;
+        right: -3rem;
+    }
+    
+    .agencies-subtitle {
+        font-size: 1.2rem;
+        padding: 0 1rem;
+    }
+    
+    .agencies-filters {
+        padding: 1.5rem;
+        gap: 1rem;
+    }
+    
+    .filter-group {
+        width: 100%;
+    }
+    
+    .filter-select {
+        width: 100%;
+    }
+
+    .agencies-list {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 10px;
+    }
+
+    .agency-photo-wrapper {
+        height: 250px;
+    }
+
+    .agency-content {
+        padding: 15px;
+    }
+
+    .agency-name {
+        font-size: 1.3rem;
+    }
+}
+
+/* Pagination Styles */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 3rem;
+    padding: 2rem 0;
+}
+
+.pagination {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 10px;
+    align-items: center;
+}
+
+.pagination li {
+    margin: 0;
+}
+
+.pagination a,
+.pagination span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 45px;
+    height: 45px;
+    padding: 0 15px;
+    background: rgba(10, 8, 11, 0.8);
+    border: 2px solid rgba(254, 148, 211, 0.2);
+    border-radius: 12px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.pagination a:hover {
+    background: rgba(254, 148, 211, 0.2);
+    border-color: #FE94D3;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.3);
+}
+
+.pagination .current {
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    border-color: #FE94D3;
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.4);
+}
+
+.pagination .disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.pagination .disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+@media (max-width: 480px) {
+    .agencies-title {
+        font-size: 2rem;
+    }
+    
+    .agencies-title::before,
+    .agencies-title::after {
+        font-size: 1.5rem;
+        left: -2.5rem;
+        right: -2.5rem;
+    }
+    
+    .agencies-subtitle {
+        font-size: 1rem;
+    }
+    
+    .agencies-filters {
+        padding: 1rem;
+    }
+}
+</style>
+<!-- Traductions JavaScript pour la page agencies -->
+{% translation_script "components/agencies" %}
+{% endblock %}
+
+{% block content %}
+<div class="agencies-container">
+    <!-- 🎯 Hero Section -->
+    <div class="agencies-hero">
+        <h1 class="agencies-title">{% tm "elite_agencies" "components/agencies" "Elite Agencies" %}</h1>
+        <p class="agencies-subtitle">{% tm "discover_prestigious" "components/agencies" "Discover the world's most prestigious escort agencies" %}</p>
+    </div>
+    
+    <!-- 🔍 Filters Section -->
+    <div class="agencies-filters">
+        <div class="filter-group">
+            <label class="filter-label">🌍 {% tm "country" "components/agencies" "Country" %}</label>
+        <select id="country-filter" class="filter-select" onchange="filterAgencies()">
+            <option value="">{% tm "all_countries" "components/agencies" "All Countries" %}</option>
+                {% for country in countries %}
+                <option value="{{ country.id }}" {% if selected_country == country.id|stringformat:"s" %}selected{% endif %}>{% country_name country %}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="filter-group">
+            <label class="filter-label">🏙️ {% tm "city" "components/agencies" "City" %}</label>
+        <select id="city-filter" class="filter-select" onchange="filterAgencies()">
+            <option value="">{% tm "all_cities" "components/agencies" "All Cities" %}</option>
+                {% for city in cities %}
+                <option value="{{ city.id }}" {% if selected_city == city.id|stringformat:"s" %}selected{% endif %}>{% city_name city %}</option>
+                {% endfor %}
+            </select>
+        </div>
+        </div>
+
+    <!-- Keep the rest of your existing content... -->
+    <div class="agencies-list">
+            {% for agency in agencies %}
+        <a href="{% url 'main:agency_detail' slug=agency.slug %}" class="agency-card">
+            <div class="agency-photo-wrapper">
+                    {% if agency.photo %}
+                <img src="{{ agency.photo }}" alt="{{ agency.agency_name }}" class="agency-photo" width="400" height="600">
+                    {% else %}
+                <div class="no-image-placeholder">
+                    <i class="fa fa-building-o"></i>
+                        </div>
+                    {% endif %}
+                <div class="agency-stats">
+                    <div class="stat">
+                        <i class="fa fa-users"></i>
+                        <span>{{ agency.escort_count }}</span>
+                    </div>
+                    {% if agency.rating %}
+                    <div class="stat">
+                        <i class="fa fa-star"></i>
+                        <span>{{ agency.rating|floatformat:1 }}</span>
+            </div>
+                    {% endif %}
+            </div>
+            </div>
+            <div class="agency-content">
+                <div class="agency-header">
+                    <h3 class="agency-name">{{ agency.agency_name }}</h3>
+                </div>
+                <div class="agency-info">
+                    {% if agency.country %}
+                    <span><i class="fa fa-globe"></i> {% country_name agency.country %}</span>
+                    {% endif %}
+                    {% if agency.city %}
+                    <span><i class="fa fa-map-marker"></i> {% city_name agency.city %}</span>
+                    {% endif %}
+                </div>
+                {% if agency.description %}
+                <p class="agency-description">{{ agency.description }}</p>
+                {% endif %}
+                <span class="agency-more">{% tm "view_agency" "components/agencies" "View Agency" %} <i class="fa fa-arrow-right"></i></span>
+            </div>
+        </a>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <div class="pagination-container">
+            <ul class="pagination">
+                {% if page_obj.has_previous %}
+                    <li><a href="?page=1{% if selected_country %}&country={{ selected_country }}{% endif %}{% if selected_city %}&city={{ selected_city }}{% endif %}">&laquo; First</a></li>
+                    <li><a href="?page={{ page_obj.previous_page_number }}{% if selected_country %}&country={{ selected_country }}{% endif %}{% if selected_city %}&city={{ selected_city }}{% endif %}">&lsaquo; Previous</a></li>
+                {% else %}
+                    <li><span class="disabled">&laquo; First</span></li>
+                    <li><span class="disabled">&lsaquo; Previous</span></li>
+                {% endif %}
+
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                        <li><span class="current">{{ num }}</span></li>
+                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                        <li><a href="?page={{ num }}{% if selected_country %}&country={{ selected_country }}{% endif %}{% if selected_city %}&city={{ selected_city }}{% endif %}">{{ num }}</a></li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <li><a href="?page={{ page_obj.next_page_number }}{% if selected_country %}&country={{ selected_country }}{% endif %}{% if selected_city %}&city={{ selected_city }}{% endif %}">Next &rsaquo;</a></li>
+                    <li><a href="?page={{ page_obj.paginator.num_pages }}{% if selected_country %}&country={{ selected_country }}{% endif %}{% if selected_city %}&city={{ selected_city }}{% endif %}">Last &raquo;</a></li>
+                {% else %}
+                    <li><span class="disabled">Next &rsaquo;</span></li>
+                    <li><span class="disabled">Last &raquo;</span></li>
+                {% endif %}
+            </ul>
+        </div>
+        {% endif %}
+        
+        <!-- 🎯 SEO CONTENT SECTION - Contenu riche pour Google -->
+        <section class="seo-content-section" style="max-width: 1200px; margin: 60px auto; padding: 40px; background: rgba(26, 0, 54, 0.3); border-radius: 15px;">
+            <article>
+                <h2 style="color: #FE94D3; margin-bottom: 20px; font-size: 2rem;">Elite Escort Agencies - Verified Escort Agencies Worldwide</h2>
+                
+                <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                    Browse verified elite escort agencies on FuckNRoses. Our escort agency directory features prestigious agencies with premium escorts, verified profiles, and professional services. Discover elite escort agencies from major cities including Tel Aviv, Paris, Moscow, and worldwide destinations. Each agency is verified to ensure quality and professionalism.
+                </p>
+                
+                <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Verified Escort Agencies</h3>
+                <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                    All escort agencies listed on FuckNRoses undergo comprehensive verification to ensure authenticity and quality. Our escort agency directory features only verified agencies that meet our high standards for professionalism, service quality, and client satisfaction. Browse elite escort agencies with verified escorts, HD photos, and authentic reviews.
+                </p>
+                
+                <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Premium Escort Agency Services</h3>
+                <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                    Discover premium escort agencies offering high-class escort services worldwide. Our escort agency directory showcases agencies with verified escorts, professional booking services, and secure transactions. Each agency profile includes detailed information about services, escorts, locations, and client reviews. Find elite escort agencies in Israel, France, Russia, and worldwide.
+                </p>
+                
+                <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Escort Agency Directory</h3>
+                <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 30px;">
+                    FuckNRoses is the world's leading premium escort agency directory, connecting clients with verified elite agencies worldwide. Browse our escort agency directory to discover premium agencies, view verified escorts, and book professional services. Our escort agency platform offers secure booking, verified reviews, and authentic agency profiles with detailed information.
+                </p>
+                
+                <!-- Contenu français -->
+                <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(254, 148, 211, 0.2);">
+                    <h3 style="color: #FE94D3; margin-bottom: 20px; font-size: 1.8rem;">Agences d'Escorts d'Élite - Agences d'Escorts Vérifiées dans le Monde</h3>
+                    
+                    <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                        Parcourez les agences d'escorts d'élite vérifiées sur FuckNRoses. Notre annuaire d'agences d'escorts présente des agences prestigieuses avec des escorts premium, des profils vérifiés et des services professionnels. Découvrez des agences d'escorts d'élite des grandes villes incluant Tel Aviv, Paris, Moscou et des destinations mondiales. Chaque agence est vérifiée pour garantir qualité et professionnalisme.
+                    </p>
+                    
+                    <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Agences d'Escorts Vérifiées</h3>
+                    <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                        Toutes les agences d'escorts listées sur FuckNRoses subissent une vérification complète pour garantir l'authenticité et la qualité. Notre annuaire d'agences d'escorts présente uniquement des agences vérifiées qui répondent à nos normes élevées de professionnalisme, qualité de service et satisfaction client. Parcourez des agences d'escorts d'élite avec des escorts vérifiées, des photos HD et des avis authentiques.
+                    </p>
+                    
+                    <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Services d'Agences d'Escorts Premium</h3>
+                    <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                        Découvrez des agences d'escorts premium offrant des services d'escorts haut de gamme dans le monde entier. Notre annuaire d'agences d'escorts présente des agences avec des escorts vérifiées, des services de réservation professionnels et des transactions sécurisées. Chaque profil d'agence inclut des informations détaillées sur les services, les escorts, les localisations et les avis clients. Trouvez des agences d'escorts d'élite en Israël, France, Russie et dans le monde entier.
+                    </p>
+                    
+                    <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem;">Annuaire d'Agences d'Escorts</h3>
+                    <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 20px;">
+                        FuckNRoses est l'annuaire d'agences d'escorts premium leader mondial, connectant les clients avec des agences d'élite vérifiées dans le monde entier. Parcourez notre annuaire d'agences d'escorts pour découvrir des agences premium, voir des escorts vérifiées et réserver des services professionnels. Notre plateforme d'agences d'escorts offre une réservation sécurisée, des avis vérifiés et des profils d'agences authentiques avec des informations détaillées.
+                    </p>
+                    
+                    <p style="color: #E0E0E0; line-height: 1.8; font-size: 0.95rem; color: rgba(255, 255, 255, 0.7);">
+                        Toutes les agences sont à votre portée sur notre site d'exception. Nous sommes une plateforme de qualité qui garantit l'authenticité de chaque agence. Les agences vérifiées offrent des services professionnels avec des escorts premium et vérifiées. Consultez notre annuaire d'agences d'escorts pour trouver l'agence idéale qui correspond à vos attentes. FuckNRoses vous offre une transparence totale avec des agences authentiques et vérifiées.
+                    </p>
+                </div>
+            </article>
+        </section>
+    </div>
+
+<script>
+function filterAgencies() {
+    var country = document.getElementById('country-filter').value;
+    var city = document.getElementById('city-filter').value;
+    
+    var url = new URL(window.location.href);
+    if (country) url.searchParams.set('country', country);
+    else url.searchParams.delete('country');
+    
+    if (city) url.searchParams.set('city', city);
+    else url.searchParams.delete('city');
+    
+    // Reset to first page when filtering
+    url.searchParams.delete('page');
+    
+    window.location.href = url.toString();
+    }
+</script>
+<!-- Traductions JavaScript pour la page agencies -->
+{% translation_script "components/agencies" %}
+{% endblock %} 

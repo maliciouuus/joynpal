@@ -1,0 +1,289 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}{% tm "title" "components/my_stats" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* 📊 STATS STARTUP UNICORN DESIGN */
+    .stats-unicorn {
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    /* 🎯 Hero Section */
+    .stats-hero {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+
+    .stats-hero h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 3rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 25%, #8C1ED6 50%, #4eaaff 75%, #FE94D3 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        position: relative;
+    }
+
+    .stats-hero p {
+        color: rgba(254, 148, 211, 0.8);
+        font-size: 1.2rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    /* 📊 Stats Grid */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .stat-card {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.12) 0%,
+            rgba(140, 30, 214, 0.20) 35%,
+            rgba(78, 170, 255, 0.08) 65%,
+            rgba(10, 8, 11, 0.95) 100%);
+        backdrop-filter: blur(25px) saturate(1.2);
+        border: 2px solid transparent;
+        background-image: 
+            linear-gradient(160deg, rgba(254, 148, 211, 0.12), rgba(10, 8, 11, 0.95)),
+            linear-gradient(90deg, #FE94D3, #8C1ED6, #4eaaff);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 24px;
+        padding: 2.5rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            0 20px 40px rgba(254, 148, 211, 0.15),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 
+            0 30px 60px rgba(254, 148, 211, 0.25),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .stat-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .stat-number {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* 📈 Escorts List */
+    .escorts-list {
+        margin-top: 3rem;
+    }
+
+    .escort-card {
+        background: linear-gradient(160deg, 
+            rgba(254, 148, 211, 0.08) 0%,
+            rgba(140, 30, 214, 0.12) 35%,
+            rgba(10, 8, 11, 0.95) 100%);
+        border: 2px solid rgba(254, 148, 211, 0.2);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .escort-card:hover {
+        transform: translateX(8px);
+        border-color: rgba(254, 148, 211, 0.4);
+        box-shadow: 0 10px 30px rgba(254, 148, 211, 0.2);
+    }
+
+    .escort-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .escort-name {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #FE94D3;
+    }
+
+    .escort-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    .escort-stat {
+        text-align: center;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+    }
+
+    .escort-stat-number {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 0.5rem;
+    }
+
+    .escort-stat-label {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* 📱 Responsive Design */
+    @media (max-width: 768px) {
+        .stats-hero h1 {
+            font-size: 2rem;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .escort-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .escort-stats {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="stats-unicorn">
+    <!-- 📊 Hero Section -->
+    <div class="stats-hero">
+        <h1>{% if is_escort %}
+            {% tm "my_fans" "components/my_stats" %}
+        {% else %}
+            {% tm "agency_stats" "components/my_stats" %}
+        {% endif %}</h1>
+        <p>{% tm "stats_description" "components/my_stats" %}</p>
+    </div>
+
+    {% if is_escort %}
+        <!-- 📊 Escort Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="stat-number">{{ total_favorites }}</div>
+                <div class="stat-label">{% tm "total_favorites" "components/my_stats" %}</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-number">{{ weekly_favorites }}</div>
+                <div class="stat-label">{% tm "weekly_favorites" "components/my_stats" %}</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="stat-number">{{ monthly_favorites }}</div>
+                <div class="stat-label">{% tm "monthly_favorites" "components/my_stats" %}</div>
+            </div>
+        </div>
+    {% else %}
+        <!-- 📊 Agency Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="stat-number">{{ agency_total_favorites }}</div>
+                <div class="stat-label">{% tm "total_agency_favorites" "components/my_stats" %}</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-number">{{ agency_weekly_favorites }}</div>
+                <div class="stat-label">{% tm "weekly_agency_favorites" "components/my_stats" %}</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="stat-number">{{ agency_monthly_favorites }}</div>
+                <div class="stat-label">{% tm "monthly_agency_favorites" "components/my_stats" %}</div>
+            </div>
+        </div>
+
+        <!-- 📈 Escorts List -->
+        <div class="escorts-list">
+            <h2 class="section-title">{% tm "escorts_performance" "components/my_stats" %}</h2>
+            
+            {% for escort in escorts_data %}
+            <div class="escort-card">
+                <div class="escort-header">
+                    <div class="escort-name">{{ escort.name }}</div>
+                </div>
+                <div class="escort-stats">
+                    <div class="escort-stat">
+                        <div class="escort-stat-number">{{ escort.total_favorites }}</div>
+                        <div class="escort-stat-label">{% tm "total_favorites" "components/my_stats" %}</div>
+                    </div>
+                    <div class="escort-stat">
+                        <div class="escort-stat-number">{{ escort.weekly_favorites }}</div>
+                        <div class="escort-stat-label">{% tm "weekly_favorites" "components/my_stats" %}</div>
+                    </div>
+                    <div class="escort-stat">
+                        <div class="escort-stat-number">{{ escort.monthly_favorites }}</div>
+                        <div class="escort-stat-label">{% tm "monthly_favorites" "components/my_stats" %}</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

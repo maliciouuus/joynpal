@@ -1,0 +1,603 @@
+{% load static %}
+{% load modular_json_translation %}
+
+<!-- 🦄 FUCKNROSES ULTRA-MODERN FILTERS - WORLD CLASS -->
+<div class="fnr-filters-wrapper">
+    
+    <!-- ✨ QUICK FILTERS - Horizontal Checkboxes -->
+    <div class="fnr-quick-filters">
+        <label class="fnr-checkbox-filter">
+            <input type="checkbox" name="verified" {% if request.GET.verified %}checked{% endif %}>
+            <span class="fnr-checkbox-custom"></span>
+            <span class="fnr-checkbox-label">
+                <i class="fas fa-certificate"></i>
+                {% tm "verified" "components/filters" "Verified" %}
+            </span>
+        </label>
+        
+        <label class="fnr-checkbox-filter">
+            <input type="checkbox" name="creator_certified" {% if request.GET.creator_certified %}checked{% endif %}>
+            <span class="fnr-checkbox-custom"></span>
+            <span class="fnr-checkbox-label">
+                <i class="fas fa-star"></i>
+                {% tm "creator_certified" "components/filters" "Creator Certified" %}
+            </span>
+        </label>
+        
+        <label class="fnr-checkbox-filter">
+            <input type="checkbox" name="with_videos" {% if request.GET.with_videos %}checked{% endif %}>
+            <span class="fnr-checkbox-custom"></span>
+            <span class="fnr-checkbox-label">
+                <i class="fas fa-video"></i>
+                {% tm "with_videos" "components/filters" "With Videos" %}
+            </span>
+        </label>
+        
+        <label class="fnr-checkbox-filter">
+            <input type="checkbox" name="with_reviews" {% if request.GET.with_reviews %}checked{% endif %}>
+            <span class="fnr-checkbox-custom"></span>
+            <span class="fnr-checkbox-label">
+                <i class="fas fa-comment"></i>
+                {% tm "with_reviews" "components/filters" "With Reviews" %}
+            </span>
+        </label>
+    </div>
+    
+    <!-- 🎯 ADVANCED FILTERS - Modern Dropdowns -->
+    <form method="get" action="" class="fnr-filters-form" id="fnrFiltersForm">
+        <div class="fnr-filters-grid">
+            
+            <!-- Age -->
+            <div class="fnr-filter-item">
+                <label class="fnr-filter-label">
+                    <i class="fas fa-birthday-cake"></i>
+                    {% tm "age" "components/filters" "Age" %}
+                </label>
+                <select name="age_range" class="fnr-select">
+                    <option value="">{% tm "all_ages" "components/filters" "All ages" %}</option>
+                    <option value="18-25" {% if request.GET.age_range == "18-25" %}selected{% endif %}>18-25</option>
+                    <option value="26-30" {% if request.GET.age_range == "26-30" %}selected{% endif %}>26-30</option>
+                    <option value="31-35" {% if request.GET.age_range == "31-35" %}selected{% endif %}>31-35</option>
+                    <option value="36-40" {% if request.GET.age_range == "36-40" %}selected{% endif %}>36-40</option>
+                    <option value="41-50" {% if request.GET.age_range == "41-50" %}selected{% endif %}>41-50</option>
+                    <option value="50+" {% if request.GET.age_range == "50+" %}selected{% endif %}>50+</option>
+                </select>
+            </div>
+            
+            <!-- Service Type - Multiple Selection -->
+            <div class="fnr-filter-item">
+                <label class="fnr-filter-label">
+                    <i class="fas fa-heart"></i>
+                    {% tm "service" "components/filters" "Service" %}
+                </label>
+                <div class="fnr-checkbox-group">
+                    <label class="fnr-checkbox-inline">
+                        <input type="checkbox" name="services" value="incall">
+                        <span class="fnr-checkbox-mark"></span>
+                        <span>{% tm "incall" "components/filters" "Incall" %}</span>
+                    </label>
+                    <label class="fnr-checkbox-inline">
+                        <input type="checkbox" name="services" value="outcall">
+                        <span class="fnr-checkbox-mark"></span>
+                        <span>{% tm "outcall" "components/filters" "Outcall" %}</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Hair Color -->
+            <div class="fnr-filter-item">
+                <label class="fnr-filter-label">
+                    <i class="fas fa-palette"></i>
+                    {% tm "hair_color" "components/filters" "Hair Color" %}
+                </label>
+                <select name="hair_color" class="fnr-select">
+                    <option value="">{% tm "all_colors" "components/filters" "All colors" %}</option>
+                    {% if filter_form and filter_form.hair_color %}
+                        {% for choice in filter_form.hair_color.field.choices %}
+                            <option value="{{ choice.0 }}" {% if request.GET.hair_color == choice.0 %}selected{% endif %}>
+                                {{ choice.1|translate_choice }}
+                            </option>
+                        {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+            
+            <!-- Height -->
+            <div class="fnr-filter-item">
+                <label class="fnr-filter-label">
+                    <i class="fas fa-ruler-vertical"></i>
+                    {% tm "height" "components/filters" "Height" %}
+                </label>
+                <select name="height_range" class="fnr-select">
+                    <option value="">{% tm "all_heights" "components/filters" "All heights" %}</option>
+                    <option value="150-160" {% if request.GET.height_range == "150-160" %}selected{% endif %}>150-160 cm</option>
+                    <option value="161-170" {% if request.GET.height_range == "161-170" %}selected{% endif %}>161-170 cm</option>
+                    <option value="171-180" {% if request.GET.height_range == "171-180" %}selected{% endif %}>171-180 cm</option>
+                    <option value="181+" {% if request.GET.height_range == "181+" %}selected{% endif %}>181+ cm</option>
+                </select>
+            </div>
+            
+            <!-- Nationality -->
+            <div class="fnr-filter-item">
+                <label class="fnr-filter-label">
+                    <i class="fas fa-flag"></i>
+                    {% tm "nationality" "components/filters" "Nationality" %}
+                </label>
+                <select name="nationality" class="fnr-select">
+                    <option value="">{% tm "all_nationalities" "components/filters" "All nationalities" %}</option>
+                    {% if filter_form and filter_form.nationality %}
+                        {% for choice in filter_form.nationality.field.choices %}
+                            <option value="{{ choice.0 }}" {% if request.GET.nationality == choice.0 %}selected{% endif %}>
+                                {{ choice.1|translate_choice }}
+                            </option>
+                        {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+            
+            <!-- Ethnicity -->
+            <div class="fnr-filter-item">
+                <label class="fnr-filter-label">
+                    <i class="fas fa-globe-americas"></i>
+                    {% tm "ethnicity" "components/filters" "Ethnicity" %}
+                </label>
+                <select name="ethnicity" class="fnr-select">
+                    <option value="">{% tm "all_ethnicities" "components/filters" "All ethnicities" %}</option>
+                    {% if filter_form and filter_form.ethnicity %}
+                        {% for choice in filter_form.ethnicity.field.choices %}
+                            <option value="{{ choice.0 }}" {% if request.GET.ethnicity == choice.0 %}selected{% endif %}>
+                                {{ choice.1|translate_choice }}
+                            </option>
+                        {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+            
+            <!-- Eye Color -->
+            <div class="fnr-filter-item">
+                <label class="fnr-filter-label">
+                    <i class="fas fa-eye"></i>
+                    {% tm "eye_color" "components/filters" "Eye Color" %}
+                </label>
+                <select name="eye_color" class="fnr-select">
+                    <option value="">{% tm "all_colors" "components/filters" "All colors" %}</option>
+                    {% if filter_form and filter_form.eye_color %}
+                        {% for choice in filter_form.eye_color.field.choices %}
+                            <option value="{{ choice.0 }}" {% if request.GET.eye_color == choice.0 %}selected{% endif %}>
+                                {{ choice.1|translate_choice }}
+                            </option>
+                        {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+            
+            <!-- Cup Size -->
+            <div class="fnr-filter-item">
+                <label class="fnr-filter-label">
+                    <i class="fas fa-venus"></i>
+                    {% tm "cup_size" "components/filters" "Cup Size" %}
+                </label>
+                <select name="cup_size" class="fnr-select">
+                    <option value="">{% tm "all_sizes" "components/filters" "All sizes" %}</option>
+                    {% if filter_form and filter_form.cup_size %}
+                        {% for choice in filter_form.cup_size.field.choices %}
+                            <option value="{{ choice.0 }}" {% if request.GET.cup_size == choice.0 %}selected{% endif %}>
+                                {{ choice.1 }}
+                            </option>
+                        {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+            
+            <!-- Weight -->
+            <div class="fnr-filter-item">
+                <label class="fnr-filter-label">
+                    <i class="fas fa-weight"></i>
+                    {% tm "weight" "components/filters" "Weight" %}
+                </label>
+                <select name="weight_range" class="fnr-select">
+                    <option value="">{% tm "all_weights" "components/filters" "All weights" %}</option>
+                    <option value="40-50" {% if request.GET.weight_range == "40-50" %}selected{% endif %}>40-50 kg</option>
+                    <option value="51-60" {% if request.GET.weight_range == "51-60" %}selected{% endif %}>51-60 kg</option>
+                    <option value="61-70" {% if request.GET.weight_range == "61-70" %}selected{% endif %}>61-70 kg</option>
+                    <option value="71-80" {% if request.GET.weight_range == "71-80" %}selected{% endif %}>71-80 kg</option>
+                    <option value="81+" {% if request.GET.weight_range == "81+" %}selected{% endif %}>81+ kg</option>
+                </select>
+            </div>
+            
+            <!-- Pubic Hair -->
+            <div class="fnr-filter-item">
+                <label class="fnr-filter-label">
+                    <i class="fas fa-spa"></i>
+                    {% tm "pubic_hair" "components/filters" "Pubic Hair" %}
+                </label>
+                <select name="pubic_hair" class="fnr-select">
+                    <option value="">{% tm "any" "components/filters" "Any" %}</option>
+                    {% if filter_form and filter_form.pubic_hair %}
+                        {% for choice in filter_form.pubic_hair.field.choices %}
+                            <option value="{{ choice.0 }}" {% if request.GET.pubic_hair == choice.0 %}selected{% endif %}>
+                                {{ choice.1|translate_choice }}
+                            </option>
+                        {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+            
+            <!-- Price Range -->
+            <div class="fnr-filter-item">
+                <label class="fnr-filter-label">
+                    <i class="fas fa-dollar-sign"></i>
+                    {% tm "price" "components/filters" "Price" %}
+                </label>
+                <select name="price_range" class="fnr-select">
+                    <option value="">{% tm "all_prices" "components/filters" "All prices" %}</option>
+                    <option value="0-200" {% if request.GET.price_range == "0-200" %}selected{% endif %}>0-200 €</option>
+                    <option value="201-400" {% if request.GET.price_range == "201-400" %}selected{% endif %}>201-400 €</option>
+                    <option value="401-600" {% if request.GET.price_range == "401-600" %}selected{% endif %}>401-600 €</option>
+                    <option value="601+" {% if request.GET.price_range == "601+" %}selected{% endif %}>601+ €</option>
+                </select>
+            </div>
+            
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="fnr-filters-actions">
+            <button type="submit" class="fnr-btn fnr-btn-primary">
+                <i class="fas fa-search"></i>
+                {% tm "apply_filters" "components/filters" "Apply Filters" %}
+            </button>
+            <a href="?" class="fnr-btn fnr-btn-secondary">
+                <i class="fas fa-redo"></i>
+                {% tm "reset" "components/filters" "Reset" %}
+            </a>
+        </div>
+    </form>
+    
+</div>
+
+<style>
+/* 🦄 FUCKNROSES ULTRA-MODERN FILTERS - WORLD CLASS CSS */
+
+.fnr-filters-wrapper {
+    margin: 2rem 0;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    padding: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* ✨ QUICK FILTERS - Horizontal Checkboxes */
+.fnr-quick-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(254, 148, 211, 0.15);
+}
+
+.fnr-checkbox-filter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.3s ease;
+}
+
+.fnr-checkbox-filter input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.fnr-checkbox-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(254, 148, 211, 0.4);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.fnr-checkbox-custom::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 10px;
+    height: 10px;
+    background: #FE94D3;
+    border-radius: 2px;
+    transition: transform 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.fnr-checkbox-filter input:checked + .fnr-checkbox-custom {
+    background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 100%);
+    border-color: transparent;
+    box-shadow: 0 0 10px rgba(254, 148, 211, 0.4);
+}
+
+.fnr-checkbox-filter input:checked + .fnr-checkbox-custom::after {
+    transform: translate(-50%, -50%) scale(1);
+    background: white;
+}
+
+.fnr-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.fnr-checkbox-label i {
+    font-size: 0.875rem;
+    color: #FE94D3;
+}
+
+.fnr-checkbox-filter:hover .fnr-checkbox-custom {
+    border-color: rgba(254, 148, 211, 0.6);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* 🎯 FILTERS GRID - Modern Dropdowns */
+.fnr-filters-form {
+    display: block;
+}
+
+.fnr-filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.fnr-filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.fnr-filter-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    text-transform: none;
+}
+
+.fnr-filter-label i {
+    font-size: 0.875rem;
+    color: #FE94D3;
+    width: 16px;
+}
+
+.fnr-select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(254, 148, 211, 0.2);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23FE94D3' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+}
+
+.fnr-select:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(254, 148, 211, 0.4);
+}
+
+.fnr-select:focus {
+    outline: none;
+    border-color: #FE94D3;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 3px rgba(254, 148, 211, 0.15);
+}
+
+.fnr-select option {
+    background: #1a0036;
+    color: rgba(255, 255, 255, 0.9);
+    padding: 0.5rem;
+}
+
+/* 🎯 CHECKBOX GROUP - Inline checkboxes in filters */
+.fnr-checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.fnr-checkbox-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.fnr-checkbox-inline input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.fnr-checkbox-mark {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(254, 148, 211, 0.4);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.fnr-checkbox-mark::after {
+    content: "✓";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    transition: transform 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.fnr-checkbox-inline input:checked + .fnr-checkbox-mark {
+    background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 100%);
+    border-color: transparent;
+}
+
+.fnr-checkbox-inline input:checked + .fnr-checkbox-mark::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.fnr-checkbox-inline:hover .fnr-checkbox-mark {
+    border-color: rgba(254, 148, 211, 0.6);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.fnr-checkbox-inline span:last-child {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* 🎬 ACTION BUTTONS */
+.fnr-filters-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(254, 148, 211, 0.15);
+}
+
+.fnr-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    border: none;
+}
+
+.fnr-btn-primary {
+    background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 25%, #8C1ED6 75%);
+    color: white;
+    box-shadow: 0 4px 16px rgba(254, 148, 211, 0.4);
+}
+
+.fnr-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(254, 148, 211, 0.5);
+}
+
+.fnr-btn-primary:active {
+    transform: translateY(0);
+}
+
+.fnr-btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.8);
+    border: 1.5px solid rgba(254, 148, 211, 0.2);
+}
+
+.fnr-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(254, 148, 211, 0.4);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 768px) {
+    .fnr-filters-wrapper {
+        padding: 1rem;
+    }
+    
+    .fnr-quick-filters {
+        gap: 0.75rem;
+    }
+    
+    .fnr-checkbox-label {
+        font-size: 0.875rem;
+    }
+    
+    .fnr-filters-grid {
+        grid-template-columns: 1fr;
+        gap: 0.875rem;
+    }
+    
+    .fnr-filters-actions {
+        flex-direction: column;
+    }
+    
+    .fnr-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* 🎨 ANIMATIONS */
+@keyframes fnrFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fnr-filters-wrapper {
+    animation: fnrFadeIn 0.4s ease;
+}
+</style>
+
+<script>
+// 🦄 FUCKNROSES FILTERS - Auto-submit on change
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('fnrFiltersForm');
+    const checkboxes = document.querySelectorAll('.fnr-checkbox-filter input[type="checkbox"]');
+    const selects = document.querySelectorAll('.fnr-select');
+    
+    // Auto-submit on checkbox change
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            form.submit();
+        });
+    });
+    
+    // Auto-submit on select change
+    selects.forEach(select => {
+        select.addEventListener('change', function() {
+            form.submit();
+        });
+    });
+});
+</script>
+

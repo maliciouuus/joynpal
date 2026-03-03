@@ -1,0 +1,355 @@
+
+{% load static %}
+{% load modular_json_translation %}
+{% load form_extras %}
+
+<!-- 🎯 FILTRES SIMPLES AUTO - Générés depuis les modèles Unicorn -->
+<div class="simple-filters-auto">
+    <form method="get" action="" id="autoFiltersForm" class="auto-filters-form">
+        
+        <!-- ✨ FILTRES RAPIDES -->
+        <div class="quick-filters">
+            <label class="quick-check">
+                <input type="checkbox" name="verified" value="1" {% if request.GET.verified %}checked{% endif %}>
+                <span>{% tm "verified_only" "components/filters" "Verified" %}</span>
+            </label>
+            <label class="quick-check">
+                <input type="checkbox" name="creator_certified" value="1" {% if request.GET.creator_certified %}checked{% endif %}>
+                <span>{% tm "creator_certified" "components/filters" "Creator" %}</span>
+            </label>
+            <label class="quick-check">
+                <input type="checkbox" name="with_videos" value="1" {% if request.GET.with_videos %}checked{% endif %}>
+                <span>{% tm "with_videos" "components/filters" "Videos" %}</span>
+            </label>
+            <label class="quick-check">
+                <input type="checkbox" name="with_reviews" value="1" {% if request.GET.with_reviews %}checked{% endif %}>
+                <span>{% tm "with_reviews" "components/filters" "Reviews" %}</span>
+            </label>
+        </div>
+        
+        <!-- 🎯 FILTRES PRINCIPAUX - Générés depuis filter_form -->
+        <div class="main-filters">
+            
+            {% if filter_form %}
+            
+            <!-- Gender -->
+            {% if filter_form.gender %}
+            <div class="filter-group">
+                <label class="filter-title">{% tm "all_genders" "components/filters" "Gender" %}</label>
+                <select name="gender" class="filter-select">
+                    <option value="">{% tm "all_genders" "components/filters" "All" %}</option>
+                    {% for choice in filter_form.gender.field.choices %}
+                        {% if choice.0 %}
+                        <option value="{{ choice.0 }}" {% if request.GET.gender == choice.0 %}selected{% endif %}>
+                            {% tm choice.0 "components/filters" choice.1 %}
+                        </option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+            
+            <!-- Age Range -->
+            <div class="filter-group">
+                <label class="filter-title">{% tm "age" "components/filters" "Age" %}</label>
+                <select name="age_range" class="filter-select">
+                    <option value="">{% tm "all" "components/filters" "All" %}</option>
+                    <option value="18-25" {% if request.GET.age_range == "18-25" %}selected{% endif %}>{% tm "18_25" "components/filters" "18-25" %}</option>
+                    <option value="26-30" {% if request.GET.age_range == "26-30" %}selected{% endif %}>{% tm "26_30" "components/filters" "26-30" %}</option>
+                    <option value="31-35" {% if request.GET.age_range == "31-35" %}selected{% endif %}>{% tm "31_35" "components/filters" "31-35" %}</option>
+                    <option value="36-40" {% if request.GET.age_range == "36-40" %}selected{% endif %}>{% tm "36_40" "components/filters" "36-40" %}</option>
+                    <option value="41-50" {% if request.GET.age_range == "41-50" %}selected{% endif %}>{% tm "41_50" "components/filters" "41-50" %}</option>
+                    <option value="50+" {% if request.GET.age_range == "50+" %}selected{% endif %}>{% tm "50plus" "components/filters" "50+" %}</option>
+                </select>
+            </div>
+            
+            <!-- Ethnicity -->
+            {% if filter_form.ethnicity %}
+            <div class="filter-group">
+                <label class="filter-title">{% tm "ethnicity" "components/filters" "Ethnicity" %}</label>
+                <select name="ethnicity" class="filter-select">
+                    <option value="">{% tm "all" "components/filters" "All" %}</option>
+                    {% for choice in filter_form.ethnicity.field.choices %}
+                        {% if choice.0 %}
+                        <option value="{{ choice.0 }}" {% if request.GET.ethnicity == choice.0 %}selected{% endif %}>
+                            {% tm choice.0 "components/filters" choice.1 %}
+                        </option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+            
+            <!-- Hair Color -->
+            {% if filter_form.hair_color %}
+            <div class="filter-group">
+                <label class="filter-title">{% tm "hair_color" "components/filters" "Hair Color" %}</label>
+                <select name="hair_color" class="filter-select">
+                    <option value="">{% tm "all" "components/filters" "All" %}</option>
+                    {% for choice in filter_form.hair_color.field.choices %}
+                        {% if choice.0 %}
+                        <option value="{{ choice.0 }}" {% if request.GET.hair_color == choice.0 %}selected{% endif %}>
+                            {% tm choice.0 "components/filters" choice.1 %}
+                        </option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+            
+            <!-- Eye Color -->
+            {% if filter_form.eye_color %}
+            <div class="filter-group">
+                <label class="filter-title">{% tm "eye_color" "components/filters" "Eye Color" %}</label>
+                <select name="eye_color" class="filter-select">
+                    <option value="">{% tm "all" "components/filters" "All" %}</option>
+                    {% for choice in filter_form.eye_color.field.choices %}
+                        {% if choice.0 %}
+                        <option value="{{ choice.0 }}" {% if request.GET.eye_color == choice.0 %}selected{% endif %}>
+                            {% tm choice.0 "components/filters" choice.1 %}
+                        </option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+            
+            <!-- Languages -->
+            {% if filter_form.languages %}
+            <div class="filter-group">
+                <label class="filter-title">{% tm "languages" "components/filters" "Languages" %}</label>
+                <select name="languages" class="filter-select" multiple>
+                    {% for choice in filter_form.languages.field.choices %}
+                        {% if choice.0 %}
+                        {% with selected_languages=request.GET|getlist:"languages" %}
+                        <option value="{{ choice.0 }}" {% if choice.0|in_list:selected_languages %}selected{% endif %}>
+                            {% tm choice.0 "components/filters" choice.1 %}
+                        </option>
+                        {% endwith %}
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+            
+            <!-- Services -->
+            {% if filter_form.services %}
+            <div class="filter-group">
+                <label class="filter-title">{% tm "services" "components/filters" "Services" %}</label>
+                <select name="services" class="filter-select" multiple>
+                    {% for choice in filter_form.services.field.choices %}
+                        {% if choice.0 %}
+                        {% with selected_services=request.GET|getlist:"services" %}
+                        <option value="{{ choice.0 }}" {% if choice.0|in_list:selected_services %}selected{% endif %}>
+                            {% tm choice.0 "components/filters" choice.1 %}
+                        </option>
+                        {% endwith %}
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+            
+            <!-- Price Range -->
+            <div class="filter-group">
+                <label class="filter-title">{% tm "price" "components/filters" "Price" %}</label>
+                <select name="price_range" class="filter-select">
+                    <option value="">{% tm "all" "components/filters" "All" %}</option>
+                    <option value="0-200" {% if request.GET.price_range == "0-200" %}selected{% endif %}>0-200</option>
+                    <option value="201-400" {% if request.GET.price_range == "201-400" %}selected{% endif %}>201-400</option>
+                    <option value="401-600" {% if request.GET.price_range == "401-600" %}selected{% endif %}>401-600</option>
+                    <option value="601+" {% if request.GET.price_range == "601+" %}selected{% endif %}>601+</option>
+                </select>
+            </div>
+            
+            {% endif %}
+            
+        </div>
+        
+        <!-- 🎬 ACTIONS -->
+        <div class="filter-actions">
+            <button type="submit" class="btn-filter">
+                <i class="fas fa-search"></i>
+                {% tm "apply_filters" "components/filters" "Apply" %}
+            </button>
+            <a href="?" class="btn-reset">
+                <i class="fas fa-times"></i>
+                {% tm "clear_all" "components/filters" "Reset" %}
+            </a>
+        </div>
+        
+    </form>
+</div>
+
+<style>
+/* 🎯 FILTRES SIMPLES AUTO - DESIGN PROPRE */
+.simple-filters-auto {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    border: 1px solid rgba(254, 148, 211, 0.15);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.quick-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(254, 148, 211, 0.1);
+}
+
+.quick-check {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    user-select: none;
+    font-size: 0.875rem;
+}
+
+.quick-check:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(254, 148, 211, 0.3);
+}
+
+.quick-check input[type="checkbox"] {
+    margin: 0;
+    cursor: pointer;
+}
+
+.quick-check input:checked ~ span {
+    color: #FE94D3;
+    font-weight: 600;
+}
+
+.main-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.filter-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filter-select {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-select:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(254, 148, 211, 0.3);
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #FE94D3;
+    box-shadow: 0 0 0 2px rgba(254, 148, 211, 0.15);
+}
+
+.filter-select[multiple] {
+    min-height: 100px;
+    padding: 0.5rem;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(254, 148, 211, 0.1);
+}
+
+.btn-filter, .btn-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    border: none;
+}
+
+.btn-filter {
+    background: linear-gradient(135deg, #FE94D3 0%, #8C1ED6 100%);
+    color: white;
+}
+
+.btn-filter:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(254, 148, 211, 0.3);
+}
+
+.btn-reset {
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(254, 148, 211, 0.2);
+}
+
+.btn-reset:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(254, 148, 211, 0.3);
+}
+
+@media (max-width: 768px) {
+    .main-filters {
+        grid-template-columns: 1fr;
+    }
+    
+    .filter-actions {
+        flex-direction: column;
+    }
+    
+    .btn-filter, .btn-reset {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+
+<script>
+// Auto-submit on change
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('autoFiltersForm');
+    if (!form) return;
+    
+    const selects = form.querySelectorAll('.filter-select:not([multiple])');
+    
+    selects.forEach(select => {
+        select.addEventListener('change', function() {
+            form.submit();
+        });
+    });
+});
+</script>
+

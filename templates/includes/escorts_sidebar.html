@@ -1,0 +1,327 @@
+{% load static %}
+{% load modular_json_translation %}
+{% load escort_filters %}
+{% load category_urls %}
+
+<!-- 📱 MOBILE COUNTRY SELECTOR -->
+<div class="mobile-country-selector">
+    <label class="mobile-selector-label">
+        <i class="fas fa-globe"></i> {% tm "select_country" "components/escorts_grid" "Select Country" %}
+    </label>
+    <select class="mobile-country-select" id="mobileCountrySelect">
+        <option value="{% category_url 'list' category=current_category %}" {% if not selected_country %}selected{% endif %}>
+            🌍 {% tm "all_countries" "components/escorts_grid" "All Countries" %} ({{ total_escorts|default:0 }})
+        </option>
+        {% for country in countries %}
+        <option value="{% category_url 'country' category=current_category country_name=country.get_slug %}"
+                {% if selected_country == country.get_slug %}selected{% endif %}>
+            {% include 'includes/country_flag.html' with code=country.code %} {% country_name country %} ({{ country.escort_count|default:0 }})
+        </option>
+        {% endfor %}
+    </select>
+</div>
+
+<!-- 🌍 COUNTRY SIDEBAR - ULTRA CLEAN -->
+<aside class="escorts-sidebar">
+    <!-- Header -->
+    <div class="sidebar-header">
+        <div class="sidebar-title" style="font-size: 1.2rem; font-weight: 600; color: #FE94D3; margin-bottom: 1rem;">
+            <i class="fas fa-globe"></i> 
+            {% if current_category %}
+                {% if current_category == 'girls' %}
+                    {% tm "girls" "components/escorts_grid" "GIRLS" %}
+                {% elif current_category == 'boys' %}
+                    {% tm "boys" "components/escorts_grid" "BOYS" %}
+                {% elif current_category == 'trans' %}
+                    {% tm "trans" "components/escorts_grid" "TRANS" %}
+                {% elif current_category == 'creators' %}
+                    {% tm "creators" "components/escorts_grid" "CREATORS" %}
+                {% else %}
+                    {{ current_category|title }}
+                {% endif %}
+                {% tm "by_country" "components/escorts_grid" "by Country" %}
+            {% else %}
+                {% tm "countries" "components/escorts_grid" "Countries" %}
+            {% endif %}
+        </div>
+        <div class="search-box">
+            <input type="text" class="search-input" id="countrySearch" placeholder="{% tm 'search_country' 'components/escorts_grid' 'Search country...' %}">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+    </div>
+
+    <!-- Countries List -->
+    <div class="countries-list">
+        <!-- All Countries Link -->
+        <a href="{% category_url 'list' category=current_category %}" 
+           class="country-item {% if not selected_country %}active{% endif %}">
+            <div class="country-info">
+                <div class="flag-container">
+                    <i class="fas fa-globe globe-icon"></i>
+                </div>
+                <span>{% tm "all_countries" "components/escorts_grid" "All Countries" %}</span>
+            </div>
+            <span class="escort-count">{{ total_escorts|default:0 }}</span>
+        </a>
+
+        <!-- Country Items -->
+        {% for country in countries %}
+        <a href="{% category_url 'country' category=current_category country_name=country.get_slug %}"
+           class="country-item {% if selected_country == country.get_slug %}active{% endif %}"
+           data-country="{{ country.code }}">
+            <div class="country-info">
+                <div class="flag-container">
+                    {% include 'includes/country_flag.html' with code=country.code %}
+                </div>
+                <span>{% country_name country %}</span>
+            </div>
+            <span class="escort-count">{{ country.escort_count|default:0 }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</aside>
+
+<!-- Mobile Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<style>
+/* Mobile Country Selector */
+.mobile-country-selector {
+    display: none;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.6);
+    border-bottom: 1px solid rgba(254, 148, 211, 0.2);
+}
+
+.mobile-selector-label {
+    display: block;
+    color: #FE94D3;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.mobile-country-select {
+    width: 100%;
+    padding: 0.8rem;
+    background: rgba(42, 42, 42, 0.9);
+    border: 1px solid rgba(254, 148, 211, 0.3);
+    border-radius: 10px;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.mobile-country-select:focus {
+    outline: none;
+    border-color: #FE94D3;
+}
+
+/* Sidebar Styles */
+.escorts-sidebar {
+    width: 300px;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+    border-right: 2px solid rgba(254, 148, 211, 0.2);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    background: rgba(254, 148, 211, 0.1);
+    border-bottom: 1px solid rgba(254, 148, 211, 0.2);
+}
+
+.sidebar-title {
+    color: #FE94D3;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 0 1rem 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.8rem 2.5rem 0.8rem 1rem;
+    background: rgba(42, 42, 42, 0.8);
+    border: 1px solid rgba(254, 148, 211, 0.3);
+    border-radius: 25px;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #FE94D3;
+    box-shadow: 0 0 15px rgba(254, 148, 211, 0.3);
+}
+
+.search-icon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #FE94D3;
+}
+
+.countries-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem 0;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(254, 148, 211, 0.3) transparent;
+}
+
+.countries-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.countries-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.countries-list::-webkit-scrollbar-thumb {
+    background: rgba(254, 148, 211, 0.3);
+    border-radius: 3px;
+}
+
+.country-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.country-item:hover {
+    background: rgba(254, 148, 211, 0.1);
+    border-left-color: #FE94D3;
+    color: white;
+}
+
+.country-item.active {
+    background: rgba(254, 148, 211, 0.15);
+    border-left-color: #FE94D3;
+    color: white;
+}
+
+.country-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.flag-container {
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+}
+
+.globe-icon {
+    color: #FE94D3;
+}
+
+.escort-count {
+    background: rgba(254, 148, 211, 0.2);
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #FE94D3;
+}
+
+/* Mobile Overlay */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 999;
+}
+
+.sidebar-overlay.show {
+    display: block;
+}
+
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+    .mobile-country-selector {
+        display: block;
+    }
+    
+    .escorts-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 1000;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    .escorts-sidebar.show {
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .escorts-sidebar {
+        width: 280px;
+    }
+}
+</style>
+
+<script>
+// Mobile country selector redirect
+document.getElementById('mobileCountrySelect')?.addEventListener('change', function() {
+    if (this.value) {
+        window.location.href = this.value;
+    }
+});
+
+// Country search
+document.getElementById('countrySearch')?.addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    const countryItems = document.querySelectorAll('.country-item');
+    
+    countryItems.forEach(item => {
+        const countryName = item.querySelector('.country-info span').textContent.toLowerCase();
+        if (countryName.includes(searchTerm)) {
+            item.style.display = 'flex';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+});
+
+// Close sidebar when clicking overlay (if opened programmatically)
+document.getElementById('sidebarOverlay')?.addEventListener('click', function() {
+    const sidebar = document.querySelector('.escorts-sidebar');
+    if (sidebar) {
+        sidebar.classList.remove('show');
+    }
+    this.classList.remove('show');
+});
+</script>
+

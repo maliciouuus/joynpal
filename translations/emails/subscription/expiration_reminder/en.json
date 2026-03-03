@@ -1,0 +1,10 @@
+{
+  "subject": "⚠️ Your subscription expires in {{days}} day(s)!",
+  "expired_subject": "❌ Your subscription has expired",
+  "greeting": "Hello {{name}},",
+  "body": "Your subscription for {{plan}} expires in {{days}} day(s)! Don't lose your premium features! Renew now to continue enjoying all the benefits.",
+  "expired_body": "Your subscription for {{plan}} has expired! Renew now to restore your premium features and continue earning money.",
+  "cta": "Renew Subscription",
+  "footer": "The FuckNRoses Team"
+}
+

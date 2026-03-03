@@ -1,0 +1,82 @@
+{% load static %}
+{% load modular_json_translation %}
+{% load location_tags %}
+{% load i18n_helpers %}
+
+<!-- 🦄 ESCORT CARD - UNICORN SYSTEM -->
+<a href="{% url 'main:unicorn_escort_detail' escort.slug %}" class="escort-card">
+    <!-- Photo -->
+    <div class="escort-photo-wrapper">
+        {% with primary_photo=escort.primary_photo %}
+        {% if primary_photo and primary_photo.supabase_url %}
+            <img src="{{ primary_photo.supabase_url }}"
+                 alt="{% if escort.verified_id %}Verified Premium {% endif %}{% if escort.subscription and escort.subscription.plan and escort.subscription.plan.plan_type != 'BASIC' %}{{ escort.subscription.plan.plan_type|title }} {% endif %}Escort {{ escort.escort_name }}{% if escort.age %} - {{ escort.age }} years old{% endif %}{% if escort.location and escort.location.city %} in {{ escort.location.city|get_name_in_language }}{% if escort.location.country %}, {{ escort.location.country|get_name_in_language }}{% endif %}{% endif %} | Available 24/7 | FuckNRoses Verified Escort Directory"
+                 title="{{ escort.escort_name }}{% if escort.location and escort.location.city %} - Escort in {{ escort.location.city|get_name_in_language }}{% endif %}"
+                 class="escort-photo"
+                 loading="lazy"
+                 width="400"
+                 height="600">
+        {% else %}
+            <img src="{% static 'images/default-profile.jpg' %}"
+                 alt="{% if escort.verified_id %}Verified Premium {% endif %}Escort {{ escort.escort_name }}{% if escort.age %} - {{ escort.age }} years old{% endif %}{% if escort.location and escort.location.city %} in {{ escort.location.city|get_name_in_language }}{% if escort.location.country %}, {{ escort.location.country|get_name_in_language }}{% endif %}{% endif %} | Available 24/7 | FuckNRoses Verified Escort Directory"
+                 title="{{ escort.escort_name }}{% if escort.location and escort.location.city %} - Escort in {{ escort.location.city|get_name_in_language }}{% endif %}"
+                 class="escort-photo"
+                 loading="lazy" width="100" height="100">
+        {% endif %}
+        {% endwith %}
+        
+        <!-- Badges Left Side -->
+        <div class="escort-badges">
+            <!-- Verified Badge -->
+            {% if escort.verified_id %}
+            <div class="escort-badge verified">
+                <i class="fas fa-check-circle"></i>
+                <span>{% tm 'verified' 'components/escorts_grid' 'VERIFIED' %}</span>
+            </div>
+            {% endif %}
+            
+        </div>
+        
+        <!-- Plan Badge Right Side -->
+        {% if escort.subscription %}
+            {% if escort.subscription.plan %}
+                {% with plan=escort.subscription.plan.plan_type %}
+                {% if plan == 'BASIC' %}
+                <div class="escort-plan-badge basic">
+                    💎 BASIC
+                </div>
+                {% elif plan == 'PREMIUM' %}
+                <div class="escort-plan-badge premium">
+                    👑 PREMIUM
+                </div>
+                {% elif plan == 'VIP' %}
+                <div class="escort-plan-badge vip">
+                    ⭐ VIP
+                </div>
+                {% elif plan == 'ULTRA' %}
+                <div class="escort-plan-badge ultra">
+                    🔥 ULTRA
+                </div>
+                {% endif %}
+                {% endwith %}
+            {% endif %}
+        {% endif %}
+    </div>
+    
+    <!-- Content -->
+    <div class="escort-content">
+        <h3 class="escort-name">
+            {{ escort.escort_name|default:"Anonymous" }} 
+            <span class="escort-age">({{ escort.age|default:"25" }})</span>
+        </h3>
+        
+        <div class="escort-location">
+            <i class="fas fa-map-marker-alt"></i>
+            {% if escort.location and escort.location.city %}
+                {% city_name escort.location.city %}{% if escort.location.country %}, {% country_name escort.location.country %}{% endif %}
+            {% else %}
+                {% tm "location_not_specified" "components/escorts_grid" "Location not specified" %}
+            {% endif %}
+        </div>
+    </div>
+</a>

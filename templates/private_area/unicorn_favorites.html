@@ -1,0 +1,643 @@
+{% extends 'private_area/dashboard_base.html' %}
+{% load static %}
+{% load modular_json_translation %}
+{% load location_tags %}
+
+{% block title %}My Favorites - Premium Escorts | FuckNRoses{% endblock %}
+
+{% block dashboard_content %}
+<div class="favorites-container">
+    <!-- Header -->
+    <div class="favorites-header">
+        <div class="header-content">
+            <h1 class="favorites-title">
+                <i class="fas fa-heart"></i>
+                {% tm "my_favorites" "components/favorites" "My Favorites" %}
+            </h1>
+            <p class="favorites-subtitle">
+                {{ total_favorites }} profile{{ total_favorites|pluralize }}
+            </p>
+        </div>
+        
+        {% if total_favorites > 0 %}
+        <form method="post" action="{% url 'main:clear_unicorn_favorites' %}" 
+              onsubmit="return confirm('{% tm "confirm_clear_all" "components/favorites" "Are you sure you want to remove all favorites?" %}');">
+            {% csrf_token %}
+            <button type="submit" class="btn-clear-all">
+                <i class="fas fa-trash-alt"></i>
+                {% tm "clear_all" "components/favorites" "Clear All" %}
+            </button>
+        </form>
+        {% endif %}
+    </div>
+
+    <!-- Favorites Grid -->
+    {% if favorites %}
+    <div class="favorites-grid">
+        {% for favorite in favorites %}
+        <div class="favorite-card">
+            <!-- Photo -->
+            <a href="{% url 'main:unicorn_escort_detail' favorite.profile.slug %}" class="favorite-photo-wrapper">
+                {% with first_photo=favorite.profile.media_files.all|first %}
+                {% if first_photo and first_photo.supabase_url %}
+                <img src="{{ first_photo.supabase_url }}" 
+                     alt="{{ favorite.profile.escort_name }}"
+                     class="favorite-photo" width="400" height="600">
+                {% else %}
+                <img src="{% static 'images/default-profile.jpg' %}" 
+                     alt="{{ favorite.profile.escort_name }}"
+                     class="favorite-photo" width="400" height="600">
+                {% endif %}
+                {% endwith %}
+                
+                <!-- Badges -->
+                <div class="favorite-badges">
+                    {% if favorite.profile.verified_id %}
+                    <div class="favorite-badge verified">
+                        <i class="fas fa-check-circle"></i> VERIFIED
+                    </div>
+                    {% endif %}
+                    
+                    {% if favorite.profile.creator_certified %}
+                    <div class="favorite-badge creator">
+                        <i class="fas fa-video"></i> CREATOR
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Plan Badge -->
+                {% if favorite.profile.subscription %}
+                <div class="favorite-plan-badge {{ favorite.profile.subscription.plan_name|lower }}">
+                    {% if favorite.profile.subscription.plan_name == 'BASIC' %}💎 BASIC
+                    {% elif favorite.profile.subscription.plan_name == 'PREMIUM' %}👑 PREMIUM
+                    {% elif favorite.profile.subscription.plan_name == 'VIP' %}⭐ VIP
+                    {% endif %}
+                </div>
+                {% endif %}
+            </a>
+            
+            <!-- Content -->
+            <div class="favorite-content">
+                <a href="{% url 'main:unicorn_escort_detail' favorite.profile.slug %}" class="favorite-name-link">
+                    <h3 class="favorite-name">
+                        {{ favorite.profile.escort_name }}
+                        <span class="favorite-age">({{ favorite.profile.age }})</span>
+                    </h3>
+                </a>
+                
+                {% if favorite.profile.location and favorite.profile.location.city %}
+                <div class="favorite-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    {% city_name favorite.profile.location.city %}{% if favorite.profile.location.country %}, {% country_name favorite.profile.location.country %}{% endif %}
+                </div>
+                {% endif %}
+                
+                <div class="favorite-time">
+                    <i class="far fa-clock"></i>
+                    {% tm "added" "components/favorites" "Added" %} {{ favorite.created_at|timesince }} {% tm "ago" "components/favorites" "ago" %}
+                </div>
+                
+                <!-- Actions -->
+                <div class="favorite-actions">
+                    <a href="{% url 'main:unicorn_escort_detail' favorite.profile.slug %}" class="btn-view">
+                        <i class="fas fa-eye"></i>
+                        {% tm "view_profile" "components/favorites" "View Profile" %}
+                    </a>
+                    
+                    <form method="post" action="{% url 'main:toggle_unicorn_favorite' favorite.profile.slug %}" class="favorite-remove-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-remove" title="{% tm 'remove_from_favorites' 'components/favorites' 'Remove from favorites' %}">
+                            <i class="fas fa-heart-broken"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Pagination -->
+    {% if page_obj and page_obj.paginator.num_pages > 1 %}
+    <div class="favorites-pagination">
+        {% if page_obj.has_previous %}
+        <a href="?page=1" class="pagination-btn">
+            <i class="fas fa-angle-double-left"></i>
+        </a>
+        <a href="?page={{ page_obj.previous_page_number }}" class="pagination-btn">
+            <i class="fas fa-angle-left"></i>
+        </a>
+        {% endif %}
+        
+        {% for num in page_obj.paginator.page_range %}
+            {% if page_obj.number == num %}
+            <span class="pagination-btn active">{{ num }}</span>
+            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            <a href="?page={{ num }}" class="pagination-btn">{{ num }}</a>
+            {% endif %}
+        {% endfor %}
+        
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="pagination-btn">
+            <i class="fas fa-angle-right"></i>
+        </a>
+        <a href="?page={{ page_obj.paginator.num_pages }}" class="pagination-btn">
+            <i class="fas fa-angle-double-right"></i>
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+    
+    {% else %}
+    <!-- Empty State -->
+    <div class="favorites-empty">
+        <i class="far fa-heart"></i>
+        <h2>{% tm "no_favorites_yet" "components/favorites" "No Favorites Yet" %}</h2>
+        <p>{% tm "start_exploring" "components/favorites" "Start exploring and add profiles to your favorites!" %}</p>
+        
+        <div class="empty-actions">
+            <a href="{% url 'main:girls_list' %}" class="btn-explore girls">
+                <i class="fas fa-venus"></i>
+                {% tm "browse_girls" "components/favorites" "Browse Girls" %}
+            </a>
+            <a href="{% url 'main:boys_list' %}" class="btn-explore boys">
+                <i class="fas fa-mars"></i>
+                {% tm "browse_boys" "components/favorites" "Browse Boys" %}
+            </a>
+            <a href="{% url 'main:trans_list' %}" class="btn-explore trans">
+                <i class="fas fa-transgender"></i>
+                {% tm "browse_trans" "components/favorites" "Browse Trans" %}
+            </a>
+            <a href="{% url 'main:list_escorts' %}" class="btn-explore creators">
+                <i class="fas fa-video"></i>
+                {% tm "browse_creators" "components/favorites" "Browse Creators" %}
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+/* 🦄 FAVORITES PAGE - MODERN DESIGN */
+.favorites-container {
+    padding: clamp(20px, 4vw, 40px);
+}
+
+/* Header */
+.favorites-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: clamp(30px, 5vw, 50px);
+    padding-bottom: 25px;
+    border-bottom: 2px solid rgba(255, 20, 147, 0.2);
+}
+
+.favorites-title {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #FE94D3 0%, #FF69B4 50%, #8C1ED6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.favorites-title i {
+    color: #ff1493;
+    -webkit-text-fill-color: #ff1493;
+}
+
+.favorites-subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    font-weight: 500;
+}
+
+.btn-clear-all {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    border: 2px solid rgba(220, 53, 69, 0.5);
+    border-radius: 12px;
+    color: white;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-clear-all:hover {
+    background: linear-gradient(135deg, #c82333, #bd2130);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+}
+
+/* Favorites Grid */
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: clamp(20px, 3vw, 30px);
+    margin-bottom: 40px;
+}
+
+/* Favorite Card */
+.favorite-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.favorite-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(254, 148, 211, 0.3);
+    border-color: rgba(254, 148, 211, 0.6);
+}
+
+/* Photo */
+.favorite-photo-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 133%; /* 3:4 ratio */
+    overflow: hidden;
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+}
+
+.favorite-photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.favorite-card:hover .favorite-photo {
+    transform: scale(1.1);
+}
+
+/* Badges */
+.favorite-badges {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 10;
+}
+
+.favorite-badge {
+    padding: 0.45rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    white-space: nowrap;
+}
+
+.favorite-badge.verified {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(5, 150, 105, 0.95));
+    color: white;
+}
+
+.favorite-badge.creator {
+    background: linear-gradient(135deg, rgba(147, 51, 234, 0.95), rgba(124, 58, 237, 0.95));
+    color: white;
+}
+
+.favorite-plan-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 0.45rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    z-index: 10;
+}
+
+.favorite-plan-badge.basic {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.95), rgba(139, 92, 246, 0.95));
+    color: white;
+}
+
+.favorite-plan-badge.premium {
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.95), rgba(219, 39, 119, 0.95));
+    color: white;
+}
+
+.favorite-plan-badge.vip {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.95), rgba(245, 158, 11, 0.95));
+    color: #1a1a1a;
+    font-weight: 900;
+}
+
+/* Content */
+.favorite-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    flex: 1;
+}
+
+.favorite-name-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.favorite-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #FE94D3;
+    margin: 0;
+    transition: color 0.3s ease;
+}
+
+.favorite-name-link:hover .favorite-name {
+    color: #ff69b4;
+}
+
+.favorite-age {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.favorite-location {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.favorite-location i {
+    color: #ff1493;
+}
+
+.favorite-time {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-style: italic;
+}
+
+/* Actions */
+.favorite-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-view {
+    flex: 1;
+    padding: 0.9rem 1.2rem;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-view:hover {
+    background: linear-gradient(135deg, #764ba2, #667eea);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.favorite-remove-form {
+    margin: 0;
+}
+
+.btn-remove {
+    padding: 0.9rem 1.2rem;
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    border: 2px solid rgba(220, 53, 69, 0.4);
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-remove:hover {
+    background: linear-gradient(135deg, #c82333, #bd2130);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 53, 69, 0.5);
+}
+
+/* Pagination */
+.favorites-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+}
+
+.pagination-btn {
+    padding: 0.8rem 1.2rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(254, 148, 211, 0.2);
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.pagination-btn:hover {
+    background: rgba(254, 148, 211, 0.1);
+    border-color: rgba(254, 148, 211, 0.5);
+    transform: translateY(-2px);
+}
+
+.pagination-btn.active {
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    border-color: #FE94D3;
+    box-shadow: 0 4px 15px rgba(254, 148, 211, 0.4);
+}
+
+/* Empty State */
+.favorites-empty {
+    text-align: center;
+    padding: clamp(60px, 10vw, 100px) 2rem;
+}
+
+.favorites-empty i {
+    font-size: clamp(4rem, 10vw, 6rem);
+    color: rgba(255, 20, 147, 0.15);
+    margin-bottom: 2rem;
+    display: block;
+}
+
+.favorites-empty h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: #FE94D3;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.favorites-empty p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    margin-bottom: 2.5rem;
+}
+
+.empty-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 1rem 1.8rem;
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.btn-explore.girls {
+    background: linear-gradient(135deg, #FE94D3, #8C1ED6);
+    border-color: rgba(254, 148, 211, 0.3);
+}
+
+.btn-explore.girls:hover {
+    background: linear-gradient(135deg, #ff69b4, #9333ea);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(254, 148, 211, 0.5);
+}
+
+.btn-explore.boys {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-color: rgba(102, 126, 234, 0.3);
+}
+
+.btn-explore.boys:hover {
+    background: linear-gradient(135deg, #764ba2, #667eea);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+.btn-explore.trans {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    border-color: rgba(240, 147, 251, 0.3);
+}
+
+.btn-explore.trans:hover {
+    background: linear-gradient(135deg, #f5576c, #f093fb);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(240, 147, 251, 0.5);
+}
+
+.btn-explore.creators {
+    background: linear-gradient(135deg, #a78bfa, #c084fc);
+    border-color: rgba(167, 139, 250, 0.3);
+}
+
+.btn-explore.creators:hover {
+    background: linear-gradient(135deg, #c084fc, #a78bfa);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(167, 139, 250, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .favorites-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+    
+    .btn-clear-all {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .favorites-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+    
+    .empty-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn-explore {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .favorites-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .favorite-content {
+        padding: 1rem;
+    }
+    
+    .favorite-name {
+        font-size: 1.1rem;
+    }
+    
+    .favorite-actions {
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+    
+    .btn-view,
+    .btn-remove {
+        width: 100%;
+    }
+    
+    .favorite-badge,
+    .favorite-plan-badge {
+        font-size: 0.65rem;
+        padding: 0.35rem 0.7rem;
+    }
+}
+</style>
+{% endblock %}

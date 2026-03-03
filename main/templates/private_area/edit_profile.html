@@ -1,0 +1,329 @@
+{% extends "private_area/dashboard_base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block dashboard_content %}
+<div class="profile-editor">
+    <!-- En-tête -->
+    <div class="section-header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="{% url 'main:manage_profiles' %}" class="btn btn-link">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <h1 class="section-title">
+                    {% if profile.escort_name %}
+                    {{ profile.escort_name }}
+                    {% else %}
+                    {% trans "Nouveau profil" %}
+                    {% endif %}
+                </h1>
+            </div>
+            
+            <div class="header-right">
+                {% if profile.is_active %}
+                <a href="{{ profile.get_absolute_url }}" target="_blank" class="btn btn-outline-primary">
+                    <i class="fas fa-external-link-alt me-2"></i>{% trans "Voir le profil" %}
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Barre de progression -->
+        <div class="progress-section">
+            <div class="progress-info">
+                <span class="progress-label">{% trans "Progression globale" %}</span>
+                <span class="progress-percentage">{{ completion_percentage|floatformat:0 }}%</span>
+            </div>
+            <div class="progress">
+                <div class="progress-bar {% if completion_percentage >= 100 %}bg-success{% elif completion_percentage >= 50 %}bg-warning{% else %}bg-danger{% endif %}"
+                     role="progressbar"
+                     style="width: {{ completion_percentage }}%"
+                     aria-valuenow="{{ completion_percentage }}"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sections du profil -->
+    <div class="sections-grid">
+        {% for section in sections %}
+        <div class="section-card {% if section.completion.status == 'completed' %}completed{% elif section.completion.status == 'in_progress' %}in-progress{% else %}not-started{% endif %} {% if not section.config.required %}optional{% endif %}">
+            <!-- En-tête de la section -->
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="{{ section.config.icon }}"></i>
+                </div>
+                <div class="section-info">
+                    <h3 class="section-name">
+                        {{ section.config.name }}
+                        {% if not section.config.required %}
+                        <span class="badge bg-secondary">{% trans "Optionnel" %}</span>
+                        {% endif %}
+                    </h3>
+                    <p class="section-description">{{ section.config.description }}</p>
+                </div>
+            </div>
+
+            <!-- Progression de la section -->
+            <div class="section-progress">
+                <div class="progress">
+                    <div class="progress-bar {% if section.completion.percentage >= 100 %}bg-success{% elif section.completion.percentage > 0 %}bg-warning{% else %}bg-danger{% endif %}"
+                         role="progressbar"
+                         style="width: {{ section.completion.percentage }}%"
+                         aria-valuenow="{{ section.completion.percentage }}"
+                         aria-valuemin="0"
+                         aria-valuemax="100">
+                        {{ section.completion.percentage|floatformat:0 }}%
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="section-actions">
+                <a href="{{ section.edit_url }}" class="btn {% if section.completion.status == 'completed' %}btn-outline-success{% else %}btn-primary{% endif %}">
+                    {% if section.completion.status == 'completed' %}
+                    <i class="fas fa-edit me-2"></i>{% trans "Modifier" %}
+                    {% else %}
+                    <i class="fas fa-plus me-2"></i>{% trans "Compléter" %}
+                    {% endif %}
+                </a>
+            </div>
+
+            <!-- Statut -->
+            <div class="section-status">
+                {% if section.completion.status == 'completed' %}
+                <span class="status-badge completed">
+                    <i class="fas fa-check-circle"></i>
+                    {% trans "Complété" %}
+                </span>
+                {% elif section.completion.status == 'in_progress' %}
+                <span class="status-badge in-progress">
+                    <i class="fas fa-clock"></i>
+                    {% trans "En cours" %}
+                </span>
+                {% else %}
+                <span class="status-badge not-started">
+                    <i class="fas fa-circle"></i>
+                    {% trans "À compléter" %}
+                </span>
+                {% endif %}
+                
+                <span class="last-updated">
+                    {% trans "Mis à jour" %} {{ section.completion.last_updated|date:"d/m/Y H:i" }}
+                </span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Actions globales -->
+    <div class="global-actions">
+        {% if next_section %}
+        <a href="{% url 'main:edit_escort_section' profile.id next_section %}" class="btn btn-lg btn-primary">
+            <i class="fas fa-arrow-right me-2"></i>
+            {% trans "Continuer avec" %} {{ profile.SECTIONS|get:next_section|get:"name"|lower }}
+        </a>
+        {% else %}
+        <button class="btn btn-lg btn-success" {% if not profile.is_active %}onclick="toggleVisibility()"{% endif %}>
+            <i class="fas fa-check-circle me-2"></i>
+            {% if profile.is_active %}
+            {% trans "Profil publié" %}
+            {% else %}
+            {% trans "Publier le profil" %}
+            {% endif %}
+        </button>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Styles pour l'éditeur de profil */
+.profile-editor {
+    padding: 2rem;
+}
+
+.section-header {
+    margin-bottom: 2rem;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Barre de progression */
+.progress-section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.progress-label {
+    font-weight: 500;
+}
+
+.progress-percentage {
+    font-weight: 600;
+}
+
+.progress {
+    height: 10px;
+}
+
+/* Grille des sections */
+.sections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.section-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.section-card:hover {
+    transform: translateY(-2px);
+}
+
+.section-card.completed {
+    border-left: 4px solid #28a745;
+}
+
+.section-card.in-progress {
+    border-left: 4px solid #ffc107;
+}
+
+.section-card.not-started {
+    border-left: 4px solid #dc3545;
+}
+
+.section-card.optional {
+    border-style: dashed;
+}
+
+.section-header {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.section-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    font-size: 1.2rem;
+}
+
+.completed .section-icon { color: #28a745; }
+.in-progress .section-icon { color: #ffc107; }
+.not-started .section-icon { color: #dc3545; }
+
+.section-info {
+    flex-grow: 1;
+}
+
+.section-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.section-description {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin: 0;
+}
+
+.section-progress {
+    margin-bottom: 1rem;
+}
+
+.section-actions {
+    margin-bottom: 1rem;
+}
+
+.section-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-badge.completed { color: #28a745; }
+.status-badge.in-progress { color: #ffc107; }
+.status-badge.not-started { color: #dc3545; }
+
+.last-updated {
+    color: #6c757d;
+}
+
+/* Actions globales */
+.global-actions {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.global-actions .btn {
+    min-width: 200px;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleVisibility() {
+    $.post("{% url 'main:toggle_profile_visibility' profile.id %}")
+        .done(function(response) {
+            location.reload();
+        })
+        .fail(function(xhr) {
+            alert(xhr.responseJSON?.error || "{% trans 'Une erreur est survenue' %}");
+        });
+}
+</script>
+{% endblock %} 

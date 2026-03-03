@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% load static %}
+{% load modular_json_translation %}
+
+{% block title %}{% if meta_title %}{{ meta_title }}{% elif current_video and current_video.profile %}{{ current_video.profile.escort_name }} - Premium Escort Video{% else %}Premium Escort Video - Watch HD Videos{% endif %} | FuckNRoses{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/video_player.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="video-player-container">
+    
+    <!-- Video Player -->
+    <div class="video-player" id="videoPlayer">
+        <video 
+            class="main-video" 
+            id="mainVideo"
+            muted 
+            autoplay 
+            playsinline
+            webkit-playsinline
+        >
+            <source src="{{ current_video.video_url }}" type="video/mp4">
+        </video>
+        
+        <!-- Video Overlay -->
+        <div class="video-overlay">
+            
+            <!-- Top Controls -->
+            <div class="top-controls">
+                <button class="back-btn" onclick="goBack()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="playback-controls">
+                    <button class="play-control-btn" id="playControl">
+                        <i class="fas fa-play"></i>
+                        PLAY
+                    </button>
+                    <button class="next-control-btn" id="nextControl">
+                        <i class="fas fa-step-forward"></i>
+                        NEXT
+                    </button>
+                    <button class="off-control-btn" id="offControl">
+                        <i class="fas fa-power-off"></i>
+                        OFF
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Right Sidebar -->
+            <div class="right-sidebar">
+                <!-- Volume -->
+                <button class="action-btn volume-btn" id="volumeBtn">
+                    <i class="fas fa-volume-mute"></i>
+                </button>
+                
+                <!-- Share -->
+                <button class="action-btn share-btn" onclick="shareVideo()">
+                    <i class="fas fa-share"></i>
+                </button>
+                
+                <!-- Like -->
+                <button class="action-btn like-btn" id="likeBtn" data-video-id="{{ current_video.id }}">
+                    <i class="far fa-heart"></i>
+                    <span class="like-count">{{ current_video.likes_count|default:0 }}</span>
+                </button>
+                
+                <!-- Swipe Navigation -->
+                <div class="swipe-indicators">
+                    <button class="swipe-btn" onclick="previousVideo()">
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                    <button class="swipe-btn" onclick="nextVideo()">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Bottom Info -->
+            <div class="bottom-info">
+                <div class="escort-profile">
+                    <div class="profile-thumbnail">
+                        {% if current_video.profile.photo %}
+                            <img src="{{ current_video.profile.photo.url }}" alt="{{ current_video.profile.escort_name }}" width="400" height="600">
+                        {% else %}
+                            <img src="{% static 'images/default-profile.jpg' %}" alt="{{ current_video.profile.escort_name }}" width="400" height="600">
+                        {% endif %}
+                    </div>
+                    
+                    <div class="escort-details">
+                        <h3 class="escort-name">{{ current_video.profile.escort_name|upper }}</h3>
+                        <p class="escort-location">{{ current_video.profile.age }} - {{ current_video.profile.city }}</p>
+                        
+                        <!-- Badges -->
+                        <div class="escort-badges">
+                            {% if current_video.profile.verified_id %}
+                            <span class="verified-badge">✓ VERIFIED</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Call to Action -->
+                {% if current_video.profile.slug %}
+                <button class="profile-cta-btn" onclick="goToProfile('{{ current_video.profile.slug }}')">
+                    VOIR MON PROFIL
+                </button>
+                {% else %}
+                <a href="{% url 'main:video_gallery' %}" class="profile-cta-btn">
+                    VOIR MON PROFIL
+                </a>
+                {% endif %}
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="video-progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Video Queue (Hidden) -->
+    <div class="video-queue" id="videoQueue" style="display: none;">
+        {% for video in video_queue %}
+        <video 
+            class="queued-video" 
+            data-video-id="{{ video.id }}"
+            data-escort-id="{{ video.profile.id }}"
+            muted 
+            preload="metadata"
+        >
+            <source src="{{ video.video_url }}" type="video/mp4">
+        </video>
+        {% endfor %}
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Chargement...</p>
+    </div>
+    
+    <!-- 🎯 SEO CONTENT SECTION - Contenu riche pour SEO -->
+    <section class="seo-content-section" style="max-width: 1200px; margin: 40px auto; padding: 20px; background: rgba(26, 0, 54, 0.3); border-radius: 15px;">
+        <article>
+            <h1 style="color: #FE94D3; margin-bottom: 20px; font-size: 2rem;">{% if current_video.profile %}{{ current_video.profile.escort_name }} - {% endif %}{% tm "video_content_title" "components/video_player" "Premium Escort Videos - FuckNRoses" %}</h1>
+            <h2 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px;">{% tm "video_content_subtitle" "components/video_player" "Discover Premium Escort Content" %}</h2>
+            
+            <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 15px;">
+                {% if current_video.profile %}
+                    {% tm "video_content_intro" "components/video_player" "Discover exclusive videos from" %} {{ current_video.profile.escort_name }}{% if current_video.profile.location.city %}, 
+                    {% tm "escort_in" "components/video_player" "escort in" %} {{ current_video.profile.location.city.get_name|default:"Worldwide" }}{% endif %}. 
+                    {% tm "video_content_description" "components/video_player" "Browse authentic escort videos, verified profiles, and premium content on FuckNRoses. Our platform features verified escorts from around the world, offering high-quality videos and professional profiles." %}
+                {% else %}
+                    {% tm "video_content_generic" "components/video_player" "Browse premium escort videos from verified escorts worldwide. FuckNRoses offers authentic content, verified profiles, and professional escort services. Discover exclusive videos, HD photos, and connect with premium escorts in major cities around the world." %}
+                {% endif %}
+            </p>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px;">{% tm "why_choose_title" "components/video_player" "Why Choose FuckNRoses for Escort Videos?" %}</h3>
+            
+            <ul style="color: #E0E0E0; line-height: 1.8; margin-left: 20px;">
+                <li>{% tm "verified_profiles" "components/video_player" "Verified Profiles: All escorts are verified for authenticity and professionalism" %}</li>
+                <li>{% tm "premium_content" "components/video_player" "Premium Content: High-quality videos and HD photos from verified escorts" %}</li>
+                <li>{% tm "secure_platform" "components/video_player" "Secure Platform: Safe and discreet browsing experience" %}</li>
+                <li>{% tm "worldwide_coverage" "components/video_player" "Worldwide Coverage: Escorts from major cities around the globe" %}</li>
+            </ul>
+            
+            <h3 style="color: #FE94D3; margin-top: 30px; margin-bottom: 15px;">{% tm "premium_features_title" "components/video_player" "Premium Features & Benefits" %}</h3>
+            
+            <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 15px;">
+                {% tm "premium_features_desc" "components/video_player" "FuckNRoses provides a comprehensive platform for discovering premium escort videos and verified profiles. Our extensive collection features high-quality content from verified escorts worldwide, ensuring authenticity and professionalism in every interaction." %}
+            </p>
+            
+            <h4 style="color: #FE94D3; margin-top: 25px; margin-bottom: 12px;">{% tm "content_quality_title" "components/video_player" "Content Quality & Verification" %}</h4>
+            <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 15px;">
+                {% tm "content_quality_desc" "components/video_player" "Every escort profile on FuckNRoses undergoes a rigorous verification process. We verify identity, photos, and professional credentials to ensure authenticity. Our video content is carefully curated to showcase the best of what our verified escorts have to offer, providing users with genuine previews and authentic experiences." %}
+            </p>
+            
+            <h4 style="color: #FE94D3; margin-top: 25px; margin-bottom: 12px;">{% tm "global_reach_title" "components/video_player" "Global Reach & Local Expertise" %}</h4>
+            <p style="color: #E0E0E0; line-height: 1.8; margin-bottom: 15px;">
+                {% tm "global_reach_desc" "components/video_player" "With escorts from major cities around the world, FuckNRoses offers a truly international platform. Whether you're looking for escorts in Tel Aviv, Paris, Moscow, or any other major city, our platform connects you with verified professionals who understand local customs and provide exceptional service." %}
+            </p>
+            
+            <p style="color: #E0E0E0; line-height: 1.8; margin-top: 20px;">
+                {% tm "video_content_footer" "components/video_player" "Explore our extensive collection of escort videos, browse verified profiles, and discover premium escort services. FuckNRoses is the trusted platform for connecting with verified escorts worldwide. Join thousands of satisfied users who trust FuckNRoses for authentic, verified, and professional escort services." %}
+            </p>
+        </article>
+    </section>
+    
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/video_player.js' %}"></script>
+
+<script>
+// Global variables
+let currentVideoIndex = 0;
+let videoQueue = {{ video_queue_json|safe }};
+let isPlaying = true;
+let isMuted = true;
+let autoplayEnabled = true;
+
+// Initialize video player
+document.addEventListener('DOMContentLoaded', function() {
+    initializeVideoPlayer();
+    setupSwipeNavigation();
+    setupTouchControls();
+});
+</script>
+{% endblock %}

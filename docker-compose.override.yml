@@ -1,0 +1,12 @@
+version: '3.9'
+
+# 🔧 Override pour dev local
+# Ce fichier change les ports pour éviter les conflits avec Nginx local
+# En production (VPS), ce fichier ne sera pas utilisé
+
+services:
+  web:
+    ports:
+      - "9080:80"    # HTTP sur port 9080 au lieu de 80
+      - "9443:443"   # HTTPS sur port 9443 au lieu de 443
+
